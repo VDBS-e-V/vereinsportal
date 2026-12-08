@@ -67,7 +67,10 @@ final class OAuthClients
             $apps[] = ['id' => (string) $clientId, 'name' => (string) $client->name, 'description' => $description !== null ? (string) $description : null, 'since' => Carbon::parse($group->min('created_at'))];
         }
 
-        return collect($apps);
+        /** @var Collection<int, array{id: string, name: string, description: ?string, since: Carbon}> $result */
+        $result = collect($apps);
+
+        return $result;
     }
 
     public function settings(Client $client): OAuthClientSetting
