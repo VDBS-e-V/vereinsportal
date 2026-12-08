@@ -116,7 +116,9 @@ class SsoServiceProvider extends ServiceProvider
             // token() liefert bei einem per Bearer-JWT authentifizierten Request ein Laravel\Passport\AccessToken
             // (nicht das Eloquent-Model Token); oauth_client_id steht dort direkt aus den PSR-Request-Attributen
             // zur Verfügung, ohne - anders als client_id - zusätzlich das zugehörige Token-Model nachzuladen.
-            $clientId = (string) ($user->token()?->oauth_client_id ?? 'unbekannt');
+            // Ein $user ungleich null wurde hier stets über einen Bearer-Token authentifiziert und trägt
+            // daher immer ein Token (TokenGuard ruft withAccessToken() nur zusammen mit einem Nutzer auf).
+            $clientId = (string) $user->token()->oauth_client_id;
 
             return [
                 Limit::perMinute(120)->by('oidc-userinfo|user|'.$clientId.'|'.$user->getAuthIdentifier()),
