@@ -1,16 +1,16 @@
 <?php
 
-it('uses the hidden personal areas as the public header context', function () {
-    $layout = file_get_contents(
-        resource_path('views/components/layouts/public.blade.php'),
-    );
+it('uses the current personal area as the header context', function () {
+    $user = designViewer();
 
-    expect($layout)
-        ->toContain('$portalAreaCatalog = app(\\App\\Support\\PortalAreaCatalog::class);')
-        ->toContain('$personalAreaKey = \\App\\Support\\PortalAreaCatalog::START;')
-        ->toContain('$personalAreaKey = \\App\\Support\\PortalAreaCatalog::PROFILE;')
-        ->toContain('$portalAreaCatalog->areas(')
-        ->toContain(':area="$areaLabel"')
-        ->toContain(':area-url="$areaUrl"')
-        ->not->toContain('area="VDBS Portal"');
+    $this->actingAs($user)
+        ->get(route('home'))
+        ->assertOk()
+        ->assertSee('<a class="vdbs-header__brand" href="'.route('home').'">', false)
+        ->assertSee('<span class="vdbs-header__title">Start</span>', false);
+
+    $this->get(route('account.home'))
+        ->assertOk()
+        ->assertSee('<a class="vdbs-header__brand" href="'.route('account.home').'">', false)
+        ->assertSee('<span class="vdbs-header__title">Konto</span>', false);
 });
