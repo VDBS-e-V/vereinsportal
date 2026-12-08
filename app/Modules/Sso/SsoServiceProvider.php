@@ -4,10 +4,13 @@ namespace App\Modules\Sso;
 
 use App\Modules\Sso\Console\EnsureOAuthKeys;
 use App\Modules\Sso\Http\Middleware\GuardAuthorization;
+use App\Modules\Sso\Listeners\RevokeTokenForDisallowedAccount;
 use App\Modules\Sso\Models\OAuthClient;
 use App\Modules\Sso\Services\OidcClaims;
 use App\Modules\Sso\Support\IdTokenResponse;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\ServiceProvider;
+use Laravel\Passport\Events\AccessTokenCreated;
 use Laravel\Passport\Passport;
 
 /**
@@ -56,6 +59,9 @@ class SsoServiceProvider extends ServiceProvider
         Passport::useAuthorizationServerResponseType(new IdTokenResponse);
 
         $this->app['router']->pushMiddlewareToGroup('web', GuardAuthorization::class);
+
+        // VP-04: ein Rollenentzug oder eine Kontosperrung darf eine Tokenerneuerung nicht überleben.
+        Event::listen(AccessTokenCreated::class, RevokeTokenForDisallowedAccount::class);
 
         $this->loadRoutesFrom(__DIR__.'/Http/routes.php');
 

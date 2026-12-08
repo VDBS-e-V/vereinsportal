@@ -4,6 +4,7 @@ namespace App\Modules\Sso\Services;
 
 use App\Modules\Access\Models\User;
 use App\Modules\AccessGovernance\Enums\RoleKey;
+use App\Modules\AccessGovernance\Support\Capabilities;
 use App\Modules\Audit\Enums\AuditEvent;
 use App\Modules\Audit\Support\AuditLog;
 use App\Modules\Sso\Models\OAuthClientSetting;
@@ -43,6 +44,25 @@ final class OAuthClients
     public function find(string $id): ?Client
     {
         return $this->clients->find($id);
+    }
+
+    /**
+     * Ob das Konto gerade noch für diese Anbindung zugelassen ist: aktiv und - sofern die Anbindung Rollen
+     * einschränkt - mit einer ihrer aktuell erlaubten Rollen. Dieselbe Prüfung wie beim Anmelden
+     * (GuardAuthorization), hier zusätzlich bei jedem geschützten Zugriff (Userinfo, Qualifikationskatalog)
+     * und bei jeder Tokenausstellung angewendet (VP-04 laut VEREINSPORTAL_REQUIREMENTS.md): ein Rollenentzug
+     * oder eine Kontosperrung sollen nicht erst beim Ablauf des Tokens wirken, sondern beim nächsten Abruf.
+     */
+    public function userStillAllowed(User $user, string $clientId): bool
+    {
+        if (! OidcClaims::usable($user)) {
+            return false;
+        }
+
+        $setting = OAuthClientSetting::query()->where('client_id', $clientId)->first();
+        $allowed = (array) ($setting?->allowed_roles ?? []);
+
+        return $setting === null || $allowed === [] || array_intersect($allowed, Capabilities::activeRoleKeys($user)) !== [];
     }
 
     public function settings(Client $client): OAuthClientSetting
