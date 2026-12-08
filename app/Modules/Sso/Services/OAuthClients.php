@@ -8,6 +8,7 @@ use App\Modules\Audit\Enums\AuditEvent;
 use App\Modules\Audit\Support\AuditLog;
 use App\Modules\Sso\Models\OAuthClientSetting;
 use DomainException;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -43,6 +44,29 @@ final class OAuthClients
     public function find(string $id): ?Client
     {
         return $this->clients->find($id);
+    }
+
+    /**
+     * Anbindungen, bei denen das Konto derzeit über ein nicht widerrufenes, nicht abgelaufenes Token verbunden ist.
+     *
+     * @return Collection<int, array{id: string, name: string, description: ?string, since: Carbon}>
+     */
+    public function connectedApps(User $user): Collection
+    {
+        $rows = DB::table('oauth_access_tokens')->where('user_id', $user->getKey())->where('revoked', false)->where('expires_at', '>', now())->orderByDesc('created_at')->get(['client_id', 'created_at']);
+        $apps = [];
+
+        foreach ($rows->groupBy('client_id') as $clientId => $group) {
+            $client = $this->find((string) $clientId);
+
+            if ($client === null || $client->revoked) {
+                continue;
+            }
+
+            $apps[] = ['id' => (string) $clientId, 'name' => (string) $client->name, 'description' => OAuthClientSetting::query()->where('client_id', (string) $clientId)->value('description'), 'since' => Carbon::parse($group->min('created_at'))];
+        }
+
+        return collect($apps);
     }
 
     public function settings(Client $client): OAuthClientSetting
@@ -131,6 +155,62 @@ final class OAuthClients
 
         DB::table('oauth_access_tokens')->whereIn('id', $ids)->update(['revoked' => true]);
         DB::table('oauth_refresh_tokens')->whereIn('access_token_id', $ids)->update(['revoked' => true]);
+    }
+
+    /**
+     * Widerruft nur die Tokens eines Kontos bei einer Anbindung (nicht die anderer Konten). Umfang bewusst „alle Geräte
+     * dieser Anbindung“: es gibt keine einzelne, gerätebezogene Sitzung je Token, daher keine engere Eingrenzung möglich
+     * (VP-03 laut VEREINSPORTAL_REQUIREMENTS.md, Abschnitt „alle Geräte“ versus „aktuelle Sitzung“).
+     */
+    public function revokeUserTokens(User $user, string $clientId): void
+    {
+        $ids = DB::table('oauth_access_tokens')->where('user_id', $user->getKey())->where('client_id', $clientId)->pluck('id')->all();
+
+        if ($ids === []) {
+            return;
+        }
+
+        DB::table('oauth_access_tokens')->whereIn('id', $ids)->update(['revoked' => true]);
+        DB::table('oauth_refresh_tokens')->whereIn('access_token_id', $ids)->update(['revoked' => true]);
+    }
+
+    /**
+     * Umleitungsadresse nach einer Abmeldung: nur erlaubt, wenn ihre Herkunft (Schema + Host + Port) zu einer
+     * eingetragenen Umleitungsadresse einer nicht gesperrten Anbindung gehört. Bindet die Abmeldung an einen
+     * bekannten Client statt an eine beliebige vom Aufrufer übergebene Adresse.
+     */
+    public function isAllowedRedirectTarget(string $target): bool
+    {
+        $origin = self::origin($target);
+
+        if ($origin === null) {
+            return false;
+        }
+
+        foreach ($this->all() as $client) {
+            if ($client->revoked) {
+                continue;
+            }
+
+            foreach ($client->redirect_uris as $uri) {
+                if (self::origin((string) $uri) === $origin) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    private static function origin(string $uri): ?string
+    {
+        $parts = parse_url($uri);
+
+        if (! $parts || empty($parts['scheme']) || empty($parts['host']) || ! in_array(strtolower($parts['scheme']), ['https', 'http'], true)) {
+            return null;
+        }
+
+        return strtolower($parts['scheme']).'://'.strtolower($parts['host']).(isset($parts['port']) ? ':'.$parts['port'] : '');
     }
 
     /**

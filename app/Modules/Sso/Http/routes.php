@@ -3,6 +3,7 @@
 use App\Modules\Sso\Http\Controllers\ConnectedAppController;
 use App\Modules\Sso\Http\Controllers\OAuthClientController;
 use App\Modules\Sso\Http\Controllers\OidcController;
+use App\Modules\Sso\Http\Controllers\SelectiveLogoutController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -34,4 +35,9 @@ Route::get('/oauth/logout', [OidcController::class, 'logout'])->middleware(['web
 Route::middleware(['web', 'auth'])->prefix('konto/anwendungen')->group(function (): void {
     Route::get('/', [ConnectedAppController::class, 'index'])->name('account.apps');
     Route::delete('/{client}', [ConnectedAppController::class, 'destroy'])->where('client', '[A-Za-z0-9\-]+')->name('account.apps.destroy');
+
+    // Zentrale selektive Abmeldung (VP-03): von einer angebundenen Anwendung (z. B. MethodenMatrix) angesteuert,
+    // mit ihrer Client-Kennung vorausgewählt; POST mit CSRF-Schutz des Web-Guards, kein zustandsändernder GET.
+    Route::get('/abmelden', [SelectiveLogoutController::class, 'show'])->name('account.apps.logout.show');
+    Route::post('/abmelden', [SelectiveLogoutController::class, 'store'])->middleware('throttle:20,1')->name('account.apps.logout.store');
 });
