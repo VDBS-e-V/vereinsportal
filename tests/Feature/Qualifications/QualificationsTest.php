@@ -9,6 +9,7 @@ use App\Modules\Audit\Models\AuditEntry;
 use App\Modules\People\Models\Person;
 use App\Modules\Qualifications\Models\Qualification;
 use App\Modules\Qualifications\Models\QualificationAssignment;
+use App\Modules\Qualifications\Services\Qualifications;
 use Database\Seeders\RoleSeeder;
 
 beforeEach(function () {
@@ -116,7 +117,7 @@ it('shows the catalog service only active, stable entries for a future OIDC clai
     $active = Qualification::query()->create(['name' => 'Aktiv', 'active' => true]);
     Qualification::query()->create(['name' => 'Inaktiv', 'active' => false]);
 
-    $catalog = app(\App\Modules\Qualifications\Services\Qualifications::class)->catalog();
+    $catalog = app(Qualifications::class)->catalog();
 
     expect($catalog)->toHaveCount(1)
         ->and($catalog[0]['id'])->toBe((string) $active->uuid)

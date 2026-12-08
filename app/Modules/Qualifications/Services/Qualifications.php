@@ -8,6 +8,7 @@ use App\Modules\Audit\Support\AuditLog;
 use App\Modules\Qualifications\Models\Qualification;
 use App\Modules\Qualifications\Models\QualificationAssignment;
 use DomainException;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Str;
 
 /**
@@ -111,7 +112,7 @@ final class Qualifications
      */
     public function forUser(User $user): array
     {
-        /** @var \Illuminate\Database\Eloquent\Collection<int, QualificationAssignment> $assignments */
+        /** @var Collection<int, QualificationAssignment> $assignments */
         $assignments = $user->activeQualificationAssignments()->with('qualification')->get();
 
         return $assignments
