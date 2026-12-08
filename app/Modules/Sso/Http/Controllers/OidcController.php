@@ -80,13 +80,8 @@ class OidcController extends Controller
         }
 
         $managementRoles = [RoleKey::Administration->value, RoleKey::Coordination->value, RoleKey::EducationCoordination->value];
-        $activeRoles = Capabilities::activeRoleKeys($user);
 
-        if (app()->environment('testing')) {
-            dump('CONTROLLER DEBUG', ['resolved_user_id' => $user->id, 'active_roles' => $activeRoles, 'token_can' => $user->tokenCan('qualifications.catalog.read'), 'bearer' => mb_substr((string) $request->bearerToken(), 0, 12)]);
-        }
-
-        if (! $user->tokenCan('qualifications.catalog.read') || array_intersect($managementRoles, $activeRoles) === []) {
+        if (! $user->tokenCan('qualifications.catalog.read') || array_intersect($managementRoles, Capabilities::activeRoleKeys($user)) === []) {
             return response()->json(['error' => 'insufficient_scope'], 403, ['WWW-Authenticate' => 'Bearer error="insufficient_scope"']);
         }
 
