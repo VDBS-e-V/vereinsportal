@@ -248,7 +248,7 @@ it('exposes the active qualifications of the account only with the qualification
     expect($claimsWithoutScope)->not->toHaveKey('qualifications');
 });
 
-it('serves the qualification catalog only with its own scope, independent of the account', function () {
+it('serves the qualification catalog only with its own scope and a management role, independent of which account', function () {
     $client = odClient();
     $user = odUser(RoleKey::Coordination);
     $active = Qualification::query()->create(['name' => 'Aktiv', 'active' => true]);
@@ -257,11 +257,18 @@ it('serves the qualification catalog only with its own scope, independent of the
     $body = odFlow($this, $user, $client, 'openid qualifications.catalog.read')['token']->assertOk()->json();
 
     app('auth')->forgetGuards();
-    $catalog = $this->withHeader('Authorization', 'Bearer '.$body['access_token'])->getJson('/oauth/qualifikationen')->assertOk()->json('qualifications');
+    $catalog = $this->withHeader('Authorization', 'Bearer '.$body['access_token'])->getJson('/api/v1/qualifications')->assertOk()->json('qualifications');
     expect($catalog)->toBe([['id' => (string) $active->uuid, 'name' => 'Aktiv']]);
 
+    // Scope fehlt: dieselbe Rolle, aber kein Zugriff.
     app('auth')->forgetGuards();
     $withoutScope = odFlow($this, $user, $client, 'openid')['token']->json();
     app('auth')->forgetGuards();
-    $this->withHeader('Authorization', 'Bearer '.$withoutScope['access_token'])->getJson('/oauth/qualifikationen')->assertUnauthorized();
+    $this->withHeader('Authorization', 'Bearer '.$withoutScope['access_token'])->getJson('/api/v1/qualifications')->assertForbidden();
+
+    // Scope vorhanden, aber keine Verwaltungsrolle (Vorstand ist beim Client erlaubt, zählt aber nicht als Verwaltungsrolle für den Katalog).
+    app('auth')->forgetGuards();
+    $boardBody = odFlow($this, odUser(RoleKey::BoardMember), $client, 'openid qualifications.catalog.read')['token']->json();
+    app('auth')->forgetGuards();
+    $this->withHeader('Authorization', 'Bearer '.$boardBody['access_token'])->getJson('/api/v1/qualifications')->assertForbidden();
 });

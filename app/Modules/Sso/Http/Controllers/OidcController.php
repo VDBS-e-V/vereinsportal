@@ -3,6 +3,8 @@
 namespace App\Modules\Sso\Http\Controllers;
 
 use App\Http\Controllers\Controller;
+use App\Modules\AccessGovernance\Enums\RoleKey;
+use App\Modules\AccessGovernance\Support\Capabilities;
 use App\Modules\Qualifications\Services\Qualifications;
 use App\Modules\Sso\Services\OAuthClients;
 use App\Modules\Sso\Services\OAuthKeys;
@@ -61,16 +63,26 @@ class OidcController extends Controller
     }
 
     /**
-     * Qualifikationskatalog für angebundene Systeme (VP-02): nur aktive Einträge mit stabiler
-     * UUID, unabhängig von einem einzelnen Nutzer. Eigener Scope statt Teil der Nutzer-Claims,
-     * da der Katalog unabhängig davon gebraucht werden kann, wer sich gerade anmeldet.
+     * Qualifikationskatalog für angebundene Systeme (VP-02 laut VEREINSPORTAL_REQUIREMENTS.md,
+     * MethodenMatrix): nur aktive Einträge mit stabiler UUID, unabhängig davon, wer sich gerade
+     * anmeldet. Eigener Scope statt Teil der Nutzer-Claims. Verlangt zusätzlich zum Scope eine
+     * aktuelle Verwaltungsrolle (administration, coordination, education_coordination) - der
+     * Katalog ist kein allgemeiner Nutzer-Claim, sondern für Systeme gedacht, die im Auftrag der
+     * Verwaltung abfragen. Keine Freigabe allein über ein Client-Credentials-ähnliches Token ohne
+     * gebundenes, aktives und berechtigtes Nutzerkonto.
      */
     public function qualificationsCatalog(Request $request): JsonResponse
     {
         $user = $request->user('api');
 
-        if ($user === null || ! OidcClaims::usable($user) || ! $user->tokenCan('qualifications.catalog.read')) {
+        if ($user === null || ! OidcClaims::usable($user)) {
             return response()->json(['error' => 'invalid_token'], 401, ['WWW-Authenticate' => 'Bearer error="invalid_token"']);
+        }
+
+        $managementRoles = [RoleKey::Administration->value, RoleKey::Coordination->value, RoleKey::EducationCoordination->value];
+
+        if (! $user->tokenCan('qualifications.catalog.read') || array_intersect($managementRoles, Capabilities::activeRoleKeys($user)) === []) {
+            return response()->json(['error' => 'insufficient_scope'], 403, ['WWW-Authenticate' => 'Bearer error="insufficient_scope"']);
         }
 
         return response()->json(['qualifications' => $this->qualifications->catalog()])->header('Cache-Control', 'no-store');

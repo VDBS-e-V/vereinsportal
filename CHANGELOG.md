@@ -9,7 +9,7 @@ Das Format orientiert sich an Keep a Changelog. Releases verwenden Semantic Vers
 ### Added
 
 - Zentraler Qualifikationskatalog für Teamende: Anlegen/Deaktivieren im Katalog, Zuweisen/Entziehen je Person auf der Einarbeitungsseite, stabile UUID je Qualifikation, Audit-Protokoll (VP-01, Doc 82)
-- OIDC-Scopes `qualifications` (Nutzer-Claim) und `qualifications.catalog.read` (neuer Endpunkt `GET /oauth/qualifikationen` für den gesamten Katalog) für angebundene Systeme (VP-02, Doc 82)
+- OIDC-Scopes `qualifications` (Nutzer-Claim) und `qualifications.catalog.read` (neuer Endpunkt `GET /api/v1/qualifications` für den gesamten Katalog) für angebundene Systeme (VP-02, Doc 82)
 - Briefvorlagen aus Word mit Platzhaltern, Wenn-/Ohne-Blöcken, Platzhalterliste und sieben Beispielvorlagen (Docs 77, 78)
 - Vorstandssitzungen: Planung, Tagesordnung, Anwesenheit, Protokoll, Anhänge, nummerierte Beschlüsse, Kalender-Abo (.ics), abschaltbare Einladungen, externe Gäste mit automatischer Löschung (Docs 79, 80)
 - Allgemeines Aufgabensystem mit Projekten, eigenen Spalten, Kanban- und Listenansicht, Labels, Unteraufgaben, Anhängen, Vorlagen, Kommentaren und persönlichen E-Mail-Erinnerungen (Doc 81)
