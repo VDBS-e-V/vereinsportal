@@ -12,6 +12,7 @@ Das Portal ist die einzige Anmeldung. Nextcloud, Moodle und weitere Systeme meld
 ## Teil 2: Anmeldung (OpenID Connect)
 - **Discovery:** `/.well-known/openid-configuration`; **Schlüssel:** `/oauth/jwks`; **Anmelden:** `/oauth/authorize`; **Token:** `/oauth/token`; **Benutzerangaben:** `/oauth/userinfo`; **Abmelden:** `/oauth/logout`.
 - Ablauf: Authorization Code mit PKCE (S256), RS256-signiertes ID-Token. Kein Password-Grant, kein Implicit.
+- **`nonce` und `auth_time`:** Der `nonce` aus der Anmeldeanfrage wird dem tatsächlich ausgestellten Autorisierungscode zugeordnet, nicht nur dem Paar (Client, Nutzer) - das verhindert eine Vermischung bei zwei parallelen Anmeldeversuchen (z. B. zwei Browser-Tabs) desselben Kontos am selben System. `auth_time` hält den Zeitpunkt der ursprünglichen Anmeldung fest und bleibt beim Erneuern über den Refresh-Token erhalten, statt bei jeder Token-Ausstellung auf „jetzt“ zu springen.
 - **Scopes:** `openid`, `profile` (Name), `email` (Adresse, bestätigt ja/nein), `roles` (Rollenschlüssel), `groups` (Gruppen). Nie dabei: Anschrift, Geburtsdatum, Telefon.
 - **Kennung (`sub`):** `users.public_uuid`, nicht die Datenbank-ID.
 - **Gruppen:** `vdbs-administration`, `vdbs-vorstand`, `vdbs-geschaeftsstelle`, `vdbs-koordination`, `vdbs-bildungsreferenten`, `vdbs-teamende`, `vdbs-mitglieder`, `vdbs-schulen`.

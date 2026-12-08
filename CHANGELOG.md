@@ -14,6 +14,7 @@ Das Format orientiert sich an Keep a Changelog. Releases verwenden Semantic Vers
 - Kanban-Tafel als Baustein des Designsystems (`kanban`, `kanban-column`, `kanban-card`)
 - Überlaufmenü („…“) im Kopfbereich bei mehr als acht Einträgen
 - Lückenschließung Pakete A–K: Feedback, SSO/OIDC, Anträge, Verteiler, Honorarvertrag, Release-Skripte (Docs 67, 75)
+- SSO/OIDC: „nonce“ und „auth_time“ im ID-Token werden jetzt dem konkreten Autorisierungscode zugeordnet statt nur (Client, Nutzer); `auth_time` bleibt beim Einlösen eines Refresh-Tokens erhalten, statt bei jeder Token-Ausstellung auf „jetzt“ zurückgesetzt zu werden (Doc 72, MethodenMatrix-Vertrag Punkt VP-05)
 - Baseline für die statische Analyse (`phpstan-baseline.neon`) und Ausnahmeliste für `npm audit` (`scripts/npm-audit-allowlist.json`)
 - Web Content Library und versioniertes Designsystem als Entwicklungsreferenz
 - Repository-Standards für Branching, CODEOWNERS und Zusammenarbeit

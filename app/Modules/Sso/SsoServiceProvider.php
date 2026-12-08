@@ -7,7 +7,10 @@ use App\Modules\Sso\Http\Middleware\GuardAuthorization;
 use App\Modules\Sso\Models\OAuthClient;
 use App\Modules\Sso\Services\OidcClaims;
 use App\Modules\Sso\Support\IdTokenResponse;
+use App\Modules\Sso\Support\NonceCodeRepository;
+use App\Modules\Sso\Support\PendingIdTokenClaims;
 use Illuminate\Support\ServiceProvider;
+use Laravel\Passport\Bridge\AuthCodeRepository;
 use Laravel\Passport\Passport;
 
 /**
@@ -54,6 +57,19 @@ class SsoServiceProvider extends ServiceProvider
         Passport::authorizationView('sso.authorize');
         Passport::useClientModel(OAuthClient::class);
         Passport::useAuthorizationServerResponseType(new IdTokenResponse);
+
+        // Passport löst Laravel\Passport\Bridge\AuthCodeRepository über den
+        // Container per Klassennamen auf (PassportServiceProvider::
+        // buildAuthCodeGrant() -> $this->app->make(Bridge\AuthCodeRepository::
+        // class)), nicht über ein Interface-Binding. Dieses bind() ersetzt die
+        // konkrete Klasse durch unsere Erweiterung, die „nonce“ und
+        // „auth_time“ an den Code bindet (VP-05, siehe NonceCodeRepository).
+        // Passports eigener AuthorizationServer wird selbst erst lazy (als
+        // Singleton-Closure) aufgelöst, sobald eine OAuth-Route getroffen
+        // wird - also lange nach dem Boot aller Service-Provider - weshalb
+        // die Reihenfolge zu PassportServiceProvider hier keine Rolle spielt.
+        $this->app->bind(AuthCodeRepository::class, NonceCodeRepository::class);
+        $this->app->singleton(PendingIdTokenClaims::class);
 
         $this->app['router']->pushMiddlewareToGroup('web', GuardAuthorization::class);
 
