@@ -267,8 +267,14 @@ it('serves the qualification catalog only with its own scope and a management ro
     $this->withHeader('Authorization', 'Bearer '.$withoutScope['access_token'])->getJson('/api/v1/qualifications')->assertForbidden();
 
     // Scope vorhanden, aber keine Verwaltungsrolle (Vorstand ist beim Client erlaubt, zählt aber nicht als Verwaltungsrolle für den Katalog).
+    $boardUser = odUser(RoleKey::BoardMember);
+    dump('board user id/roles', $boardUser->id, \App\Modules\AccessGovernance\Support\Capabilities::activeRoleKeys($boardUser));
     app('auth')->forgetGuards();
-    $boardBody = odFlow($this, odUser(RoleKey::BoardMember), $client, 'openid qualifications.catalog.read')['token']->json();
+    $boardTokenResponse = odFlow($this, $boardUser, $client, 'openid qualifications.catalog.read')['token'];
+    $boardBody = $boardTokenResponse->json();
+    dump('board token response', $boardBody);
     app('auth')->forgetGuards();
-    $this->withHeader('Authorization', 'Bearer '.$boardBody['access_token'])->getJson('/api/v1/qualifications')->assertForbidden();
+    $catalogResponse = $this->withHeader('Authorization', 'Bearer '.$boardBody['access_token'])->getJson('/api/v1/qualifications');
+    dump('catalog response', $catalogResponse->status(), $catalogResponse->json());
+    $catalogResponse->assertForbidden();
 });
