@@ -24,96 +24,161 @@ web
 ```
 
 `administration.access` erlaubt ausschließlich aktive, bestätigte Konten mit
-einer aktuell gültigen Zuweisung einer dieser Rollen:
+einer aktuell gültigen Zuweisung einer Rolle, der mindestens eine
+Verwaltungs-Capability zugeordnet ist. Zukünftige oder bereits beendete
+Rollenzuweisungen geben keinen Zugriff.
 
-- `administration_staff` – Verwaltung
-- `administration` – Administration
-
-Zukünftige oder bereits beendete Rollenzuweisungen geben keinen Zugriff.
-Andere Rollen werden nicht automatisch freigeschaltet.
-
-## Aktuelle Routen
+Die fachliche Autorisierung erfolgt danach nicht mehr über ein globales
+Schreibrecht, sondern über konkrete Capabilities. Aktuell sind unter anderem
+folgende Fähigkeiten definiert:
 
 ```text
-/verwaltung
-/verwaltung/benutzer
-/verwaltung/benutzer/{user}
+persons.read
+persons.manage
+memberships.read
+memberships.manage
+membership_documents.read
+membership_documents.manage
+membership_consents.read
+membership_consents.manage
+portal_invitations.manage
+users.read
+users.status.manage
+roles.manage
+communication.read
+communication.manage
+audit.read
 ```
 
-Der Bereich besitzt jetzt zwei Berechtigungsstufen:
+Routen verwenden das Middleware-Gate
+`administration.capability:<capability>`. Sicherheitskritische Controller und
+Actions prüfen die fachlich benötigte Capability zusätzlich. Die reine
+Sichtbarkeit eines Formulars gilt ausdrücklich nicht als
+Berechtigungsprüfung.
 
-- `administration_staff` hat lesenden Zugriff auf Übersicht und Benutzerdaten.
-- `administration` darf zusätzlich definierte Verwaltungsaktionen ausführen.
+## Rollen-Presets der aktuellen Beta-Basis
 
-Schreibende Aktionen werden serverseitig nochmals über
-`AdministrationAccess::canManage()` geprüft. Die reine Sichtbarkeit eines
-Formulars gilt ausdrücklich nicht als Berechtigungsprüfung.
+Die Capability-Infrastruktur trennt Rollen und Fachrechte bewusst. Die bereits
+vorhandenen Fachmodule sind nach Zuständigkeit aufgeteilt:
 
-## Benutzerverwaltung
+### Verwaltung (`administration_staff`)
 
-Die Benutzerliste bietet aktuell:
+Die Verwaltung verantwortet im aktuellen System allgemeine Datenverwaltung,
+Nutzerkonten sowie Kommunikation:
 
-- Suche nach Name oder E-Mail-Adresse
-- Statusfilter
-- serverseitige Pagination
-- Statusdarstellung über das Designsystem
-- Link auf eine strukturierte Detailansicht
+```text
+persons.read
+persons.manage
+portal_invitations.manage
+users.read
+users.status.manage
+communication.read
+communication.manage
+```
 
-Die Detailansicht zeigt:
+Mitgliedschaften, Mitgliedschaftsdokumente und mitgliedschaftsbezogene
+Zustimmungen gehören nicht zu diesem Preset.
 
-- Kontostatus
-- E-Mail-Bestätigung
-- letzte Anmeldung
-- technische Kontometadaten
-- verknüpfte Personendaten
-- aktuelle und historische Rollenzuweisungen
+### Vorstand (`board_member`)
+
+Der Vorstand verantwortet die bereits implementierte Mitgliederverwaltung:
+
+```text
+memberships.read
+memberships.manage
+membership_documents.read
+membership_documents.manage
+membership_consents.read
+membership_consents.manage
+```
+
+Das Preset erhält bewusst keinen allgemeinen Zugriff auf Personenverzeichnis,
+Nutzerkonten, Kommunikation, Rollenverwaltung oder Audit. Dadurch wird vermieden,
+dass die Mitgliederzuständigkeit stillschweigend einen allgemeinen
+Personendatenzugriff eröffnet.
+
+### Koordination
+
+Für `coordination` und `education_coordination` werden noch keine künstlichen
+Verwaltungs-Capabilities vergeben. Die in #37 vorgesehenen Zuständigkeiten für
+Mitarbeitende und Freiwillige, Seminare sowie Schulen benötigen zuerst eigene
+Fachmodule und eigene Capabilities. Bis dahin öffnet eine reine
+Koordinationsrolle den Verwaltungsbereich nicht.
+
+### Volladministration (`administration`)
+
+`administration` bleibt der bewusst separate Vollzugriff und erhält alle
+aktuell definierten Capabilities. Insbesondere bleiben die sensiblen Rechte
+`roles.manage` und `audit.read` zunächst ausschließlich bei diesem Preset.
+
+Diese Zuordnung bildet die bereits implementierbaren Teile von #37 ab. Neue
+Fachmodule werden später mit eigenen Capabilities ergänzt, statt bestehende
+breite Rechte dafür zweckzuentfremden.
+
+## Aktuelle Fachbereiche
+
+Der Verwaltungsbereich enthält derzeit:
+
+- Personenverzeichnis und Personendetails
+- Mitgliedschaften und Mitgliedschaftsverlauf
+- private Mitgliedschaftsdokumente
+- historisierte mitgliedschaftsbezogene Zustimmungen
+- Portal-Einladungen
+- Benutzerverzeichnis, Kontostatus und manuelle Rollenverwaltung
+- Kommunikationsvorlagen und Versandhistorie
+- Audit-Ansichten
+
+Navigation, Dashboard-Karten und Aktionen werden aus denselben Capabilities
+abgeleitet wie die serverseitigen Routen.
+
+## Datenminimierung in Detailansichten
+
+Detailseiten laden fachlich geschützte Daten nur dann, wenn die benötigte
+Lesecapability vorhanden ist. Insbesondere werden Dokumente und Zustimmungen
+einer Mitgliedschaft nicht allein deshalb geladen, weil ein Konto allgemein
+Zugriff auf die Verwaltung besitzt.
+
+Kontostatus und Rollenverwaltung sind ebenfalls getrennt:
+
+- `users.status.manage` steuert Deaktivieren und Reaktivieren von Konten.
+- `roles.manage` steuert manuelle Rollenzuweisungen.
+
+Kommunikationsänderungen verwenden `communication.manage`, während lesende
+Vorlagen- und Versandansichten über `communication.read` abgesichert sind.
+
+## Lokaler Datenbankstand
+
+Personen- und Mitgliedschaftsdetails greifen auf Fachtabellen zu, die in den
+Beta-Blöcken schrittweise ergänzt wurden, darunter `portal_invitations` sowie
+die Tabellen für Mitgliedschaftsdokumente und Zustimmungen. Nach einem Pull mit
+neuen Migrationen muss daher vor dem Testen der Detailansichten der lokale
+Datenbankstand aktualisiert werden:
+
+```text
+php artisan migrate
+```
+
+Ein veraltetes lokales Schema kann dazu führen, dass Verzeichnisse noch
+funktionieren, Detailseiten aber beim Laden neu hinzugekommener Beziehungen mit
+einem Datenbankfehler abbrechen.
 
 ## Schreibende Verwaltungsaktionen
 
-Für die Rolle `administration` sind im Benutzerdetail folgende Aktionen
-verfügbar:
-
-- aktive Konten deaktivieren
-- deaktivierte, bereits bestätigte Konten reaktivieren
-- Rollen manuell zuweisen
-- aktive manuelle Rollenzuweisungen beenden
-
-Dabei gelten zusätzliche Schutzregeln:
+Schreibende Aktionen verwenden jeweils ihre konkrete Fachcapability. Zusätzlich
+gelten weiterhin Schutzregeln wie:
 
 - Das eigene Administrationskonto kann nicht deaktiviert werden.
 - Eine aktive eigene `administration`-Rolle kann nicht über die Oberfläche
   beendet werden.
-- Automatische und per Konsole erzeugte Rollenzuweisungen können hier nicht
-  beendet werden.
+- Automatische und per Konsole erzeugte Rollenzuweisungen können in der
+  Benutzerverwaltung nicht als manuelle Zuweisung beendet werden.
 - Doppelte aktive oder bereits vorgemerkte Zuweisungen derselben Rolle werden
   verhindert.
 - Eine Reaktivierung setzt eine bereits bestätigte E-Mail-Adresse voraus.
 - Eine Deaktivierung erhöht `session_version` und entfernt den Remember-Token,
   damit bestehende Anmeldesitzungen invalidiert werden.
-- Jede schreibende Aktion verlangt eine Begründung und wird auditierbar
+- Schreibende Fachaktionen werden, soweit fachlich vorgesehen, auditierbar
   protokolliert.
-
-Die POST-Endpunkte lauten:
-
-```text
-/verwaltung/benutzer/{user}/status
-/verwaltung/benutzer/{user}/rollen
-/verwaltung/benutzer/{user}/rollen/{assignment}/beenden
-```
-
-## Audit
-
-Der Verwaltungsblock ergänzt folgende Ereignisse:
-
-```text
-role.manual_assigned
-role.manual_ended
-account.disabled
-account.reactivated
-```
-
-Bei einer administrativen Deaktivierung wird zusätzlich das bestehende
-Ereignis `auth.sessions.invalidated` mitgeschrieben.
 
 ## Designsystem
 
@@ -138,16 +203,19 @@ Es gibt weiterhin keine permanente globale Sidebar.
 
 ## Nächste fachliche Schritte
 
-Nach diesem Block liegen Benutzerverzeichnis, Kontostatus und manuelle
-Rollenverwaltung als erste vollständige Verwaltungsstrecke vor. Als nächste
-fachliche Ausbaustufen bieten sich an:
+Für #37 sind die heute vorhandenen Module damit fachlich getrennt. Noch offen
+sind eigene Capability-Gruppen und Fachmodule für:
 
-1. Personen- und Mitgliedsdaten anbinden
-2. Einladungs- und Freigabeprozesse
-3. Kommunikationsvorlagen und Versandstatus
-4. Audit-Ansichten für berechtigte Administration
-5. feinere fachliche Berechtigungen innerhalb der Verwaltung
+- Finanzen
+- Fundraising
+- Vereinsrechtliches
+- Mitarbeitende und Freiwillige
+- Seminare
+- Schulen / Schulkoordination
 
-Neue schreibende Workflows benötigen weiterhin eine eindeutige
-Berechtigungsregel, Audit-Ereignisse und eine fachlich definierte
-Bestätigung bzw. Fehlerrückmeldung.
+Zusätzlich bleiben in der Communication-Domain insbesondere Vorlagenvorschau
+und ein kontrollierter Retry fehlgeschlagener Zustellungen als Beta-Gaps offen.
+
+Neue Workflows benötigen weiterhin eine eindeutige Capability, serverseitige
+Absicherung, passende UI-Sichtbarkeit, Audit-Ereignisse bei relevanten
+Änderungen sowie eine fachlich definierte Bestätigung bzw. Fehlerrückmeldung.

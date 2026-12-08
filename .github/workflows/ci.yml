@@ -25,12 +25,12 @@ jobs:
       fail-fast: false
       matrix:
         php:
-          - '8.4'
+          - '8.4.1'
           - '8.5'
 
     steps:
       - name: Checkout
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
@@ -57,7 +57,31 @@ jobs:
       - name: Check platform requirements
         run: composer check-platform-reqs
 
-  quality:
+  static-analysis:
+    name: Static Analysis
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # v2
+        with:
+          php-version: '8.5'
+          extensions: mbstring, pdo_mysql, fileinfo, sodium
+          coverage: none
+          tools: composer:v2
+
+      - name: Install Composer dependencies
+        run: composer install --prefer-dist --no-interaction --no-progress
+
+      - name: Run Larastan
+        run: composer analyse
+
   quality:
     name: Quality
     runs-on: ubuntu-latest
@@ -81,7 +105,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
@@ -139,8 +163,8 @@ jobs:
       - name: Run migrations
         run: php artisan migrate:fresh --env=testing --force
 
-      - name: Check Web Content Library
-        run: php artisan vdbs:library-check
+      - name: Check Design Library
+        run: php artisan design:check
 
       - name: Build frontend
         run: npm run build
