@@ -15,6 +15,7 @@ Das Format orientiert sich an Keep a Changelog. Releases verwenden Semantic Vers
 - Überlaufmenü („…“) im Kopfbereich bei mehr als acht Einträgen
 - Lückenschließung Pakete A–K: Feedback, SSO/OIDC, Anträge, Verteiler, Honorarvertrag, Release-Skripte (Docs 67, 75)
 - SSO/OIDC: „nonce“ und „auth_time“ im ID-Token werden jetzt dem konkreten Autorisierungscode zugeordnet statt nur (Client, Nutzer); `auth_time` bleibt beim Einlösen eines Refresh-Tokens erhalten, statt bei jeder Token-Ausstellung auf „jetzt“ zurückgesetzt zu werden (Doc 72, MethodenMatrix-Vertrag Punkt VP-05)
+- SSO/OIDC: `/oauth/userinfo` hat jetzt getrennte Ratenbegrenzungs-Kontingente je (Anbindung, Konto), je Anbindung insgesamt und je IP-Adresse für Anfragen ohne gültigen Bearer-Token, statt eines pauschalen Kontingents je Konto, das sich alle Anbindungen desselben Kontos teilten (Doc 72, MethodenMatrix-Vertrag Punkt VP-05)
 - Baseline für die statische Analyse (`phpstan-baseline.neon`) und Ausnahmeliste für `npm audit` (`scripts/npm-audit-allowlist.json`)
 - Web Content Library und versioniertes Designsystem als Entwicklungsreferenz
 - Repository-Standards für Branching, CODEOWNERS und Zusammenarbeit

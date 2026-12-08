@@ -20,6 +20,7 @@ Das Portal ist die einzige Anmeldung. Nextcloud, Moodle und weitere Systeme meld
 - **Zustimmungsseite:** Pro Anbindung abschaltbar (für Systeme des Vereins).
 - **Abmeldung:** `/oauth/logout` beendet die Portalsitzung, widerruft alle Tokens des Kontos und leitet nur auf Adressen weiter, deren Herkunft zu einer eingetragenen Umleitungsadresse passt.
 - Gesperrte Anbindungen und nicht aktive Konten bekommen von `/oauth/userinfo` ein 401.
+- **Ratenbegrenzung von `/oauth/userinfo`:** benannter Limiter `oidc-userinfo` statt eines pauschalen Kontingents je Konto - getrennte Kontingente je (Anbindung, Konto) (120/Minute), je Anbindung über alle Konten (2000/Minute, fängt eine fehlerhafte Anbindung ab) und, ohne gültigen Bearer-Token, je IP-Adresse (60/Minute). Der Limiter läuft vor der Token-Prüfung, sodass auch Anfragen mit fehlendem oder ungültigem Token begrenzt werden. Die Zahlen sind eine konservative Schätzung; ein Lasttest auf der Zielumgebung (STRATO) steht noch aus.
 
 ## Teil 3: Konto, Aufräumen, Einrichtung
 - **Konto › Verbundene Anwendungen:** Jedes Konto sieht die Systeme, bei denen es angemeldet ist, und kann die Freigabe widerrufen.

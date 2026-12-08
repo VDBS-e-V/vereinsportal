@@ -9,9 +9,13 @@ use App\Modules\Sso\Services\OidcClaims;
 use App\Modules\Sso\Support\IdTokenResponse;
 use App\Modules\Sso\Support\NonceCodeRepository;
 use App\Modules\Sso\Support\PendingIdTokenClaims;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Passport\Bridge\AuthCodeRepository;
 use Laravel\Passport\Passport;
+use Laravel\Passport\Token;
 
 /**
  * Modul: SSO.
@@ -73,9 +77,47 @@ class SsoServiceProvider extends ServiceProvider
 
         $this->app['router']->pushMiddlewareToGroup('web', GuardAuthorization::class);
 
+        $this->registerUserinfoRateLimiter();
+
         $this->loadRoutesFrom(__DIR__.'/Http/routes.php');
 
         // Auch bei Aufrufen über den Browser (Systemsteuerung, Einrichtung) müssen die Befehle bekannt sein, nicht nur auf der Konsole
         $this->commands([EnsureOAuthKeys::class]);
+    }
+
+    /**
+     * Benannter Limiter für /oauth/userinfo (VP-05 laut VEREINSPORTAL_REQUIREMENTS.md): der eingebaute
+     * `throttle:120,1` schlüsselt bei angemeldeten Nutzern ausschließlich nach deren Benutzer-ID
+     * (Illuminate\Routing\Middleware\ThrottleRequests::resolveRequestSignature() - kein pauschaler
+     * IP-Bucket, aber eben auch keine Anbindung berücksichtigt): alle Anbindungen desselben Kontos teilen
+     * sich damit ein gemeinsames Kontingent, sodass eine vielbeschäftigte Anbindung eine andere, ruhigere
+     * Anbindung desselben Kontos leerschöpfen könnte. Hier stattdessen drei getrennte Kontingente:
+     * - je (Anbindung, Konto): die eigentliche Nutzungsgrenze, wie zuvor bei 120/Minute.
+     * - je Anbindung, über alle Konten hinweg: fängt eine fehlerhafte oder ungewöhnlich aktive Anbindung ab,
+     *   bevor sie einzelnen Konten das Kontingent streitig macht.
+     * - ohne erkennbares Konto (fehlender, ungültiger oder abgelaufener Bearer-Token): ausschließlich nach
+     *   IP, deutlich enger - dieser Fall lief bisher am Limiter vorbei, weil `auth:api` vor `throttle:120,1`
+     *   stand und bei ungültigem Token bereits mit 401 abbrach, ohne das Kontingent zu berühren.
+     *
+     * Die Zahlen sind eine konservative Schätzung (siehe PR-Beschreibung), keine auf echter STRATO-Last
+     * gemessenen Werte - ein echter Lasttest auf der Zielumgebung steht noch aus.
+     */
+    private function registerUserinfoRateLimiter(): void
+    {
+        RateLimiter::for('oidc-userinfo', function (Request $request) {
+            $user = $request->user('api');
+
+            if ($user === null) {
+                return Limit::perMinute(60)->by('oidc-userinfo|anon|'.$request->ip());
+            }
+
+            $token = $user->token();
+            $clientId = $token instanceof Token ? (string) $token->getAttribute('client_id') : 'unbekannt';
+
+            return [
+                Limit::perMinute(120)->by('oidc-userinfo|user|'.$clientId.'|'.$user->getAuthIdentifier()),
+                Limit::perMinute(2000)->by('oidc-userinfo|client|'.$clientId),
+            ];
+        });
     }
 }
