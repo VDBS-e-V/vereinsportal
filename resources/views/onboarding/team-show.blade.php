@@ -21,16 +21,20 @@
         @if ($qualificationAssignments->isEmpty())
             <p>Keine Qualifikation zugewiesen.</p>
         @else
-            <ul style="display:flex;flex-wrap:wrap;gap:var(--space-2);list-style:none;padding:0">
+            <x-vdbs.data.table caption="Qualifikationen" :columns="[['key' => 'qualification', 'label' => 'Qualifikation'], ['key' => 'since', 'label' => 'Seit'], ['key' => 'by', 'label' => 'Vergeben von'], ['key' => 'action', 'label' => 'Aktion']]">
                 @foreach ($qualificationAssignments as $assignment)
-                    <li>
-                        <x-vdbs.data.badge>{{ $assignment->qualification?->name }}</x-vdbs.data.badge>
-                        @if ($canManage)
-                            <x-vdbs.actions.button variant="danger-text" size="s" data-vdbs-dialog-open="revoke-qualification-{{ $assignment->id }}">Entziehen</x-vdbs.actions.button>
-                        @endif
-                    </li>
+                    <tr>
+                        <td>{{ $assignment->qualification?->name }}</td>
+                        <td>{{ $assignment->granted_at->format('d.m.Y') }}</td>
+                        <td>{{ $assignment->grantedBy?->person?->fullName() ?: $assignment->grantedBy?->email }}</td>
+                        <td>
+                            @if ($canManage)
+                                <x-vdbs.actions.button variant="danger-text" size="s" data-vdbs-dialog-open="revoke-qualification-{{ $assignment->id }}">Entziehen</x-vdbs.actions.button>
+                            @endif
+                        </td>
+                    </tr>
                 @endforeach
-            </ul>
+            </x-vdbs.data.table>
         @endif
 
         @if ($canManage && $assignableQualifications->isNotEmpty())

@@ -53,7 +53,7 @@ class TeamOnboardingAdminController extends Controller
             'steps' => TeamStep::cases(),
             'currentDocuments' => collect(OnboardingDocumentKind::forTeam())->mapWithKeys(fn (OnboardingDocumentKind $kind): array => [$kind->value => $this->documents->current($kind)])->all(),
             'canManage' => Gate::allows('team.manage'),
-            'qualificationAssignments' => $user->activeQualificationAssignments()->with('qualification')->get(),
+            'qualificationAssignments' => $user->activeQualificationAssignments()->with(['qualification', 'grantedBy.person'])->get(),
             'assignableQualifications' => Qualification::query()->active()->whereNotIn('id', $assignedIds)->orderBy('name')->get(),
         ]);
     }

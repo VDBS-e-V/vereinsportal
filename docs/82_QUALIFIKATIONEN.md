@@ -5,7 +5,7 @@ Stand: erste Fassung. Noch nicht auf dem echten System erprobt.
 ## Was es gibt
 
 - Ein zentraler Katalog von Qualifikationen (Koordination › Teamende › „Qualifikationen“): Name, Beschreibung, aktiv/deaktiviert. Deaktivierte Qualifikationen lassen sich nicht mehr neu zuweisen, bleiben aber bei bereits zugeordneten Personen sichtbar.
-- Die Zuweisung je Person geschieht auf der Einarbeitungsseite der Teamenden (Koordination › Teamende › Person öffnen), nicht im Katalog selbst: dort stehen die aktuell gültigen Qualifikationen als Chips mit „Entziehen“, darunter ein Formular zum Zuweisen aus dem aktiven Katalog.
+- Die Zuweisung je Person geschieht auf der Einarbeitungsseite der Teamenden (Koordination › Teamende › Person öffnen), nicht im Katalog selbst: dort steht eine Tabelle der aktuell gültigen Qualifikationen mit Vergabedatum, vergebender Person und „Entziehen“, darunter ein Formular zum Zuweisen aus dem aktiven Katalog.
 - Eine Qualifikation ist weder eine Rolle noch ein Inhaltsrecht. Sie ändert nichts an `role_assignments` und nichts an bestehenden Berechtigungsprüfungen (`Gate`/`can:`).
 - Entzug löscht die Zuordnung nicht, sondern setzt `revoked_at` (wie bei Rollenzuordnungen). Die Historie bleibt für das Audit-Protokoll erhalten.
 - Jede Qualifikation hat eine stabile öffentliche UUID, unabhängig vom internen Primärschlüssel – vorbereitet für den Abruf über die geplante OIDC-Schnittstelle (VP-02).

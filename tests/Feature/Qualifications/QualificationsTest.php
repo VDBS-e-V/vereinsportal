@@ -80,6 +80,9 @@ it('assigns and revokes a qualification, keeping roles untouched and logging bot
 
     expect(AuditEntry::query()->where('event', 'qualification.assigned')->where('subject_id', $team->id)->exists())->toBeTrue();
 
+    // Profilseite zeigt Qualifikation, Vergabedatum und vergebende Person, ohne Fehler.
+    $this->actingAs($actor)->get(route('team-onboarding.show', $team))->assertOk()->assertSee('Moderation')->assertSee($assignment->granted_at->format('d.m.Y'));
+
     $this->actingAs($actor)->delete(route('qualifications.revoke', $assignment))
         ->assertRedirect(route('team-onboarding.show', $team));
 
