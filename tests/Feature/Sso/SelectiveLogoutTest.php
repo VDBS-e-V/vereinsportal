@@ -34,18 +34,18 @@ function slClient(string $name, string $redirect = 'https://app.example.org/cb')
     return app(OAuthClients::class)->create(['name' => $name, 'redirect_uris' => $redirect, 'confidential' => true, 'roles' => ['coordination', 'board_member'], 'show_consent' => false], $admin);
 }
 
-/** Vollständiger Autorisierungscode-Ablauf; liefert das genutzte Access-Token. */
-function slConnect($test, User $user, $client, string $redirect = 'https://app.example.org/cb'): string
+/**
+ * Vollständiger Autorisierungscode-Ablauf; liefert das genutzte Access-Token. Die Umleitungsadresse wird
+ * immer vom übergebenen Client selbst gelesen (statt separat übergeben), damit sie nie versehentlich von
+ * der tatsächlich registrierten Adresse abweicht.
+ */
+function slConnect($test, User $user, $client): string
 {
+    $redirect = (string) $client->redirect_uris[0];
     $verifier = str_repeat('a1B2c3D4e5', 6);
     $challenge = rtrim(strtr(base64_encode(hash('sha256', $verifier, true)), '+/', '-_'), '=');
 
-    dump('CLIENT DEBUG', $client->getKey(), $client->name, $client->redirect_uris, $client->revoked, $client->secret !== null, DB::table('oauth_clients')->where('id', $client->getKey())->exists());
-
     $auth = $test->actingAs($user)->get('/oauth/authorize?'.http_build_query(['client_id' => $client->getKey(), 'redirect_uri' => $redirect, 'response_type' => 'code', 'scope' => 'openid', 'state' => 'xyz', 'code_challenge' => $challenge, 'code_challenge_method' => 'S256']));
-    if ($auth->getStatusCode() !== 302) {
-        dump('AUTH DEBUG', $auth->getStatusCode(), mb_substr($auth->getContent(), 0, 800));
-    }
     $auth->assertRedirect();
     parse_str((string) parse_url($auth->headers->get('Location'), PHP_URL_QUERY), $query);
 
