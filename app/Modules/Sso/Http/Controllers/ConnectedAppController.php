@@ -17,7 +17,7 @@ class ConnectedAppController extends Controller
 
     public function index(Request $request): View
     {
-        return view('sso.connected', ['apps' => $this->clients->connectedApps($request->user())->all()]);
+        return view('sso.connected', ['apps' => $this->clients->connectedApps($request->user())]);
     }
 
     public function destroy(Request $request, string $client): RedirectResponse

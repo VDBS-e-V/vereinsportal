@@ -40,6 +40,8 @@ function slConnect($test, User $user, $client, string $redirect = 'https://app.e
     $verifier = str_repeat('a1B2c3D4e5', 6);
     $challenge = rtrim(strtr(base64_encode(hash('sha256', $verifier, true)), '+/', '-_'), '=');
 
+    dump('CLIENT DEBUG', $client->getKey(), $client->name, $client->redirect_uris, $client->revoked, $client->secret !== null, DB::table('oauth_clients')->where('id', $client->getKey())->exists());
+
     $auth = $test->actingAs($user)->get('/oauth/authorize?'.http_build_query(['client_id' => $client->getKey(), 'redirect_uri' => $redirect, 'response_type' => 'code', 'scope' => 'openid', 'state' => 'xyz', 'code_challenge' => $challenge, 'code_challenge_method' => 'S256']));
     if ($auth->getStatusCode() !== 302) {
         dump('AUTH DEBUG', $auth->getStatusCode(), mb_substr($auth->getContent(), 0, 800));

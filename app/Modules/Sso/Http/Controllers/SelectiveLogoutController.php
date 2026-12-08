@@ -40,7 +40,7 @@ class SelectiveLogoutController extends Controller
         abort_if($initiating === null || $initiating->revoked, 404, 'Unbekannte oder gesperrte Anwendung.');
 
         $initiatingId = (string) $initiating->getKey();
-        $others = $this->clients->connectedApps($request->user())->reject(fn (array $app): bool => $app['id'] === $initiatingId)->values()->all();
+        $others = array_values(array_filter($this->clients->connectedApps($request->user()), fn (array $app): bool => $app['id'] !== $initiatingId));
 
         return view('sso.logout-select', [
             'initiating' => ['id' => $initiatingId, 'name' => (string) $initiating->name],
@@ -63,7 +63,7 @@ class SelectiveLogoutController extends Controller
         $initiating = $this->clients->find($data['client_id']);
         abort_if($initiating === null, 404, 'Unbekannte Anwendung.');
 
-        $connectedIds = $this->clients->connectedApps($user)->pluck('id')->all();
+        $connectedIds = array_column($this->clients->connectedApps($user), 'id');
         // Nur Anbindungen widerrufen, bei denen dieses Konto nachweislich verbunden ist - eine im Formular
         // untergeschobene, fremde Client-Kennung hat damit keine Wirkung.
         $selected = array_values(array_unique([(string) $initiating->getKey(), ...array_intersect($data['additional_client_ids'] ?? [], $connectedIds)]));

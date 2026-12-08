@@ -49,9 +49,9 @@ final class OAuthClients
     /**
      * Anbindungen, bei denen das Konto derzeit über ein nicht widerrufenes, nicht abgelaufenes Token verbunden ist.
      *
-     * @return Collection<int, array{id: string, name: string, description: ?string, since: Carbon}>
+     * @return list<array{id: string, name: string, description: ?string, since: Carbon}>
      */
-    public function connectedApps(User $user): Collection
+    public function connectedApps(User $user): array
     {
         $rows = DB::table('oauth_access_tokens')->where('user_id', $user->getKey())->where('revoked', false)->where('expires_at', '>', now())->orderByDesc('created_at')->get(['client_id', 'created_at']);
         $apps = [];
@@ -67,10 +67,7 @@ final class OAuthClients
             $apps[] = ['id' => (string) $clientId, 'name' => (string) $client->name, 'description' => $description !== null ? (string) $description : null, 'since' => Carbon::parse($group->min('created_at'))];
         }
 
-        /** @var Collection<int, array{id: string, name: string, description: ?string, since: Carbon}> $result */
-        $result = collect($apps);
-
-        return $result;
+        return $apps;
     }
 
     public function settings(Client $client): OAuthClientSetting
