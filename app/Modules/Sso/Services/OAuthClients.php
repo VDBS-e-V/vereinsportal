@@ -63,7 +63,8 @@ final class OAuthClients
                 continue;
             }
 
-            $apps[] = ['id' => (string) $clientId, 'name' => (string) $client->name, 'description' => OAuthClientSetting::query()->where('client_id', (string) $clientId)->value('description'), 'since' => Carbon::parse($group->min('created_at'))];
+            $description = OAuthClientSetting::query()->where('client_id', (string) $clientId)->value('description');
+            $apps[] = ['id' => (string) $clientId, 'name' => (string) $client->name, 'description' => $description !== null ? (string) $description : null, 'since' => Carbon::parse($group->min('created_at'))];
         }
 
         return collect($apps);

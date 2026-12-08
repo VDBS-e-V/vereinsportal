@@ -41,6 +41,9 @@ function slConnect($test, User $user, $client, string $redirect = 'https://app.e
     $challenge = rtrim(strtr(base64_encode(hash('sha256', $verifier, true)), '+/', '-_'), '=');
 
     $auth = $test->actingAs($user)->get('/oauth/authorize?'.http_build_query(['client_id' => $client->getKey(), 'redirect_uri' => $redirect, 'response_type' => 'code', 'scope' => 'openid', 'state' => 'xyz', 'code_challenge' => $challenge, 'code_challenge_method' => 'S256']));
+    if ($auth->status() !== 302) {
+        dump('AUTH DEBUG', $auth->status(), mb_substr($auth->getContent(), 0, 800));
+    }
     $auth->assertRedirect();
     parse_str((string) parse_url($auth->headers->get('Location'), PHP_URL_QUERY), $query);
 
