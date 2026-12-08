@@ -7,6 +7,7 @@ use App\Modules\AccessGovernance\Enums\RoleKey;
 use App\Modules\AccessGovernance\Models\Role;
 use App\Modules\AccessGovernance\Models\RoleAssignment;
 use App\Modules\People\Models\Person;
+use App\Modules\Qualifications\Models\Qualification;
 use App\Modules\Sso\Services\OAuthClients;
 use App\Modules\Sso\Services\OAuthKeys;
 use App\Modules\Sso\Services\OidcClaims;
@@ -224,4 +225,50 @@ it('shows only the own applications and schedules the token cleanup', function (
 
     $this->actingAs(odUser(null))->get(route('account.apps'))->assertOk()->assertDontSee('Nextcloud');
     expect(file_get_contents(base_path('routes/console.php')))->toContain("Schedule::command('passport:purge')->daily()");
+});
+
+it('exposes the active qualifications of the account only with the qualifications scope', function () {
+    $client = odClient();
+    $user = odUser(RoleKey::Coordination);
+    $qualification = Qualification::query()->create(['name' => 'Moderation', 'active' => true]);
+    $user->qualificationAssignments()->create(['qualification_id' => $qualification->id, 'granted_at' => now()]);
+
+    $body = odFlow($this, $user, $client, 'openid qualifications')['token']->assertOk()->json();
+    $claims = json_decode(base64_decode(strtr(explode('.', $body['id_token'])[1], '-_', '+/')), true);
+
+    expect($claims['qualifications'])->toBe([['id' => (string) $qualification->uuid, 'name' => 'Moderation']]);
+
+    app('auth')->forgetGuards();
+    $info = $this->withHeader('Authorization', 'Bearer '.$body['access_token'])->getJson('/oauth/userinfo')->assertOk()->json();
+    expect($info['qualifications'])->toBe([['id' => (string) $qualification->uuid, 'name' => 'Moderation']]);
+
+    app('auth')->forgetGuards();
+    $withoutScope = odFlow($this, $user, $client, 'openid')['token']->assertOk()->json();
+    $claimsWithoutScope = json_decode(base64_decode(strtr(explode('.', $withoutScope['id_token'])[1], '-_', '+/')), true);
+    expect($claimsWithoutScope)->not->toHaveKey('qualifications');
+});
+
+it('serves the qualification catalog only with its own scope and a management role, independent of which account', function () {
+    $client = odClient();
+    $user = odUser(RoleKey::Coordination);
+    $active = Qualification::query()->create(['name' => 'Aktiv', 'active' => true]);
+    Qualification::query()->create(['name' => 'Inaktiv', 'active' => false]);
+
+    $body = odFlow($this, $user, $client, 'openid qualifications.catalog.read')['token']->assertOk()->json();
+
+    app('auth')->forgetGuards();
+    $catalog = $this->withHeader('Authorization', 'Bearer '.$body['access_token'])->getJson('/api/v1/qualifications')->assertOk()->json('qualifications');
+    expect($catalog)->toBe([['id' => (string) $active->uuid, 'name' => 'Aktiv']]);
+
+    // Scope fehlt: dieselbe Rolle, aber kein Zugriff.
+    app('auth')->forgetGuards();
+    $withoutScope = odFlow($this, $user, $client, 'openid')['token']->json();
+    app('auth')->forgetGuards();
+    $this->withHeader('Authorization', 'Bearer '.$withoutScope['access_token'])->getJson('/api/v1/qualifications')->assertForbidden();
+
+    // Scope vorhanden, aber keine Verwaltungsrolle (Vorstand ist beim Client erlaubt, zählt aber nicht als Verwaltungsrolle für den Katalog).
+    app('auth')->forgetGuards();
+    $boardBody = odFlow($this, odUser(RoleKey::BoardMember), $client, 'openid qualifications.catalog.read')['token']->json();
+    app('auth')->forgetGuards();
+    $this->withHeader('Authorization', 'Bearer '.$boardBody['access_token'])->getJson('/api/v1/qualifications')->assertForbidden();
 });
