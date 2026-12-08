@@ -2,6 +2,7 @@
 
 namespace App\Modules\Sso\Support;
 
+use App\Modules\Sso\Http\Middleware\GuardAuthorization;
 use Illuminate\Support\Facades\Cache;
 use Laravel\Passport\Bridge\AuthCodeRepository;
 use League\OAuth2\Server\Entities\AuthCodeEntityInterface;
@@ -10,7 +11,7 @@ use League\OAuth2\Server\Entities\AuthCodeEntityInterface;
  * Bindet „nonce“ und „auth_time“ an den konkreten Autorisierungscode statt
  * nur an (Client, Nutzer) - siehe VP-05 in docs/SSO_CONTRACT.md.
  *
- * Hintergrund: {@see \App\Modules\Sso\Http\Middleware\GuardAuthorization}
+ * Hintergrund: {@see GuardAuthorization}
  * kennt den Nonce nur zum Zeitpunkt von GET /oauth/authorize, aber noch
  * keinen Code (den erzeugt League OAuth2 Server erst danach). Die Middleware
  * legt den Nonce deshalb zunächst unter einem (Client, Nutzer)-Schlüssel ab
