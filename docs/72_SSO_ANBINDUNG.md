@@ -16,9 +16,10 @@ Das Portal ist die einzige Anmeldung. Nextcloud, Moodle und weitere Systeme meld
 - **Kennung (`sub`):** `users.public_uuid`, nicht die Datenbank-ID.
 - **Gruppen:** `vdbs-administration`, `vdbs-vorstand`, `vdbs-geschaeftsstelle`, `vdbs-koordination`, `vdbs-bildungsreferenten`, `vdbs-teamende`, `vdbs-mitglieder`, `vdbs-schulen`.
 - **Rollenprüfung:** Vor der Anmeldung prüft das Portal, ob das Konto aktiv ist und eine der erlaubten Rollen der Anbindung hat; sonst Seite „Für diese Anwendung nicht freigegeben“ (403).
+- **Erneute Prüfung bei jedem Abruf:** Dieselbe Prüfung (aktives Konto, eine der aktuell erlaubten Rollen der Anbindung) läuft nicht nur beim Anmelden, sondern bei jedem Aufruf von `/oauth/userinfo` sowie bei jeder Tokenausstellung über `/oauth/token`. Ein Rollenentzug, eine Kontosperrung oder eine nachträglich verengte Rollenauswahl der Anbindung wirkt damit beim nächsten Abruf, nicht erst beim Ablauf des Tokens. Eine Tokenerneuerung über das Refresh-Token stellt in diesem Fall kein nutzbares Zugriffstoken aus (es wird sofort widerrufen) - sie kann ein entzogenes Recht also nicht wiederbeleben. Dies prüft weiterhin nur die Portal-Rolle und den Kontostatus zum Zeitpunkt des Abrufs, nicht die zentrale Websitzung (`session_version`); eine beendete Portalsitzung (z. B. „andere Sitzungen beenden“) wirkt sich erst beim Ablauf des bestehenden OAuth-Tokens aus.
 - **Zustimmungsseite:** Pro Anbindung abschaltbar (für Systeme des Vereins).
 - **Abmeldung:** `/oauth/logout` beendet die Portalsitzung, widerruft alle Tokens des Kontos und leitet nur auf Adressen weiter, deren Herkunft zu einer eingetragenen Umleitungsadresse passt.
-- Gesperrte Anbindungen und nicht aktive Konten bekommen von `/oauth/userinfo` ein 401.
+- Gesperrte Anbindungen, nicht (mehr) zugelassene Rollen und nicht aktive Konten bekommen von `/oauth/userinfo` ein 401.
 
 ## Teil 3: Konto, Aufräumen, Einrichtung
 - **Konto › Verbundene Anwendungen:** Jedes Konto sieht die Systeme, bei denen es angemeldet ist, und kann die Freigabe widerrufen.
