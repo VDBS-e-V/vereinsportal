@@ -47,7 +47,7 @@ class NonceCodeRepository extends AuthCodeRepository
         $clientId = (string) $authCodeEntity->getClient()->getIdentifier();
         $userId = $authCodeEntity->getUserIdentifier();
 
-        if ($userId === null || $userId === '') {
+        if ($userId === null) {
             return;
         }
 
