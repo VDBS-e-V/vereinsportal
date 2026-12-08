@@ -41,7 +41,7 @@ return new class extends Migration
 
             $table->timestamps();
 
-            $table->index(['user_id', 'qualification_id', 'revoked_at']);
+            $table->index(['user_id', 'qualification_id', 'revoked_at'], 'qualification_assignments_user_qual_revoked_idx');
         });
     }
 

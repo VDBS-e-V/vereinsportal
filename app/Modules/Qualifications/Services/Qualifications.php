@@ -111,9 +111,10 @@ final class Qualifications
      */
     public function forUser(User $user): array
     {
-        return $user->activeQualificationAssignments()
-            ->with('qualification')
-            ->get()
+        /** @var \Illuminate\Database\Eloquent\Collection<int, QualificationAssignment> $assignments */
+        $assignments = $user->activeQualificationAssignments()->with('qualification')->get();
+
+        return $assignments
             ->map(fn (QualificationAssignment $assignment): ?Qualification => $assignment->qualification)
             ->filter(fn (?Qualification $qualification): bool => $qualification instanceof Qualification && $qualification->active)
             ->map(fn (Qualification $qualification): array => ['id' => (string) $qualification->uuid, 'name' => $qualification->name])
