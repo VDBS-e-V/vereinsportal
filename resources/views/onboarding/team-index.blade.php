@@ -6,6 +6,7 @@
 <x-layouts.app title="Teamende" width="wide">
     <x-vdbs.layout.page-header title="Teamende" lead="Einarbeitung der Teamenden: Sie beginnt mit der Rolle Teamende und endet, wenn alle Schritte erledigt sind." :breadcrumb="$crumbs">
         <x-slot:actions>
+            <x-vdbs.actions.button variant="secondary" :href="route('qualifications.index')" icon="star">Qualifikationen</x-vdbs.actions.button>
             <x-vdbs.actions.button variant="secondary" :href="route('team-onboarding.documents')" icon="clipboard-list">Dokumente der Teamenden</x-vdbs.actions.button>
         </x-slot:actions>
     </x-vdbs.layout.page-header>

@@ -9,6 +9,7 @@ use App\Modules\Onboarding\Enums\TeamStep;
 use App\Modules\Onboarding\Models\TeamOnboarding;
 use App\Modules\Onboarding\Services\OnboardingDocuments;
 use App\Modules\Onboarding\Services\TeamOnboardings;
+use App\Modules\Qualifications\Models\Qualification;
 use DomainException;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
@@ -45,11 +46,15 @@ class TeamOnboardingAdminController extends Controller
 
         $onboarding->load(['user.person', 'steps.doneBy.person', 'steps.document']);
 
+        $assignedIds = $user->activeQualificationAssignments()->pluck('qualification_id');
+
         return view('onboarding.team-show', [
             'onboarding' => $onboarding,
             'steps' => TeamStep::cases(),
             'currentDocuments' => collect(OnboardingDocumentKind::forTeam())->mapWithKeys(fn (OnboardingDocumentKind $kind): array => [$kind->value => $this->documents->current($kind)])->all(),
             'canManage' => Gate::allows('team.manage'),
+            'qualificationAssignments' => $user->activeQualificationAssignments()->with('qualification')->get(),
+            'assignableQualifications' => Qualification::query()->active()->whereNotIn('id', $assignedIds)->orderBy('name')->get(),
         ]);
     }
 
