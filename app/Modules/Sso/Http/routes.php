@@ -27,8 +27,12 @@ Route::middleware(['web', 'auth', 'can:oauth.manage'])->prefix('admins/anbindung
  */
 Route::get('/.well-known/openid-configuration', [OidcController::class, 'discovery'])->middleware('throttle:120,1')->name('oidc.discovery');
 Route::get('/oauth/jwks', [OidcController::class, 'jwks'])->middleware('throttle:120,1')->name('oidc.jwks');
-// throttle vor auth:api (VP-05): auch Anfragen mit fehlendem/ungültigem Bearer-Token werden begrenzt, statt am Limiter vorbeizulaufen.
-Route::match(['get', 'post'], '/oauth/userinfo', [OidcController::class, 'userinfo'])->middleware(['throttle:oidc-userinfo', 'auth:api'])->name('oidc.userinfo');
+// Kein auth:api hier (VP-05): Laravels Standard-Middleware-Priorität (Illuminate\Foundation\Http\Kernel::
+// $middlewarePriority) ordnet AuthenticatesRequests IMMER vor ThrottleRequests ein, unabhängig von der
+// hier angegebenen Reihenfolge - Anfragen mit fehlendem/ungültigem Bearer-Token würden sonst weiterhin am
+// Limiter vorbeilaufen. OidcController::userinfo() prüft $request->user('api') bereits selbst und
+// beantwortet ein fehlendes/ungültiges Token mit demselben 401 wie zuvor die Middleware.
+Route::match(['get', 'post'], '/oauth/userinfo', [OidcController::class, 'userinfo'])->middleware('throttle:oidc-userinfo')->name('oidc.userinfo');
 Route::get('/oauth/logout', [OidcController::class, 'logout'])->middleware(['web', 'throttle:30,1'])->name('oidc.logout');
 
 // Konto: verbundene Anwendungen ansehen und widerrufen (jedes angemeldete Konto).

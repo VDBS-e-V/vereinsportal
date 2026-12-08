@@ -15,7 +15,6 @@ use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Passport\Bridge\AuthCodeRepository;
 use Laravel\Passport\Passport;
-use Laravel\Passport\Token;
 
 /**
  * Modul: SSO.
@@ -97,7 +96,10 @@ class SsoServiceProvider extends ServiceProvider
      *   bevor sie einzelnen Konten das Kontingent streitig macht.
      * - ohne erkennbares Konto (fehlender, ungültiger oder abgelaufener Bearer-Token): ausschließlich nach
      *   IP, deutlich enger - dieser Fall lief bisher am Limiter vorbei, weil `auth:api` vor `throttle:120,1`
-     *   stand und bei ungültigem Token bereits mit 401 abbrach, ohne das Kontingent zu berühren.
+     *   stand und bei ungültigem Token bereits mit 401 abbrach, ohne das Kontingent zu berühren. Die Route
+     *   verzichtet deshalb jetzt ganz auf die Middleware `auth:api` (siehe routes.php) - Laravels fest
+     *   codierte Standard-Middleware-Priorität ordnet AuthenticatesRequests sonst immer vor
+     *   ThrottleRequests ein, unabhängig von der in der Route angegebenen Reihenfolge.
      *
      * Die Zahlen sind eine konservative Schätzung (siehe PR-Beschreibung), keine auf echter STRATO-Last
      * gemessenen Werte - ein echter Lasttest auf der Zielumgebung steht noch aus.
@@ -111,8 +113,10 @@ class SsoServiceProvider extends ServiceProvider
                 return Limit::perMinute(60)->by('oidc-userinfo|anon|'.$request->ip());
             }
 
-            $token = $user->token();
-            $clientId = $token instanceof Token ? (string) $token->getAttribute('client_id') : 'unbekannt';
+            // token() liefert bei einem per Bearer-JWT authentifizierten Request ein Laravel\Passport\AccessToken
+            // (nicht das Eloquent-Model Token); oauth_client_id steht dort direkt aus den PSR-Request-Attributen
+            // zur Verfügung, ohne - anders als client_id - zusätzlich das zugehörige Token-Model nachzuladen.
+            $clientId = (string) ($user->token()?->oauth_client_id ?? 'unbekannt');
 
             return [
                 Limit::perMinute(120)->by('oidc-userinfo|user|'.$clientId.'|'.$user->getAuthIdentifier()),
