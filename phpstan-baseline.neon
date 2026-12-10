@@ -454,7 +454,7 @@ parameters:
 			message: '#^Access to an undefined property Laravel\\Passport\\Client\:\:\$redirect_uris\.$#'
 			identifier: property.notFound
 			count: 1
-			path: app/Modules/Sso/Http/Controllers/OidcController.php
+			path: app/Modules/Sso/Services/OAuthClients.php
 
 		-
 			message: '#^Access to an undefined property Laravel\\Passport\\Contracts\\ScopeAuthorizable\:\:\$client_id\.$#'

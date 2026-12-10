@@ -8,6 +8,8 @@ use App\Modules\Audit\Enums\AuditEvent;
 use App\Modules\Audit\Models\AuditEntry;
 use App\Modules\Partners\Models\Partner;
 use App\Modules\People\Models\Person;
+use App\Modules\Qualifications\Models\Qualification;
+use App\Modules\Qualifications\Models\QualificationAssignment;
 use App\Modules\Seminars\Models\Seminar;
 use Illuminate\Database\Eloquent\Model;
 use Throwable;
@@ -61,6 +63,8 @@ final class AuditLog
             $subject instanceof Partner => ['partner', $subject->id, mb_substr($subject->name, 0, 200)],
             $subject instanceof Seminar => ['seminar', $subject->id, mb_substr($subject->title, 0, 200)],
             $subject instanceof RoleAssignment => ['user', $subject->user_id, ($subject->user instanceof User) ? self::label($subject->user) : null],
+            $subject instanceof Qualification => ['qualification', $subject->id, mb_substr($subject->name, 0, 200)],
+            $subject instanceof QualificationAssignment => ['user', $subject->user_id, ($subject->user instanceof User) ? self::label($subject->user) : null],
             default => [null, null, null],
         };
     }
