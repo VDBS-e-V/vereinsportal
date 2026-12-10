@@ -173,3 +173,14 @@ it('renders the redirect URI textarea on create and edit', function () {
         ->assertSee('name="redirect_uris"', false)
         ->assertSee('https://cloud.example.org/apps/user_oidc/code');
 });
+
+it('stores data processing purpose and privacy URL and rejects unsafe privacy URLs', function () {
+    $admin = ocUser();
+    $this->actingAs($admin)->post(route('admin.oauth.store'), ocData(['purpose' => 'Anmeldung', 'privacy_url' => 'javascript:alert(1)']))->assertSessionHasErrors('form');
+    expect(Client::query()->count())->toBe(0);
+
+    $this->actingAs($admin)->post(route('admin.oauth.store'), ocData(['purpose' => 'Anmeldung', 'privacy_url' => 'https://cloud.example.org/privacy']))->assertSessionHasNoErrors();
+    $client = Client::query()->firstOrFail();
+    $setting = app(OAuthClients::class)->settings($client);
+    expect($setting->purpose)->toBe('Anmeldung')->and($setting->privacy_url)->toBe('https://cloud.example.org/privacy');
+});
