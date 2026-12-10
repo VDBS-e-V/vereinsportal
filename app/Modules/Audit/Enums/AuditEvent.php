@@ -126,6 +126,13 @@ enum AuditEvent: string
     case TaskSaved = 'task.saved';
     case TaskDeleted = 'task.deleted';
 
+    case QualificationCreated = 'qualification.created';
+    case QualificationUpdated = 'qualification.updated';
+    case QualificationDeactivated = 'qualification.deactivated';
+    case QualificationReactivated = 'qualification.reactivated';
+    case QualificationAssigned = 'qualification.assigned';
+    case QualificationRevoked = 'qualification.revoked';
+
     public function label(): string
     {
         return match ($this) {
@@ -231,6 +238,12 @@ enum AuditEvent: string
             self::TaskProjectDeleted => 'Aufgabenprojekt gelöscht',
             self::TaskSaved => 'Aufgabe gespeichert',
             self::TaskDeleted => 'Aufgabe gelöscht',
+            self::QualificationCreated => 'Qualifikation angelegt',
+            self::QualificationUpdated => 'Qualifikation geändert',
+            self::QualificationDeactivated => 'Qualifikation deaktiviert',
+            self::QualificationReactivated => 'Qualifikation reaktiviert',
+            self::QualificationAssigned => 'Qualifikation zugewiesen',
+            self::QualificationRevoked => 'Qualifikation entzogen',
         };
     }
 
@@ -261,6 +274,7 @@ enum AuditEvent: string
             self::LetterTemplateSaved, self::LettersGenerated => 'letters',
             self::BoardCalendarChanged, self::BoardMeetingSaved, self::BoardMeetingDeleted, self::BoardMinutesApproved, self::BoardDocumentAdded, self::BoardDocumentRemoved, self::BoardInvitationSent, self::BoardGuestsChanged, self::BoardResolutionSaved, self::BoardResolutionDeleted => 'board',
             self::TaskProjectSaved, self::TaskProjectDeleted, self::TaskSaved, self::TaskDeleted => 'tasks',
+            self::QualificationCreated, self::QualificationUpdated, self::QualificationDeactivated, self::QualificationReactivated, self::QualificationAssigned, self::QualificationRevoked => 'qualifications',
         };
     }
 
@@ -292,6 +306,7 @@ enum AuditEvent: string
             'letters' => 'Briefvorlagen',
             'board' => 'Vorstand',
             'tasks' => 'Aufgaben',
+            'qualifications' => 'Qualifikationen',
         ];
     }
 
@@ -300,7 +315,7 @@ enum AuditEvent: string
     {
         return match ($this) {
             self::LoginFailed, self::TwoFactorFailed, self::PersonDeleted, self::PartnerDeleted, self::SeminarDeleted, self::SeminarQuoteDeleted, self::AccountAnonymized, self::AccessRequestRejected, self::ArticleDeleted, self::EventDeleted, self::OauthClientDeleted, self::BoardMeetingDeleted, self::BoardResolutionDeleted, self::TaskProjectDeleted => 'error',
-            self::SystemTaskRun, self::UserDisabled, self::UserTwoFactorReset, self::TwoFactorDisabled, self::RoleEnded, self::AccountDeletionRequested => 'warning',
+            self::SystemTaskRun, self::UserDisabled, self::UserTwoFactorReset, self::TwoFactorDisabled, self::RoleEnded, self::AccountDeletionRequested, self::QualificationDeactivated, self::QualificationRevoked => 'warning',
             self::Login, self::UserEnabled, self::TwoFactorEnabled, self::TeamOnboardingCompleted => 'success',
             default => 'neutral',
         };

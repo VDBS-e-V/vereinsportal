@@ -5,6 +5,7 @@ namespace App\Modules\Sso\Services;
 use App\Modules\Access\Enums\UserStatus;
 use App\Modules\Access\Models\User;
 use App\Modules\AccessGovernance\Support\Capabilities;
+use App\Modules\Qualifications\Services\Qualifications;
 
 /**
  * Angaben, die ein angebundenes System über eine Person erfährt – nur nach Zustimmung zum jeweiligen Bereich (Scope).
@@ -18,6 +19,11 @@ final class OidcClaims
         'email' => 'Ihre E-Mail-Adresse sehen',
         'roles' => 'Ihre Rolle im Verein sehen',
         'groups' => 'Ihre Gruppen im Verein sehen',
+        'qualifications' => 'Ihre Qualifikationen sehen',
+
+        // Kein Nutzer-Claim: erlaubt den aufrufenden Client stattdessen den Zugriff auf den
+        // Qualifikationskatalog-Endpunkt (VP-02), unabhängig von den übrigen Benutzer-Claims.
+        'qualifications.catalog.read' => 'Den Qualifikationskatalog lesen',
     ];
 
     /** Stabile Gruppennamen je Rolle; in Nextcloud werden ihnen Gruppenordner zugeordnet. */
@@ -34,6 +40,8 @@ final class OidcClaims
         'managing_director' => 'vdbs-geschaeftsfuehrung',
         'treasury' => 'vdbs-kasse',
     ];
+
+    public function __construct(private readonly Qualifications $qualifications) {}
 
     /** Darf dieses Konto sich über das Portal bei anderen Systemen anmelden? */
     public static function usable(User $user): bool
@@ -74,6 +82,10 @@ final class OidcClaims
             if (in_array('groups', $scopes, true)) {
                 $claims['groups'] = array_values(array_unique(array_filter(array_map(fn (string $role): ?string => self::GROUPS[$role] ?? null, $roles))));
             }
+        }
+
+        if (in_array('qualifications', $scopes, true)) {
+            $claims['qualifications'] = $this->qualifications->forUser($user);
         }
 
         return $claims;
