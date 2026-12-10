@@ -160,3 +160,21 @@ it('redirects only to an address registered for an active client, otherwise fall
         ->post(route('account.apps.logout.store'), ['client_id' => $mm->getKey(), 'end_portal_session' => '1', 'post_logout_redirect_uri' => 'https://evil.example.org/'])
         ->assertRedirect(route('home'));
 });
+
+it('notifies only selected connected applications with a registered logout URI', function () {
+    $user = slUser();
+    $mm = slClient('MethodenMatrix');
+    $other = slClient('Nextcloud', 'https://cloud.example.org/cb');
+    app(OAuthClients::class)->update($other, ['name' => 'Nextcloud', 'redirect_uris' => 'https://cloud.example.org/cb', 'roles' => ['coordination'], 'show_consent' => false, 'frontchannel_logout_uri' => 'https://cloud.example.org/logout'], $user);
+    slConnect($this, $user, $mm);
+    slConnect($this, $user, $other);
+
+    $this->actingAs($user)->post(route('account.apps.logout.store'), ['client_id' => $mm->getKey(), 'additional_client_ids' => [$other->getKey()]])
+        ->assertOk()->assertSee('https://cloud.example.org/logout?iss=');
+    expect(slActiveTokenCount($other->getKey(), $user))->toBe(0);
+});
+
+it('rejects a frontchannel logout URI on a different origin', function () {
+    $client = slClient('Nextcloud', 'https://cloud.example.org/cb');
+    expect(fn () => app(OAuthClients::class)->update($client, ['name' => 'Nextcloud', 'redirect_uris' => 'https://cloud.example.org/cb', 'roles' => ['coordination'], 'frontchannel_logout_uri' => 'https://cloud.example.org:8443/logout'], slUser()))->toThrow(DomainException::class);
+});

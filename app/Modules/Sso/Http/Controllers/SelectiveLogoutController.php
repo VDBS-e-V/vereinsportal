@@ -49,7 +49,7 @@ class SelectiveLogoutController extends Controller
         ]);
     }
 
-    public function store(Request $request): RedirectResponse
+    public function store(Request $request): RedirectResponse|View
     {
         $data = $request->validate([
             'client_id' => ['required', 'string'],
@@ -69,9 +69,18 @@ class SelectiveLogoutController extends Controller
         $selected = array_values(array_unique([(string) $initiating->getKey(), ...array_intersect($data['additional_client_ids'] ?? [], $connectedIds)]));
 
         $names = [];
+        $services = [];
 
         foreach ($selected as $clientId) {
             $client = $this->clients->find($clientId);
+            if ($client !== null && ! $client->revoked && in_array($clientId, $connectedIds, true)) {
+                $uri = $this->clients->settings($client)->frontchannel_logout_uri;
+
+                if (is_string($uri) && $uri !== '') {
+                    $services[] = ['name' => (string) $client->name, 'url' => $uri.(str_contains($uri, '?') ? '&' : '?').http_build_query(['iss' => rtrim(url('/'), '/')])];
+                }
+            }
+
             $this->clients->revokeUserTokens($user, $clientId);
             $names[] = $client->name ?? $clientId;
         }
@@ -87,6 +96,12 @@ class SelectiveLogoutController extends Controller
         }
 
         $target = (string) ($data['post_logout_redirect_uri'] ?? '');
+
+        if ($services !== []) {
+            $next = $this->clients->isAllowedRedirectTarget($target) ? $target : ($endPortalSession ? route('home') : route('account.apps'));
+
+            return view('sso.logout-done', ['services' => $services, 'next' => $next]);
+        }
 
         if ($this->clients->isAllowedRedirectTarget($target)) {
             return redirect()->to($target);

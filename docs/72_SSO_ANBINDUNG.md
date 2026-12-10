@@ -66,3 +66,7 @@ Der optionale Scope `portal_profile` liefert `headline`, `bio` und `picture`, so
 ### Transparenz der Zustimmung
 
 Die Zustimmungsseite zeigt die beantragten Scopes und eine Vorschau der aktuell verfügbaren Claims, einschließlich Qualifikationen und freigegebener Profilangaben. Der Katalogzugriff wird separat erklärt. Die Vorschau enthält keine signierten Profilbild-URLs. Freigaben können im Konto widerrufen werden; externe Kopien bereits übermittelter Daten werden dadurch nicht automatisch gelöscht.
+
+### Externe Abmeldung
+
+Optional kann je Anbindung eine externe Abmelde-Adresse hinterlegt werden. Schema, Host und Port müssen einer registrierten Umleitungsadresse entsprechen. Bei der selektiven Abmeldung widerruft das Portal zuerst die ausgewählten Tokens und lädt die registrierten Abmelde-Adressen im Browser. Ob die externe Sitzung tatsächlich endet, hängt vom jeweiligen Dienst und dessen Cookie-/Frame-Regeln ab. Die Zustimmung bleibt erhalten. Der bestehende OIDC-End-Session-Endpunkt wird dadurch nicht geändert.
