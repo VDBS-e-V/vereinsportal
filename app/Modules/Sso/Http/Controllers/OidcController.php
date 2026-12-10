@@ -77,7 +77,7 @@ class OidcController extends Controller
     {
         $user = $request->user('api');
 
-        if ($user === null || ! OidcClaims::usable($user)) {
+        if ($user === null || $user->token() === null || ! $this->clients->userStillAllowed($user, (string) $user->token()->client_id)) {
             return response()->json(['error' => 'invalid_token'], 401, ['WWW-Authenticate' => 'Bearer error="invalid_token"']);
         }
 
