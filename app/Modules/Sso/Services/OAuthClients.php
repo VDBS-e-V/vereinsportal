@@ -107,6 +107,7 @@ final class OAuthClients
     {
         [$name, $uris, $roles] = $this->checked($input);
         $input['privacy_url'] = $this->checkedPrivacyUrl($input['privacy_url'] ?? null);
+        $input['frontchannel_logout_uri'] = $this->checkedLogoutUri($input['frontchannel_logout_uri'] ?? null, $uris);
 
         $client = $this->clients->createAuthorizationCodeGrantClient($name, $uris, ! array_key_exists('confidential', $input) || (bool) $input['confidential']);
 
@@ -125,6 +126,7 @@ final class OAuthClients
     {
         [$name, $uris, $roles] = $this->checked($input);
         $input['privacy_url'] = $this->checkedPrivacyUrl($input['privacy_url'] ?? null);
+        $input['frontchannel_logout_uri'] = $this->checkedLogoutUri($input['frontchannel_logout_uri'] ?? null, $uris);
 
         $this->clients->update($client, $name, $uris);
         $setting = $this->settings($client);
@@ -343,6 +345,29 @@ final class OAuthClients
         return $url;
     }
 
+    /** @param  list<string> $redirectUris */
+    private function checkedLogoutUri(mixed $value, array $redirectUris): ?string
+    {
+        $uri = trim((string) $value);
+
+        if ($uri === '') {
+            return null;
+        }
+
+        $parts = parse_url($uri);
+        $origin = self::origin($uri);
+
+        if ($parts === false || $origin === null || strlen($uri) > 255 || filter_var($uri, FILTER_VALIDATE_URL) === false
+            || isset($parts['user']) || isset($parts['pass']) || isset($parts['fragment']) || str_contains($uri, '*')
+            || ! in_array($origin, array_map(self::origin(...), $redirectUris), true)) {
+            throw new DomainException('Die Abmelde-Adresse muss dieselbe Herkunft (Schema, Host und Port) wie eine Umleitungsadresse haben und darf keine Zugangsdaten, Fragmente oder Platzhalter enthalten.');
+        }
+
+        $this->assertRedirect($uri);
+
+        return $uri;
+    }
+
     /** @throws DomainException */
     private function assertRedirect(string $uri): void
     {
@@ -369,6 +394,7 @@ final class OAuthClients
             'description' => Str::limit(trim((string) ($input['description'] ?? '')), 1000, '') ?: null,
             'purpose' => Str::limit(trim((string) ($input['purpose'] ?? '')), 2000, '') ?: null,
             'privacy_url' => $input['privacy_url'] ?? null,
+            'frontchannel_logout_uri' => $input['frontchannel_logout_uri'] ?? null,
             'contact' => Str::limit(trim((string) ($input['contact'] ?? '')), 190, '') ?: null,
             'show_consent' => ! array_key_exists('show_consent', $input) || (bool) $input['show_consent'],
         ];
