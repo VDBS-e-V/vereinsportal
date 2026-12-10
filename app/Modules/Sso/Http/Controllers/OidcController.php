@@ -4,6 +4,8 @@ namespace App\Modules\Sso\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Modules\Access\Models\User;
+use App\Modules\Access\Services\ProfilePhotos;
+use App\Modules\Access\Services\Profiles;
 use App\Modules\AccessGovernance\Enums\RoleKey;
 use App\Modules\AccessGovernance\Support\Capabilities;
 use App\Modules\Qualifications\Services\Qualifications;
@@ -15,6 +17,8 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 /** Öffentliche Schnittstellen für angebundene Systeme: Discovery, Schlüssel, Benutzerangaben, Abmeldung. */
 class OidcController extends Controller
@@ -39,7 +43,20 @@ class OidcController extends Controller
             'scopes_supported' => array_keys(OidcClaims::SCOPES),
             'token_endpoint_auth_methods_supported' => ['client_secret_post', 'client_secret_basic', 'none'],
             'code_challenge_methods_supported' => ['S256'],
-            'claims_supported' => ['sub', 'iss', 'aud', 'exp', 'iat', 'auth_time', 'nonce', 'name', 'given_name', 'family_name', 'preferred_username', 'email', 'email_verified', 'roles', 'groups', 'qualifications'],
+            'claims_supported' => ['sub', 'iss', 'aud', 'exp', 'iat', 'auth_time', 'nonce', 'name', 'given_name', 'family_name', 'preferred_username', 'email', 'email_verified', 'roles', 'groups', 'qualifications', 'headline', 'bio', 'picture'],
+        ]);
+    }
+
+    public function photo(User $user, Profiles $profiles): StreamedResponse
+    {
+        abort_unless(OidcClaims::usable($user) && $profiles->allowedFor($user), 404);
+        abort_unless(filled($user->avatar_path) && isset($profiles->preview($user, true)['photo']), 404);
+        abort_unless(Storage::disk(ProfilePhotos::DISK)->exists($user->avatar_path), 404);
+
+        return Storage::disk(ProfilePhotos::DISK)->response($user->avatar_path, null, [
+            'Content-Type' => ['png' => 'image/png', 'webp' => 'image/webp'][pathinfo($user->avatar_path, PATHINFO_EXTENSION)] ?? 'image/jpeg',
+            'Cache-Control' => 'private, no-store',
+            'X-Content-Type-Options' => 'nosniff',
         ]);
     }
 

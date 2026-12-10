@@ -4,6 +4,7 @@ use App\Modules\Sso\Http\Controllers\ConnectedAppController;
 use App\Modules\Sso\Http\Controllers\OAuthClientController;
 use App\Modules\Sso\Http\Controllers\OidcController;
 use App\Modules\Sso\Http\Controllers\SelectiveLogoutController;
+use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -28,6 +29,7 @@ Route::middleware(['web', 'auth', 'can:oauth.manage'])->prefix('admins/anbindung
  */
 Route::get('/.well-known/openid-configuration', [OidcController::class, 'discovery'])->middleware('throttle:120,1')->name('oidc.discovery');
 Route::get('/oauth/jwks', [OidcController::class, 'jwks'])->middleware('throttle:120,1')->name('oidc.jwks');
+Route::get('/oauth/photo/{user}', [OidcController::class, 'photo'])->whereNumber('user')->middleware([SubstituteBindings::class, 'signed', 'throttle:60,1'])->name('oidc.photo');
 // Kein auth:api hier (VP-05): Laravels Standard-Middleware-Priorität (Illuminate\Foundation\Http\Kernel::
 // $middlewarePriority) ordnet AuthenticatesRequests IMMER vor ThrottleRequests ein, unabhängig von der
 // hier angegebenen Reihenfolge - Anfragen mit fehlendem/ungültigem Bearer-Token würden sonst weiterhin am

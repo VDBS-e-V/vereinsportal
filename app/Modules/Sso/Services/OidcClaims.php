@@ -4,8 +4,11 @@ namespace App\Modules\Sso\Services;
 
 use App\Modules\Access\Enums\UserStatus;
 use App\Modules\Access\Models\User;
+use App\Modules\Access\Services\Profiles;
 use App\Modules\AccessGovernance\Support\Capabilities;
 use App\Modules\Qualifications\Services\Qualifications;
+use App\Support\Html\RichText;
+use Illuminate\Support\Facades\URL;
 
 /**
  * Angaben, die ein angebundenes System über eine Person erfährt – nur nach Zustimmung zum jeweiligen Bereich (Scope).
@@ -19,6 +22,7 @@ final class OidcClaims
         'email' => 'Ihre E-Mail-Adresse sehen',
         'roles' => 'Ihre Rolle im Verein sehen',
         'groups' => 'Ihre Gruppen im Verein sehen',
+        'portal_profile' => 'Ihre freigegebenen Profilangaben sehen',
         'qualifications' => 'Ihre Qualifikationen sehen',
 
         // Kein Nutzer-Claim: erlaubt den aufrufenden Client stattdessen den Zugriff auf den
@@ -41,7 +45,7 @@ final class OidcClaims
         'treasury' => 'vdbs-kasse',
     ];
 
-    public function __construct(private readonly Qualifications $qualifications) {}
+    public function __construct(private readonly Qualifications $qualifications, private readonly Profiles $profiles) {}
 
     /** Darf dieses Konto sich über das Portal bei anderen Systemen anmelden? */
     public static function usable(User $user): bool
@@ -86,6 +90,24 @@ final class OidcClaims
 
         if (in_array('qualifications', $scopes, true)) {
             $claims['qualifications'] = $this->qualifications->forUser($user);
+        }
+
+        if (in_array('portal_profile', $scopes, true) && $this->profiles->allowedFor($user)) {
+            // Es gilt die Sichtbarkeit „Angemeldete Portalnutzer“ aus dem Profil der Person.
+            $shown = $this->profiles->preview($user, true);
+
+            if (isset($shown['headline'])) {
+                $claims['headline'] = $shown['headline'];
+            }
+
+            if (isset($shown['bio'])) {
+                $claims['bio'] = RichText::render($shown['bio']);
+            }
+
+            if (isset($shown['photo'])) {
+                // Das System lädt das Bild selbst herunter: Adresse mit Signatur, zehn Minuten gültig.
+                $claims['picture'] = URL::temporarySignedRoute('oidc.photo', now()->addMinutes(10), ['user' => $user->id]);
+            }
         }
 
         return $claims;
