@@ -58,3 +58,7 @@ Discovery-Adresse, Client-ID und Geheimnis, genau eine eingetragene Umleitungsad
 - **Umleitung abgelehnt:** Die Adresse muss genau mit der eingetragenen übereinstimmen (https, ohne Platzhalter).
 - **Anmeldung nach Zeit ungültig:** Die Uhren der Server müssen stimmen (Toleranz 60 Sekunden).
 - **Nach „Schlüssel erneuern“** melden sich alle einmal neu an.
+
+### Erweiterte Profilangaben
+
+Der optionale Scope `portal_profile` liefert `headline`, `bio` und `picture`, soweit die Person diese Angaben für angemeldete Portalnutzer freigegeben hat. Profilbilder werden über eine zehn Minuten gültige signierte URL ausgeliefert; Kontostatus und Sichtbarkeit werden beim Abruf erneut geprüft. Die Qualifikations-Scopes bleiben unverändert.
