@@ -227,6 +227,67 @@ it('shows only the own applications and schedules the token cleanup', function (
     expect(file_get_contents(base_path('routes/console.php')))->toContain("Schedule::command('passport:purge')->daily()");
 });
 
+/** Regression-Test zu VP-05 (docs/SSO_CONTRACT.md): Nonce darf bei zwei parallelen Anmeldeversuchen desselben Nutzers/Clients nicht vertauscht werden. */
+it('keeps separate nonces for two parallel authorization attempts of the same user and client', function () {
+    $client = odClient();
+    $user = odUser(RoleKey::Coordination);
+    $verifierA = str_repeat('a1B2c3D4e5', 6);
+    $verifierB = str_repeat('f6G7h8I9j0', 6);
+
+    $authA = $this->actingAs($user)->get('/oauth/authorize?'.http_build_query([
+        'client_id' => $client->getKey(), 'redirect_uri' => 'https://cloud.example.org/cb', 'response_type' => 'code',
+        'scope' => 'openid', 'state' => 'a', 'nonce' => 'nonce-A',
+        'code_challenge' => odB64(hash('sha256', $verifierA, true)), 'code_challenge_method' => 'S256',
+    ]))->assertRedirect();
+    parse_str((string) parse_url($authA->headers->get('Location'), PHP_URL_QUERY), $queryA);
+
+    // Zweiter, paralleler Anmeldeversuch (z. B. zweiter Browser-Tab) MIT ANDEREM NONCE,
+    // bevor der erste Code eingelöst wurde - das überschreibt früher den (Client,
+    // Nutzer)-weiten Zwischenspeicher, auf dem der erste Versuch noch nicht fertig war.
+    $authB = $this->actingAs($user)->get('/oauth/authorize?'.http_build_query([
+        'client_id' => $client->getKey(), 'redirect_uri' => 'https://cloud.example.org/cb', 'response_type' => 'code',
+        'scope' => 'openid', 'state' => 'b', 'nonce' => 'nonce-B',
+        'code_challenge' => odB64(hash('sha256', $verifierB, true)), 'code_challenge_method' => 'S256',
+    ]))->assertRedirect();
+    parse_str((string) parse_url($authB->headers->get('Location'), PHP_URL_QUERY), $queryB);
+
+    $tokenA = $this->post('/oauth/token', ['grant_type' => 'authorization_code', 'client_id' => $client->getKey(), 'client_secret' => $client->plainSecret, 'redirect_uri' => 'https://cloud.example.org/cb', 'code' => $queryA['code'] ?? '', 'code_verifier' => $verifierA])->assertOk()->json();
+    $tokenB = $this->post('/oauth/token', ['grant_type' => 'authorization_code', 'client_id' => $client->getKey(), 'client_secret' => $client->plainSecret, 'redirect_uri' => 'https://cloud.example.org/cb', 'code' => $queryB['code'] ?? '', 'code_verifier' => $verifierB])->assertOk()->json();
+
+    $claimsA = json_decode(base64_decode(strtr(explode('.', $tokenA['id_token'])[1], '-_', '+/')), true);
+    $claimsB = json_decode(base64_decode(strtr(explode('.', $tokenB['id_token'])[1], '-_', '+/')), true);
+
+    expect($claimsA['nonce'])->toBe('nonce-A')->and($claimsB['nonce'])->toBe('nonce-B');
+});
+
+/** Regression-Test zu VP-05: auth_time darf beim Einlösen eines Refresh-Tokens nicht auf „jetzt“ zurückgesetzt werden. */
+it('keeps auth_time fixed across a refresh token exchange', function () {
+    $client = odClient();
+    $user = odUser(RoleKey::Coordination);
+
+    $first = odFlow($this, $user, $client)['token']->assertOk()->json();
+    $firstClaims = json_decode(base64_decode(strtr(explode('.', $first['id_token'])[1], '-_', '+/')), true);
+
+    // Echtes Verstreichen von Zeit erzwingen (Carbon::setTestNow() beeinflusst
+    // DateTimeImmutable in IdTokenResponse nicht), damit der Test unter dem alten,
+    // fehlerhaften Verhalten ("auth_time" immer "jetzt") tatsächlich fehlschlagen würde.
+    sleep(2);
+
+    $refreshed = $this->post('/oauth/token', [
+        'grant_type' => 'refresh_token',
+        'refresh_token' => $first['refresh_token'],
+        'client_id' => $client->getKey(),
+        'client_secret' => $client->plainSecret,
+        'scope' => 'openid',
+    ])->assertOk()->json();
+
+    expect($refreshed)->toHaveKey('id_token');
+    $refreshedClaims = json_decode(base64_decode(strtr(explode('.', $refreshed['id_token'])[1], '-_', '+/')), true);
+
+    expect($refreshedClaims['iat'])->toBeGreaterThan($firstClaims['iat'])
+        ->and($refreshedClaims['auth_time'])->toBe($firstClaims['auth_time']);
+});
+
 it('exposes the active qualifications of the account only with the qualifications scope', function () {
     $client = odClient();
     $user = odUser(RoleKey::Coordination);

@@ -533,3 +533,9 @@ parameters:
 			identifier: nullsafe.neverNull
 			count: 1
 			path: database/migrations/2026_11_07_000001_rework_seminar_quotes_to_positions.php
+
+		-
+			message: '#^Access to an undefined property Laravel\\Passport\\Contracts\\ScopeAuthorizable\:\:\$oauth_client_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Modules/Sso/SsoServiceProvider.php
