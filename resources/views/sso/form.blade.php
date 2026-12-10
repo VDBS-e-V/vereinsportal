@@ -6,7 +6,7 @@
 <x-layouts.app :title="$editing ? 'Anbindung bearbeiten' : 'Neue Anbindung'" width="medium">
     <x-vdbs.layout.page-header :title="$editing ? 'Anbindung bearbeiten' : 'Neue Anbindung'" lead="Nach dem Speichern sehen Sie Client-ID und Geheimnis einmalig. Tragen Sie beides im anderen System ein." :breadcrumb="$crumbs" />
 
-    <x-vdbs.forms.form :action="$editing ? route('admin.oauth.update', $client->getKey()) : route('admin.oauth.store')" :method="$editing ? 'put' : 'post'">
+    <x-vdbs.forms.form :action="$editing ? route('admin.oauth.update', $client->getKey()) : route('admin.oauth.store')" :method="$editing ? 'put' : 'post'" :files="true">
         @error('form') <x-vdbs.feedback.alert variant="error">{{ $message }}</x-vdbs.feedback.alert> @enderror
         <x-vdbs.forms.form-section title="Das System">
             <x-vdbs.forms.input name="name" label="Name" :required="true" maxlength="100" :value="$client?->name" hint="z. B. Nextcloud oder Moodle" />
@@ -14,6 +14,13 @@
             <x-vdbs.forms.textarea name="description" label="Beschreibung" :optional="true" :rows="2" maxlength="1000" :value="$setting?->description" />
             <x-vdbs.forms.textarea name="purpose" label="Wofür nutzt das System die Daten?" :optional="true" :rows="3" maxlength="2000" :value="$setting?->purpose" />
             <x-vdbs.forms.input name="privacy_url" label="Datenschutzinformationen des Systems" type="url" :optional="true" maxlength="255" :value="$setting?->privacy_url" hint="Adresse der Datenschutzerklärung (https://)." />
+            <x-vdbs.forms.file name="logo" label="Logo des Systems" :optional="true" accept=".png,.jpg,.jpeg,.webp" hint="PNG, JPEG oder WebP, höchstens 512 KB und 2048 × 2048 Pixel." />
+            @if ($editing && filled($setting?->logo_path))
+                @unless ($client->revoked)
+                    <p><img src="{{ route('oidc.logo', $client->getKey()) }}" alt="Aktuelles Logo" height="48"></p>
+                @endunless
+                <x-vdbs.forms.checkbox name="remove_logo" label="Logo entfernen" />
+            @endif
             <x-vdbs.forms.input name="contact" label="Ansprechperson beim System" :optional="true" maxlength="190" :value="$setting?->contact" />
         </x-vdbs.forms.form-section>
         <x-vdbs.forms.form-section title="Wer darf sich anmelden?">

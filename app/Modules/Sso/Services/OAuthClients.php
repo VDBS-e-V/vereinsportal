@@ -9,9 +9,11 @@ use App\Modules\Audit\Enums\AuditEvent;
 use App\Modules\Audit\Support\AuditLog;
 use App\Modules\Sso\Models\OAuthClientSetting;
 use DomainException;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Laravel\Passport\Client;
 use Laravel\Passport\ClientRepository;
@@ -158,6 +160,8 @@ final class OAuthClients
         $name = (string) $client->name;
         $id = (string) $client->getKey();
 
+        $logo = $this->settings($client)->logo_path;
+
         DB::transaction(function () use ($client, $id): void {
             $this->revokeTokens($client);
             $this->clients->delete($client);
@@ -165,7 +169,49 @@ final class OAuthClients
             OAuthClientSetting::query()->where('client_id', $id)->delete();
         });
 
+        if (filled($logo)) {
+            Storage::disk('local')->delete($logo);
+        }
+
         AuditLog::record(AuditEvent::OauthClientDeleted, $by, null, ['anbindung' => $name]);
+    }
+
+    public function saveLogo(Client $client, UploadedFile $file): void
+    {
+        $extension = match ($file->getMimeType()) {
+            'image/png' => 'png',
+            'image/jpeg' => 'jpg',
+            'image/webp' => 'webp',
+            default => throw new DomainException('Das Logo muss ein PNG, JPEG oder WebP sein.'),
+        };
+
+        $setting = $this->settings($client);
+        $previous = $setting->logo_path;
+        $path = $file->storeAs('sso-logos', Str::uuid().'.'.$extension, 'local');
+
+        if ($path === false) {
+            throw new DomainException('Das Logo konnte nicht gespeichert werden.');
+        }
+
+        $setting->fill(['logo_path' => $path])->save();
+
+        if (filled($previous)) {
+            Storage::disk('local')->delete($previous);
+        }
+    }
+
+    public function removeLogo(Client $client): void
+    {
+        $setting = $this->settings($client);
+        $path = $setting->logo_path;
+
+        if ($setting->exists) {
+            $setting->update(['logo_path' => null]);
+        }
+
+        if (filled($path)) {
+            Storage::disk('local')->delete($path);
+        }
     }
 
     public function revokeTokens(Client $client): void

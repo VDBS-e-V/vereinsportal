@@ -9,6 +9,7 @@ use DomainException;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
 use Laravel\Passport\Client;
 use Throwable;
 
@@ -31,8 +32,11 @@ class OAuthClientController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
+        $this->validateLogo($request);
+
         try {
             $client = $this->clients->create($this->input($request), $request->user());
+            $this->logo($request, $client);
         } catch (DomainException $exception) {
             return back()->withInput()->withErrors(['form' => $exception->getMessage()]);
         }
@@ -56,10 +60,13 @@ class OAuthClientController extends Controller
 
     public function update(Request $request, string $client): RedirectResponse
     {
+        $this->validateLogo($request);
+
         $model = $this->find($client);
 
         try {
             $this->clients->update($model, $this->input($request), $request->user());
+            $this->logo($request, $model);
         } catch (DomainException $exception) {
             return back()->withInput()->withErrors(['form' => $exception->getMessage()]);
         }
@@ -131,6 +138,22 @@ class OAuthClientController extends Controller
             'contact' => $request->input('contact'),
             'show_consent' => $request->boolean('show_consent'),
         ];
+    }
+
+    private function validateLogo(Request $request): void
+    {
+        $request->validate(['logo' => ['nullable', 'image', 'mimes:png,jpg,jpeg,webp', 'max:512', 'dimensions:max_width=2048,max_height=2048']]);
+    }
+
+    private function logo(Request $request, Client $client): void
+    {
+        $file = $request->file('logo');
+
+        if ($file instanceof UploadedFile) {
+            $this->clients->saveLogo($client, $file);
+        } elseif ($request->boolean('remove_logo')) {
+            $this->clients->removeLogo($client);
+        }
     }
 
     private function find(string $id): Client

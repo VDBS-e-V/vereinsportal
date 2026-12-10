@@ -4,6 +4,10 @@
         <x-slot:actions><x-vdbs.actions.button variant="secondary" :href="route('admin.oauth.edit', $client->getKey())" icon="pencil">Bearbeiten</x-vdbs.actions.button></x-slot:actions>
     </x-vdbs.layout.page-header>
 
+    @if (filled($setting->logo_path) && ! $client->revoked)
+        <p><img src="{{ route('oidc.logo', $client->getKey()) }}" alt="Logo von {{ $client->name }}" height="48"></p>
+    @endif
+
     @if ($secret)
         <x-vdbs.feedback.alert variant="warning" title="Geheimnis jetzt kopieren">
             <p>Das Geheimnis wird nur jetzt angezeigt. Danach ist nur noch ein Hash gespeichert.</p>
