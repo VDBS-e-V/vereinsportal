@@ -354,3 +354,19 @@ it('shares only visible portal profile fields with the dedicated scope', functio
     expect($claims->forUser($user, ['openid', 'portal_profile']))->toHaveKey('headline', 'Moderation')->not->toHaveKey('bio');
     $this->get(route('oidc.photo', ['user' => $user->id]))->assertForbidden();
 });
+
+it('remembers explicit consent for the granted scopes until withdrawal', function () {
+    $client = odClient(['show_consent' => true]);
+    $user = odUser();
+    $params = ['client_id' => $client->getKey(), 'redirect_uri' => 'https://cloud.example.org/cb', 'response_type' => 'code', 'scope' => 'openid', 'code_challenge' => odB64(hash('sha256', str_repeat('v', 43), true)), 'code_challenge_method' => 'S256', 'state' => 'consent'];
+    $url = '/oauth/authorize?'.http_build_query($params);
+
+    $this->actingAs($user)->get($url)->assertOk();
+    $this->post('/oauth/authorize', ['client_id' => $client->getKey(), 'state' => 'consent', 'auth_token' => session('authToken')])->assertRedirect();
+
+    $this->get($url)->assertRedirect();
+    $this->get('/oauth/authorize?'.http_build_query(array_merge($params, ['scope' => 'openid email'])))->assertOk();
+    $this->get(route('account.apps'))->assertOk()->assertSee('Nextcloud');
+    $this->delete(route('account.apps.destroy', $client->getKey()))->assertRedirect();
+    $this->get($url)->assertOk();
+});
