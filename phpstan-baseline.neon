@@ -457,10 +457,16 @@ parameters:
 			path: app/Modules/Sso/Services/OAuthClients.php
 
 		-
+			message: '#^Access to an undefined property Laravel\\Passport\\Contracts\\ScopeAuthorizable\:\:\$client_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Modules/Sso/Http/Controllers/OidcController.php
+
+		-
 			message: '#^Using nullsafe property access "\?\-\>allowed_roles" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
 			identifier: nullsafe.neverNull
 			count: 1
-			path: app/Modules/Sso/Http/Middleware/GuardAuthorization.php
+			path: app/Modules/Sso/Services/OAuthClients.php
 
 		-
 			message: '#^Using nullsafe property access "\?\-\>first_name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'

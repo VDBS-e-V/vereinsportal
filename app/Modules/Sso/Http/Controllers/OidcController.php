@@ -53,7 +53,9 @@ class OidcController extends Controller
     {
         $user = $request->user('api');
 
-        if ($user === null || ! OidcClaims::usable($user)) {
+        // Erneute Prüfung bei jedem Abruf, nicht nur beim Anmelden (VP-04 laut VEREINSPORTAL_REQUIREMENTS.md):
+        // ein entzogene Rolle oder eine Kontosperrung darf nicht erst beim Ablauf des Tokens wirken.
+        if ($user === null || $user->token() === null || ! $this->clients->userStillAllowed($user, (string) $user->token()->client_id)) {
             return response()->json(['error' => 'invalid_token'], 401, ['WWW-Authenticate' => 'Bearer error="invalid_token"']);
         }
 

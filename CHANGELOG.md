@@ -26,6 +26,7 @@ Das Format orientiert sich an Keep a Changelog. Releases verwenden Semantic Vers
 
 ### Changed
 
+- SSO/OIDC: Rollen- und Kontofreigabe einer Anbindung wird nicht mehr nur beim Anmelden geprüft, sondern bei jedem Aufruf von `/oauth/userinfo` und bei jeder Tokenausstellung (auch über das Refresh-Token); ein Rollenentzug, eine Kontosperrung oder eine nachträglich verengte Rollenauswahl wirkt damit beim nächsten Abruf statt erst beim Ablauf des Tokens
 - „Ihre Aufgaben“ von der öffentlichen Startseite ins Konto und in die Bereichsübersichten verschoben; neuer Bereich „Aufgaben“
 - Vorstandsaufgaben ziehen per Migration ins Projekt „Vorstand“ um (Tabellen `board_tasks` und `board_task_user` entfallen; vorher Datenbank sichern)
 - CI prüft die Design-Bibliothek mit `design:check`
