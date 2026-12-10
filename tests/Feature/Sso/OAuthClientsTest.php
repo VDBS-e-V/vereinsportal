@@ -11,7 +11,9 @@ use App\Modules\Sso\Models\OAuthClientSetting;
 use App\Modules\Sso\Services\OAuthClients;
 use App\Modules\Sso\Services\OAuthKeys;
 use Database\Seeders\RoleSeeder;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Laravel\Passport\Client;
 
 beforeEach(function () {
@@ -183,4 +185,21 @@ it('stores data processing purpose and privacy URL and rejects unsafe privacy UR
     $client = Client::query()->firstOrFail();
     $setting = app(OAuthClients::class)->settings($client);
     expect($setting->purpose)->toBe('Anmeldung')->and($setting->privacy_url)->toBe('https://cloud.example.org/privacy');
+});
+
+it('uploads and removes a client logo and rejects non-image uploads', function () {
+    Storage::fake('local');
+    $admin = ocUser();
+    $this->actingAs($admin)->post(route('admin.oauth.store'), ocData(['logo' => UploadedFile::fake()->create('bad.svg', 1, 'image/svg+xml')]))->assertSessionHasErrors('logo');
+    expect(Client::query()->count())->toBe(0);
+
+    $this->post(route('admin.oauth.store'), ocData(['logo' => UploadedFile::fake()->image('logo.png', 64, 64)]))->assertSessionHasNoErrors();
+    $client = Client::query()->firstOrFail();
+    $path = app(OAuthClients::class)->settings($client)->logo_path;
+    Storage::disk('local')->assertExists($path);
+    $this->get(route('oidc.logo', $client->getKey()))->assertOk()->assertHeader('Content-Type', 'image/png');
+
+    $this->put(route('admin.oauth.update', $client->getKey()), ocData(['remove_logo' => 1]))->assertSessionHasNoErrors();
+    Storage::disk('local')->assertMissing($path);
+    $this->get(route('oidc.logo', $client->getKey()))->assertNotFound();
 });

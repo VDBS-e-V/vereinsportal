@@ -60,6 +60,21 @@ class OidcController extends Controller
         ]);
     }
 
+    public function logo(string $client): StreamedResponse
+    {
+        $model = $this->clients->find($client);
+        abort_if($model === null || $model->revoked, 404);
+
+        $path = $this->clients->settings($model)->logo_path;
+        abort_unless(is_string($path) && str_starts_with($path, 'sso-logos/') && Storage::disk('local')->exists($path), 404);
+
+        return Storage::disk('local')->response($path, null, [
+            'Content-Type' => ['png' => 'image/png', 'webp' => 'image/webp'][pathinfo($path, PATHINFO_EXTENSION)] ?? 'image/jpeg',
+            'Cache-Control' => 'no-store',
+            'X-Content-Type-Options' => 'nosniff',
+        ]);
+    }
+
     public function jwks(): JsonResponse
     {
         $jwk = $this->keys->jwk();

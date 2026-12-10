@@ -7,6 +7,9 @@
 <x-layouts.app title="Anmeldung bei {{ $client->name }}" width="narrow">
     <x-vdbs.layout.page-header title="{{ $client->name }} möchte sich über das Portal anmelden" lead="Sie sind als {{ $person ?: $user->email }} angemeldet." />
 
+    @if (filled($setting->logo_path))
+        <p><img src="{{ route('oidc.logo', $client->getKey()) }}" alt="Logo von {{ $client->name }}" height="48"></p>
+    @endif
     <p><strong>{{ $client->name }}</strong> möchte:</p>
     <ul>
         @foreach ($wants as $text)
