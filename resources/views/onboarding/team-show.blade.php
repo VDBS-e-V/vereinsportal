@@ -15,6 +15,38 @@
 
     <x-vdbs.forms.error-summary />
 
+    <section aria-labelledby="qualifications-heading" style="margin-bottom:var(--space-8)">
+        <h2 id="qualifications-heading" style="font-size:var(--font-size-h3)">Qualifikationen</h2>
+
+        @if ($qualificationAssignments->isEmpty())
+            <p>Keine Qualifikation zugewiesen.</p>
+        @else
+            <x-vdbs.data.table caption="Qualifikationen" :columns="[['key' => 'qualification', 'label' => 'Qualifikation'], ['key' => 'since', 'label' => 'Seit'], ['key' => 'by', 'label' => 'Vergeben von'], ['key' => 'action', 'label' => 'Aktion']]">
+                @foreach ($qualificationAssignments as $assignment)
+                    <tr>
+                        <td>{{ $assignment->qualification?->name }}</td>
+                        <td>{{ $assignment->granted_at->format('d.m.Y') }}</td>
+                        <td>{{ $assignment->grantedBy?->person?->fullName() ?: $assignment->grantedBy?->email }}</td>
+                        <td>
+                            @if ($canManage)
+                                <x-vdbs.actions.button variant="danger-text" size="s" data-vdbs-dialog-open="revoke-qualification-{{ $assignment->id }}">Entziehen</x-vdbs.actions.button>
+                            @endif
+                        </td>
+                    </tr>
+                @endforeach
+            </x-vdbs.data.table>
+        @endif
+
+        @if ($canManage && $assignableQualifications->isNotEmpty())
+            <x-vdbs.forms.form :action="route('qualifications.assign', $user)" :summary="false" style="margin-top:var(--space-3)">
+                <x-vdbs.forms.form-grid :columns="2">
+                    <x-vdbs.forms.select name="qualification_id" label="Qualifikation" placeholder="Bitte wählen" :required="true" :options="$assignableQualifications->pluck('name', 'id')->all()" />
+                </x-vdbs.forms.form-grid>
+                <x-slot:actions><x-vdbs.actions.button type="submit" icon="plus">Qualifikation zuweisen</x-vdbs.actions.button></x-slot:actions>
+            </x-vdbs.forms.form>
+        @endif
+    </section>
+
     @foreach ($steps as $step)
         @php
             $row = $onboarding->step($step);
@@ -57,4 +89,12 @@
             @endif
         </section>
     @endforeach
+
+    @if ($canManage)
+        @foreach ($qualificationAssignments as $assignment)
+            <x-vdbs.overlays.confirm-dialog id="revoke-qualification-{{ $assignment->id }}" title="Qualifikation entziehen?" variant="danger" :action="route('qualifications.revoke', $assignment)" method="delete" confirm-label="Entziehen">
+                <p>Die Qualifikation <strong>{{ $assignment->qualification?->name }}</strong> von {{ $name }} wird sofort entzogen. Die Zuordnung bleibt als Verlauf erhalten.</p>
+            </x-vdbs.overlays.confirm-dialog>
+        @endforeach
+    @endif
 </x-layouts.app>

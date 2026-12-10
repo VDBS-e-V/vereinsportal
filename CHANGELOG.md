@@ -8,12 +8,17 @@ Das Format orientiert sich an Keep a Changelog. Releases verwenden Semantic Vers
 
 ### Added
 
+- Zentrale selektive Abmeldung: anbindende Anwendungen (z. B. MethodenMatrix) können die Browser-Sitzung zur Auswahl weiterer abzumeldender Anwendungen und der Portal-Websitzung ins Portal leiten, ohne fremde Tokens oder nicht ausgewählte Anwendungen zu widerrufen (VP-03, Doc 72)
+- Zentraler Qualifikationskatalog für Teamende: Anlegen/Deaktivieren im Katalog, Zuweisen/Entziehen je Person auf der Einarbeitungsseite, stabile UUID je Qualifikation, Audit-Protokoll (VP-01, Doc 82)
+- OIDC-Scopes `qualifications` (Nutzer-Claim) und `qualifications.catalog.read` (neuer Endpunkt `GET /api/v1/qualifications` für den gesamten Katalog) für angebundene Systeme (VP-02, Doc 82)
 - Briefvorlagen aus Word mit Platzhaltern, Wenn-/Ohne-Blöcken, Platzhalterliste und sieben Beispielvorlagen (Docs 77, 78)
 - Vorstandssitzungen: Planung, Tagesordnung, Anwesenheit, Protokoll, Anhänge, nummerierte Beschlüsse, Kalender-Abo (.ics), abschaltbare Einladungen, externe Gäste mit automatischer Löschung (Docs 79, 80)
 - Allgemeines Aufgabensystem mit Projekten, eigenen Spalten, Kanban- und Listenansicht, Labels, Unteraufgaben, Anhängen, Vorlagen, Kommentaren und persönlichen E-Mail-Erinnerungen (Doc 81)
 - Kanban-Tafel als Baustein des Designsystems (`kanban`, `kanban-column`, `kanban-card`)
 - Überlaufmenü („…“) im Kopfbereich bei mehr als acht Einträgen
 - Lückenschließung Pakete A–K: Feedback, SSO/OIDC, Anträge, Verteiler, Honorarvertrag, Release-Skripte (Docs 67, 75)
+- SSO/OIDC: „nonce“ und „auth_time“ im ID-Token werden jetzt dem konkreten Autorisierungscode zugeordnet statt nur (Client, Nutzer); `auth_time` bleibt beim Einlösen eines Refresh-Tokens erhalten, statt bei jeder Token-Ausstellung auf „jetzt“ zurückgesetzt zu werden (Doc 72, MethodenMatrix-Vertrag Punkt VP-05)
+- SSO/OIDC: `/oauth/userinfo` hat jetzt getrennte Ratenbegrenzungs-Kontingente je (Anbindung, Konto), je Anbindung insgesamt und je IP-Adresse für Anfragen ohne gültigen Bearer-Token, statt eines pauschalen Kontingents je Konto, das sich alle Anbindungen desselben Kontos teilten (Doc 72, MethodenMatrix-Vertrag Punkt VP-05)
 - Baseline für die statische Analyse (`phpstan-baseline.neon`) und Ausnahmeliste für `npm audit` (`scripts/npm-audit-allowlist.json`)
 - Web Content Library und versioniertes Designsystem als Entwicklungsreferenz
 - Repository-Standards für Branching, CODEOWNERS und Zusammenarbeit
@@ -23,6 +28,7 @@ Das Format orientiert sich an Keep a Changelog. Releases verwenden Semantic Vers
 
 ### Changed
 
+- SSO/OIDC: Rollen- und Kontofreigabe einer Anbindung wird nicht mehr nur beim Anmelden geprüft, sondern bei jedem Aufruf von `/oauth/userinfo` und bei jeder Tokenausstellung (auch über das Refresh-Token); ein Rollenentzug, eine Kontosperrung oder eine nachträglich verengte Rollenauswahl wirkt damit beim nächsten Abruf statt erst beim Ablauf des Tokens
 - „Ihre Aufgaben“ von der öffentlichen Startseite ins Konto und in die Bereichsübersichten verschoben; neuer Bereich „Aufgaben“
 - Vorstandsaufgaben ziehen per Migration ins Projekt „Vorstand“ um (Tabellen `board_tasks` und `board_task_user` entfallen; vorher Datenbank sichern)
 - CI prüft die Design-Bibliothek mit `design:check`

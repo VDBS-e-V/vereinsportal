@@ -8,6 +8,7 @@ use App\Modules\Access\Mail\PasswordResetMail;
 use App\Modules\AccessGovernance\Models\RoleAssignment;
 use App\Modules\Onboarding\Models\TeamOnboarding;
 use App\Modules\People\Models\Person;
+use App\Modules\Qualifications\Models\QualificationAssignment;
 use App\Modules\Tasks\Models\TaskProject;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\UseFactory;
@@ -154,6 +155,18 @@ class User extends Authenticatable
         return $this->roleAssignments()
             ->where('starts_at', '<=', now())
             ->where(fn ($query) => $query->whereNull('ends_at')->orWhere('ends_at', '>', now()));
+    }
+
+    /** @return HasMany<QualificationAssignment, $this> */
+    public function qualificationAssignments(): HasMany
+    {
+        return $this->hasMany(QualificationAssignment::class);
+    }
+
+    /** Zurzeit gültige Qualifikationszuordnungen (nicht entzogen). @return HasMany<QualificationAssignment, $this> */
+    public function activeQualificationAssignments(): HasMany
+    {
+        return $this->qualificationAssignments()->whereNull('revoked_at');
     }
 
     /** @return HasOne<TeamOnboarding, $this> Einarbeitung als Teamende (nur mit der Rolle Teamende) */
