@@ -62,3 +62,7 @@ Discovery-Adresse, Client-ID und Geheimnis, genau eine eingetragene Umleitungsad
 ### Erweiterte Profilangaben
 
 Der optionale Scope `portal_profile` liefert `headline`, `bio` und `picture`, soweit die Person diese Angaben für angemeldete Portalnutzer freigegeben hat. Profilbilder werden über eine zehn Minuten gültige signierte URL ausgeliefert; Kontostatus und Sichtbarkeit werden beim Abruf erneut geprüft. Die Qualifikations-Scopes bleiben unverändert.
+
+### Transparenz der Zustimmung
+
+Die Zustimmungsseite zeigt die beantragten Scopes und eine Vorschau der aktuell verfügbaren Claims, einschließlich Qualifikationen und freigegebener Profilangaben. Der Katalogzugriff wird separat erklärt. Die Vorschau enthält keine signierten Profilbild-URLs. Freigaben können im Konto widerrufen werden; externe Kopien bereits übermittelter Daten werden dadurch nicht automatisch gelöscht.

@@ -370,3 +370,16 @@ it('remembers explicit consent for the granted scopes until withdrawal', functio
     $this->delete(route('account.apps.destroy', $client->getKey()))->assertRedirect();
     $this->get($url)->assertOk();
 });
+
+it('shows a scope-limited data preview on the consent page', function () {
+    $client = odClient(['show_consent' => true]);
+    $user = odUser();
+    $params = ['client_id' => $client->getKey(), 'redirect_uri' => 'https://cloud.example.org/cb', 'response_type' => 'code', 'scope' => 'openid qualifications.catalog.read', 'code_challenge' => odB64(hash('sha256', str_repeat('v', 43), true)), 'code_challenge_method' => 'S256'];
+
+    $this->actingAs($user)->get('/oauth/authorize?'.http_build_query($params))->assertOk()
+        ->assertSee('Beabsichtigte Datenübertragung')
+        ->assertSee('Kennung (Pseudonym)')
+        ->assertSee((string) $user->public_uuid)
+        ->assertSee('aktuell berechtigte Verwaltungsrolle')
+        ->assertDontSee('E-Mail-Adresse bestätigt');
+});
