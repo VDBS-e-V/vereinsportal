@@ -8,6 +8,7 @@ use App\Modules\AccessGovernance\Support\Capabilities;
 use App\Modules\Audit\Enums\AuditEvent;
 use App\Modules\Audit\Support\AuditLog;
 use App\Modules\Sso\Models\OAuthClientSetting;
+use App\Modules\Sso\Models\OAuthConsent;
 use DomainException;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Carbon;
@@ -167,6 +168,7 @@ final class OAuthClients
             $this->clients->delete($client);
             $client->delete();
             OAuthClientSetting::query()->where('client_id', $id)->delete();
+            OAuthConsent::query()->where('client_id', $id)->delete();
         });
 
         if (filled($logo)) {

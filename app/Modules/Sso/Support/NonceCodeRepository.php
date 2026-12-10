@@ -3,9 +3,11 @@
 namespace App\Modules\Sso\Support;
 
 use App\Modules\Sso\Http\Middleware\GuardAuthorization;
+use App\Modules\Sso\Services\OAuthConsents;
 use Illuminate\Support\Facades\Cache;
 use Laravel\Passport\Bridge\AuthCodeRepository;
 use League\OAuth2\Server\Entities\AuthCodeEntityInterface;
+use League\OAuth2\Server\Entities\ScopeEntityInterface;
 
 /**
  * Bindet „nonce“ und „auth_time“ an den konkreten Autorisierungscode statt
@@ -50,6 +52,17 @@ class NonceCodeRepository extends AuthCodeRepository
 
         if ($userId === null) {
             return;
+        }
+
+        // Nur eine tatsächlich bestätigte Autorisierungsanfrage speichert eine Zustimmung.
+        // Automatische Anmeldungen und Refresh-Token können sie nicht neu anlegen.
+        if (request()->is('oauth/authorize') && request()->isMethod('post')
+            && (string) request()->user()?->getAuthIdentifier() === (string) $userId
+            && (string) request()->input('client_id') === $clientId) {
+            app(OAuthConsents::class)->grant($userId, $clientId, array_map(
+                fn (ScopeEntityInterface $scope): string => $scope->getIdentifier(),
+                $authCodeEntity->getScopes(),
+            ));
         }
 
         $codeId = (string) $authCodeEntity->getIdentifier();
