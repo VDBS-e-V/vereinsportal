@@ -13,6 +13,8 @@ use Illuminate\Database\Eloquent\Model;
  */
 class OAuthConsent extends Model
 {
+    protected $table = 'oauth_consents';
+
     protected $fillable = ['user_id', 'client_id', 'scopes', 'granted_at'];
 
     protected function casts(): array
