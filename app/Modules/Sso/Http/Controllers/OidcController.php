@@ -107,41 +107,6 @@ class OidcController extends Controller
 
         $target = (string) $request->input('post_logout_redirect_uri', '');
 
-        return redirect()->to($this->allowedTarget($target) ? $target : route('home'));
-    }
-
-    /** Nur Adressen, deren Herkunft zu einer eingetragenen Umleitungsadresse einer aktiven Anbindung gehört. */
-    private function allowedTarget(string $target): bool
-    {
-        $origin = $this->origin($target);
-
-        if ($origin === null) {
-            return false;
-        }
-
-        foreach ($this->clients->all() as $client) {
-            if ($client->revoked) {
-                continue;
-            }
-
-            foreach ($client->redirect_uris as $uri) {
-                if ($this->origin((string) $uri) === $origin) {
-                    return true;
-                }
-            }
-        }
-
-        return false;
-    }
-
-    private function origin(string $uri): ?string
-    {
-        $parts = parse_url($uri);
-
-        if (! $parts || empty($parts['scheme']) || empty($parts['host']) || ! in_array(strtolower($parts['scheme']), ['https', 'http'], true)) {
-            return null;
-        }
-
-        return strtolower($parts['scheme']).'://'.strtolower($parts['host']).(isset($parts['port']) ? ':'.$parts['port'] : '');
+        return redirect()->to($this->clients->isAllowedRedirectTarget($target) ? $target : route('home'));
     }
 }
