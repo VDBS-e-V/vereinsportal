@@ -3,6 +3,7 @@
 use App\Modules\Sso\Http\Controllers\ConnectedAppController;
 use App\Modules\Sso\Http\Controllers\OAuthClientController;
 use App\Modules\Sso\Http\Controllers\OidcController;
+use App\Modules\Sso\Http\Controllers\SelectiveLogoutController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -33,10 +34,17 @@ Route::get('/oauth/jwks', [OidcController::class, 'jwks'])->middleware('throttle
 // Limiter vorbeilaufen. OidcController::userinfo() prüft $request->user('api') bereits selbst und
 // beantwortet ein fehlendes/ungültiges Token mit demselben 401 wie zuvor die Middleware.
 Route::match(['get', 'post'], '/oauth/userinfo', [OidcController::class, 'userinfo'])->middleware('throttle:oidc-userinfo')->name('oidc.userinfo');
+// Pfad laut Entwicklungsauftrag (VEREINSPORTAL_REQUIREMENTS.md, VP-02), bewusst nicht im sonst üblichen deutschsprachigen Pfadstil dieses Moduls.
+Route::get('/api/v1/qualifications', [OidcController::class, 'qualificationsCatalog'])->middleware(['auth:api', 'throttle:120,1'])->name('oidc.qualifications.catalog');
 Route::get('/oauth/logout', [OidcController::class, 'logout'])->middleware(['web', 'throttle:30,1'])->name('oidc.logout');
 
 // Konto: verbundene Anwendungen ansehen und widerrufen (jedes angemeldete Konto).
 Route::middleware(['web', 'auth'])->prefix('konto/anwendungen')->group(function (): void {
     Route::get('/', [ConnectedAppController::class, 'index'])->name('account.apps');
     Route::delete('/{client}', [ConnectedAppController::class, 'destroy'])->where('client', '[A-Za-z0-9\-]+')->name('account.apps.destroy');
+
+    // Zentrale selektive Abmeldung (VP-03): von einer angebundenen Anwendung (z. B. MethodenMatrix) angesteuert,
+    // mit ihrer Client-Kennung vorausgewählt; POST mit CSRF-Schutz des Web-Guards, kein zustandsändernder GET.
+    Route::get('/abmelden', [SelectiveLogoutController::class, 'show'])->name('account.apps.logout.show');
+    Route::post('/abmelden', [SelectiveLogoutController::class, 'store'])->middleware('throttle:20,1')->name('account.apps.logout.store');
 });

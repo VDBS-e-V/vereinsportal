@@ -2,10 +2,7 @@
 
 namespace App\Modules\Sso\Http\Middleware;
 
-use App\Modules\AccessGovernance\Support\Capabilities;
-use App\Modules\Sso\Models\OAuthClientSetting;
 use App\Modules\Sso\Services\OAuthClients;
-use App\Modules\Sso\Services\OidcClaims;
 use App\Modules\Sso\Support\IdTokenResponse;
 use Closure;
 use Illuminate\Http\Request;
@@ -18,6 +15,8 @@ use Symfony\Component\HttpFoundation\Response;
  */
 class GuardAuthorization
 {
+    public function __construct(private readonly OAuthClients $clients) {}
+
     public function handle(Request $request, Closure $next): Response
     {
         if (! $request->is('oauth/authorize')) {
@@ -31,14 +30,7 @@ class GuardAuthorization
             return $next($request);
         }
 
-        if (! OidcClaims::usable($user)) {
-            return $this->forbidden($request);
-        }
-
-        $setting = OAuthClientSetting::query()->where('client_id', $clientId)->first();
-        $allowed = (array) ($setting?->allowed_roles ?? []);
-
-        if ($setting !== null && $allowed !== [] && array_intersect($allowed, Capabilities::activeRoleKeys($user)) === []) {
+        if (! $this->clients->userStillAllowed($user, $clientId)) {
             return $this->forbidden($request);
         }
 
@@ -51,7 +43,7 @@ class GuardAuthorization
 
     private function forbidden(Request $request): Response
     {
-        $client = app(OAuthClients::class)->find((string) $request->input('client_id'));
+        $client = $this->clients->find((string) $request->input('client_id'));
 
         return response()->view('sso.forbidden', ['name' => $client?->name], 403);
     }
