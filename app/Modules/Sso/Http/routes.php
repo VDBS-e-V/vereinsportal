@@ -28,6 +28,8 @@ Route::middleware(['web', 'auth', 'can:oauth.manage'])->prefix('admins/anbindung
 Route::get('/.well-known/openid-configuration', [OidcController::class, 'discovery'])->middleware('throttle:120,1')->name('oidc.discovery');
 Route::get('/oauth/jwks', [OidcController::class, 'jwks'])->middleware('throttle:120,1')->name('oidc.jwks');
 Route::match(['get', 'post'], '/oauth/userinfo', [OidcController::class, 'userinfo'])->middleware(['auth:api', 'throttle:120,1'])->name('oidc.userinfo');
+// Pfad laut Entwicklungsauftrag (VEREINSPORTAL_REQUIREMENTS.md, VP-02), bewusst nicht im sonst üblichen deutschsprachigen Pfadstil dieses Moduls.
+Route::get('/api/v1/qualifications', [OidcController::class, 'qualificationsCatalog'])->middleware(['auth:api', 'throttle:120,1'])->name('oidc.qualifications.catalog');
 Route::get('/oauth/logout', [OidcController::class, 'logout'])->middleware(['web', 'throttle:30,1'])->name('oidc.logout');
 
 // Konto: verbundene Anwendungen ansehen und widerrufen (jedes angemeldete Konto).

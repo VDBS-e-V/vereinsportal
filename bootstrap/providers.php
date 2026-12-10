@@ -19,6 +19,7 @@ use App\Modules\Onboarding\OnboardingServiceProvider;
 use App\Modules\Pages\PagesServiceProvider;
 use App\Modules\Partners\PartnersServiceProvider;
 use App\Modules\People\PeopleServiceProvider;
+use App\Modules\Qualifications\QualificationsServiceProvider;
 use App\Modules\Seminars\SeminarsServiceProvider;
 use App\Modules\Setup\SetupServiceProvider;
 use App\Modules\Sso\SsoServiceProvider;
@@ -50,6 +51,7 @@ return [
     PeopleServiceProvider::class,
     MembershipServiceProvider::class,
     OnboardingServiceProvider::class,
+    QualificationsServiceProvider::class,
     AccessRequestsServiceProvider::class,
     ArticlesServiceProvider::class,
     SystemServiceProvider::class,
