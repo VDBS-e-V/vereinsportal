@@ -18,6 +18,8 @@
         <x-vdbs.data.detail-item label="Umleitungsadressen">{{ implode(', ', $client->redirect_uris) }}</x-vdbs.data.detail-item>
         <x-vdbs.data.detail-item label="Erlaubte Rollen">{{ collect($setting->allowed_roles ?? [])->map(fn ($key) => $roleOptions[$key] ?? $key)->implode(', ') ?: 'alle' }}</x-vdbs.data.detail-item>
         <x-vdbs.data.detail-item label="Zustimmungsseite">{{ $setting->show_consent ? 'ja' : 'nein' }}</x-vdbs.data.detail-item>
+        <x-vdbs.data.detail-item label="Datenverarbeitungszweck">{{ $setting->purpose ?: '–' }}</x-vdbs.data.detail-item>
+        <x-vdbs.data.detail-item label="Datenschutzinformationen">{{ $setting->privacy_url ?: '–' }}</x-vdbs.data.detail-item>
         <x-vdbs.data.detail-item label="Ansprechperson">{{ $setting->contact ?: '–' }}</x-vdbs.data.detail-item>
     </x-vdbs.data.detail-list>
 

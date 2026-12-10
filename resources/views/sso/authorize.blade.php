@@ -1,4 +1,5 @@
 @php
+    $setting = app(\App\Modules\Sso\Services\OAuthClients::class)->settings($client);
     $labels = \App\Modules\Sso\Services\OidcClaims::SCOPES;
     $person = $user->person?->fullName();
     $wants = collect($scopes)->map(fn ($scope) => $labels[$scope->id] ?? $scope->description ?? $scope->id)->values();
@@ -12,6 +13,10 @@
             <li>{{ $text }}</li>
         @endforeach
     </ul>
+    @if (filled($setting->description))<p>{{ $setting->description }}</p>@endif
+    @if (filled($setting->purpose))<p><strong>Zweck der Datenverarbeitung:</strong> {{ $setting->purpose }}</p>@endif
+    @if (filled($setting->privacy_url))<p><a href="{{ $setting->privacy_url }}">Datenschutzinformationen des Systems</a></p>@endif
+    @if (filled($setting->contact))<p><strong>Ansprechperson:</strong> {{ $setting->contact }}</p>@endif
     <p class="vdbs-hint">Ihr Passwort sieht {{ $client->name }} nie. Sie können die Freigabe jederzeit in Ihrem Konto unter „Verbundene Anwendungen“ widerrufen.</p>
 
     <div style="display:flex;gap:var(--space-3);margin-top:var(--space-5)">

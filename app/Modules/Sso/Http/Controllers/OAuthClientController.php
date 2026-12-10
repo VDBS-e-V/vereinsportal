@@ -126,6 +126,8 @@ class OAuthClientController extends Controller
             'confidential' => $request->boolean('confidential'),
             'roles' => (array) $request->input('roles', []),
             'description' => $request->input('description'),
+            'purpose' => $request->input('purpose'),
+            'privacy_url' => $request->input('privacy_url'),
             'contact' => $request->input('contact'),
             'show_consent' => $request->boolean('show_consent'),
         ];

@@ -103,6 +103,7 @@ final class OAuthClients
     public function create(array $input, User $by): Client
     {
         [$name, $uris, $roles] = $this->checked($input);
+        $input['privacy_url'] = $this->checkedPrivacyUrl($input['privacy_url'] ?? null);
 
         $client = $this->clients->createAuthorizationCodeGrantClient($name, $uris, ! array_key_exists('confidential', $input) || (bool) $input['confidential']);
 
@@ -120,6 +121,7 @@ final class OAuthClients
     public function update(Client $client, array $input, User $by): Client
     {
         [$name, $uris, $roles] = $this->checked($input);
+        $input['privacy_url'] = $this->checkedPrivacyUrl($input['privacy_url'] ?? null);
 
         $this->clients->update($client, $name, $uris);
         $setting = $this->settings($client);
@@ -273,6 +275,26 @@ final class OAuthClients
         return [Str::limit($name, 100, ''), $uris, $roles];
     }
 
+    /**
+     * Adresse der Datenschutzinformationen des Systems: leer oder https.
+     *
+     * @throws DomainException
+     */
+    private function checkedPrivacyUrl(mixed $value): ?string
+    {
+        $url = trim((string) $value);
+
+        if ($url === '') {
+            return null;
+        }
+
+        if (strlen($url) > 255 || ! str_starts_with(strtolower($url), 'https://') || filter_var($url, FILTER_VALIDATE_URL) === false) {
+            throw new DomainException('Die Adresse der Datenschutzinformationen muss mit https:// beginnen.');
+        }
+
+        return $url;
+    }
+
     /** @throws DomainException */
     private function assertRedirect(string $uri): void
     {
@@ -297,6 +319,8 @@ final class OAuthClients
             'client_id' => (string) $client->getKey(),
             'allowed_roles' => $roles,
             'description' => Str::limit(trim((string) ($input['description'] ?? '')), 1000, '') ?: null,
+            'purpose' => Str::limit(trim((string) ($input['purpose'] ?? '')), 2000, '') ?: null,
+            'privacy_url' => $input['privacy_url'] ?? null,
             'contact' => Str::limit(trim((string) ($input['contact'] ?? '')), 190, '') ?: null,
             'show_consent' => ! array_key_exists('show_consent', $input) || (bool) $input['show_consent'],
         ];
