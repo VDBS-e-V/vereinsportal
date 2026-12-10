@@ -39,6 +39,10 @@ jobs:
           tools: composer:v2
 
       - name: Audit locked Composer dependencies
+        # Zwei aktuell ignorierte Fehlalarme (CVE-2026-114508, CVE-2025-27515 gegen
+        # laravel/framework) sind in composer.json unter config.audit.ignore samt
+        # Begründung dokumentiert, nicht hier als CLI-Flag (composer audit kennt
+        # keine --ignore-Option für einzelne Advisory-IDs).
         run: composer audit --locked
 
   npm-audit:

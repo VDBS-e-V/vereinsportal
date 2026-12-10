@@ -109,6 +109,12 @@
         "allow-plugins": {
             "pestphp/pest-plugin": true,
             "php-http/discovery": true
+        },
+        "audit": {
+            "ignore": {
+                "PKSA-4hy6-m98j-dz9f": "CVE-2026-114508 gegen laravel/framework: Packagists affectedVersions-Feld ist fehlerhaft ODER- statt UND-verknuepft (>=12.45.0|<13.27.0), trifft dadurch jede Version >=12.45.0. Laut OSV.dev (GHSA-5wcm-3v2w-8362) betroffen sind nur 12.45.0-12.67.x und 13.0.0-13.26.1; aktuell gesperrt ist v13.46.0, ausserhalb beider Bereiche.",
+                "PKSA-8qx3-n5y5-vvnd": "CVE-2025-27515 gegen laravel/framework: dieselbe Art Fehler in Packagists affectedVersions (<11.44.1|>=12|<12.1.1), trifft jede Version >=12. Die echte Luecke ist nur 12.0.0-12.1.0 (behoben in 12.1.1), Jahre vor der aktuell gesperrten 13.46.0."
+            }
         }
     },
     "minimum-stability": "dev",
