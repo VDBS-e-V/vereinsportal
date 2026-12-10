@@ -1,0 +1,99 @@
+name: Build Release Package
+
+# Baut das FTP-Upload-Paket für das STRATO-Webhosting (docs/68_WEBHOSTING.md) auf
+# einem Runner mit der echten Produktions-PHP-Basis (8.4.1) und echtem Composer-/
+# npm-Registry-Zugriff, statt lokal oder in einer Sandbox ohne diesen Zugriff.
+# Manuell ausgelöst (workflow_dispatch), nie automatisch bei Push.
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Versionsbezeichnung für RELEASE/release-manifest.json (leer = Datum/Uhrzeit)'
+        required: false
+        type: string
+      ref:
+        description: 'Zu bauender Branch/Tag/Commit'
+        required: false
+        type: string
+        default: 'main'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Release-Paket bauen
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref || 'main' }}
+          persist-credentials: false
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        with:
+          php-version: '8.4.1'
+          extensions: mbstring, pdo_mysql, fileinfo, sodium, zip, gd, intl, bcmath, exif
+          coverage: none
+          tools: composer:v2
+
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Version bestimmen
+        id: version
+        run: |
+          version="${{ inputs.version }}"
+          if [ -z "$version" ]; then
+            version="$(date +%Y%m%d-%H%M)"
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Frontend bauen
+        run: |
+          npm ci
+          npm run build
+
+      - name: Release-Ordner zusammenstellen
+        run: |
+          set -euo pipefail
+          target="$GITHUB_WORKSPACE/build/release"
+          rm -rf "$target"
+          mkdir -p "$target"
+          rsync -a \
+            --exclude='.git' --exclude='.github' --exclude='node_modules' \
+            --exclude='tests' --exclude='docs' --exclude='build' \
+            --exclude='.idea' --exclude='.vscode' \
+            --exclude='.env' --exclude='.env.*' --exclude='*.log' --exclude='phpunit.xml' \
+            ./ "$target/"
+          mkdir -p "$target"/storage/{logs,framework/{cache/data,sessions,views},app/{private,public}} "$target/bootstrap/cache"
+          find "$target/storage" -type f ! -name '.gitignore' -delete
+          find "$target/bootstrap/cache" -type f ! -name '.gitignore' -delete
+
+      - name: Abhängigkeiten ohne Entwicklungspakete installieren
+        run: composer install --no-dev --optimize-autoloader --no-interaction --working-dir="$GITHUB_WORKSPACE/build/release"
+
+      - name: Prüfsummen schreiben
+        run: php scripts/release-manifest.php "$GITHUB_WORKSPACE/build/release" "${{ steps.version.outputs.version }}"
+
+      - name: ZIP-Datei erstellen
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/build"
+          cd "$GITHUB_WORKSPACE/build/release"
+          zip -qr "$GITHUB_WORKSPACE/build/portal-${{ steps.version.outputs.version }}.zip" .
+
+      - name: Paket als Artefakt hochladen
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa9 # v4.6.2
+        with:
+          name: portal-${{ steps.version.outputs.version }}
+          path: build/portal-${{ steps.version.outputs.version }}.zip
+          retention-days: 14
+          if-no-files-found: error
