@@ -161,3 +161,15 @@ it('creates and shows the keys', function () {
 it('lists the connections page in the admin navigation', function () {
     $this->actingAs(ocUser())->get(route('admins.home'))->assertOk()->assertSee('Anbindungen');
 });
+
+it('renders the redirect URI textarea on create and edit', function () {
+    $admin = ocUser();
+    $this->actingAs($admin)->get(route('admin.oauth.create'))->assertOk()
+        ->assertSee('name="redirect_uris"', false)
+        ->assertDontSee('redirect_uris) : null');
+
+    $client = app(OAuthClients::class)->create(ocData(), $admin);
+    $this->actingAs($admin)->get(route('admin.oauth.edit', $client->getKey()))->assertOk()
+        ->assertSee('name="redirect_uris"', false)
+        ->assertSee('https://cloud.example.org/apps/user_oidc/code');
+});
