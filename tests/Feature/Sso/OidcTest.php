@@ -2,6 +2,7 @@
 
 use App\Modules\Access\Enums\UserStatus;
 use App\Modules\Access\Models\User;
+use App\Modules\Access\Services\Profiles;
 use App\Modules\AccessGovernance\Enums\RoleAssignmentSource;
 use App\Modules\AccessGovernance\Enums\RoleKey;
 use App\Modules\AccessGovernance\Models\Role;
@@ -340,4 +341,16 @@ it('refuses the qualification catalog with the scope but without a management ro
 
     app('auth')->forgetGuards();
     $this->withHeader('Authorization', 'Bearer '.$body['access_token'])->getJson('/api/v1/qualifications')->assertForbidden();
+});
+
+it('shares only visible portal profile fields with the dedicated scope', function () {
+    $user = odUser();
+    $profiles = app(Profiles::class);
+    $profiles->save($user, ['headline' => 'Moderation', 'bio' => 'Privat']);
+    $profiles->setVisibility($user, ['headline' => 'portal', 'bio' => 'private'], true);
+
+    $claims = app(OidcClaims::class);
+    expect($claims->forUser($user, ['openid']))->not->toHaveKey('headline');
+    expect($claims->forUser($user, ['openid', 'portal_profile']))->toHaveKey('headline', 'Moderation')->not->toHaveKey('bio');
+    $this->get(route('oidc.photo', ['user' => $user->id]))->assertForbidden();
 });
