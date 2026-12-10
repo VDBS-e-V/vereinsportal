@@ -3,6 +3,7 @@
 namespace App\Modules\Sso\Http\Controllers;
 
 use App\Http\Controllers\Controller;
+use App\Modules\Access\Models\User;
 use App\Modules\AccessGovernance\Enums\RoleKey;
 use App\Modules\AccessGovernance\Support\Capabilities;
 use App\Modules\Qualifications\Services\Qualifications;
@@ -55,7 +56,7 @@ class OidcController extends Controller
 
         // Erneute Prüfung bei jedem Abruf, nicht nur beim Anmelden (VP-04 laut VEREINSPORTAL_REQUIREMENTS.md):
         // ein entzogene Rolle oder eine Kontosperrung darf nicht erst beim Ablauf des Tokens wirken.
-        if ($user === null || $user->token() === null || ! $this->clients->userStillAllowed($user, (string) $user->token()->client_id)) {
+        if (! $user instanceof User || ! $this->hasAllowedToken($user)) {
             return response()->json(['error' => 'invalid_token'], 401, ['WWW-Authenticate' => 'Bearer error="invalid_token"']);
         }
 
@@ -77,7 +78,7 @@ class OidcController extends Controller
     {
         $user = $request->user('api');
 
-        if ($user === null || ! OidcClaims::usable($user)) {
+        if (! $user instanceof User || ! $this->hasAllowedToken($user)) {
             return response()->json(['error' => 'invalid_token'], 401, ['WWW-Authenticate' => 'Bearer error="invalid_token"']);
         }
 
@@ -88,6 +89,11 @@ class OidcController extends Controller
         }
 
         return response()->json(['qualifications' => $this->qualifications->catalog()])->header('Cache-Control', 'no-store');
+    }
+
+    private function hasAllowedToken(User $user): bool
+    {
+        return $user->token() !== null && $this->clients->userStillAllowed($user, (string) $user->token()->client_id);
     }
 
     public function logout(Request $request): RedirectResponse
