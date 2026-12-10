@@ -4,7 +4,13 @@ namespace App\Modules\Sso\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-/** Dauerhaft gespeicherte Zustimmung zu den freigegebenen OAuth-Bereichen. */
+/**
+ * Dauerhaft gespeicherte Zustimmung zu den freigegebenen OAuth-Bereichen.
+ *
+ * @property string $client_id
+ * @property list<string>|null $scopes
+ * @property \Illuminate\Support\Carbon $granted_at
+ */
 class OAuthConsent extends Model
 {
     protected $fillable = ['user_id', 'client_id', 'scopes', 'granted_at'];
