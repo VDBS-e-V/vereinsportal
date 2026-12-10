@@ -39,24 +39,11 @@ jobs:
           tools: composer:v2
 
       - name: Audit locked Composer dependencies
-        # PKSA-4hy6-m98j-dz9f (CVE-2026-114508) und PKSA-8qx3-n5y5-vvnd (CVE-2025-27515)
-        # sind gegen laravel/framework (aktuell v13.46.0, die neueste verfügbare Version)
-        # falsch-positiv: Packagists eigene security-advisories-API liefert für beide
-        # "affectedVersions" mit einem Tippfehler, der UND als ODER kodiert
-        # (">=12.45.0|<13.27.0" bzw. "<11.44.1|>=12|<12.1.1" statt eines echten
-        # AND-Bereichs), wodurch praktisch jede Version >= 12.45.0 bzw. >= 12
-        # fälschlich als betroffen gilt. Gegengeprüft gegen die strukturierten
-        # OSV.dev-Daten (github-advisory-database GHSA-5wcm-3v2w-8362): die echten
-        # betroffenen Bereiche sind 12.45.0–12.67.x (behoben in 12.68.0) und
-        # 13.0.0–13.26.1 (behoben in 13.27.0) – v13.46.0 liegt außerhalb beider
-        # Bereiche. Für CVE-2025-27515 ist die reale Lücke ohnehin nur
-        # 12.0.0–12.1.0 (behoben in 12.1.1), Jahre vor der aktuellen 13.x-Reihe.
-        # Beim nächsten Dependency-Update erneut gegen OSV.dev prüfen und das
-        # --ignore wieder entfernen, sobald Packagist die Advisory-Daten korrigiert.
-        run: >
-          composer audit --locked
-          --ignore PKSA-4hy6-m98j-dz9f
-          --ignore PKSA-8qx3-n5y5-vvnd
+        # Zwei aktuell ignorierte Fehlalarme (CVE-2026-114508, CVE-2025-27515 gegen
+        # laravel/framework) sind in composer.json unter config.audit.ignore samt
+        # Begründung dokumentiert, nicht hier als CLI-Flag (composer audit kennt
+        # keine --ignore-Option für einzelne Advisory-IDs).
+        run: composer audit --locked
 
   npm-audit:
     name: NPM Audit
