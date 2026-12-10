@@ -44,13 +44,13 @@ function vp4Client(array $roles = ['coordination', 'board_member'])
 }
 
 /** Vollständiger Autorisierungscode-Ablauf mit PKCE; liefert Zugriffs- und Refresh-Token. */
-function vp4Flow($test, User $user, $client): array
+function vp4Flow($test, User $user, $client, string $scope = 'openid profile'): array
 {
     $redirect = (string) $client->redirect_uris[0];
     $verifier = str_repeat('a1B2c3D4e5', 6);
     $challenge = rtrim(strtr(base64_encode(hash('sha256', $verifier, true)), '+/', '-_'), '=');
 
-    $auth = $test->actingAs($user)->get('/oauth/authorize?'.http_build_query(['client_id' => $client->getKey(), 'redirect_uri' => $redirect, 'response_type' => 'code', 'scope' => 'openid profile', 'state' => 'xyz', 'code_challenge' => $challenge, 'code_challenge_method' => 'S256']));
+    $auth = $test->actingAs($user)->get('/oauth/authorize?'.http_build_query(['client_id' => $client->getKey(), 'redirect_uri' => $redirect, 'response_type' => 'code', 'scope' => $scope, 'state' => 'xyz', 'code_challenge' => $challenge, 'code_challenge_method' => 'S256']));
     $auth->assertRedirect();
     parse_str((string) parse_url($auth->headers->get('Location'), PHP_URL_QUERY), $query);
 
@@ -136,4 +136,16 @@ it('still lets an unaffected connection refresh normally', function () {
     $refreshed = $this->post('/oauth/token', ['grant_type' => 'refresh_token', 'refresh_token' => $body['refresh_token'], 'client_id' => $client->getKey(), 'client_secret' => $client->plainSecret, 'scope' => 'openid profile'])->assertOk()->json();
 
     $this->withHeader('Authorization', 'Bearer '.$refreshed['access_token'])->getJson('/oauth/userinfo')->assertOk();
+});
+
+it('rejects catalog access when the connection tightens its allowed roles', function () {
+    $client = vp4Client();
+    $user = vp4User(RoleKey::Coordination);
+    $body = vp4Flow($this, $user, $client, 'openid qualifications.catalog.read');
+
+    $this->withHeader('Authorization', 'Bearer '.$body['access_token'])->getJson('/api/v1/qualifications')->assertOk();
+
+    app(OAuthClients::class)->update($client, ['name' => 'MethodenMatrix', 'redirect_uris' => 'https://mm.example.org/cb', 'roles' => ['board_member'], 'show_consent' => false], vp4User(RoleKey::Administration));
+
+    $this->withHeader('Authorization', 'Bearer '.$body['access_token'])->getJson('/api/v1/qualifications')->assertUnauthorized();
 });
