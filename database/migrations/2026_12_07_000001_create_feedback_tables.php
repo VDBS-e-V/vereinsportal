@@ -42,8 +42,14 @@ return new class extends Migration
             $table->string('token_hash', 64)->index();
             $table->text('token_enc');
             $table->string('label', 100)->nullable();
-            $table->timestamp('opens_at');
-            $table->timestamp('closes_at');
+            // useCurrent() dient hier nur als technischer Platzhalter-Default:
+            // MariaDB (explicit_defaults_for_timestamp) verlangt fuer eine
+            // NOT-NULL-Timestamp-Spalte einen expliziten Default. Tatsaechlich
+            // setzt FeedbackLinks::create() beide Werte immer selbst (siehe
+            // app/Modules/Feedback/Services/FeedbackLinks.php) - der Default
+            // greift im Normalbetrieb nie.
+            $table->timestamp('opens_at')->useCurrent();
+            $table->timestamp('closes_at')->useCurrent();
             $table->unsignedInteger('max_responses')->nullable();
             $table->unsignedTinyInteger('min_responses')->default(5);
             $table->timestamp('closed_at')->nullable();
