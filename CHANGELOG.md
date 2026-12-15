@@ -6,7 +6,16 @@ Das Format orientiert sich an Keep a Changelog. Releases verwenden Semantic Vers
 
 ## [Unreleased]
 
+## [0.1.0-rc.1] – 2026-12-10
+
+Erster Kandidat für kontrollierte Staging- und Betriebsproben; keine Produktionsfreigabe.
+
 ### Added
+
+- Wiederhergestellte OAuth/OIDC-Profilinformationen (`portal_profile`) mit signierten Profilbild-URLs (#117)
+- Anbindungseinstellungen für Verarbeitungszweck, Datenschutz-URL und Anwendungslogos (#118, #119)
+- Dauerhafte explizite OAuth-Zustimmungen, Widerruf von Freigaben, Codes und Tokens sowie Datenvorschau (#120, #121)
+- Optionale externe Abmeldeadressen und Browser-Benachrichtigung bei selektiver Abmeldung (#122)
 
 - Zentrale selektive Abmeldung: anbindende Anwendungen (z. B. MethodenMatrix) können die Browser-Sitzung zur Auswahl weiterer abzumeldender Anwendungen und der Portal-Websitzung ins Portal leiten, ohne fremde Tokens oder nicht ausgewählte Anwendungen zu widerrufen (VP-03, Doc 72)
 - Zentraler Qualifikationskatalog für Teamende: Anlegen/Deaktivieren im Katalog, Zuweisen/Entziehen je Person auf der Einarbeitungsseite, stabile UUID je Qualifikation, Audit-Protokoll (VP-01, Doc 82)
@@ -25,6 +34,11 @@ Das Format orientiert sich an Keep a Changelog. Releases verwenden Semantic Vers
 - gehärtete CI mit PHP-, MySQL-, Node-, Pest-, Pint- und Build-Prüfungen
 - automatisierte Composer-, npm-, Dependency-, Secret- und CodeQL-Sicherheitschecks
 - gruppierte Dependabot-Updates und Release-Notes-Konfiguration
+
+### Fixed
+
+- Redirect-URI-Eingabefeld im Anbindungsformular (#115)
+- Aktuelle Client-Rollenprüfung auch beim Qualifikationskatalog (#116)
 
 ### Changed
 
