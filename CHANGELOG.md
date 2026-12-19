@@ -32,6 +32,10 @@ Das Format orientiert sich an Keep a Changelog. Releases verwenden Semantic Vers
   abgestimmter Dark-Mode-Töne), NeulandFont zusätzlich zu Lato für Hero-/Kampagnentitel (Lato jetzt auch mit
   Kursiv-Schnitt), neue Logo-Dateien (`public/images/brand/`); E-Mail-Vorlagen und der Briefkopf für gedruckte
   Kostenvoranschläge (`vdbs-briefkopf.jpg`) bleiben bewusst unverändert (Docs 36)
+- Farbrollen korrigiert: Lila ist die im Portal sichtbare Markenfarbe (Standard-Button, Links, Login,
+  primäre Aktion), Grün bleibt Statusfarbe (Erfolg) sowie eigenständig wählbare, nicht voreingestellte
+  Button-Tonfarbe; Kopfzeile (Zeile 1) jetzt mit lila/dunkler Fläche (im Dunkelmodus Graphit) und weißem
+  statt farbigem Logo, ohne die bisherige weiße Logo-Box (Doc 36)
 - SSO/OIDC: Rollen- und Kontofreigabe einer Anbindung wird nicht mehr nur beim Anmelden geprüft, sondern bei jedem Aufruf von `/oauth/userinfo` und bei jeder Tokenausstellung (auch über das Refresh-Token); ein Rollenentzug, eine Kontosperrung oder eine nachträglich verengte Rollenauswahl wirkt damit beim nächsten Abruf statt erst beim Ablauf des Tokens
 - „Ihre Aufgaben“ von der öffentlichen Startseite ins Konto und in die Bereichsübersichten verschoben; neuer Bereich „Aufgaben“
 - Vorstandsaufgaben ziehen per Migration ins Projekt „Vorstand“ um (Tabellen `board_tasks` und `board_task_user` entfallen; vorher Datenbank sichern)

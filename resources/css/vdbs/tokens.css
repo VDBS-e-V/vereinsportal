@@ -150,17 +150,17 @@
     --bg-accent-soft: var(--color-gruen-hell); /* ruhige Hinweisflächen */
     --bg-header-footer: var(--color-lila); /* Kopf-/Fußbereich, Statement-Flächen */
     --bg-brand: var(--color-gruen); /* helles Markengrün: Akzente, Hover-Flächen; Schrift darauf: Ink */
-    --bg-action: var(--color-gruen-dunkel); /* Primäre Aktion: Buttons, Login, Pfeilflächen; Schrift darauf: Weiß */
-    --bg-action-hover: var(--color-gruen-dunkler);
+    --bg-action: var(--color-lila); /* Primäre Aktion: Buttons, Login, Pfeilflächen; Schrift darauf: Weiß */
+    --bg-action-hover: var(--color-lila-hover);
 
     /* Schrift */
     --text-default: var(--color-ink);
     --text-muted: var(--color-grau-text); /* Quellen, Captions, Meta */
     --text-on-dark: var(--color-weiss); /* Schrift auf Lila/Ink */
     --text-on-brand: var(--color-ink); /* Schrift auf hellem Grün — NIE Weiß */
-    --text-on-action: var(--color-weiss); /* Schrift auf dunklem Aktionsgrün */
-    --text-link: var(--color-gruen-dunkel);
-    --text-link-hover: var(--color-gruen-dunkler);
+    --text-on-action: var(--color-weiss); /* Schrift auf dunklem Aktionslila */
+    --text-link: var(--color-lila);
+    --text-link-hover: var(--color-lila-hover);
     --text-org: var(--color-marine);
 
     /* Rahmen und Fokus */
@@ -174,7 +174,7 @@
     --field-disabled-bg: var(--color-grau-deaktiviert);
     --field-disabled-fg: var(--color-grau-deaktiviert-text);
 
-    /* Buttons: Tonfarben Grün (Aktion) und Lila (Marke); Rollen siehe components/actions/button-variants.css */
+    /* Buttons: Tonfarben Lila (Standard/Aktion) und Grün (eigenständig wählbare Sekundärfarbe); welche Tonfarbe ohne explizite Angabe gilt, legt components/actions/button-variants.css fest; Rollen siehe dort */
     --btn-green-solid: var(--color-gruen-dunkel);
     --btn-green-solid-hover: var(--color-gruen-aktion-hover);
     --btn-green-solid-press: var(--color-gruen-gedrueckt);
@@ -401,13 +401,15 @@
     --bg-band: var(--color-graphit-900);
     --bg-accent-soft: var(--color-graphit-800);
     --bg-header-footer: var(--color-graphit-900);
+    --bg-action: var(--color-lila-nacht); /* heller als die helle Lila-Primitive, sonst zu wenig Kontrast zur dunklen Seite (WCAG 1.4.11) */
+    --bg-action-hover: var(--color-lila-nacht-hover);
 
     --text-default: var(--color-nebel);
     --text-muted: var(--color-graphit-400);
     --text-on-dark: var(--color-nebel);
-    --text-link: var(--color-gruen-leuchtend);
-    --text-link-hover: var(--color-gruen-pastell);
-    --text-org: var(--color-gruen-pastell);
+    --text-link: var(--color-lila-nacht-text);
+    --text-link-hover: var(--color-lila-nacht-text-hover);
+    --text-org: var(--color-lila-nacht-text-hover);
 
     --border-default: var(--color-graphit-700);
     --border-input: var(--color-graphit-500); /* Abweichung vom Styleguide: mind. 3:1 gegen die dunklen Flächen (WCAG 1.4.11) */
@@ -460,13 +462,15 @@
         --bg-band: var(--color-graphit-900);
         --bg-accent-soft: var(--color-graphit-800);
         --bg-header-footer: var(--color-graphit-900);
+        --bg-action: var(--color-lila-nacht);
+        --bg-action-hover: var(--color-lila-nacht-hover);
 
         --text-default: var(--color-nebel);
         --text-muted: var(--color-graphit-400);
         --text-on-dark: var(--color-nebel);
-        --text-link: var(--color-gruen-leuchtend);
-        --text-link-hover: var(--color-gruen-pastell);
-        --text-org: var(--color-gruen-pastell);
+        --text-link: var(--color-lila-nacht-text);
+        --text-link-hover: var(--color-lila-nacht-text-hover);
+        --text-org: var(--color-lila-nacht-text-hover);
 
         --border-default: var(--color-graphit-700);
         --border-input: var(--color-graphit-500);

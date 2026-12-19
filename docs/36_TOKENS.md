@@ -15,9 +15,12 @@ Die beiden Blöcke müssen identisch bleiben.
 
 ## Entscheidungen
 
-- **Aktion:** `--bg-action` ist das dunkle Grün (`--color-gruen-dunkel`), `--text-on-action` ist Weiß (5,0:1), Hover
-  `--bg-action-hover`. Primäre und tertiäre Buttons, Login und Pfeilflächen der Teaser nutzen es.
+- **Aktion:** `--bg-action` ist Lila (`--color-lila`, im Dark Mode `--color-lila-nacht` - heller, sonst zu wenig
+  Kontrast zur dunklen Seite), `--text-on-action` ist Weiß, Hover `--bg-action-hover`. Primäre und tertiäre Buttons,
+  Login und Pfeilflächen der Teaser nutzen es; ebenso `--text-link`/`--text-link-hover` (Standardfarbe für Links).
 - **Markengrün:** `--bg-brand` bleibt das helle Grün; Schrift darauf ist immer Ink (`--text-on-brand`), nie Weiß.
+  Grün ist seit der Farbrollen-Korrektur (s. u.) nur noch Statusfarbe (Erfolg) sowie Hintergrund von Titel-/
+  Statement-Flächen und eigenständig wählbare, nicht voreingestellte Button-Tonfarbe (`tone="green"`).
 - **Flächen mit eigener Farbe:** `--on-dark-*` (Lila, Ink, Bild) und `--on-brand-*` (helles Grün) gelten in beiden Themes
   unverändert; die Button-Kontexte (`.vdbs-on-dark`, `.vdbs-on-brand`) bauen darauf auf.
 - **Status:** Schrift, Fläche, Rand und Akzent je Zustand (`--text-error`, `--bg-error-soft`, `--border-warning`, …);
@@ -36,6 +39,22 @@ Die beiden Blöcke müssen identisch bleiben.
   (`scripts/token_contrast.py`, `button_contrast.py`, `form_contrast.py` und `DarkModeTokensTest.php` geprüft). Neues
   Typografie-Primitiv `--font-family-display` (NeulandFont) ausschließlich für `--font-size-display`
   (Hero-/Kampagnentitel, Fehlerseiten-Titel) - reguläre Überschriften bleiben Lato.
+- **Farbrollen-Korrektur (2026-12-20):** Die vom Styleguide so benannten Farbwelten "Primär" (Mint-Grün) und
+  "Sekundär" (Lila) werden in der Anwendung genau umgekehrt eingesetzt: Lila ist die im Portal sichtbare
+  Markenfarbe (Schrift, Flächen, Standard-Button, Links), Grün bleibt nur noch Statusfarbe (Erfolg) sowie
+  Hintergrund von Titel-/Statement-Flächen und eine eigenständig wählbare, nicht voreingestellte
+  Button-Tonfarbe - analog zur selben Korrektur in MethodenMatrix (dortiges `docs/DECISIONS.md`, 2026-12-19).
+  Betroffen: `--bg-action`/`--bg-action-hover`/`--text-link`/`--text-link-hover` (Hell **und** Dunkel, inkl.
+  einer neuen, helleren Dunkel-Fläche `--color-lila-nacht` für `--bg-action`, da die helle Lila-Primitive zu
+  wenig Kontrast zur dunklen Seite hätte), `--text-org` im Dark Mode (war inkonsistent noch grün, obwohl Hell
+  schon auf Lila zeigte), der Standard-Button-Ton (`.vdbs-btn`/`<x-vdbs.actions.button>` ohne `tone`-Angabe:
+  jetzt Lila statt Grün) sowie die lila Kopfzeile (Zeile 1) mit weißem statt farbigem Logo (neue Datei
+  `vdbs-bildmarke-breit-weiss.png`, per Pillow aus der bestehenden Bildmarke erzeugt, keine neue Grafik) ohne
+  die bisherige weiße Logo-Box; im Dark Mode nutzt die Kopfzeile weiterhin die neutrale Graphit-Fläche
+  (`--bg-header-footer`), nicht Lila. `--bg-brand` (Titel-/Statement-Flächen) und die Statusfarben (Erfolg)
+  bleiben bewusst unverändert grün. `scripts/token_contrast.py`/`form_contrast.py` erneut geprüft (0 Verstöße);
+  `scripts/button_contrast.py` ist unabhängig davon bereits vor dieser Korrektur defekt (veraltete Rollen-/
+  Formnamen, `KeyError: '--t-solid'`) und damit kein verlässlicher Prüfpfad.
 
 ## Neue Farbe hinzufügen
 

@@ -30,14 +30,14 @@ it('gives each role its own form and knows no other forms', function () {
         ->and(button('shape="arrow"'))->not->toContain('vdbs-btn__arrow');
 });
 
-it('offers the tones green and lila with green as default', function () {
-    expect(button())->not->toContain('vdbs-btn--tone-lila')
-        ->and(button('tone="green"'))->not->toContain('vdbs-btn--tone-lila')
-        ->and(button('tone="lila"'))->toContain('vdbs-btn--tone-lila')
-        ->and(button('tone="pink"'))->not->toContain('vdbs-btn--tone-lila');
+it('offers the tones lila and green with lila as default', function () {
+    expect(button())->not->toContain('vdbs-btn--tone-green')
+        ->and(button('tone="lila"'))->not->toContain('vdbs-btn--tone-green')
+        ->and(button('tone="green"'))->toContain('vdbs-btn--tone-green')
+        ->and(button('tone="pink"'))->not->toContain('vdbs-btn--tone-green');
 
     foreach (['primary', 'secondary', 'tertiary', 'text'] as $variant) {
-        expect(button('variant="'.$variant.'" tone="lila"'))->toContain('vdbs-btn--'.$variant)->toContain('vdbs-btn--tone-lila');
+        expect(button('variant="'.$variant.'" tone="green"'))->toContain('vdbs-btn--'.$variant)->toContain('vdbs-btn--tone-green');
     }
 });
 

@@ -1,6 +1,6 @@
 @props([
     'variant' => 'primary',
-    'tone' => 'green',
+    'tone' => 'lila',
     'size' => 'm',
     'on' => 'default',
     'href' => null,
@@ -25,7 +25,7 @@
              text       nur Schrift in Farbe (Fläche und Unterstrich erst bei Hover)
              danger     Gefahr (rot, gefüllt): Hauptaktion eines Löschens, immer mit Text
              danger-text  Gefahr als Text (rot, ohne Fläche): zurückhaltendes Entfernen, z. B. in Tabellenzeilen
-    tone     green | lila                                           Tonfarbe von primary, secondary, tertiary und text (Standard green = Aktion)
+    tone     lila | green                                           Tonfarbe von primary, secondary, tertiary und text (Standard lila = Aktion)
     size     s | m | l                                              36, 44, 52 px Höhe
     on       default | night | dark | brand                         Fläche, auf der der Button steht
              night = Fläche des Dunkelmodus (Graphit), Töne des Dunkelmodus; dark = Lila/Ink/Bild (Heros); brand = helles Markengrün
@@ -44,7 +44,7 @@
 
 @php
     $variant = in_array($variant, ['primary', 'secondary', 'tertiary', 'text', 'danger', 'danger-text'], true) ? $variant : 'primary';
-    $tone = $tone === 'lila' ? 'lila' : 'green';
+    $tone = $tone === 'green' ? 'green' : 'lila';
 
     $form = ['primary' => 'solid', 'secondary' => 'solid', 'tertiary' => 'outline', 'text' => 'text', 'danger' => 'solid', 'danger-text' => 'text'][$variant];
 
@@ -79,7 +79,7 @@
     {{ $attributes->class([
         'vdbs-btn',
         "vdbs-btn--{$variant}",
-        'vdbs-btn--tone-lila' => $tone === 'lila',
+        'vdbs-btn--tone-green' => $tone === 'green',
         "vdbs-btn--form-{$form}",
         "vdbs-btn--size-{$size}",
         "vdbs-btn--on-{$on}" => $on !== 'default',

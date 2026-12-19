@@ -71,10 +71,10 @@ it('keeps the two dark mode blocks identical and semantic', function () {
         ->and($attribute[1])->not->toMatch('/--(color|alpha)-[a-z0-9-]+\s*:/');
 });
 
-it('uses the dark green with white text as the action color', function () {
+it('uses lila with white text as the action color', function () {
     $css = file_get_contents(resource_path('css/vdbs/tokens.css'));
 
     expect($css)
-        ->toContain('--bg-action: var(--color-gruen-dunkel)')
+        ->toContain('--bg-action: var(--color-lila)')
         ->toContain('--text-on-action: var(--color-weiss)');
 });

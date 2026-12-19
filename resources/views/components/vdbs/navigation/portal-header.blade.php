@@ -26,7 +26,7 @@
     <div class="vdbs-header__top">
         <div class="vdbs-container vdbs-header__top-inner">
             <a class="vdbs-header__logo" href="{{ url('/') }}" aria-label="VDBS Vereinsportal – Startseite">
-                <img src="{{ asset('images/brand/vdbs-bildmarke-breit.png') }}" alt="VDBS e. V." height="40">
+                <img src="{{ asset('images/brand/vdbs-bildmarke-breit-weiss.png') }}" alt="VDBS e. V." height="40">
             </a>
 
             <button type="button" class="vdbs-header__menu-toggle vdbs-js-only" data-vdbs-menu-toggle aria-expanded="false" aria-controls="{{ $hasAreaMenu ? 'portal-menu-areas ' : '' }}portal-menu-actions" aria-label="Menü">

@@ -7,7 +7,10 @@
     box-shadow: var(--shadow-sm);
 }
 
-.vdbs-header__top { border-bottom: 1px solid var(--border-default); }
+/* Lila Kopfzeile (Bereiche/Systeme, oberste Zeile) - Logo, Links und Bedienelemente
+   darin nutzen deshalb die on-dark-Tokens statt --text-default (siehe unten), analog
+   zur Kopfzeile in MethodenMatrix (docs/DECISIONS.md, 2026-12-19). */
+.vdbs-header__top { background: var(--bg-header-footer); border-bottom: none; }
 
 .vdbs-header > .vdbs-container,
 .vdbs-header__top > .vdbs-container { max-width: none; padding-inline: var(--space-8); }
@@ -29,9 +32,11 @@
 .vdbs-header__top-inner { padding-block: var(--space-2); }
 .vdbs-header__main { padding-block: var(--space-4); }
 
-.vdbs-header__logo { display: inline-flex; align-items: center; gap: var(--space-3); color: var(--text-default); text-decoration: none; }
-.vdbs-header__logo:hover { color: var(--text-default); }
-.vdbs-header__logo { background: var(--bg-logo); padding: var(--space-1); }
+/* Sitzt auf der lila Kopfzeile (.vdbs-header__top, s. o.): weißes Logo auf Lila statt
+   der früheren weißen Logo-Box (--bg-logo) - die Bildmarke selbst ist hier bereits
+   die weiße Variante, eine zusätzliche weiße Hinterlegung wäre überflüssig. */
+.vdbs-header__logo { display: inline-flex; align-items: center; gap: var(--space-3); color: var(--on-dark-fg); text-decoration: none; }
+.vdbs-header__logo:hover { color: var(--on-dark-fg); }
 .vdbs-header__logo img { display: block; width: auto; height: 2.5rem; }
 .vdbs-header__wordmark { padding-left: var(--space-3); border-left: 1px solid var(--text-default); font-family: Georgia, "Times New Roman", serif; font-size: var(--font-size-h2); font-weight: var(--font-weight-medium); line-height: 1; }
 
@@ -50,6 +55,11 @@
 .vdbs-header__links a:hover { color: var(--text-default); text-decoration: underline; }
 .vdbs-header__links a[aria-current="page"],
 .vdbs-header__links a[aria-current="true"] { text-decoration: underline; text-decoration-color: var(--bg-brand); text-decoration-thickness: 3px; }
+
+/* Zeile 1 (Bereiche/Systeme) sitzt auf Lila, Zeile 2 (Seiten des Bereichs) bleibt hell -
+   deshalb hier gezielt nur die Links in .vdbs-header__top umgefärbt, nicht global. */
+.vdbs-header__top .vdbs-header__links a,
+.vdbs-header__top .vdbs-header__links a:hover { color: var(--on-dark-fg); }
 
 .vdbs-header__links--large a { font-size: var(--font-size-h4); }
 .vdbs-header__links--large { gap: var(--space-1) var(--space-6); }
@@ -72,11 +82,11 @@
     padding: 0;
     border: 0;
     background: transparent;
-    color: var(--text-default);
+    color: var(--on-dark-fg); /* sitzt in .vdbs-header__top, s. o. (lila) */
     cursor: pointer;
 }
 
-.vdbs-header__menu-toggle:hover { background: var(--bg-surface); }
+.vdbs-header__menu-toggle:hover { background: var(--on-dark-hover); }
 .vdbs-header__menu-icon-close { display: none; }
 .vdbs-header__menu-toggle[aria-expanded="true"] .vdbs-header__menu-icon-open { display: none; }
 .vdbs-header__menu-toggle[aria-expanded="true"] .vdbs-header__menu-icon-close { display: inline-block; }
@@ -191,6 +201,11 @@ a.vdbs-header__brand .vdbs-header__eyebrow, a.vdbs-header__brand .vdbs-header__t
 
 .vdbs-main-nav__more-toggle:hover { background: var(--bg-surface); }
 .vdbs-main-nav__more-toggle.is-active { text-decoration: underline; text-decoration-color: var(--bg-brand); text-decoration-thickness: 3px; }
+
+/* Überlauf-Knopf der Bereiche/Systeme (Zeile 1, lila) - die Seiten-Variante in Zeile 2
+   bleibt hell und damit unverändert bei --text-default/--bg-surface. */
+.vdbs-header__top .vdbs-main-nav__more-toggle { color: var(--on-dark-fg); }
+.vdbs-header__top .vdbs-main-nav__more-toggle:hover { background: var(--on-dark-hover); }
 
 .vdbs-main-nav__more-list {
     position: absolute;
