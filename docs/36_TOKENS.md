@@ -29,6 +29,13 @@ Die beiden Blöcke müssen identisch bleiben.
 - **Breiten:** Container `narrow/medium/default/wide`, `--gutter`; Breakpoints als Zahlen in `--bp-*` (in Media Queries
   nicht verwendbar, dort steht der Wert, z. B. 1100 px für die Navigation).
 - **Dark Mode:** neutrales Graphit (`--color-graphit-*`: Seite 950, Karte 900, erhöht 800) ohne Lila-Stich; Lila und Grün sind nur Akzente (`--color-gruen-nacht*`, `--color-lila-nacht*`). Rahmen `--border-input` ist `--color-graphit-500` (mind. 3:1 gegen alle dunklen Flächen, Abweichung vom Styleguide). Entwurf und Werte: `docs/60_BUTTONS_KRITERIEN.md`.
+- **Corporate Design 2026-12:** Primitiv-Werte stammen jetzt aus dem neuen VDBS-Styleguide (Dezember 2026, löst das
+  vorherige Markenpaket v7.2/Farbsystem v6.0 ab). Neues Primitiv `--color-off-white` (`--bg-page`); Karten
+  (`--bg-surface`) bleiben bewusst reines Weiß, um sich davon abzuheben. Night-Töne (`--color-gruen-nacht*`,
+  `--color-lila-nacht*`) wurden auf den neuen Farbton verschoben, dabei Helligkeit/Kontrast gezielt neu austariert
+  (`scripts/token_contrast.py`, `button_contrast.py`, `form_contrast.py` und `DarkModeTokensTest.php` geprüft). Neues
+  Typografie-Primitiv `--font-family-display` (NeulandFont) ausschließlich für `--font-size-display`
+  (Hero-/Kampagnentitel, Fehlerseiten-Titel) - reguläre Überschriften bleiben Lato.
 
 ## Neue Farbe hinzufügen
 

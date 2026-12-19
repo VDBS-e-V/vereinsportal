@@ -1,8 +1,12 @@
 /*
  * VDBS Vereinsportal — Design Tokens
  *
- * Quelle: VDBS-Web-Styleguide.md (Stand 2026-10-26, VDBS-Markenpaket v7.2 /
- * Farbsystem v6.0) und die Entscheidungen aus der Entwicklung der Design-Bibliothek.
+ * Quelle: Corporate Design 2026-12 (Style-guide-Entwurf, Dezember 2026) - löst den
+ * vorherigen VDBS-Web-Styleguide.md (Stand 2026-10-26, Markenpaket v7.2/Farbsystem
+ * v6.0) ab - sowie die Entscheidungen aus der Entwicklung der Design-Bibliothek.
+ * Primitiv-Werte stammen aus den vier Farbfamilien des neuen Styleguides (Lila/Grün/
+ * Neutral, je vier Abstufungen); abgeleitete Zwischenstufen (Hover/Press/Night-Töne)
+ * sind rechnerisch erzeugt und gegen WCAG AA geprüft (siehe docs/DECISIONS.md).
  *
  * Drei Ebenen — jede verweist nur auf die darunterliegende:
  *
@@ -30,10 +34,11 @@
  * ============================================================ */
 :root {
     /* Marken-Grundfarben (Markenpaket v7.2) */
-    --color-gruen: #2dc08e;
-    --color-ink: #0f172a;
+    --color-gruen: #24f09b;
+    --color-ink: #211f2b;
     --color-weiss: #ffffff;
-    --color-lila: #58275a;
+    --color-off-white: #faf8f5; /* Corporate-Design-2026-12-Hintergrundfarbe (--bg-page); Karten/Oberflächen bleiben bewusst reines Weiß zur Abgrenzung */
+    --color-lila: #3c005a;
     --color-schwarz: #000000; /* nur für Schatten im Dark Mode */
 
     /* Gruppenfarben — nur für Kategorien/Diagramme/Gruppen-Marken, in dieser Reihenfolge */
@@ -45,47 +50,48 @@
     --color-group-6: #f5912b; /* Orange – Sechseck, ab 6 Gruppen */
 
     /* Grüntöne */
-    --color-gruen-dunkel: #057f5b; /* Aktion (mit Weiß 5,0:1), Links */
-    --color-gruen-dunkler: #046a4d; /* Hover der Aktion und der Links */
-    --color-gruen-hell: #dcf8ea; /* ruhige Hinweisflächen */
-    --color-gruen-leuchtend: #40cd9a; /* Grün auf dunklen Flächen (Dark Mode) */
-    --color-gruen-pastell: #a8e6cf; /* Vereinsname auf dunklen Flächen */
-    --color-gruen-aktion-hover: #046045; /* Button primär Hover (deutlich dunkler als die Fläche) */
-    --color-gruen-gedrueckt: #034532; /* Button primär gedrückt */
-    --color-gruen-hell-hover: #c3ecd6; /* Button sekundär Hover */
-    --color-lila-hover: #301531; /* Button primär Hover */
-    --color-lila-gedrueckt: #1e0e1f;
-    --color-lila-hell: #efe6f0; /* Button sekundär */
-    --color-lila-hell-hover: #e0cfe2;
-    --color-lila-hell-gedrueckt: #d0b6d3;
-    --color-gruen-nacht: #1f8362; /* Dark Mode: Button grün */
-    --color-gruen-nacht-hover: #18644b;
-    --color-gruen-nacht-gedrueckt: #114937;
-    --color-gruen-nacht-tint: #173329;
-    --color-gruen-nacht-tint-hover: #1d4536;
-    --color-gruen-nacht-tint-gedrueckt: #245a47;
-    --color-gruen-nacht-text: #2aa87e;
-    --color-gruen-nacht-text-hover: #30bf90;
-    --color-lila-nacht: #a355b2; /* Dark Mode: Button lila */
-    --color-lila-nacht-hover: #7f3f8c;
-    --color-lila-nacht-gedrueckt: #5c2e65;
-    --color-lila-nacht-tint: #2d2336;
-    --color-lila-nacht-tint-hover: #3b2f47;
-    --color-lila-nacht-tint-gedrueckt: #4a3b58;
-    --color-lila-nacht-text: #c379d2;
-    --color-lila-nacht-text-hover: #d095dc;
-    --color-grau-deaktiviert: #e8ecea; /* deaktivierte Buttons */
-    --color-grau-deaktiviert-text: #5b6863;
+    --color-gruen-dunkel: #087749; /* Aktion (mit Weiß 5,0:1), Links */
+    --color-gruen-dunkler: #06683f; /* Hover der Aktion und der Links */
+    --color-gruen-hell: #e9fdf5; /* ruhige Hinweisflächen */
+    --color-gruen-leuchtend: #2de095; /* Grün auf dunklen Flächen (Dark Mode) */
+    --color-gruen-pastell: #92f8cd; /* Vereinsname auf dunklen Flächen */
+    --color-gruen-aktion-hover: #055f39; /* Button primär Hover (deutlich dunkler als die Fläche) */
+    --color-gruen-gedrueckt: #044429; /* Button primär gedrückt */
+    --color-gruen-hell-hover: #bbf4dc; /* Button sekundär Hover */
+    --color-lila-hover: #250038; /* Button primär Hover */
+    --color-lila-gedrueckt: #1c0627;
+    --color-lila-hell: #ebe5ef; /* Button sekundär */
+    --color-lila-hell-hover: #e1bff2;
+    --color-lila-hell-gedrueckt: #b199bd;
+    --color-gruen-nacht: #128253; /* Dark Mode: Button grün */
+    --color-gruen-nacht-hover: #0e6340;
+    --color-gruen-nacht-gedrueckt: #0a482e;
+    --color-gruen-nacht-tint: #0d3d29;
+    --color-gruen-nacht-tint-hover: #105236;
+    --color-gruen-nacht-tint-gedrueckt: #156946;
+    --color-gruen-nacht-text: #1ab876;
+    --color-gruen-nacht-text-hover: #1ed186;
+    --color-lila-nacht: #aa3edf; /* Dark Mode: Button lila */
+    --color-lila-nacht-hover: #881fbd;
+    --color-lila-nacht-gedrueckt: #631689;
+    --color-lila-nacht-tint: #361049;
+    --color-lila-nacht-tint-hover: #481561;
+    --color-lila-nacht-tint-gedrueckt: #591b78;
+    --color-lila-nacht-text: #c16cec;
+    --color-lila-nacht-text-hover: #d08ff1;
+    --color-grau-deaktiviert: #e5e3e7; /* deaktivierte Buttons */
+    --color-grau-deaktiviert-text: #706d78;
 
     /* Graustufen (hell) */
-    --color-grau-hell: #f5f7f6;
-    --color-grau-band: #ebefed; /* graue Streifen über die volle Breite (Abschnitt „band“) */
-    --color-grau-linie: #d4dbd8;
-    --color-grau-rahmen: #7f8d88;
-    --color-grau-text: #52605b;
+    --color-grau-hell: #ffffff;
+    --color-grau-band: #e5e3e7; /* graue Streifen über die volle Breite (Abschnitt „band“) */
+    --color-grau-linie: #d0ced3;
+    --color-grau-rahmen: #706d78;
+    --color-grau-text: #5c5a65;
 
-    /* Marineblau: Vereinsname im Footer */
-    --color-marine: #0b3a5a;
+    /* Vereinsname im Footer: kein eigenständiges Marineblau mehr - der Corporate-Design-2026-12-Styleguide
+       sieht keinen Navyton vor; zeigt jetzt auf die Sekundärfarbe (Lila) */
+    --color-marine: var(--color-lila);
 
     /* Status */
     --color-fehler: #b42318;
@@ -138,8 +144,8 @@
  * ============================================================ */
 :root {
     /* Flächen */
-    --bg-page: var(--color-weiss);
-    --bg-surface: var(--color-grau-hell); /* Karten, Infoboxen, Tabellenzeilen */
+    --bg-page: var(--color-off-white); /* Corporate-Design-2026-12: Hintergrundfarbe statt Weiß */
+    --bg-surface: var(--color-grau-hell); /* Karten, Infoboxen, Tabellenzeilen - bewusst reines Weiß, hebt sich von der jetzt off-weißen Seite ab */
     --bg-band: var(--color-grau-band); /* Abschnitte mit grauem Hintergrund (etwas grauer als Karten, damit weiße Karten darauf stehen) */
     --bg-accent-soft: var(--color-gruen-hell); /* ruhige Hinweisflächen */
     --bg-header-footer: var(--color-lila); /* Kopf-/Fußbereich, Statement-Flächen */
@@ -310,6 +316,10 @@
 
     /* Typografie — Hausschrift Lato, selbst gehostet (kein Google-Fonts-CDN) */
     --font-family-base: "Lato", "Segoe UI", system-ui, -apple-system, sans-serif;
+    /* Nur für Hero-/Kampagnentitel (--font-size-display): der Styleguide trennt "Überschriften -
+       Neulandfont" (große Display-Titel) von "Kopfzeile Text - Lato Regular Bold" (reguläre
+       Überschriften/UI-Text bleiben Lato). Nicht auf normale h1-h4 oder Kennzahlen anwenden. */
+    --font-family-display: "NeulandFont", "Lato", "Segoe UI", system-ui, -apple-system, sans-serif;
 
     --font-size-display: 2.5rem; /* 40px – Hero/Kampagnentitel */
     --font-size-h1: 2rem; /* 32px */

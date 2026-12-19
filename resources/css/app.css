@@ -28,6 +28,8 @@
 
 @theme {
     --font-sans: 'Lato', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    /* Nur für handgebaute Marketing-/Hero-Blöcke ohne vdbs-*-Klassen; sonst --font-family-display nutzen. */
+    --font-display: 'NeulandFont', 'Lato', 'Segoe UI', system-ui, -apple-system, sans-serif;
 
     --color-vdbs-gruen: var(--color-gruen);
     --color-vdbs-ink: var(--color-ink);

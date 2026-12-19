@@ -28,6 +28,10 @@ Das Format orientiert sich an Keep a Changelog. Releases verwenden Semantic Vers
 
 ### Changed
 
+- Corporate Design 2026-12: neue Markenfarben (Lila/Grün/Neutral-Farbfamilien des neuen Styleguides, inkl. neu
+  abgestimmter Dark-Mode-Töne), NeulandFont zusätzlich zu Lato für Hero-/Kampagnentitel (Lato jetzt auch mit
+  Kursiv-Schnitt), neue Logo-Dateien (`public/images/brand/`); E-Mail-Vorlagen und der Briefkopf für gedruckte
+  Kostenvoranschläge (`vdbs-briefkopf.jpg`) bleiben bewusst unverändert (Docs 36)
 - SSO/OIDC: Rollen- und Kontofreigabe einer Anbindung wird nicht mehr nur beim Anmelden geprüft, sondern bei jedem Aufruf von `/oauth/userinfo` und bei jeder Tokenausstellung (auch über das Refresh-Token); ein Rollenentzug, eine Kontosperrung oder eine nachträglich verengte Rollenauswahl wirkt damit beim nächsten Abruf statt erst beim Ablauf des Tokens
 - „Ihre Aufgaben“ von der öffentlichen Startseite ins Konto und in die Bereichsübersichten verschoben; neuer Bereich „Aufgaben“
 - Vorstandsaufgaben ziehen per Migration ins Projekt „Vorstand“ um (Tabellen `board_tasks` und `board_task_user` entfallen; vorher Datenbank sichern)
