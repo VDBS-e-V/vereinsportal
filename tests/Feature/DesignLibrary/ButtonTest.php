@@ -100,7 +100,7 @@ it('falls back for unknown values', function () {
 it('supports the large size and the night, dark and brand surfaces', function () {
     expect(button('size="l" on="dark"'))->toContain('vdbs-btn--size-l')->toContain('vdbs-btn--on-dark')
         ->and(button('on="brand"'))->toContain('vdbs-btn--on-brand')
-        ->and(button('on="night" tone="lila"'))->toContain('vdbs-btn--on-night')->toContain('vdbs-btn--tone-lila');
+        ->and(button('on="night" tone="green"'))->toContain('vdbs-btn--on-night')->toContain('vdbs-btn--tone-green');
 });
 
 it('renders a link when href is set and opens external links safely', function () {
