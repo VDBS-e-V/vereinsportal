@@ -1,6 +1,6 @@
 @php
     $primitive = [
-        'Marke' => ['gruen', 'gruen-dunkel', 'gruen-dunkler', 'gruen-hell', 'gruen-leuchtend', 'gruen-pastell', 'ink', 'weiss', 'lila', 'marine'],
+        'Marke' => ['gruen', 'gruen-dunkel', 'gruen-dunkler', 'gruen-hell', 'gruen-leuchtend', 'gruen-pastell', 'ink', 'weiss', 'off-white', 'lila', 'marine'],
         'Grau' => ['grau-hell', 'grau-linie', 'grau-rahmen', 'grau-text'],
         'Status' => ['fehler', 'fehler-dunkel', 'fehler-hell', 'fehler-leuchtend', 'warnung-hell', 'warnung-rand', 'warnung-text', 'warnung-leuchtend'],
         'Dark Mode' => ['graphit-950', 'graphit-900', 'graphit-800', 'graphit-750', 'graphit-700', 'graphit-500', 'graphit-400', 'nebel', 'gruen-nacht', 'gruen-nacht-text', 'lila-nacht', 'lila-nacht-text'],

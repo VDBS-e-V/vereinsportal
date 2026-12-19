@@ -56,14 +56,16 @@ it('uses neutral graphite surfaces in dark mode without any purple tint', functi
 });
 
 it('defines the dark button colors exactly as designed', function () {
-    expect(dmHex('--btn-lila-solid'))->toBe('#a355b2')
-        ->and(dmHex('--btn-lila-solid-hover'))->toBe('#7f3f8c')
-        ->and(dmHex('--btn-lila-solid-press'))->toBe('#5c2e65')
-        ->and(dmHex('--btn-lila-text'))->toBe('#c379d2')
-        ->and(dmHex('--btn-green-solid'))->toBe('#1f8362')
-        ->and(dmHex('--btn-green-solid-hover'))->toBe('#18644b')
-        ->and(dmHex('--btn-green-solid-press'))->toBe('#114937')
-        ->and(dmHex('--btn-green-text'))->toBe('#2aa87e')
+    // Corporate Design 2026-12: Night-Töne neu abgeleitet (Farbton der neuen Marke, bisherige
+    // Helligkeit/Kontrast beibehalten - siehe docs/DECISIONS.md).
+    expect(dmHex('--btn-lila-solid'))->toBe('#aa3edf')
+        ->and(dmHex('--btn-lila-solid-hover'))->toBe('#881fbd')
+        ->and(dmHex('--btn-lila-solid-press'))->toBe('#631689')
+        ->and(dmHex('--btn-lila-text'))->toBe('#c16cec')
+        ->and(dmHex('--btn-green-solid'))->toBe('#128253')
+        ->and(dmHex('--btn-green-solid-hover'))->toBe('#0e6340')
+        ->and(dmHex('--btn-green-solid-press'))->toBe('#0a482e')
+        ->and(dmHex('--btn-green-text'))->toBe('#1ab876')
         ->and(dmHex('--btn-on-solid'))->toBe('#ffffff')
         ->and(dmHex('--btn-disabled-bg'))->toBe('#2d3135');
 });
