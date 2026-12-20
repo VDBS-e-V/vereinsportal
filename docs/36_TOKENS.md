@@ -139,6 +139,14 @@ Vorgabe, weil das Portal (anders als die Vorgabe) zwei Rand-Rollen braucht (s. E
 Ältere Abschnitte dieser Datei, die noch die linke Spalte nennen, beschreiben den Stand **vor** dieser
 Umbenennung; die beschriebenen Entscheidungen und Werte gelten unverändert fort, nur unter neuem Namen.
 
+- **Druckoptimierung (2026-12-20, Kap. 12 der Vorgabe):** Neuer Abschnitt „4. DRUCK” in `tokens.css`
+  (`@media print`) biegt die Flächen-/Markenrollen zentral auf Weiß/Schwarz um (weißer Papierhintergrund,
+  schwarze Fließtexte, keine vollflächigen Marken-/Status-Hintergründe), statt jede Komponente einzeln zu
+  überschreiben - wirkt automatisch auf alle Komponenten über die Kaskade. Dünne Akzent-/Rahmenfarben
+  (Status, Gruppen) bleiben erhalten (keine vollflächigen Hintergründe, dienen der inhaltlichen Hierarchie).
+  Struktur (Navigation/Bedienelemente ausblenden, Seitenumbrüche, keine Schatten):
+  `resources/css/vdbs/components/layout/print.css`.
+
 ## Neue Farbe hinzufügen
 
 1. Als Primitive in Ebene 1 anlegen (`--color-…`, Alpha als `--alpha-…`).

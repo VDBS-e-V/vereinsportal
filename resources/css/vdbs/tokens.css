@@ -565,3 +565,34 @@
         --transition-base: 0ms;
     }
 }
+
+/* ============================================================
+ * 4. DRUCK — Corporate-Design-Vorgabe (2026-12-20), Kap. 12 „Druckoptimierung“.
+ * Weißer Papierhintergrund, schwarze Fließtexte, keine vollflächigen Marken-/Statushintergründe;
+ * dünne Akzent-/Rahmenfarben (Status, Gruppen) bleiben für die inhaltliche Hierarchie erhalten.
+ * Struktur- und Seitenumbruchregeln: resources/css/vdbs/components/layout/print.css.
+ * ============================================================ */
+@media print {
+    :root,
+    :root[data-theme="dark"] {
+        --color-background: var(--color-weiss);
+        --color-surface: var(--color-weiss);
+        --color-surface-mint: var(--color-weiss);
+        --color-surface-purple: var(--color-weiss);
+        --bg-warning-soft: var(--color-weiss);
+        --bg-error-soft: var(--color-weiss);
+        --bg-header-footer: var(--color-weiss);
+        --color-primary: var(--color-ink);
+        --color-primary-hover: var(--color-ink);
+        --color-on-primary: var(--color-weiss);
+        --color-secondary: var(--color-weiss);
+        --color-on-secondary: var(--color-ink);
+        --color-text: var(--color-ink);
+        --color-text-muted: var(--color-grau-rahmen);
+        --color-heading: var(--color-ink);
+        --color-link: var(--color-ink);
+        --color-link-hover: var(--color-ink);
+        --on-dark-fg: var(--color-ink);
+        --on-dark-line: var(--color-ink);
+    }
+}
