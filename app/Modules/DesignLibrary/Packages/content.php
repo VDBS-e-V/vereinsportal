@@ -12,7 +12,7 @@ return [
             'description' => 'Download-Karte: Datei mit Titel, Typ und Größe. Der Titel ist der einzige Link; die ganze Karte ist klickbar.',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/content/download-card.blade.php',
             'css' => [
                 'download-card.css',
@@ -27,7 +27,7 @@ return [
             'description' => 'Termin-Karte: Datum als Kachel, Titel, Zeit und Ort. Der Titel ist der einzige Link.',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/content/event-card.blade.php',
             'css' => [
                 'event-card.css',
@@ -42,7 +42,7 @@ return [
             'description' => 'Inhaltsblock mit Text, Bild und Aktionen.',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/content/feature.blade.php',
             'css' => [
                 'feature.css',
@@ -57,7 +57,7 @@ return [
             'description' => 'Fließtext-Stil: einheitliche Typografie für redaktionelle Texte wie Impressum, Datenschutz und Artikel.',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/content/prose.blade.php',
             'css' => [
                 'prose.css',
@@ -72,7 +72,7 @@ return [
             'description' => 'Zitat: Hervorgehobene Aussage mit Quelle, z. B. Stimmen von Schulen oder Mitgliedern.',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/content/quote.blade.php',
             'css' => [
                 'quote.css',
@@ -87,7 +87,7 @@ return [
             'description' => 'Pastellmint-Fläche für Hintergrundwissen und Fakten (Corporate-Design-Vorgabe 2026-12-20).',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/content/knowledge-box.blade.php',
             'css' => [
                 'knowledge-box.css',
@@ -102,7 +102,7 @@ return [
             'description' => 'Pastelllila-Fläche für Reflexions- und Diskussionsfragen (Corporate-Design-Vorgabe 2026-12-20).',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/content/reflection-box.blade.php',
             'css' => [
                 'reflection-box.css',
@@ -117,7 +117,7 @@ return [
             'description' => 'Leicht geneigtes grafisches Markenelement für kurze Botschaften (Corporate-Design-Vorgabe 2026-12-20).',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/content/highlight.blade.php',
             'css' => [
                 'highlight.css',

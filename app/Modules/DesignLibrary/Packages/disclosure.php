@@ -12,7 +12,7 @@ return [
             'description' => 'Akkordeon: aufklappbare Abschnitte für Hilfe, FAQ und lange Inhalte. Basiert auf <details>,',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/disclosure/accordion.blade.php',
             'css' => [
                 'accordion.css',
@@ -27,7 +27,7 @@ return [
             'description' => 'Ein Abschnitt des Akkordeons. title steht in einer Überschrift der Ebene level (2–5).',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/disclosure/accordion-item.blade.php',
             'css' => [],
             'entries' => [

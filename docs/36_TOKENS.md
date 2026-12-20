@@ -152,6 +152,18 @@ Umbenennung; die beschriebenen Entscheidungen und Werte gelten unverändert fort
   ergänzt, weil die Hauptnavigation der Kopfzeile (`.vdbs-header__links--large`) mit `--font-size-h4`
   (20/22px) zu groß wirkte.
 
+- **Gemeinsame Umgestaltung abgeschlossen (2026-12-20, `/design/pakete`):** Alle 95 Komponenten aller elf
+  Pakete auf „Fertig” gesetzt (`php artisan design:status`), nachdem die Corporate-Design-Vorgabe
+  vollständig umgesetzt war. Die globale Umbenennung der Tokens, die neue Farb-/Typografie-/Abstandsskala
+  und die Druckoptimierung wirken über die Kaskade automatisch auf jede Komponente; zusätzlich wurde vor
+  dem Setzen des Stands noch einmal gezielt geprüft (je Komponenten-CSS): keine Farbcodes außerhalb von
+  `tokens.css`, keine primitiven Tokens außerhalb der erlaubten Semantik-Namen, keine verbotenen
+  Gestaltungsmittel (Verlauf, Weichzeichner, übermäßige Schatten - die wenigen gefundenen `linear-gradient`-
+  Stellen sind funktional: Skeleton-Schimmer, Fortschrittsbalken, Bild-Abdunklung im Hero, der
+  Mehrfachauswahl-Hack bei `<select multiple>`), keine veralteten Token-Namen mehr. Einzige offene Punkte
+  bleiben die an anderer Stelle dokumentierten: fehlende Lato-Semibold-Schriftdatei (Navigation bleibt bei
+  Medium/500) und die noch nicht entschiedene Frage, ob Kartentitel Lila statt Ink sein sollen.
+
 ## Neue Farbe hinzufügen
 
 1. Als Primitive in Ebene 1 anlegen (`--color-…`, Alpha als `--alpha-…`).

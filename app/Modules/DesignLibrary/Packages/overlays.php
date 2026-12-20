@@ -12,7 +12,7 @@ return [
             'description' => 'Bestätigungsdialog für folgenreiche Aktionen, z. B. Nutzer löschen oder Konto sperren.',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/overlays/confirm-dialog.blade.php',
             'css' => [],
             'entries' => [
@@ -25,7 +25,7 @@ return [
             'description' => 'Seitenpanel: natives <dialog> wie das Modal, aber am Rand der Seite. Für Filter am Handy,',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/overlays/drawer.blade.php',
             'css' => [
                 'drawer.css',
@@ -40,7 +40,7 @@ return [
             'description' => '',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/overlays/modal.blade.php',
             'css' => [
                 'modal.css',

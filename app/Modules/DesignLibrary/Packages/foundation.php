@@ -12,7 +12,7 @@ return [
             'description' => '',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/icon.blade.php',
             'css' => [
                 'icon.css',
