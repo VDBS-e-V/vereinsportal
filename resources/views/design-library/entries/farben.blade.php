@@ -59,13 +59,14 @@
             'group-6' => ['#f5912b', 'Orange'],
         ],
     ];
+    // Namen seit der Umbenennung auf die Corporate-Design-Vorgabe (2026-12-20, siehe docs/36_TOKENS.md).
     $semantic = [
-        'Flächen' => ['bg-page', 'bg-surface', 'bg-band', 'bg-accent-soft', 'bg-header-footer', 'bg-brand', 'bg-action', 'bg-action-hover', 'bg-media', 'bg-danger'],
+        'Flächen' => ['color-background', 'color-surface', 'bg-band', 'color-surface-mint', 'bg-header-footer', 'color-secondary', 'color-primary', 'color-primary-hover', 'bg-media', 'bg-danger'],
         'Status-Flächen' => ['bg-error-soft', 'bg-warning-soft'],
-        'Rahmen und Akzente' => ['border-default', 'border-input', 'border-error', 'border-warning', 'border-success', 'accent-info', 'accent-success', 'accent-warning'],
+        'Rahmen und Akzente' => ['color-border', 'color-border-input', 'border-error', 'border-warning', 'border-success', 'accent-info', 'accent-success', 'accent-warning'],
         'Gruppen' => ['group-1', 'group-2', 'group-3', 'group-4', 'group-5', 'group-6'],
     ];
-    $text = ['text-default', 'text-muted', 'text-link', 'text-link-hover', 'text-error', 'text-success', 'text-warning', 'text-on-dark', 'text-on-brand', 'text-on-action', 'text-on-danger', 'text-org'];
+    $text = ['color-text', 'color-text-muted', 'color-link', 'color-link-hover', 'text-error', 'text-success', 'text-warning', 'text-on-dark', 'color-on-secondary', 'color-on-primary', 'text-on-danger', 'text-org'];
 @endphp
 
 <p>Die Tokens haben drei Ebenen: <strong>Primitive</strong> (die festen Werte, nur dort stehen Farbcodes), <strong>Semantik</strong> (Rollen, verweisen nur auf Primitive) und lokale <strong>Komponenten-Variablen</strong>. Der Dark Mode überschreibt nur die Semantik. Details: <code>docs/36_TOKENS.md</code>, Quelle: <code>resources/css/vdbs/tokens.css</code>.</p>
@@ -101,7 +102,7 @@
 <h3>Schrift</h3>
 <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:var(--space-3)">
     @foreach ($text as $token)
-        @php $dark = in_array($token, ['text-on-dark', 'text-on-brand', 'text-on-action', 'text-on-danger'], true); $bg = match ($token) { 'text-on-dark' => 'bg-header-footer', 'text-on-brand' => 'bg-brand', 'text-on-action' => 'bg-action', 'text-on-danger' => 'bg-danger', default => 'bg-page' }; @endphp
+        @php $dark = in_array($token, ['text-on-dark', 'color-on-secondary', 'color-on-primary', 'text-on-danger'], true); $bg = match ($token) { 'text-on-dark' => 'bg-header-footer', 'color-on-secondary' => 'color-secondary', 'color-on-primary' => 'color-primary', 'text-on-danger' => 'bg-danger', default => 'color-background' }; @endphp
         <div style="background:var(--{{ $bg }});color:var(--{{ $token }});padding:var(--space-3);border:1px solid var(--color-border)"><strong>Aa</strong> <code style="color:inherit">--{{ $token }}</code></div>
     @endforeach
 </div>

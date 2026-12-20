@@ -1,5 +1,5 @@
 <h2>Spacing</h2>
-@foreach ([1, 2, 3, 4, 5, 6, 8, 10, 12] as $n)
+@foreach ([1, 2, 3, 4, 5, 6, 8, 10, 12, 14] as $n)
     <div style="display:flex;align-items:center;gap:var(--space-3);margin-bottom:var(--space-1)"><div style="width:var(--space-{{ $n }});height:1rem;background:var(--color-secondary)"></div><code>--space-{{ $n }}</code></div>
 @endforeach
 <h2>Radius</h2>
