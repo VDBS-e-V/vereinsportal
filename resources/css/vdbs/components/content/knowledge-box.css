@@ -1,0 +1,16 @@
+/* Wissensbox (Corporate-Design-Vorgabe 2026-12-20): Pastellmint-Fläche für Hintergrundwissen und Fakten. */
+
+.vdbs-knowledge-box {
+    padding: var(--space-5);
+    background: var(--bg-accent-soft);
+    color: var(--text-default);
+}
+
+.vdbs-knowledge-box__heading {
+    margin: 0 0 var(--space-3);
+    color: var(--text-success); /* "Dunkelmint" - semantisches Grün statt Primitiv, damit der Dark Mode mitgeht */
+    font-size: var(--font-size-h4);
+    font-weight: var(--font-weight-bold);
+}
+
+.vdbs-knowledge-box__body :last-child { margin-bottom: 0; }

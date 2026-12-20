@@ -150,9 +150,17 @@
     --bg-page: var(--color-off-white); /* Corporate-Design-2026-12: Hintergrundfarbe statt Weiß */
     --bg-surface: var(--color-grau-hell); /* Karten, Infoboxen, Tabellenzeilen - bewusst reines Weiß, hebt sich von der jetzt off-weißen Seite ab */
     --bg-band: var(--color-grau-band); /* Abschnitte mit grauem Hintergrund (etwas grauer als Karten, damit weiße Karten darauf stehen) */
-    --bg-accent-soft: var(--color-gruen-hell); /* ruhige Hinweisflächen */
+    --bg-accent-soft: var(--color-gruen-hell); /* ruhige Hinweisflächen, Wissensbox ("color-surface-mint" der Vorgabe) */
+    --bg-surface-purple: var(--color-lila-hell); /* Reflexionsbox ("color-surface-purple" der Vorgabe, Corporate-Design-Vorgabe 2026-12-20) */
     --bg-header-footer: var(--color-lila); /* Kopf-/Fußbereich, Statement-Flächen */
     --bg-brand: var(--color-gruen); /* helles Markengrün: Akzente, Hover-Flächen; Schrift darauf: Ink */
+    /* Markierungsfläche (Corporate-Design-Vorgabe 2026-12-20): grafisches Markenelement für kurze Botschaften.
+       Beide Kombinationen bestehen in Hell und Dunkel (Lila/Gruen-Pastell bzw. Gruen/Lila sind fest, nicht
+       themeabhängig), daher keine eigenen Dark-Mode-Overrides nötig. */
+    --bg-highlight: var(--bg-brand); /* Mint-Fläche */
+    --text-on-highlight: var(--text-heading); /* Lila-Schrift, 10,5:1 */
+    --bg-highlight-alt: var(--bg-header-footer); /* Lila-Fläche (im Dark Mode Graphit) */
+    --text-on-highlight-alt: var(--color-gruen-pastell); /* Mint-Schrift, mind. 12,3:1 in Hell und Dunkel */
     --bg-action: var(--color-lila); /* Primäre Aktion: Buttons, Login, Pfeilflächen; Schrift darauf: Weiß */
     --bg-action-hover: var(--color-lila-hover);
 
@@ -333,15 +341,19 @@
        Überschriften/UI-Text bleiben Lato). Nicht auf normale h1-h4 oder Kennzahlen anwenden. */
     --font-family-display: "NeulandFont", "Lato", "Segoe UI", system-ui, -apple-system, sans-serif;
 
-    --font-size-display: 2.5rem; /* 40px – Hero/Kampagnentitel */
-    --font-size-h1: 2rem; /* 32px */
-    --font-size-h2: 1.5rem; /* 24px */
-    --font-size-h3: 1.25rem; /* 20px */
-    --font-size-h4: 1.125rem; /* 18px */
-    --font-size-body-lg: 1.125rem; /* 18px – lange Lesetexte */
-    --font-size-body: 1rem; /* 16px – Standard, Minimum für Kerninhalte */
-    --font-size-small: 0.875rem; /* 14px – Meta, Captions, Labels */
-    --font-size-caption: 0.75rem; /* 12px – sparsam, Mindestkontrast bleibt Pflicht */
+    /* Fluid zwischen 400px (Mobil) und 1280px (Desktop, = --bp-xl) nach den Desktop-/Mobil-Werten der
+       Corporate-Design-Vorgabe (2026-12-20); Body/Small/Caption/Button sind dort auf beiden Seiten gleich
+       und bleiben deshalb fest. clamp(Mobil-Minimum, fluider Zwischenwert, Desktop-Maximum). */
+    --font-size-display: clamp(2.5rem, 1.818rem + 2.727vw, 4rem); /* 40px Mobil / 64px Desktop – Hero/Kampagnentitel */
+    --font-size-h1: clamp(2rem, 1.545rem + 1.818vw, 3rem); /* 32px Mobil / 48px Desktop */
+    --font-size-h2: clamp(1.75rem, 1.523rem + 0.909vw, 2.25rem); /* 28px Mobil / 36px Desktop */
+    --font-size-h3: clamp(1.5rem, 1.386rem + 0.455vw, 1.75rem); /* 24px Mobil / 28px Desktop */
+    --font-size-h4: clamp(1.25rem, 1.193rem + 0.227vw, 1.375rem); /* 20px Mobil / 22px Desktop */
+    --font-size-body-lg: clamp(1.125rem, 1.068rem + 0.227vw, 1.25rem); /* 18px Mobil / 20px Desktop – lange Lesetexte */
+    --font-size-body: 1rem; /* 16px – Standard, Minimum für Kerninhalte, Desktop = Mobil */
+    --font-size-small: 0.875rem; /* 14px – Meta, Captions, Labels, Desktop = Mobil */
+    --font-size-caption: 0.75rem; /* 12px – sparsam, Mindestkontrast bleibt Pflicht, Desktop = Mobil */
+    --font-size-button: var(--font-size-body); /* 16px – Desktop = Mobil (Corporate-Design-Vorgabe) */
 
     --line-height-heading: 1.2;
     --line-height-body: 1.6; /* WCAG 1.4.8: min. 1.5 */
@@ -413,6 +425,7 @@
     --bg-surface: var(--color-graphit-900);
     --bg-band: var(--color-graphit-900);
     --bg-accent-soft: var(--color-graphit-800);
+    --bg-surface-purple: var(--color-lila-nacht-tint); /* Reflexionsbox (Corporate-Design-Vorgabe 2026-12-20) */
     --bg-header-footer: var(--color-graphit-900);
     --bg-action: var(--color-lila-nacht); /* heller als die helle Lila-Primitive, sonst zu wenig Kontrast zur dunklen Seite (WCAG 1.4.11) */
     --bg-action-hover: var(--color-lila-nacht-hover);
@@ -482,6 +495,7 @@
         --bg-surface: var(--color-graphit-900);
         --bg-band: var(--color-graphit-900);
         --bg-accent-soft: var(--color-graphit-800);
+        --bg-surface-purple: var(--color-lila-nacht-tint); /* Reflexionsbox (Corporate-Design-Vorgabe 2026-12-20) */
         --bg-header-footer: var(--color-graphit-900);
         --bg-action: var(--color-lila-nacht);
         --bg-action-hover: var(--color-lila-nacht-hover);

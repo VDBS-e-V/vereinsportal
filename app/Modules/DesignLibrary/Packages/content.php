@@ -81,5 +81,50 @@ return [
                 'textstil',
             ],
         ],
+        [
+            'name' => 'knowledge-box',
+            'title' => 'Wissensbox',
+            'description' => 'Pastellmint-Fläche für Hintergrundwissen und Fakten (Corporate-Design-Vorgabe 2026-12-20).',
+            'status' => 'beta',
+            'adopted' => true,
+            'redesign' => 'open',
+            'blade' => 'resources/views/components/vdbs/content/knowledge-box.blade.php',
+            'css' => [
+                'knowledge-box.css',
+            ],
+            'entries' => [
+                'wissens-und-reflexionsboxen',
+            ],
+        ],
+        [
+            'name' => 'reflection-box',
+            'title' => 'Reflexionsbox',
+            'description' => 'Pastelllila-Fläche für Reflexions- und Diskussionsfragen (Corporate-Design-Vorgabe 2026-12-20).',
+            'status' => 'beta',
+            'adopted' => true,
+            'redesign' => 'open',
+            'blade' => 'resources/views/components/vdbs/content/reflection-box.blade.php',
+            'css' => [
+                'reflection-box.css',
+            ],
+            'entries' => [
+                'wissens-und-reflexionsboxen',
+            ],
+        ],
+        [
+            'name' => 'highlight',
+            'title' => 'Markierungsfläche',
+            'description' => 'Leicht geneigtes grafisches Markenelement für kurze Botschaften (Corporate-Design-Vorgabe 2026-12-20).',
+            'status' => 'beta',
+            'adopted' => true,
+            'redesign' => 'open',
+            'blade' => 'resources/views/components/vdbs/content/highlight.blade.php',
+            'css' => [
+                'highlight.css',
+            ],
+            'entries' => [
+                'wissens-und-reflexionsboxen',
+            ],
+        ],
     ],
 ];
