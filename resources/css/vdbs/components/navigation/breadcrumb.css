@@ -25,7 +25,8 @@
 
 .vdbs-breadcrumb [aria-current="page"] { text-decoration: underline; text-underline-offset: 0.2em; }
 
-/* Leiste direkt unter dem Kopfbereich: farbig abgesetzt, gehört optisch zum Header; der Inhalt liegt im Container der Seite */
-.vdbs-breadcrumb-bar { background: var(--color-surface); border-bottom: 1px solid var(--color-border); }
+/* Leiste direkt unter dem Kopfbereich: gehört optisch zum Header, Hintergrund wie die Seite (--color-background),
+   damit kein sichtbarer Farbbruch zur Porcelain-Seitenfläche entsteht; nur der Rand grenzt sie leicht ab */
+.vdbs-breadcrumb-bar { background: var(--color-background); border-bottom: 1px solid var(--color-border); }
 
 .vdbs-breadcrumb-bar .vdbs-breadcrumb { padding-block: var(--space-2); color: var(--color-text); }
