@@ -54,7 +54,11 @@ Die beiden Blöcke müssen identisch bleiben.
   (`--bg-header-footer`), nicht Lila. `--bg-brand` (Titel-/Statement-Flächen) und die Statusfarben (Erfolg)
   bleiben bewusst unverändert grün. `scripts/token_contrast.py`/`form_contrast.py` erneut geprüft (0 Verstöße);
   `scripts/button_contrast.py` ist unabhängig davon bereits vor dieser Korrektur defekt (veraltete Rollen-/
-  Formnamen, `KeyError: '--t-solid'`) und damit kein verlässlicher Prüfpfad.
+  Formnamen, `KeyError: '--t-solid'`) und damit kein verlässlicher Prüfpfad. Design-Bibliothek: neuer
+  Sammel-Eintrag `design-library/entries/markenauftritt.blade.php` (Kategorie Marken-Bausteine, Slug
+  `markenauftritt`) zeigt Kopfzeile, Logo, Farbrollen, Buttons und Schrift dieser Korrektur an einem Ort;
+  der bestehende Eintrag `farben.blade.php` war noch nicht angepasst (veraltete "Aktion und Markengrün"-
+  Beschreibung, fehlende Lila-Primitive in der Farbliste) und wurde korrigiert.
 
 ## Neue Farbe hinzufügen
 

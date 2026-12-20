@@ -1,9 +1,9 @@
 @php
     $primitive = [
-        'Marke' => ['gruen', 'gruen-dunkel', 'gruen-dunkler', 'gruen-hell', 'gruen-leuchtend', 'gruen-pastell', 'ink', 'weiss', 'off-white', 'lila', 'marine'],
+        'Marke' => ['gruen', 'gruen-dunkel', 'gruen-dunkler', 'gruen-hell', 'gruen-leuchtend', 'gruen-pastell', 'ink', 'weiss', 'off-white', 'lila', 'lila-hover', 'lila-hell', 'marine'],
         'Grau' => ['grau-hell', 'grau-linie', 'grau-rahmen', 'grau-text'],
         'Status' => ['fehler', 'fehler-dunkel', 'fehler-hell', 'fehler-leuchtend', 'warnung-hell', 'warnung-rand', 'warnung-text', 'warnung-leuchtend'],
-        'Dark Mode' => ['graphit-950', 'graphit-900', 'graphit-800', 'graphit-750', 'graphit-700', 'graphit-500', 'graphit-400', 'nebel', 'gruen-nacht', 'gruen-nacht-text', 'lila-nacht', 'lila-nacht-text'],
+        'Dark Mode' => ['graphit-950', 'graphit-900', 'graphit-800', 'graphit-750', 'graphit-700', 'graphit-500', 'graphit-400', 'nebel', 'gruen-nacht', 'gruen-nacht-text', 'lila-nacht', 'lila-nacht-hover', 'lila-nacht-text', 'lila-nacht-text-hover'],
     ];
     $semantic = [
         'Flächen' => ['bg-page', 'bg-surface', 'bg-band', 'bg-accent-soft', 'bg-header-footer', 'bg-brand', 'bg-action', 'bg-action-hover', 'bg-media', 'bg-danger'],
@@ -16,7 +16,7 @@
 
 <p>Die Tokens haben drei Ebenen: <strong>Primitive</strong> (die festen Werte, nur dort stehen Farbcodes), <strong>Semantik</strong> (Rollen, verweisen nur auf Primitive) und lokale <strong>Komponenten-Variablen</strong>. Der Dark Mode überschreibt nur die Semantik. Details: <code>docs/36_TOKENS.md</code>, Quelle: <code>resources/css/vdbs/tokens.css</code>.</p>
 
-<x-vdbs.feedback.alert variant="info">Im Code nur semantische Tokens verwenden, nie Primitive oder Farbcodes. Schrift auf hellem Markengrün (<code>--bg-brand</code>) ist Ink, Schrift auf dem dunklen Aktionsgrün (<code>--bg-action</code>) ist Weiß. Ein Test (<code>TokensTest</code>) prüft das.</x-vdbs.feedback.alert>
+<x-vdbs.feedback.alert variant="info">Im Code nur semantische Tokens verwenden, nie Primitive oder Farbcodes. Schrift auf hellem Markengrün (<code>--bg-brand</code>) ist Ink, Schrift auf dem dunklen Aktionslila (<code>--bg-action</code>) ist Weiß. Ein Test (<code>TokensTest</code>) prüft das. Alle Bausteine der Farbrollen-Korrektur (2026-12-20) zusammen: <a href="{{ route('design-library.show', 'markenauftritt') }}">Markenauftritt</a>.</x-vdbs.feedback.alert>
 
 <h2>Primitive · die festen Werte</h2>
 @foreach ($primitive as $group => $keys)
@@ -53,8 +53,9 @@
 </div>
 
 <h2>Aktion und Markengrün</h2>
-<p>Die primäre Aktion (Buttons, Login, Pfeilflächen) nutzt das dunkle Grün mit weißer Schrift. Das helle Markengrün bleibt für Akzente und Hover-Flächen mit Ink-Schrift.</p>
+<p>Die primäre Aktion (Buttons, Login, Pfeilflächen) nutzt Lila mit weißer Schrift (Farbrollen-Korrektur 2026-12-20, vorher dunkles Grün). Das helle Markengrün bleibt für Titel-/Statement-Flächen und Akzente mit Ink-Schrift; Grün ist zusätzlich über <code>tone="green"</code> weiterhin als eigenständig wählbare Button-Tonfarbe verfügbar.</p>
 <div style="display:flex;gap:var(--space-4);flex-wrap:wrap">
-    <x-vdbs.actions.button>Aktion</x-vdbs.actions.button>
+    <x-vdbs.actions.button>Aktion (Lila)</x-vdbs.actions.button>
+    <x-vdbs.actions.button tone="green">Aktion (Grün, explizit)</x-vdbs.actions.button>
     <div class="vdbs-on-brand" style="background:var(--bg-brand);padding:var(--space-3)"><x-vdbs.actions.button>Auf Markengrün</x-vdbs.actions.button></div>
 </div>
