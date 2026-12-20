@@ -350,6 +350,7 @@
     --font-size-h2: clamp(1.75rem, 1.523rem + 0.909vw, 2.25rem); /* 28px Mobil / 36px Desktop */
     --font-size-h3: clamp(1.5rem, 1.386rem + 0.455vw, 1.75rem); /* 24px Mobil / 28px Desktop */
     --font-size-h4: clamp(1.25rem, 1.193rem + 0.227vw, 1.375rem); /* 20px Mobil / 22px Desktop */
+    --font-size-h5: clamp(1rem, 0.943rem + 0.227vw, 1.125rem); /* 16px Mobil / 18px Desktop – kleinere Überschriftenebene, nicht Teil der Corporate-Design-Vorgabe, auf Wunsch ergänzt (2026-12-20) */
     --font-size-body-lg: clamp(1.125rem, 1.068rem + 0.227vw, 1.25rem); /* 18px Mobil / 20px Desktop – lange Lesetexte */
     --font-size-body: 1rem; /* 16px – Standard, Minimum für Kerninhalte, Desktop = Mobil */
     --font-size-small: 0.875rem; /* 14px – Meta, Captions, Labels, Desktop = Mobil */

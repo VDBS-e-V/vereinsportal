@@ -147,6 +147,11 @@ Umbenennung; die beschriebenen Entscheidungen und Werte gelten unverändert fort
   Struktur (Navigation/Bedienelemente ausblenden, Seitenumbrüche, keine Schatten):
   `resources/css/vdbs/components/layout/print.css`.
 
+- **`--font-size-h5` (2026-12-20):** zusätzliche, kleinere Überschriftenebene (16px Mobil / 18px Desktop,
+  gleiche `clamp()`-Methodik wie die übrigen Stufen), nicht Teil der Corporate-Design-Vorgabe - auf Wunsch
+  ergänzt, weil die Hauptnavigation der Kopfzeile (`.vdbs-header__links--large`) mit `--font-size-h4`
+  (20/22px) zu groß wirkte.
+
 ## Neue Farbe hinzufügen
 
 1. Als Primitive in Ebene 1 anlegen (`--color-…`, Alpha als `--alpha-…`).
