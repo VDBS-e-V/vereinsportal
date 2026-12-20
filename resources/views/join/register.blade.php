@@ -35,7 +35,7 @@
         </x-vdbs.forms.form-section>
 
         <x-slot:actions>
-            <x-vdbs.actions.button type="submit" icon="check">Konto anlegen</x-vdbs.actions.button>
+            <x-vdbs.actions.button type="submit" icon="check" variant="activating">Konto anlegen</x-vdbs.actions.button>
         </x-slot:actions>
     </x-vdbs.forms.form>
 </x-layouts.app>

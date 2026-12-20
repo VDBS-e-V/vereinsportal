@@ -43,7 +43,7 @@
                 </x-vdbs.forms.form-grid>
                 <x-vdbs.forms.checkbox name="consent" :required="true" label="Ich bin einverstanden, dass meine Angaben zur Durchführung der Veranstaltung gespeichert werden. Sie werden drei Jahre nach der Veranstaltung gelöscht. Mehr steht in der Datenschutzerklärung (siehe Fußzeile)." />
 
-                <x-slot:actions><x-vdbs.actions.button type="submit" icon="check">Anmelden</x-vdbs.actions.button></x-slot:actions>
+                <x-slot:actions><x-vdbs.actions.button type="submit" icon="check" variant="activating">Anmelden</x-vdbs.actions.button></x-slot:actions>
             </x-vdbs.forms.form>
         @else
             <x-vdbs.feedback.alert variant="info">
