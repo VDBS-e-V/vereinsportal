@@ -1,4 +1,6 @@
-/* Quick-Link (einzelne Kachel): Gruppenfarbe nur als Akzent, Schrift bleibt Ink */
+/* Quick-Link (einzelne Kachel): Tonfarbe (tone 1–6) nur als Akzent, Schrift bleibt Ink. Seit der
+   Farbrollen-Entscheidung vom 2026-12-20 ist die Tonfarbe einheitlich die Markenfarbe Lila (--group-N
+   zeigt jetzt auf --color-primary), statt je Gruppe eine eigene Farbe. */
 
 .vdbs-quick-link { --tone: var(--color-secondary); }
 
@@ -30,7 +32,7 @@
 .vdbs-quick-link__icon { flex: 0 0 auto; }
 .vdbs-quick-link__label { overflow-wrap: anywhere; }
 
-/* Variante solid: ganze Kachel in der Gruppenfarbe (Schrift hell oder dunkel je nach Gruppe) */
+/* Variante solid: ganze Kachel in der Tonfarbe (seit 2026-12-20 einheitlich Lila, Schrift immer hell) */
 .vdbs-quick-links--solid .vdbs-quick-link__link {
     min-height: 5.5rem;
     border-top: 0;
@@ -38,6 +40,4 @@
     color: var(--text-on-group-light);
     font-size: var(--font-size-body-lg);
 }
-.vdbs-quick-links--solid .vdbs-quick-link--tone-3 .vdbs-quick-link__link,
-.vdbs-quick-links--solid .vdbs-quick-link--tone-5 .vdbs-quick-link__link { color: var(--text-on-group-dark); }
 .vdbs-quick-links--solid .vdbs-quick-link__link:hover { background: color-mix(in srgb, var(--tone) 85%, var(--color-text)); color: inherit; text-decoration: underline; }

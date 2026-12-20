@@ -41,7 +41,10 @@
     --color-lila: #3c005a;
     --color-schwarz: #000000; /* nur für Schatten im Dark Mode */
 
-    /* Gruppenfarben — nur für Kategorien/Diagramme/Gruppen-Marken, in dieser Reihenfolge */
+    /* Ehemalige Gruppenfarben: Gruppen-Marken/Chips/Kacheln/Kategorie-Badges nutzen seit der
+       Farbrollen-Entscheidung vom 2026-12-20 einheitlich Lila (--color-primary, siehe Semantik unten);
+       diese sechs Primitive bleiben nur noch als Akzentfarben für Hinweisflächen (--accent-info/-warning)
+       und für Diagramme bestehen. */
     --color-group-1: #52bdf2; /* Hellblau – Kreis */
     --color-group-2: #ffcb1f; /* Gelb – Raute */
     --color-group-3: #0a7fa0; /* Petrol – Quadrat */
@@ -237,15 +240,20 @@
     --bg-danger-hover: var(--color-fehler-dunkel);
     --text-on-danger: var(--color-weiss);
 
-    /* Gruppenfarben und die Schrift darauf (themenunabhängig) */
-    --group-1: var(--color-group-1);
-    --group-2: var(--color-group-2);
-    --group-3: var(--color-group-3);
-    --group-4: var(--color-group-4);
-    --group-5: var(--color-group-5);
-    --group-6: var(--color-group-6);
-    --text-on-group-light: var(--color-ink);
-    --text-on-group-dark: var(--color-weiss);
+    /* Gruppenfarben (Farbrollen-Entscheidung 2026-12-20): keine sechs eigenen Farben mehr - Gruppen-Marken,
+       Chips und Kacheln (quick-link) sowie Kategorie-Badges stehen alle einheitlich in der Markenfarbe Lila
+       (--color-primary, je Theme automatisch die passende, kontrastgeprüfte Stufe). Die Unterscheidung der
+       sechs Gruppen bleibt wie schon zuvor dokumentiert ("Marken bestehen immer aus Form, Farbe und Zahl;
+       die Bedeutung hängt nie an der Farbe allein") über Form und Zahl der Gruppen-Marke erhalten. Details
+       und Begründung: docs/36_TOKENS.md. */
+    --group-1: var(--color-primary);
+    --group-2: var(--color-primary);
+    --group-3: var(--color-primary);
+    --group-4: var(--color-primary);
+    --group-5: var(--color-primary);
+    --group-6: var(--color-primary);
+    --text-on-group-light: var(--color-on-primary);
+    --text-on-group-dark: var(--color-on-primary);
 
     /* Flächen mit eigener Farbe — gelten in beiden Themes unverändert:
        dunkle Flächen (Lila, Ink, Bild), Markenflächen (Grün), Bilder */

@@ -25,7 +25,11 @@ Die beiden Blöcke müssen identisch bleiben.
   unverändert; die Button-Kontexte (`.vdbs-on-dark`, `.vdbs-on-brand`) bauen darauf auf.
 - **Status:** Schrift, Fläche, Rand und Akzent je Zustand (`--text-error`, `--bg-error-soft`, `--border-warning`, …);
   Hinweise und Badges nutzen nur diese. Im Dark Mode stehen die hellen Varianten bereit.
-- **Gruppenfarben:** `--group-1..6` mit der Schrift `--text-on-group-light/-dark`.
+- **Gruppenfarben:** `--group-1..6` mit der Schrift `--text-on-group-light/-dark`. Seit der Entscheidung vom
+  2026-12-20 (siehe unten) zeigen alle sechs Rollen einheitlich auf `--color-primary`/`--color-on-primary`
+  (Markenfarbe Lila), statt je Gruppe eine eigene Farbe zu tragen. Die sechs primitiven Gruppenfarben
+  (`--color-group-1..6`) bestehen unverändert fort, dienen aber nur noch als Akzentfarben für
+  `--accent-info`/`--accent-warning` sowie für Diagramme.
 - **Formen:** Radius 0, nur `--radius-full` für Pills und Avatare. Eckig ist die Portal-Abweichung vom Styleguide.
 - **Größen:** `--size-touch` (44 px) für alle Bedienelemente, `--border-width`, `--border-width-strong`, `--focus-width`.
 - **Ebenen:** `--z-raised`, `--z-overlay`, `--z-link`, `--z-dropdown`, `--z-sticky`.
@@ -163,6 +167,20 @@ Umbenennung; die beschriebenen Entscheidungen und Werte gelten unverändert fort
   Mehrfachauswahl-Hack bei `<select multiple>`), keine veralteten Token-Namen mehr. Einzige offene Punkte
   bleiben die an anderer Stelle dokumentierten: fehlende Lato-Semibold-Schriftdatei (Navigation bleibt bei
   Medium/500) und die noch nicht entschiedene Frage, ob Kartentitel Lila statt Ink sein sollen.
+
+- **Gruppenfarben entfernt, einheitlich Lila (2026-12-20):** Auf ausdrücklichen Wunsch werden die sechs
+  Gruppenfarben nicht mehr zur Unterscheidung von Bereichen, Kategorien und Aufgaben-Labels verwendet; alle
+  Stellen, die bisher `--group-1..6` einsetzten, zeigen jetzt einheitlich auf `--color-primary`/
+  `--color-on-primary` (Markenfarbe Lila, je Theme automatisch die passende, bereits geprüfte Stufe).
+  Betroffen (rein über die Tokens, keine Blade-/CSS-Strukturänderung nötig): Gruppen-Marke
+  (`x-vdbs.data.group-mark`, Form und Zahl bleiben die einzige Unterscheidung je Gruppe, wie schon zuvor
+  dokumentiert), Chip mit `group`-Farbe, Quick-Link-Kacheln (`tone` 1–6, Varianten `default` und `solid`),
+  Kategorie-Badges (`:category`) und darüber die frei wählbaren Aufgaben-Label-Farben im Tasks-Modul
+  („Farbe 1“…„Farbe 6“ sehen jetzt alle gleich aus - bewusst in Kauf genommen, siehe Issue #80-Folgeentscheidung).
+  Die sechs primitiven Gruppenfarben (`--color-group-1..6`) bleiben unverändert bestehen, werden aber nur noch
+  für `--accent-info`/`--accent-warning` und Diagramme verwendet. Kontrastprüfung unverändert grün
+  (`token_contrast.py`: `text-on-group-light/-dark` testen jetzt effektiv dieselbe, bereits geprüfte Paarung
+  wie `color-on-primary`/`color-primary`).
 
 ## Neue Farbe hinzufügen
 

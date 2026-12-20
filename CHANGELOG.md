@@ -60,6 +60,10 @@ Das Format orientiert sich an Keep a Changelog. Releases verwenden Semantic Vers
   entfernt (Doc 57)
 - Gemeinsame Umgestaltung auf die Corporate-Design-Vorgabe abgeschlossen: alle 95 Komponenten aller elf
   Design-Pakete unter `/design/pakete` stehen jetzt auf „Fertig” (Doc 36)
+- Gruppenfarben entfernt: Gruppen-Marke, Chips, Quick-Link-Kacheln und Kategorie-Badges (damit auch die frei
+  wählbaren Aufgaben-Label-Farben im Tasks-Modul) stehen nicht mehr in sechs eigenen Farben, sondern
+  einheitlich in der Markenfarbe Lila; Gruppen bleiben weiterhin über Form und Zahl der Gruppen-Marke
+  unterscheidbar (Doc 36)
 - SSO/OIDC: Rollen- und Kontofreigabe einer Anbindung wird nicht mehr nur beim Anmelden geprüft, sondern bei jedem Aufruf von `/oauth/userinfo` und bei jeder Tokenausstellung (auch über das Refresh-Token); ein Rollenentzug, eine Kontosperrung oder eine nachträglich verengte Rollenauswahl wirkt damit beim nächsten Abruf statt erst beim Ablauf des Tokens
 - „Ihre Aufgaben“ von der öffentlichen Startseite ins Konto und in die Bereichsübersichten verschoben; neuer Bereich „Aufgaben“
 - Vorstandsaufgaben ziehen per Migration ins Projekt „Vorstand“ um (Tabellen `board_tasks` und `board_task_user` entfallen; vorher Datenbank sichern)
