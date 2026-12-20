@@ -52,7 +52,7 @@ it('keeps color codes in tokens.css only', function () {
 
 it('lets components use semantic tokens only', function () {
     $primitives = vdbsPrimitiveNames();
-    $pattern = '/var\((' . implode('|', array_map(fn (string $name): string => preg_quote($name, '/'), $primitives)) . ')\b/';
+    $pattern = '/var\(('.implode('|', array_map(fn (string $name): string => preg_quote($name, '/'), $primitives)).')\b/';
 
     foreach (vdbsCssFiles() as $path => $css) {
         if (str_ends_with($path, '/vdbs/tokens.css')) {
@@ -91,7 +91,7 @@ it('keeps the two dark mode blocks identical and semantic', function () {
 
     $primitives = vdbsPrimitiveNames();
     $definesPrimitive = fn (string $block): bool => (bool) preg_match(
-        '/^(' . implode('|', array_map(fn (string $name): string => preg_quote($name, '/'), $primitives)) . ')\s*:/m',
+        '/^('.implode('|', array_map(fn (string $name): string => preg_quote($name, '/'), $primitives)).')\s*:/m',
         $block
     );
 
