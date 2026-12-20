@@ -49,6 +49,26 @@ it('removes scripts, event handlers, styles, frames, images and unknown tags', f
         ->and($clean)->not->toContain('script')->not->toContain('onclick')->not->toContain('style')->not->toContain('iframe')->not->toContain('<img');
 });
 
+it('keeps the vdbs component markup from the editor buttons but no foreign div/span', function () {
+    $box = RichText::sanitize('<div class="vdbs-knowledge-box"><p class="vdbs-knowledge-box__heading">Wussten Sie schon?</p><div class="vdbs-knowledge-box__body"><p>Text.</p></div></div>');
+    expect($box)->toBe('<div class="vdbs-knowledge-box"><p class="vdbs-knowledge-box__heading">Wussten Sie schon?</p><div class="vdbs-knowledge-box__body"><p>Text.</p></div></div>');
+
+    $card = RichText::sanitize('<div class="vdbs-card vdbs-card--statement"><h3 class="vdbs-card__title">Aussage</h3><div class="vdbs-card__body"><p>Text.</p></div></div>');
+    expect($card)->toBe('<div class="vdbs-card vdbs-card--statement"><h3 class="vdbs-card__title">Aussage</h3><div class="vdbs-card__body"><p>Text.</p></div></div>');
+
+    $highlight = RichText::sanitize('<p>Das ist <span class="vdbs-highlight vdbs-highlight--lila">wichtig</span>.</p>');
+    expect($highlight)->toBe('<p>Das ist <span class="vdbs-highlight vdbs-highlight--lila">wichtig</span>.</p>');
+
+    // Fremde oder erfundene Klassen fallen weg, auch zusammen mit echten (keine Positivliste wird umgangen).
+    $foreignClass = RichText::sanitize('<div class="vdbs-card vdbs-card--statement evil-xss-class" onclick="alert(1)"><script>alert(2)</script><h3 class="vdbs-card__title totally-fake">X</h3></div>');
+    expect($foreignClass)->toBe('<div class="vdbs-card vdbs-card--statement"><h3 class="vdbs-card__title">X</h3></div>')
+        ->and($foreignClass)->not->toContain('evil-xss-class')->not->toContain('totally-fake')->not->toContain('onclick')->not->toContain('script');
+
+    // div/span ohne eine der festen VDBS-Klassen bleiben wie unbekannte Elemente: Hülle weg, Inhalt bleibt.
+    expect(RichText::sanitize('<div class="some-random-thing"><p>Hallo</p></div>'))->toBe('<p>Hallo</p>')
+        ->and(RichText::sanitize('<p><span>nur Text</span></p>'))->toBe('<p>nur Text</p>');
+});
+
 it('keeps safe links and drops dangerous ones, also with hidden control characters', function () {
     $clean = RichText::sanitize('<p><a href="javascript:alert(1)">a</a> <a href="https://example.org/x?y=1" target="_blank" onclick="x">b</a> <a href="jav&#x09;ascript:alert(1)">c</a> <a href="mailto:a@example.org">d</a> <a href="data:text/html;base64,AAAA">e</a> <a href="/intern">f</a></p>');
 

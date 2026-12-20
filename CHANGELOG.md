@@ -54,6 +54,10 @@ Das Format orientiert sich an Keep a Changelog. Releases verwenden Semantic Vers
 - Druckoptimierung (Kap. 12 der Corporate-Design-Vorgabe): Print-Stylesheet biegt alle Flächen-/
   Markenfarben auf Weiß/Schwarz um, blendet Navigation und Bedienelemente aus und sorgt für sinnvolle
   Seitenumbrüche (Docs 36)
+- Texteditor: eigene Knöpfe zum Einfügen von Wissensbox, Reflexionsbox, Statement-Karte und Markierungsfläche
+  (Mint/Lila) in formatierte Texte; serverseitige Bereinigung (`RichText`) lässt dafür `div`/`span`/`p`/`h3`
+  jetzt ausschließlich mit genau diesen festen VDBS-Klassen zu, jeder andere class-Wert wird weiterhin
+  entfernt (Doc 57)
 - SSO/OIDC: Rollen- und Kontofreigabe einer Anbindung wird nicht mehr nur beim Anmelden geprüft, sondern bei jedem Aufruf von `/oauth/userinfo` und bei jeder Tokenausstellung (auch über das Refresh-Token); ein Rollenentzug, eine Kontosperrung oder eine nachträglich verengte Rollenauswahl wirkt damit beim nächsten Abruf statt erst beim Ablauf des Tokens
 - „Ihre Aufgaben“ von der öffentlichen Startseite ins Konto und in die Bereichsübersichten verschoben; neuer Bereich „Aufgaben“
 - Vorstandsaufgaben ziehen per Migration ins Projekt „Vorstand“ um (Tabellen `board_tasks` und `board_task_user` entfallen; vorher Datenbank sichern)

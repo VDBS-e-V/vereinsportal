@@ -14,11 +14,30 @@ use Illuminate\Support\Str;
  * fett, kursiv, unterstrichen, Listen, Zitate, Trennlinie und Links (http, https, mailto, tel, relative Adressen). Alles andere wird entfernt, Attribute (außer href) auch;
  * Skripte, Formulare, Frames u. Ä. fallen samt Inhalt weg. Ältere Texte ohne Editor (Markdown oder einfacher Text) bleiben unverändert gespeichert und werden beim Ausgeben
  * als Markdown dargestellt (ohne rohes HTML); im Editor erscheinen sie als HTML und werden beim nächsten Speichern umgewandelt.
+ *
+ * Zusätzlich erlaubt (Corporate-Design-Vorgabe 2026-12-20): div und span, aber nur mit genau den class-Werten
+ * der festen VDBS-Komponenten, die der Editor über eigene Knöpfe einfügt (Wissensbox, Reflexionsbox,
+ * Statement-Karte, Markierungsfläche, siehe ALLOWED_CLASSES) - jeder andere class-Wert wird entfernt.
  */
 final class RichText
 {
     /** Erlaubte Elemente. */
-    private const ALLOWED = ['p', 'br', 'strong', 'em', 'u', 'ul', 'ol', 'li', 'h2', 'h3', 'h4', 'blockquote', 'a', 'hr'];
+    private const ALLOWED = ['p', 'br', 'strong', 'em', 'u', 'ul', 'ol', 'li', 'h2', 'h3', 'h4', 'blockquote', 'a', 'hr', 'div', 'span'];
+
+    /**
+     * Erlaubte class-Werte je Element - ausschließlich die festen VDBS-Komponenten, die der Editor über
+     * eigene Knöpfe einfügt (Wissensbox, Reflexionsbox, Statement-Karte, Markierungsfläche); jeder andere
+     * class-Wert wird entfernt. div und span ohne einen dieser Werte verlieren ihre Klasse komplett.
+     */
+    private const ALLOWED_CLASSES = [
+        'div' => ['vdbs-knowledge-box', 'vdbs-knowledge-box__body', 'vdbs-reflection-box', 'vdbs-reflection-box__body', 'vdbs-card', 'vdbs-card--statement', 'vdbs-card__body'],
+        'p' => ['vdbs-knowledge-box__heading', 'vdbs-reflection-box__heading', 'vdbs-reflection-box__heading--prompt'],
+        'h3' => ['vdbs-card__title'],
+        'span' => ['vdbs-highlight', 'vdbs-highlight--lila'],
+    ];
+
+    /** div/span gelten nur mit einer erlaubten Klasse als bekanntes Element, sonst wie ein unbekanntes (Hülle weg, Inhalt bleibt). */
+    private const REQUIRES_CLASS = ['div', 'span'];
 
     /** Ersetzungen: Element => Element der Positivliste. */
     private const RENAME = ['b' => 'strong', 'i' => 'em', 'h1' => 'h2', 'h5' => 'h4', 'h6' => 'h4'];
@@ -184,8 +203,42 @@ final class RichText
                 continue;
             }
 
-            self::stripAttributes($node);
+            $kept = self::restrictClass($node, $name);
+
+            // div/span sind nur als Träger einer VDBS-Komponenten-Klasse erlaubt (Wissensbox, Reflexionsbox,
+            // Statement-Karte, Markierungsfläche); ohne eine solche Klasse gelten sie wie ein unbekanntes
+            // Element (Hülle weg, Inhalt bleibt) - genau wie vor Einführung dieser Komponenten.
+            if (in_array($name, self::REQUIRES_CLASS, true) && $kept === []) {
+                self::unwrap($parent, $node);
+            }
         }
+    }
+
+    /**
+     * Entfernt alle Attribute außer, für die wenigen Elementen mit einer Positivliste (ALLOWED_CLASSES),
+     * einem erlaubten class-Wert. Gibt die übrig gebliebenen Klassen zurück (leer = keine erlaubte Klasse
+     * vorhanden bzw. das Element führt gar keine eigene Klassenliste).
+     *
+     * @return list<string>
+     */
+    private static function restrictClass(DOMElement $element, string $name): array
+    {
+        $allowed = self::ALLOWED_CLASSES[$name] ?? null;
+        $classes = $allowed !== null ? preg_split('/\s+/', trim($element->getAttribute('class'))) : [];
+
+        self::stripAttributes($element);
+
+        if ($allowed === null) {
+            return [];
+        }
+
+        $kept = array_values(array_intersect($classes, $allowed));
+
+        if ($kept !== []) {
+            $element->setAttribute('class', implode(' ', $kept));
+        }
+
+        return $kept;
     }
 
     private static function unwrap(DOMNode $parent, DOMNode $node): void

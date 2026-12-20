@@ -35,6 +35,10 @@ const init = async () => {
 
     const dark = isDark();
     const hasGerman = await fetch(`${base}/langs/de.js`, { method: 'HEAD' }).then((response) => response.ok).catch(() => false);
+    // Echtes Stylesheet der Seite (siehe x-vdbs.forms.textarea) für eine originalgetreue Vorschau der
+    // VDBS-Komponenten (Wissensbox, Reflexionsbox, Statement-Karte, Markierungsfläche) im Editor; fehlt es
+    // (kein Vite-Build), bleibt es bei TinyMCEs eigener, einfacher Vorschau-Formatierung.
+    const siteCss = fields[0].dataset.vdbsRichtextCss;
 
     window.tinymce.init({
         selector: 'textarea[data-vdbs-richtext]',
@@ -44,7 +48,7 @@ const init = async () => {
         language: hasGerman ? 'de' : undefined,
         language_url: hasGerman ? `${base}/langs/de.js` : undefined,
         skin: dark ? 'oxide-dark' : 'oxide',
-        content_css: dark ? 'dark' : 'default',
+        content_css: siteCss ? [dark ? 'dark' : 'default', siteCss] : (dark ? 'dark' : 'default'),
         menubar: false,
         branding: false,
         promotion: false,
@@ -52,11 +56,18 @@ const init = async () => {
         resize: true,
         min_height: 240,
         plugins: 'lists link autolink',
-        toolbar: 'blocks | bold italic underline | bullist numlist blockquote | link | removeformat | undo redo',
+        toolbar: 'blocks | bold italic underline | bullist numlist blockquote | vdbsKnowledgeBox vdbsReflectionBox vdbsStatementCard vdbsHighlightMint vdbsHighlightLila | link | removeformat | undo redo',
         block_formats: 'Absatz=p; Überschrift 2=h2; Überschrift 3=h3; Überschrift 4=h4',
-        // Nur, was auch der Server zulässt (App\Support\Html\RichText)
-        valid_elements: 'p,br,strong/b,em/i,u,ul,ol,li,h2,h3,h4,blockquote,hr,a[href]',
+        // Nur, was auch der Server zulässt (App\Support\Html\RichText) - div/span nur mit den class-Werten
+        // der VDBS-Komponenten, die unten über eigene Knöpfe eingefügt werden.
+        valid_elements: 'p[class],br,strong/b,em/i,u,ul,ol,li,h2,h3[class],h4,blockquote,hr,a[href],div[class],span[class]',
         extended_valid_elements: 'a[href|rel]',
+        // Inline-Format der Markierungsfläche (Knöpfe unten); Block-Komponenten (Wissensbox, Reflexionsbox,
+        // Statement-Karte) werden stattdessen als fertiger Baustein eingefügt, siehe setup().
+        formats: {
+            'vdbs-highlight-mint': { inline: 'span', classes: ['vdbs-highlight'] },
+            'vdbs-highlight-lila': { inline: 'span', classes: ['vdbs-highlight', 'vdbs-highlight--lila'] },
+        },
         link_default_protocol: 'https',
         link_title: false,
         target_list: false,
@@ -66,6 +77,44 @@ const init = async () => {
         paste_data_images: false,
         browser_spellcheck: true,
         setup: (editor) => {
+            // VDBS-Komponenten (Corporate-Design-Vorgabe 2026-12-20): als fertiger Baustein mit
+            // Platzhaltertext eingefügt, danach direkt im Editor bearbeitbar. Die Markup-Struktur muss
+            // exakt zu den Blade-Komponenten passen (resources/views/components/vdbs/content, cards/card)
+            // und zur Positivliste in App\Support\Html\RichText (ALLOWED_CLASSES).
+            const insertBlock = (html) => editor.insertContent(html);
+
+            editor.ui.registry.addButton('vdbsKnowledgeBox', {
+                text: 'Wissensbox',
+                tooltip: 'Wissensbox einfügen (Hintergrundwissen, Fakten)',
+                onAction: () => insertBlock('<div class="vdbs-knowledge-box"><p class="vdbs-knowledge-box__heading">Wussten Sie schon?</p><div class="vdbs-knowledge-box__body"><p>Text einfügen.</p></div></div><p></p>'),
+            });
+
+            editor.ui.registry.addButton('vdbsReflectionBox', {
+                text: 'Reflexionsbox',
+                tooltip: 'Reflexionsbox einfügen (Reflexions- oder Diskussionsfrage)',
+                onAction: () => insertBlock('<div class="vdbs-reflection-box"><p class="vdbs-reflection-box__heading">Frage zum Nachdenken</p><div class="vdbs-reflection-box__body"><p>Text einfügen.</p></div></div><p></p>'),
+            });
+
+            editor.ui.registry.addButton('vdbsStatementCard', {
+                text: 'Statement',
+                tooltip: 'Statement-Karte einfügen (hervorgehobene Aussage)',
+                onAction: () => insertBlock('<div class="vdbs-card vdbs-card--statement"><h3 class="vdbs-card__title">Aussage</h3><div class="vdbs-card__body"><p>Text einfügen.</p></div></div><p></p>'),
+            });
+
+            editor.ui.registry.addToggleButton('vdbsHighlightMint', {
+                text: 'Hervorh. Mint',
+                tooltip: 'Auswahl als Markierungsfläche (Mint) hervorheben',
+                onAction: () => editor.execCommand('mceToggleFormat', false, 'vdbs-highlight-mint'),
+                onSetup: (api) => editor.formatter.formatChanged('vdbs-highlight-mint', (state) => api.setActive(state)).unbind,
+            });
+
+            editor.ui.registry.addToggleButton('vdbsHighlightLila', {
+                text: 'Hervorh. Lila',
+                tooltip: 'Auswahl als Markierungsfläche (Lila) hervorheben',
+                onAction: () => editor.execCommand('mceToggleFormat', false, 'vdbs-highlight-lila'),
+                onSetup: (api) => editor.formatter.formatChanged('vdbs-highlight-lila', (state) => api.setActive(state)).unbind,
+            });
+
             editor.on('init', () => {
                 const textarea = editor.getElement();
                 const label = document.querySelector(`label[for="${textarea.id}"]`);
