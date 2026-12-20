@@ -50,7 +50,7 @@
 .vdbs-footer__link--icon::before { display: none; }
 
 .vdbs-footer__list a:hover,
-.vdbs-footer__action:hover { color: var(--color-gruen); text-decoration: underline; } /* Akzente: Markenmint, 10,5:1 auf Lila */
+.vdbs-footer__action:hover { color: var(--on-dark-link-hover); text-decoration: underline; }
 
 .vdbs-footer__bottom { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-5); padding-top: var(--space-6); }
 .vdbs-footer__bottom p { margin: 0; }

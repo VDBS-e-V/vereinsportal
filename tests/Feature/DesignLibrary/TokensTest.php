@@ -20,6 +20,26 @@ function vdbsCssFiles(): array
     return $files;
 }
 
+/**
+ * Die Namen der echten Ebene-1-Primitive (--color-…, --alpha-…), gelesen aus dem mit "1. PRIMITIVE"
+ * überschriebenen :root-Block in tokens.css. Seit der Umbenennung auf die Corporate-Design-Vorgabe
+ * (2026-12-20) beginnen auch Ebene-2-Rollen mit "--color-" (z. B. --color-text, --color-background),
+ * ein reiner Präfix-Vergleich kann Primitive und Semantik also nicht mehr unterscheiden - deshalb hier
+ * die konkrete, aus der Quelle gelesene Namensliste statt eines Musters.
+ */
+function vdbsPrimitiveNames(): array
+{
+    $css = file_get_contents(resource_path('css/vdbs/tokens.css'));
+
+    preg_match('/1\.\s*PRIMITIVE.*?\n:root\s*\{(.*?)\n\}/s', $css, $block);
+
+    expect($block)->not->toBeEmpty('Primitive-Block in tokens.css nicht gefunden - Test-Regex veraltet?');
+
+    preg_match_all('/^\s*(--[a-z0-9-]+)\s*:/m', $block[1], $names);
+
+    return array_values(array_unique($names[1]));
+}
+
 it('keeps color codes in tokens.css only', function () {
     foreach (vdbsCssFiles() as $path => $css) {
         if (str_ends_with($path, '/vdbs/tokens.css')) {
@@ -31,12 +51,16 @@ it('keeps color codes in tokens.css only', function () {
 });
 
 it('lets components use semantic tokens only', function () {
+    $primitives = vdbsPrimitiveNames();
+    $pattern = '/var\((' . implode('|', array_map(fn (string $name): string => preg_quote($name, '/'), $primitives)) . ')\b/';
+
     foreach (vdbsCssFiles() as $path => $css) {
         if (str_ends_with($path, '/vdbs/tokens.css')) {
             continue;
         }
 
-        expect(preg_match('/var\(--(color|alpha)-/', $css))->toBe(0, "Primitive in {$path}");
+        $hit = preg_match($pattern, $css, $match);
+        expect($hit)->toBe(0, $hit ? "Primitive {$match[1]} in {$path}" : "Primitive in {$path}");
     }
 });
 
@@ -65,16 +89,22 @@ it('keeps the two dark mode blocks identical and semantic', function () {
 
     $normalize = fn (string $block): array => collect(preg_split('/;\s*/', trim($block)))->filter()->map(fn ($d) => preg_replace('/\s+/', ' ', trim($d)))->values()->all();
 
+    $primitives = vdbsPrimitiveNames();
+    $definesPrimitive = fn (string $block): bool => (bool) preg_match(
+        '/^(' . implode('|', array_map(fn (string $name): string => preg_quote($name, '/'), $primitives)) . ')\s*:/m',
+        $block
+    );
+
     expect($attribute)->not->toBeEmpty()
         ->and($media)->not->toBeEmpty()
         ->and($normalize($attribute[1]))->toBe($normalize($media[1]))
-        ->and($attribute[1])->not->toMatch('/--(color|alpha)-[a-z0-9-]+\s*:/');
+        ->and($definesPrimitive($attribute[1]))->toBeFalse();
 });
 
 it('uses lila with white text as the action color', function () {
     $css = file_get_contents(resource_path('css/vdbs/tokens.css'));
 
     expect($css)
-        ->toContain('--bg-action: var(--color-lila)')
-        ->toContain('--text-on-action: var(--color-weiss)');
+        ->toContain('--color-primary: var(--color-lila)')
+        ->toContain('--color-on-primary: var(--color-weiss)');
 });

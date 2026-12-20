@@ -257,6 +257,7 @@
     --on-dark-solid-fg: var(--color-ink);
     --on-dark-danger: var(--color-fehler-leuchtend);
     --on-dark-danger-hover: var(--color-fehler-pastell);
+    --on-dark-link-hover: var(--color-gruen); /* Markenmint, 10,5:1 auf Lila (Fußzeile) */
     /* Primär auf dunklen Flächen (Lila, Ink, Bild): Grün in mittlerer Helligkeit mit weißer Schrift (gleiche Logik wie die helle Seite) */
     --on-dark-primary: var(--color-gruen-nacht);
     --on-dark-primary-hover: var(--color-gruen-nacht-hover);
