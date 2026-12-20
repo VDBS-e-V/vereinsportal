@@ -13,7 +13,7 @@
             $row = $onboarding->step($step);
             $document = $currentDocuments[$step->documentKind()?->value ?? ''] ?? null;
         @endphp
-        <section aria-labelledby="step-{{ $step->value }}-heading" style="margin-bottom:var(--space-8);padding-top:var(--space-4);border-top:1px solid var(--border-default)">
+        <section aria-labelledby="step-{{ $step->value }}-heading" style="margin-bottom:var(--space-8);padding-top:var(--space-4);border-top:1px solid var(--color-border)">
             <h2 id="step-{{ $step->value }}-heading" style="font-size:var(--font-size-h3)">{{ $step->label() }}
                 @if ($row->isDone())<x-vdbs.data.badge tone="success">Erledigt</x-vdbs.data.badge>@else<x-vdbs.data.badge tone="warning">Offen</x-vdbs.data.badge>@endif
             </h2>

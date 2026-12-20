@@ -14,7 +14,7 @@
             <p>Mit einer Freigabe zeigen wir die gewählten Angaben den genannten Personen. E-Mail-Adresse und Telefon geben Sie nur frei, wenn Sie dort ansprechbar sein möchten. Sie können jede Freigabe jederzeit zurücknehmen; sie wirkt sofort.</p>
             <x-vdbs.forms.checkbox name="consent" label="Ich bin damit einverstanden, dass die gewählten Angaben für die gewählten Personen sichtbar sind." :checked="$profile->consent_at !== null" />
             @if ($profile->consent_at)
-                <p style="color:var(--text-muted)">Einwilligung erteilt am {{ $profile->consent_at->format('d.m.Y') }}.</p>
+                <p style="color:var(--color-text-muted)">Einwilligung erteilt am {{ $profile->consent_at->format('d.m.Y') }}.</p>
             @endif
         </x-vdbs.forms.form-section>
 

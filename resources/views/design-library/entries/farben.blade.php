@@ -70,18 +70,18 @@
 
 <p>Die Tokens haben drei Ebenen: <strong>Primitive</strong> (die festen Werte, nur dort stehen Farbcodes), <strong>Semantik</strong> (Rollen, verweisen nur auf Primitive) und lokale <strong>Komponenten-Variablen</strong>. Der Dark Mode überschreibt nur die Semantik. Details: <code>docs/36_TOKENS.md</code>, Quelle: <code>resources/css/vdbs/tokens.css</code>.</p>
 
-<x-vdbs.feedback.alert variant="info">Im Code nur semantische Tokens verwenden, nie Primitive oder Farbcodes. Schrift auf hellem Markengrün (<code>--bg-brand</code>) ist Ink, Schrift auf dem dunklen Aktionslila (<code>--bg-action</code>) ist Weiß. Ein Test (<code>TokensTest</code>) prüft das. Alle Bausteine der Farbrollen-Korrektur (2026-12-20) zusammen: <a href="{{ route('design-library.show', 'markenauftritt') }}">Markenauftritt</a>.</x-vdbs.feedback.alert>
+<x-vdbs.feedback.alert variant="info">Im Code nur semantische Tokens verwenden, nie Primitive oder Farbcodes. Schrift auf hellem Markengrün (<code>--color-secondary</code>) ist Ink, Schrift auf dem dunklen Aktionslila (<code>--color-primary</code>) ist Weiß. Ein Test (<code>TokensTest</code>) prüft das. Alle Bausteine der Farbrollen-Korrektur (2026-12-20) zusammen: <a href="{{ route('design-library.show', 'markenauftritt') }}">Markenauftritt</a>.</x-vdbs.feedback.alert>
 
 <h2>Primitive · die festen Werte</h2>
 @foreach ($primitive as $group => $swatches)
     <h3>{{ $group }}</h3>
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(9rem,1fr));gap:var(--space-3)">
         @foreach ($swatches as $key => [$hex, $name])
-            <div style="border:1px solid var(--border-input)">
+            <div style="border:1px solid var(--color-border-input)">
                 <div style="height:5rem;background:var(--color-{{ $key }})"></div>
-                <div style="padding:var(--space-2);background:var(--bg-surface)">
+                <div style="padding:var(--space-2);background:var(--color-surface)">
                     <strong style="display:block;font-family:monospace">{{ strtoupper(ltrim($hex, '#')) }}</strong>
-                    <span style="color:var(--text-muted);font-size:var(--font-size-small)">{{ $name }}</span>
+                    <span style="color:var(--color-text-muted);font-size:var(--font-size-small)">{{ $name }}</span>
                 </div>
             </div>
         @endforeach
@@ -93,7 +93,7 @@
     <h3>{{ $group }}</h3>
     <div style="display:flex;flex-wrap:wrap;gap:var(--space-4)">
         @foreach ($keys as $token)
-            <div><div style="width:6rem;height:3rem;background:var(--{{ $token }});border:1px solid var(--border-input)"></div><code>--{{ $token }}</code></div>
+            <div><div style="width:6rem;height:3rem;background:var(--{{ $token }});border:1px solid var(--color-border-input)"></div><code>--{{ $token }}</code></div>
         @endforeach
     </div>
 @endforeach
@@ -102,7 +102,7 @@
 <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:var(--space-3)">
     @foreach ($text as $token)
         @php $dark = in_array($token, ['text-on-dark', 'text-on-brand', 'text-on-action', 'text-on-danger'], true); $bg = match ($token) { 'text-on-dark' => 'bg-header-footer', 'text-on-brand' => 'bg-brand', 'text-on-action' => 'bg-action', 'text-on-danger' => 'bg-danger', default => 'bg-page' }; @endphp
-        <div style="background:var(--{{ $bg }});color:var(--{{ $token }});padding:var(--space-3);border:1px solid var(--border-default)"><strong>Aa</strong> <code style="color:inherit">--{{ $token }}</code></div>
+        <div style="background:var(--{{ $bg }});color:var(--{{ $token }});padding:var(--space-3);border:1px solid var(--color-border)"><strong>Aa</strong> <code style="color:inherit">--{{ $token }}</code></div>
     @endforeach
 </div>
 
@@ -111,5 +111,5 @@
 <div style="display:flex;gap:var(--space-4);flex-wrap:wrap">
     <x-vdbs.actions.button>Aktion (Lila)</x-vdbs.actions.button>
     <x-vdbs.actions.button tone="green">Aktion (Grün, explizit)</x-vdbs.actions.button>
-    <div class="vdbs-on-brand" style="background:var(--bg-brand);padding:var(--space-3)"><x-vdbs.actions.button>Auf Markengrün</x-vdbs.actions.button></div>
+    <div class="vdbs-on-brand" style="background:var(--color-secondary);padding:var(--space-3)"><x-vdbs.actions.button>Auf Markengrün</x-vdbs.actions.button></div>
 </div>

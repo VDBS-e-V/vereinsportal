@@ -61,7 +61,7 @@
                 <x-vdbs.content.prose>{!! rich_text($seminar->notes) !!}</x-vdbs.content.prose>
             @endif
 
-            <p style="color:var(--text-muted);font-size:var(--font-size-small)">
+            <p style="color:var(--color-text-muted);font-size:var(--font-size-small)">
                 Angelegt am {{ $seminar->created_at?->format('d.m.Y') }}@if ($seminar->createdBy) von {{ $person($seminar->createdBy) }}@endif.
             </p>
         </section>

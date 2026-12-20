@@ -16,22 +16,22 @@ UI = 3.0
 
 # (Beschreibung, Vordergrund, Hintergrund(e), Grenzwert)
 CHECKS = [
-    ('Label und Eingabetext', '--text-default', ['--bg-page', '--bg-surface'], TEXT),
-    ('Hinweise, Platzhalter, Zähler', '--text-muted', ['--bg-page', '--bg-surface', '--bg-accent-soft'], TEXT),
-    ('Fehlermeldung', '--text-error', ['--bg-page', '--bg-surface'], TEXT),
-    ('Erfolgsmeldung', '--text-success', ['--bg-page', '--bg-surface'], TEXT),
-    ('Links in Hinweisen', '--text-link', ['--bg-page', '--bg-surface'], TEXT),
-    ('Rahmen von Feldern, Checkbox, Radio', '--border-input', ['--bg-page', '--bg-surface'], UI),
-    ('Fehler-Rahmen und -Balken', '--text-error', ['--bg-page', '--bg-surface'], UI),
-    ('Erfolgs-Rahmen', '--text-success', ['--bg-page', '--bg-surface'], UI),
-    ('Fokusring', '--focus-ring', ['--bg-page', '--bg-surface'], UI),
-    ('Aktivierte Checkbox/Radio/Schalter (Rand)', '--text-success', ['--bg-page', '--bg-surface'], UI),
-    ('Haken auf Füllung', '--color-ink-literal', ['--bg-brand'], UI),
-    ('Schieber aus (auf Spur)', '--border-input', ['--bg-surface'], UI),
-    ('Schieber an (auf Füllung)', '--color-ink-literal', ['--bg-brand'], UI),
-    ('Optionskarte gewählt (Hintergrund)', '--text-default', ['--bg-accent-soft'], TEXT),
-    ('Fehlerübersicht Titel/Links', '--text-error', ['--bg-page'], TEXT),
-    ('Dropzone-Rand', '--border-input', ['--bg-surface'], UI),
+    ('Label und Eingabetext', '--color-text', ['--color-background', '--color-surface'], TEXT),
+    ('Hinweise, Platzhalter, Zähler', '--color-text-muted', ['--color-background', '--color-surface', '--color-surface-mint'], TEXT),
+    ('Fehlermeldung', '--text-error', ['--color-background', '--color-surface'], TEXT),
+    ('Erfolgsmeldung', '--text-success', ['--color-background', '--color-surface'], TEXT),
+    ('Links in Hinweisen', '--color-link', ['--color-background', '--color-surface'], TEXT),
+    ('Rahmen von Feldern, Checkbox, Radio', '--color-border-input', ['--color-background', '--color-surface'], UI),
+    ('Fehler-Rahmen und -Balken', '--text-error', ['--color-background', '--color-surface'], UI),
+    ('Erfolgs-Rahmen', '--text-success', ['--color-background', '--color-surface'], UI),
+    ('Fokusring', '--focus-ring', ['--color-background', '--color-surface'], UI),
+    ('Aktivierte Checkbox/Radio/Schalter (Rand)', '--text-success', ['--color-background', '--color-surface'], UI),
+    ('Haken auf Füllung', '--color-ink-literal', ['--color-secondary'], UI),
+    ('Schieber aus (auf Spur)', '--color-border-input', ['--color-surface'], UI),
+    ('Schieber an (auf Füllung)', '--color-ink-literal', ['--color-secondary'], UI),
+    ('Optionskarte gewählt (Hintergrund)', '--color-text', ['--color-surface-mint'], TEXT),
+    ('Fehlerübersicht Titel/Links', '--text-error', ['--color-background'], TEXT),
+    ('Dropzone-Rand', '--color-border-input', ['--color-surface'], UI),
 ]
 
 

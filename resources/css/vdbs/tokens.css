@@ -19,7 +19,7 @@
  *   - keine Farbcodes, keine Primitive (--color-…, --alpha-…) direkt; immer die semantischen Tokens
  *   - neue Farbe nötig? Erst als Primitive hier anlegen, dann eine Rolle (Semantik) darauf zeigen lassen
  *   - der Dark Mode überschreibt nur die Semantik (siehe unten), nie Primitive
- *   - Schrift auf --bg-brand (hellem Markengrün) ist immer Ink; Schrift auf --bg-action (dunklem Grün) ist Weiß
+ *   - Schrift auf --color-secondary (hellem Markengrün) ist immer Ink; Schrift auf --color-primary (dunklem Grün) ist Weiß
  *
  * Einzige bewusste Abweichung vom Styleguide: --radius-sm/md/lg sind auf 0
  * gesetzt (eckige Formensprache für das Portal), --radius-full bleibt
@@ -37,7 +37,7 @@
     --color-gruen: #24f09b;
     --color-ink: #211f2b;
     --color-weiss: #ffffff;
-    --color-off-white: #fdfcf9; /* "Porcelain" (Graustufen-Palette 2026-12-20) -- Hintergrundfarbe (--bg-page); Karten/Oberflächen bleiben bewusst reines Weiß zur Abgrenzung */
+    --color-off-white: #fdfcf9; /* "Porcelain" (Graustufen-Palette 2026-12-20) -- Hintergrundfarbe (--color-background); Karten/Oberflächen bleiben bewusst reines Weiß zur Abgrenzung */
     --color-lila: #3c005a;
     --color-schwarz: #000000; /* nur für Schatten im Dark Mode */
 
@@ -83,9 +83,9 @@
     --color-grau-deaktiviert-text: #706d78;
 
     /* Graustufen (hell) -- Skala "White/Porcelain/Alabaster Grey/Dim Grey/Carbon Black" (2026-12-20),
-       Rollen gemäß Corporate-Design-Vorgabe: Dim Grey = gedämpfte Schrift (--text-muted), Alabaster Grey =
-       Rand (--border-default und --border-input, nur eine Rand-Rolle statt zweier Grautöne), Carbon Black
-       bleibt vorerst ohne semantische Rolle (--text-default nutzt weiterhin --color-ink, nahezu gleich dunkel) */
+       Rollen gemäß Corporate-Design-Vorgabe: Dim Grey = gedämpfte Schrift (--color-text-muted), Alabaster Grey =
+       Rand (--color-border und --color-border-input, nur eine Rand-Rolle statt zweier Grautöne), Carbon Black
+       bleibt vorerst ohne semantische Rolle (--color-text nutzt weiterhin --color-ink, nahezu gleich dunkel) */
     --color-grau-hell: #ffffff; /* "White" */
     --color-grau-band: #e5e3e7; /* graue Streifen über die volle Breite (Abschnitt „band“) */
     --color-grau-linie: #e8e8e8; /* "Alabaster Grey" */
@@ -147,41 +147,41 @@
  * ============================================================ */
 :root {
     /* Flächen */
-    --bg-page: var(--color-off-white); /* Corporate-Design-2026-12: Hintergrundfarbe statt Weiß */
-    --bg-surface: var(--color-grau-hell); /* Karten, Infoboxen, Tabellenzeilen - bewusst reines Weiß, hebt sich von der jetzt off-weißen Seite ab */
+    --color-background: var(--color-off-white); /* Corporate-Design-2026-12: Hintergrundfarbe statt Weiß */
+    --color-surface: var(--color-grau-hell); /* Karten, Infoboxen, Tabellenzeilen - bewusst reines Weiß, hebt sich von der jetzt off-weißen Seite ab */
     --bg-band: var(--color-grau-band); /* Abschnitte mit grauem Hintergrund (etwas grauer als Karten, damit weiße Karten darauf stehen) */
-    --bg-accent-soft: var(--color-gruen-hell); /* ruhige Hinweisflächen, Wissensbox ("color-surface-mint" der Vorgabe) */
-    --bg-surface-purple: var(--color-lila-hell); /* Reflexionsbox ("color-surface-purple" der Vorgabe, Corporate-Design-Vorgabe 2026-12-20) */
+    --color-surface-mint: var(--color-gruen-hell); /* ruhige Hinweisflächen, Wissensbox ("color-surface-mint" der Vorgabe) */
+    --color-surface-purple: var(--color-lila-hell); /* Reflexionsbox ("color-surface-purple" der Vorgabe, Corporate-Design-Vorgabe 2026-12-20) */
     --bg-header-footer: var(--color-lila); /* Kopf-/Fußbereich, Statement-Flächen */
-    --bg-brand: var(--color-gruen); /* helles Markengrün: Akzente, Hover-Flächen; Schrift darauf: Ink */
+    --color-secondary: var(--color-gruen); /* helles Markengrün: Akzente, Hover-Flächen; Schrift darauf: Ink */
     /* Markierungsfläche (Corporate-Design-Vorgabe 2026-12-20): grafisches Markenelement für kurze Botschaften.
        Beide Kombinationen bestehen in Hell und Dunkel (Lila/Gruen-Pastell bzw. Gruen/Lila sind fest, nicht
        themeabhängig), daher keine eigenen Dark-Mode-Overrides nötig. */
-    --bg-highlight: var(--bg-brand); /* Mint-Fläche */
-    --text-on-highlight: var(--text-heading); /* Lila-Schrift, 10,5:1 */
+    --bg-highlight: var(--color-secondary); /* Mint-Fläche */
+    --text-on-highlight: var(--color-heading); /* Lila-Schrift, 10,5:1 */
     --bg-highlight-alt: var(--bg-header-footer); /* Lila-Fläche (im Dark Mode Graphit) */
     --text-on-highlight-alt: var(--color-gruen-pastell); /* Mint-Schrift, mind. 12,3:1 in Hell und Dunkel */
-    --bg-action: var(--color-lila); /* Primäre Aktion: Buttons, Login, Pfeilflächen; Schrift darauf: Weiß */
-    --bg-action-hover: var(--color-lila-hover);
+    --color-primary: var(--color-lila); /* Primäre Aktion: Buttons, Login, Pfeilflächen; Schrift darauf: Weiß */
+    --color-primary-hover: var(--color-lila-hover);
 
     /* Schrift */
-    --text-default: var(--color-ink);
-    --text-heading: var(--color-lila); /* Corporate-Design-Vorgabe (2026-12-20): nur Display/H1, H2-H4 bleiben Ink (bewusst dosiert) */
-    --text-muted: var(--color-grau-rahmen); /* Quellen, Captions, Meta - Corporate-Design-Vorgabe (2026-12-20): "Dim Grey" (666666) für gedämpfte Schrift */
+    --color-text: var(--color-ink);
+    --color-heading: var(--color-lila); /* Corporate-Design-Vorgabe (2026-12-20): nur Display/H1, H2-H4 bleiben Ink (bewusst dosiert) */
+    --color-text-muted: var(--color-grau-rahmen); /* Quellen, Captions, Meta - Corporate-Design-Vorgabe (2026-12-20): "Dim Grey" (666666) für gedämpfte Schrift */
     --text-on-dark: var(--color-weiss); /* Schrift auf Lila/Ink */
-    --text-on-brand: var(--color-ink); /* Schrift auf hellem Grün — NIE Weiß */
-    --text-on-action: var(--color-weiss); /* Schrift auf dunklem Aktionslila */
-    --text-link: var(--color-gruen-dunkel); /* Corporate-Design-Vorgabe (2026-12-20): Links bleiben Grün, nur Buttons/Aktion sind Lila */
-    --text-link-hover: var(--color-gruen-dunkler);
+    --color-on-secondary: var(--color-ink); /* Schrift auf hellem Grün — NIE Weiß */
+    --color-on-primary: var(--color-weiss); /* Schrift auf dunklem Aktionslila */
+    --color-link: var(--color-gruen-dunkel); /* Corporate-Design-Vorgabe (2026-12-20): Links bleiben Grün, nur Buttons/Aktion sind Lila */
+    --color-link-hover: var(--color-gruen-dunkler);
     --text-org: var(--color-marine);
 
     /* Rahmen und Fokus */
-    --border-default: var(--color-grau-linie); /* rein dekorativ - Corporate-Design-Vorgabe (2026-12-20): Alabaster Grey (E8E8E8) */
-    --border-input: var(--color-grau-rahmen); /* Formularfelder, Diagrammachsen - bleibt Dim Grey (666666): Alabaster Grey reißt hier den WCAG-3:1-Kontrast (1,2:1), die Vorgabe kennt nur eine Rand-Rolle, wir behalten zwei */
+    --color-border: var(--color-grau-linie); /* rein dekorativ - Corporate-Design-Vorgabe (2026-12-20): Alabaster Grey (E8E8E8) */
+    --color-border-input: var(--color-grau-rahmen); /* Formularfelder, Diagrammachsen - bleibt Dim Grey (666666): Alabaster Grey reißt hier den WCAG-3:1-Kontrast (1,2:1), die Vorgabe kennt nur eine Rand-Rolle, wir behalten zwei */
     --focus-ring: var(--color-ink);
     --focus-ring-offset: 2px;
 
-    /* Eingabefelder: Fläche, deaktiviert; Rand und Fokus siehe --border-input und --focus-ring */
+    /* Eingabefelder: Fläche, deaktiviert; Rand und Fokus siehe --color-border-input und --focus-ring */
     --field-bg: var(--color-weiss);
     --field-disabled-bg: var(--color-grau-deaktiviert);
     --field-disabled-fg: var(--color-grau-deaktiviert-text);
@@ -220,7 +220,7 @@
     --text-error: var(--color-fehler);
     --text-success: var(--color-gruen-dunkel);
     --text-warning: var(--color-warnung-text);
-    --text-on-success-soft: var(--color-gruen-dunkler); /* Schrift auf --bg-accent-soft (Badge, Hinweis) */
+    --text-on-success-soft: var(--color-gruen-dunkler); /* Schrift auf --color-surface-mint (Badge, Hinweis) */
     --bg-error-soft: var(--color-fehler-hell);
     --bg-warning-soft: var(--color-warnung-hell);
     --border-error: var(--color-fehler);
@@ -421,17 +421,17 @@
  * Die beiden Blöcke müssen identisch bleiben (Test).
  */
 :root[data-theme="dark"] {
-    --bg-page: var(--color-graphit-950);
-    --bg-surface: var(--color-graphit-900);
+    --color-background: var(--color-graphit-950);
+    --color-surface: var(--color-graphit-900);
     --bg-band: var(--color-graphit-900);
-    --bg-accent-soft: var(--color-graphit-800);
-    --bg-surface-purple: var(--color-lila-nacht-tint); /* Reflexionsbox (Corporate-Design-Vorgabe 2026-12-20) */
+    --color-surface-mint: var(--color-graphit-800);
+    --color-surface-purple: var(--color-lila-nacht-tint); /* Reflexionsbox (Corporate-Design-Vorgabe 2026-12-20) */
     --bg-header-footer: var(--color-graphit-900);
-    --bg-action: var(--color-lila-nacht); /* heller als die helle Lila-Primitive, sonst zu wenig Kontrast zur dunklen Seite (WCAG 1.4.11) */
-    --bg-action-hover: var(--color-lila-nacht-hover);
+    --color-primary: var(--color-lila-nacht); /* heller als die helle Lila-Primitive, sonst zu wenig Kontrast zur dunklen Seite (WCAG 1.4.11) */
+    --color-primary-hover: var(--color-lila-nacht-hover);
 
-    --text-default: var(--color-nebel);
-    --text-heading: var(--color-lila-nacht-text);
+    --color-text: var(--color-nebel);
+    --color-heading: var(--color-lila-nacht-text);
     /* Aktivierender Button im Dark Mode: Mint-Fläche mit Lila-Schrift reißt hier den WCAG-Kontrast
        (kein Kombination aus Nacht-Grün/-Lila erreicht 4,5:1), daher Rückfall auf den bereits
        geprüften, dunkelmodus-eigenen Grün-Button (--night-green-solid) mit weißer Schrift. */
@@ -439,14 +439,14 @@
     --btn-activating-bg-hover: var(--night-green-solid-hover);
     --btn-activating-bg-press: var(--night-green-solid-press);
     --btn-activating-fg: var(--night-on-solid);
-    --text-muted: var(--color-graphit-400);
+    --color-text-muted: var(--color-graphit-400);
     --text-on-dark: var(--color-nebel);
-    --text-link: var(--color-gruen-nacht-text); /* Corporate-Design-Vorgabe (2026-12-20): Links bleiben Grün, nur Buttons/Aktion sind Lila */
-    --text-link-hover: var(--color-gruen-nacht-text-hover);
+    --color-link: var(--color-gruen-nacht-text); /* Corporate-Design-Vorgabe (2026-12-20): Links bleiben Grün, nur Buttons/Aktion sind Lila */
+    --color-link-hover: var(--color-gruen-nacht-text-hover);
     --text-org: var(--color-lila-nacht-text-hover);
 
-    --border-default: var(--color-graphit-700);
-    --border-input: var(--color-graphit-500); /* Abweichung vom Styleguide: mind. 3:1 gegen die dunklen Flächen (WCAG 1.4.11) */
+    --color-border: var(--color-graphit-700);
+    --color-border-input: var(--color-graphit-500); /* Abweichung vom Styleguide: mind. 3:1 gegen die dunklen Flächen (WCAG 1.4.11) */
     --focus-ring: var(--color-weiss);
 
     --field-bg: var(--color-graphit-900);
@@ -491,17 +491,17 @@
 
 @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-        --bg-page: var(--color-graphit-950);
-        --bg-surface: var(--color-graphit-900);
+        --color-background: var(--color-graphit-950);
+        --color-surface: var(--color-graphit-900);
         --bg-band: var(--color-graphit-900);
-        --bg-accent-soft: var(--color-graphit-800);
-        --bg-surface-purple: var(--color-lila-nacht-tint); /* Reflexionsbox (Corporate-Design-Vorgabe 2026-12-20) */
+        --color-surface-mint: var(--color-graphit-800);
+        --color-surface-purple: var(--color-lila-nacht-tint); /* Reflexionsbox (Corporate-Design-Vorgabe 2026-12-20) */
         --bg-header-footer: var(--color-graphit-900);
-        --bg-action: var(--color-lila-nacht);
-        --bg-action-hover: var(--color-lila-nacht-hover);
+        --color-primary: var(--color-lila-nacht);
+        --color-primary-hover: var(--color-lila-nacht-hover);
 
-        --text-default: var(--color-nebel);
-        --text-heading: var(--color-lila-nacht-text);
+        --color-text: var(--color-nebel);
+        --color-heading: var(--color-lila-nacht-text);
         /* Aktivierender Button im Dark Mode: Mint-Fläche mit Lila-Schrift reißt hier den WCAG-Kontrast
            (kein Kombination aus Nacht-Grün/-Lila erreicht 4,5:1), daher Rückfall auf den bereits
            geprüften, dunkelmodus-eigenen Grün-Button (--night-green-solid) mit weißer Schrift. */
@@ -509,14 +509,14 @@
         --btn-activating-bg-hover: var(--night-green-solid-hover);
         --btn-activating-bg-press: var(--night-green-solid-press);
         --btn-activating-fg: var(--night-on-solid);
-        --text-muted: var(--color-graphit-400);
+        --color-text-muted: var(--color-graphit-400);
         --text-on-dark: var(--color-nebel);
-        --text-link: var(--color-gruen-nacht-text); /* Corporate-Design-Vorgabe (2026-12-20): Links bleiben Grün, nur Buttons/Aktion sind Lila */
-        --text-link-hover: var(--color-gruen-nacht-text-hover);
+        --color-link: var(--color-gruen-nacht-text); /* Corporate-Design-Vorgabe (2026-12-20): Links bleiben Grün, nur Buttons/Aktion sind Lila */
+        --color-link-hover: var(--color-gruen-nacht-text-hover);
         --text-org: var(--color-lila-nacht-text-hover);
 
-        --border-default: var(--color-graphit-700);
-        --border-input: var(--color-graphit-500);
+        --color-border: var(--color-graphit-700);
+        --color-border-input: var(--color-graphit-500);
         --focus-ring: var(--color-weiss);
         --field-bg: var(--color-graphit-900);
         --field-disabled-bg: var(--color-graphit-750);

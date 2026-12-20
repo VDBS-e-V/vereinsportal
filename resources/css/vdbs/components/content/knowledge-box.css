@@ -2,8 +2,8 @@
 
 .vdbs-knowledge-box {
     padding: var(--space-5);
-    background: var(--bg-accent-soft);
-    color: var(--text-default);
+    background: var(--color-surface-mint);
+    color: var(--color-text);
 }
 
 .vdbs-knowledge-box__heading {

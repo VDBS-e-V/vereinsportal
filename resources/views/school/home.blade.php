@@ -23,7 +23,7 @@
 
     @foreach ($seminars as $seminar)
         @php($quote = $seminar->quotes->first())
-        <article style="margin-bottom:var(--space-6);padding:var(--space-5);background:var(--bg-surface)" aria-labelledby="seminar-{{ $seminar->id }}-title">
+        <article style="margin-bottom:var(--space-6);padding:var(--space-5);background:var(--color-surface)" aria-labelledby="seminar-{{ $seminar->id }}-title">
             <h2 id="seminar-{{ $seminar->id }}-title" style="margin-top:0;font-size:var(--font-size-h3)">{{ $seminar->title }}
                 <x-vdbs.data.badge :tone="$seminar->status->tone()">{{ $seminar->status->label() }}</x-vdbs.data.badge>
             </h2>

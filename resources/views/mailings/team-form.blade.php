@@ -26,7 +26,7 @@
         </x-vdbs.forms.form-section>
 
         <x-vdbs.forms.form-section title="Vorlage der Geschäftsstelle">
-            <p style="margin:0;color:var(--text-muted)">Diesen Rahmen gibt die Geschäftsstelle vor. Betreff: <strong>{{ $template['subject'] }}</strong></p>
+            <p style="margin:0;color:var(--color-text-muted)">Diesen Rahmen gibt die Geschäftsstelle vor. Betreff: <strong>{{ $template['subject'] }}</strong></p>
             <div class="vdbs-article__box" style="display:block;margin-top:0">
                 <x-vdbs.content.prose>{!! rich_text($templateBody) !!}</x-vdbs.content.prose>
             </div>
@@ -42,7 +42,7 @@
     @if ($preview)
         <section aria-labelledby="preview-title" style="margin-top:var(--space-8)">
             <h2 id="preview-title" style="font-size:var(--font-size-h3)">Vorschau</h2>
-            <p style="color:var(--text-muted)">So sieht die Nachricht für Sie aus (Name und Seminar eingesetzt).</p>
+            <p style="color:var(--color-text-muted)">So sieht die Nachricht für Sie aus (Name und Seminar eingesetzt).</p>
             <div class="vdbs-article__box" style="display:block">
                 <p><strong>Betreff:</strong> {{ $preview['subject'] }}</p>
                 <x-vdbs.content.prose>{!! rich_text($preview['html']) !!}</x-vdbs.content.prose>

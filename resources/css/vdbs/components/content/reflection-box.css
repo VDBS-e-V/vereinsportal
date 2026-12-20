@@ -3,13 +3,13 @@
 
 .vdbs-reflection-box {
     padding: var(--space-5);
-    background: var(--bg-surface-purple);
-    color: var(--text-default);
+    background: var(--color-surface-purple);
+    color: var(--color-text);
 }
 
 .vdbs-reflection-box__heading {
     margin: 0 0 var(--space-3);
-    color: var(--text-heading);
+    color: var(--color-heading);
     font-size: var(--font-size-h4);
     font-weight: var(--font-weight-bold);
 }

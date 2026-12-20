@@ -159,9 +159,9 @@ stubs/design/*.stub                                                    ← Vorla
         @verbatim
 <pre><code>.vdbs-info-box {
     padding: var(--space-4);
-    background: var(--bg-surface);
-    color: var(--text-default);
-    border: 1px solid var(--border-default);
+    background: var(--color-surface);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
 }
 
 .vdbs-info-box--default { }</code></pre>

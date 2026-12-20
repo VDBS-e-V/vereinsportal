@@ -11,6 +11,6 @@
 <p>
     <x-vdbs.data.badge :tone="$entry['status']->badgeTone()">{{ $entry['status']->label() }}</x-vdbs.data.badge>
     <x-vdbs.data.badge>{{ $entry['category']->label() }}</x-vdbs.data.badge>
-    <span style="color:var(--text-muted)">Styleguide {{ $entry['styleguide'] }}</span>
+    <span style="color:var(--color-text-muted)">Styleguide {{ $entry['styleguide'] }}</span>
 </p>
 <p>{{ $entry['description'] }}</p>

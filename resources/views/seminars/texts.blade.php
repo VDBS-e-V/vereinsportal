@@ -23,7 +23,7 @@
                 <x-vdbs.forms.form-section :title="$product->label()">
                     <x-vdbs.forms.input :name="'texts['.$product->value.'][title]'" :id="'text-'.$product->value.'-title'" label="Titel der Position" :required="true" maxlength="150" :value="$templates[$product->value]['title']" />
                     <x-vdbs.forms.textarea :name="'texts['.$product->value.'][content]'" :id="'text-'.$product->value.'-content'" label="Standardbeschreibung" :required="true" maxlength="1000" :rows="4" :value="$templates[$product->value]['content']" hint="Eine Zeile je Aufzählungspunkt" />
-                    <p style="color:var(--text-muted);font-size:var(--font-size-small)">Beispiel mit den Voreinstellungen: <strong>{{ $examples[$product->value]['title'] }}</strong></p>
+                    <p style="color:var(--color-text-muted);font-size:var(--font-size-small)">Beispiel mit den Voreinstellungen: <strong>{{ $examples[$product->value]['title'] }}</strong></p>
                 </x-vdbs.forms.form-section>
             @endforeach
 

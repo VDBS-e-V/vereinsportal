@@ -66,7 +66,7 @@
             @endif
 
             @if ($partner->accounts->isNotEmpty() && $canManage)
-                <p style="color:var(--text-muted);font-size:var(--font-size-small)">
+                <p style="color:var(--color-text-muted);font-size:var(--font-size-small)">
                     Konten dieser Schule:
                     @foreach ($partner->accounts as $account)
                         {{ $account->name }} ({{ $account->user->email }})@if ($account->user->status === \App\Modules\Access\Enums\UserStatus::PendingVerification)
@@ -87,7 +87,7 @@
                 <p>Keine Notizen.</p>
             @endif
 
-            <p style="color:var(--text-muted);font-size:var(--font-size-small)">
+            <p style="color:var(--color-text-muted);font-size:var(--font-size-small)">
                 Angelegt am {{ $partner->created_at?->format('d.m.Y') }}@if ($partner->createdBy) von {{ $partner->createdBy->person?->fullName() ?: $partner->createdBy->email }}@endif.
                 @if ($partner->updated_at && $partner->updated_at->ne($partner->created_at))
                     Zuletzt geändert am {{ $partner->updated_at->format('d.m.Y') }}@if ($partner->updatedBy) von {{ $partner->updatedBy->person?->fullName() ?: $partner->updatedBy->email }}@endif.

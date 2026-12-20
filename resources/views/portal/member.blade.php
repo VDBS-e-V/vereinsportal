@@ -29,7 +29,7 @@
                 <li>
                     @if ($row['document'])
                         <a href="{{ route('member.documents.download', $row['document']) }}">{{ $row['kind']->label() }} (PDF, {{ number_format($row['document']->size / 1024, 0, ',', '.') }} KB)</a>
-                        <small style="color:var(--text-muted)">Stand {{ $row['document']->uploaded_at?->format('d.m.Y') }}</small>
+                        <small style="color:var(--color-text-muted)">Stand {{ $row['document']->uploaded_at?->format('d.m.Y') }}</small>
                     @else
                         {{ $row['kind']->label() }}: wird vom Vorstand noch bereitgestellt.
                     @endif

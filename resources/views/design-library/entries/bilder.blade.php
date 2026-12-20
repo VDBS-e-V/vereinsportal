@@ -23,7 +23,7 @@
         <div>
             <h3><code>{{ $placement }}</code></h3>
             <x-vdbs.media.image :src="placeholder('teaser', 3)" alt="" ratio="3-2" :credit-placement="$placement" />
-            <p style="font-size:var(--font-size-small);color:var(--text-muted)">{{ $hint }}</p>
+            <p style="font-size:var(--font-size-small);color:var(--color-text-muted)">{{ $hint }}</p>
         </div>
     @endforeach
 </x-vdbs.layout.grid>

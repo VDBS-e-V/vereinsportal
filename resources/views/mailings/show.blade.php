@@ -53,7 +53,7 @@
     <section aria-labelledby="progress-title" style="margin-top:var(--space-6)">
         <h2 id="progress-title" style="font-size:var(--font-size-h3)">Fortschritt</h2>
         <x-vdbs.feedback.progress :value="$percent" label="Versand in Prozent" />
-        <p style="color:var(--text-muted)">{{ $percent }} % abgearbeitet.@if ($groupLabels) Gruppen: {{ $groupLabels }}.@endif</p>
+        <p style="color:var(--color-text-muted)">{{ $percent }} % abgearbeitet.@if ($groupLabels) Gruppen: {{ $groupLabels }}.@endif</p>
     </section>
 
     @if ($failedCount > 0)
@@ -97,7 +97,7 @@
     @endif
 
     @if (! $detailsKept)
-        <p style="margin-top:var(--space-6);color:var(--text-muted)">Die Zustellliste mit den Adressen ist nach {{ config('portal.mailings.delivery_retention_days') }} Tagen gelöscht. Betreff, Text und Zahlen bleiben erhalten.</p>
+        <p style="margin-top:var(--space-6);color:var(--color-text-muted)">Die Zustellliste mit den Adressen ist nach {{ config('portal.mailings.delivery_retention_days') }} Tagen gelöscht. Betreff, Text und Zahlen bleiben erhalten.</p>
     @endif
 
     @if ($active)

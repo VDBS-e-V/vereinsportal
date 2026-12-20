@@ -26,7 +26,7 @@
                     @foreach ($tones as $tone => $toneName)
                         <td>
                             @if (in_array($variant, ['danger', 'danger-text'], true))
-                                @if ($tone === 'green') <x-vdbs.actions.button :variant="$variant" icon="trash-2">{{ $variant === 'danger' ? 'Löschen' : 'Entfernen' }}</x-vdbs.actions.button> @else <span style="color:var(--text-muted)">ohne Tonfarbe</span> @endif
+                                @if ($tone === 'green') <x-vdbs.actions.button :variant="$variant" icon="trash-2">{{ $variant === 'danger' ? 'Löschen' : 'Entfernen' }}</x-vdbs.actions.button> @else <span style="color:var(--color-text-muted)">ohne Tonfarbe</span> @endif
                             @else
                                 <x-vdbs.actions.button :variant="$variant" :tone="$tone">Aktion</x-vdbs.actions.button>
                             @endif
@@ -90,8 +90,8 @@
 </div>
 
 <h2>Flächen (<code>on</code>)</h2>
-@foreach (['default' => 'background:var(--bg-page)', 'night' => 'background:var(--night-bg);color:var(--night-fg)', 'brand' => 'background:var(--bg-brand);color:var(--text-on-brand)'] as $on => $style)
-    <div style="{{ $style }};padding:var(--space-5);margin-bottom:var(--space-3);border:1px solid var(--border-default)">
+@foreach (['default' => 'background:var(--color-background)', 'night' => 'background:var(--night-bg);color:var(--night-fg)', 'brand' => 'background:var(--color-secondary);color:var(--color-on-secondary)'] as $on => $style)
+    <div style="{{ $style }};padding:var(--space-5);margin-bottom:var(--space-3);border:1px solid var(--color-border)">
         <p style="margin:0 0 var(--space-3)"><code>on="{{ $on }}"</code></p>
         <x-vdbs.actions.button-group>
             @foreach ($roles as $variant => $name)

@@ -2,7 +2,7 @@
 
 <h2>Kopfzeile</h2>
 <p>Zeile 1 (<code>.vdbs-header__top</code>) mit lila Fläche (<code>--bg-header-footer</code>) und weißem statt farbigem Logo. Nachfolgend eine isolierte, statische Vorschau mit den echten Klassen aus <code>x-vdbs.navigation.portal-header</code> (ohne IDs/Zustände, damit sie nicht mit der echten, lebenden Kopfzeile oben auf dieser Seite kollidiert).</p>
-<header class="vdbs-header" style="border:1px solid var(--border-default)">
+<header class="vdbs-header" style="border:1px solid var(--color-border)">
     <div class="vdbs-header__top">
         <div class="vdbs-container vdbs-header__top-inner">
             <span class="vdbs-header__logo"><img src="{{ asset('images/brand/vdbs-bildmarke-breit-weiss.png') }}" alt="VDBS e. V." height="40"></span>
@@ -31,20 +31,20 @@
 <h2>Hintergründe</h2>
 <p>Die Seitenstruktur baut auf fünf Flächen-Rollen auf, vom neutralen Standard bis zur Markenfläche. Unverändert durch die Korrektur, hier zur Einordnung neben der lila Kopfzeile:</p>
 <div style="display:flex;flex-direction:column;gap:var(--space-2)">
-    <div style="background:var(--bg-page);border:1px solid var(--border-default);padding:var(--space-3)"><code>--bg-page</code> · Standard-Seitenhintergrund</div>
-    <div style="background:var(--bg-surface);border:1px solid var(--border-default);padding:var(--space-3)"><code>--bg-surface</code> · Karten und Flächen über dem Seitenhintergrund</div>
-    <div style="background:var(--bg-band);border:1px solid var(--border-default);padding:var(--space-3)"><code>--bg-band</code> · graues Band für Seitenabschnitte</div>
-    <div style="background:var(--bg-header-footer);color:var(--on-dark-fg);border:1px solid var(--border-default);padding:var(--space-3)"><code style="color:inherit">--bg-header-footer</code> · Kopf-/Fußbereich (jetzt Lila, im Dark Mode Graphit)</div>
-    <div style="background:var(--bg-brand);color:var(--text-on-brand);border:1px solid var(--border-default);padding:var(--space-3)"><code style="color:inherit">--bg-brand</code> · Titel-/Statement-Flächen (weiterhin Grün)</div>
+    <div style="background:var(--color-background);border:1px solid var(--color-border);padding:var(--space-3)"><code>--color-background</code> · Standard-Seitenhintergrund</div>
+    <div style="background:var(--color-surface);border:1px solid var(--color-border);padding:var(--space-3)"><code>--color-surface</code> · Karten und Flächen über dem Seitenhintergrund</div>
+    <div style="background:var(--bg-band);border:1px solid var(--color-border);padding:var(--space-3)"><code>--bg-band</code> · graues Band für Seitenabschnitte</div>
+    <div style="background:var(--bg-header-footer);color:var(--on-dark-fg);border:1px solid var(--color-border);padding:var(--space-3)"><code style="color:inherit">--bg-header-footer</code> · Kopf-/Fußbereich (jetzt Lila, im Dark Mode Graphit)</div>
+    <div style="background:var(--color-secondary);color:var(--color-on-secondary);border:1px solid var(--color-border);padding:var(--space-3)"><code style="color:inherit">--color-secondary</code> · Titel-/Statement-Flächen (weiterhin Grün)</div>
 </div>
 
 <h2>Logo</h2>
 <p>Weißes Logo ausschließlich auf dunklen/lila Flächen, farbige Fassung ausschließlich auf hellen Flächen (Druck, Zertifikate). Keine zusätzliche weiße Logo-Box mehr hinter dem weißen Logo.</p>
 <div style="display:flex;flex-wrap:wrap;gap:var(--space-4)">
-    <div style="background:var(--bg-page);border:1px solid var(--border-default);padding:var(--space-4);display:flex;align-items:center;gap:var(--space-2)">
+    <div style="background:var(--color-background);border:1px solid var(--color-border);padding:var(--space-4);display:flex;align-items:center;gap:var(--space-2)">
         <img src="{{ asset('images/brand/vdbs-bildmarke-breit.png') }}" alt="VDBS e. V. (farbig)" height="40">
     </div>
-    <div style="background:var(--bg-header-footer);border:1px solid var(--border-default);padding:var(--space-4);display:flex;align-items:center;gap:var(--space-2)">
+    <div style="background:var(--bg-header-footer);border:1px solid var(--color-border);padding:var(--space-4);display:flex;align-items:center;gap:var(--space-2)">
         <img src="{{ asset('images/brand/vdbs-bildmarke-breit-weiss.png') }}" alt="VDBS e. V. (weiß)" height="40">
     </div>
 </div>
@@ -52,11 +52,11 @@
 <h2>Farbrollen</h2>
 <p>Lila ist die sichtbare Markenfarbe (primäre Aktion, Überschriften, Kopf-/Fußzeile). Links bleiben bewusst Grün (Corporate-Design-Vorgabe 2026-12-20) - Grün ist sonst auf Statusfarbe, Titel-/Statement-Flächen und eine eigenständig wählbare, nicht voreingestellte Button-Tonfarbe reduziert.</p>
 <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:var(--space-3)">
-    <div style="background:var(--bg-action);color:var(--text-on-action);padding:var(--space-3);border:1px solid var(--border-default)"><strong>Primäre Aktion</strong><br><code style="color:inherit">--bg-action</code></div>
-    <div style="background:var(--bg-page);color:var(--text-link);padding:var(--space-3);border:1px solid var(--border-default)"><strong>Textlink</strong><br><code style="color:inherit">--text-link</code></div>
-    <div style="background:var(--bg-header-footer);color:var(--on-dark-fg);padding:var(--space-3);border:1px solid var(--border-default)"><strong>Kopfzeile</strong><br><code style="color:inherit">--bg-header-footer</code></div>
-    <div style="background:var(--bg-brand);color:var(--text-on-brand);padding:var(--space-3);border:1px solid var(--border-default)"><strong>Titel-/Statement-Fläche</strong><br><code style="color:inherit">--bg-brand</code></div>
-    <div style="background:var(--bg-page);color:var(--text-success);padding:var(--space-3);border:1px solid var(--border-default)"><strong>Erfolgsstatus</strong><br><code style="color:inherit">--text-success</code></div>
+    <div style="background:var(--color-primary);color:var(--color-on-primary);padding:var(--space-3);border:1px solid var(--color-border)"><strong>Primäre Aktion</strong><br><code style="color:inherit">--color-primary</code></div>
+    <div style="background:var(--color-background);color:var(--color-link);padding:var(--space-3);border:1px solid var(--color-border)"><strong>Textlink</strong><br><code style="color:inherit">--color-link</code></div>
+    <div style="background:var(--bg-header-footer);color:var(--on-dark-fg);padding:var(--space-3);border:1px solid var(--color-border)"><strong>Kopfzeile</strong><br><code style="color:inherit">--bg-header-footer</code></div>
+    <div style="background:var(--color-secondary);color:var(--color-on-secondary);padding:var(--space-3);border:1px solid var(--color-border)"><strong>Titel-/Statement-Fläche</strong><br><code style="color:inherit">--color-secondary</code></div>
+    <div style="background:var(--color-background);color:var(--text-success);padding:var(--space-3);border:1px solid var(--color-border)"><strong>Erfolgsstatus</strong><br><code style="color:inherit">--text-success</code></div>
 </div>
 
 <h2>Buttons</h2>
@@ -74,7 +74,7 @@
 
 <h2>Fußzeile</h2>
 <p>Jetzt Lila/Dunkellila mit weißer Schrift (Corporate-Design-Vorgabe 2026-12-20, vorher hell). Hover-Akzent ist Markenmint (10,5:1 Kontrast auf Lila). Statische Vorschau mit den echten Klassen aus <code>x-vdbs.navigation.portal-footer</code> (gekürzt auf zwei Spalten, ohne IDs/Zustände, damit sie nicht mit der echten Fußzeile ganz unten auf dieser Seite kollidiert).</p>
-<footer class="vdbs-footer" style="border:1px solid var(--border-default)">
+<footer class="vdbs-footer" style="border:1px solid var(--color-border)">
     <div class="vdbs-container">
         <div class="vdbs-footer__columns">
             <nav aria-label="Über uns (Vorschau)">

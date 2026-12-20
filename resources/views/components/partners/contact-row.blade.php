@@ -1,7 +1,7 @@
 @props(['i', 'row' => [], 'primary' => false])
 
 {{-- Eine Zeile "Ansprechperson" im Schulformular. $i ist der Index (oder __INDEX__ in der Vorlage für „Neue hinzufügen“). --}}
-<fieldset data-vdbs-repeater-row style="border:0;padding:0;margin:0 0 var(--space-5);border-top:1px solid var(--border-default);padding-top:var(--space-4)">
+<fieldset data-vdbs-repeater-row style="border:0;padding:0;margin:0 0 var(--space-5);border-top:1px solid var(--color-border);padding-top:var(--space-4)">
     <legend class="vdbs-sr-only">Ansprechperson</legend>
     <x-vdbs.forms.form-grid :columns="2">
         <x-vdbs.forms.input :id="'contact-'.$i.'-name'" :name="'contacts['.$i.'][name]'" label="Name" :optional="true" :value="$row['name'] ?? null" />

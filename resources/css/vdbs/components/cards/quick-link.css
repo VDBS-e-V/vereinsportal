@@ -1,6 +1,6 @@
 /* Quick-Link (einzelne Kachel): Gruppenfarbe nur als Akzent, Schrift bleibt Ink */
 
-.vdbs-quick-link { --tone: var(--bg-brand); }
+.vdbs-quick-link { --tone: var(--color-secondary); }
 
 .vdbs-quick-link--tone-1 { --tone: var(--group-1); }
 .vdbs-quick-link--tone-2 { --tone: var(--group-2); }
@@ -17,15 +17,15 @@
     min-height: 4.5rem;
     padding: var(--space-3) var(--space-4);
     border-top: 8px solid var(--tone);
-    background: var(--bg-surface);
-    color: var(--text-default);
+    background: var(--color-surface);
+    color: var(--color-text);
     font-weight: var(--font-weight-bold);
     text-align: center;
     text-decoration: none;
     transition: background-color var(--transition-fast);
 }
 
-.vdbs-quick-link__link:hover { background: var(--bg-accent-soft); color: var(--text-default); }
+.vdbs-quick-link__link:hover { background: var(--color-surface-mint); color: var(--color-text); }
 
 .vdbs-quick-link__icon { flex: 0 0 auto; }
 .vdbs-quick-link__label { overflow-wrap: anywhere; }
@@ -40,4 +40,4 @@
 }
 .vdbs-quick-links--solid .vdbs-quick-link--tone-3 .vdbs-quick-link__link,
 .vdbs-quick-links--solid .vdbs-quick-link--tone-5 .vdbs-quick-link__link { color: var(--text-on-group-dark); }
-.vdbs-quick-links--solid .vdbs-quick-link__link:hover { background: color-mix(in srgb, var(--tone) 85%, var(--text-default)); color: inherit; text-decoration: underline; }
+.vdbs-quick-links--solid .vdbs-quick-link__link:hover { background: color-mix(in srgb, var(--tone) 85%, var(--color-text)); color: inherit; text-decoration: underline; }

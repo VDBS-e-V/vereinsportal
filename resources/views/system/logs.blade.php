@@ -18,7 +18,7 @@
         @php
             $fileInfo = 'Datei '.$file.', '.number_format($size / 1024, 0, ',', '.').' KB'.($truncated ? ', angezeigt wird nur das Ende (die letzten 2 MB)' : '').'.';
         @endphp
-        <p style="color:var(--text-muted)">{{ $fileInfo }}</p>
+        <p style="color:var(--color-text-muted)">{{ $fileInfo }}</p>
 
         @if ($entries->isEmpty())
             <x-vdbs.feedback.empty-state title="Keine passenden Einträge" icon="clipboard-list"><p>Zu Ihrer Auswahl gibt es keine Einträge.</p></x-vdbs.feedback.empty-state>

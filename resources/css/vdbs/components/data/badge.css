@@ -5,17 +5,17 @@
     align-items: center;
     gap: var(--space-1);
     padding: 0.125rem var(--space-3);
-    border: 1px solid var(--border-input);
+    border: 1px solid var(--color-border-input);
     border-radius: var(--radius-full);
-    background: var(--bg-surface);
-    color: var(--text-default);
+    background: var(--color-surface);
+    color: var(--color-text);
     font-size: var(--font-size-small);
     font-weight: var(--font-weight-bold);
     line-height: var(--line-height-tight);
     white-space: nowrap;
 }
 
-.vdbs-badge--success { background: var(--bg-accent-soft); border-color: var(--border-success); color: var(--text-on-success-soft); }
+.vdbs-badge--success { background: var(--color-surface-mint); border-color: var(--border-success); color: var(--text-on-success-soft); }
 .vdbs-badge--warning { background: var(--bg-warning-soft); border-color: var(--border-warning); color: var(--text-warning); }
 .vdbs-badge--error { background: var(--bg-error-soft); border-color: var(--border-error); color: var(--text-error); }
 

@@ -37,7 +37,7 @@
             </div>
 
             @if ($selected !== [] || $chips !== [] || $selectedSegments !== [])
-                <p style="margin:0;color:var(--text-muted)">Erreichbar: {{ $total }} Personen. Nicht angeschrieben: {{ $excludedCount }} durch „Außer“, {{ $unsubscribedCount }} Abgemeldete, {{ $suppressedCount }} gesperrte Adressen.</p>
+                <p style="margin:0;color:var(--color-text-muted)">Erreichbar: {{ $total }} Personen. Nicht angeschrieben: {{ $excludedCount }} durch „Außer“, {{ $unsubscribedCount }} Abgemeldete, {{ $suppressedCount }} gesperrte Adressen.</p>
             @endif
             @if ($needsApproval)
                 <x-vdbs.feedback.alert variant="info">Ein Schreiben an {{ $total }} Personen braucht die Freigabe des Vorstands. Es wird erst nach der Freigabe gesendet.</x-vdbs.feedback.alert>
@@ -86,14 +86,14 @@
     <section aria-labelledby="attachments-title" style="margin-top:var(--space-6)">
         <h2 id="attachments-title" style="font-size:var(--font-size-h3)">Anhänge</h2>
         @if (! $draft)
-            <p style="color:var(--text-muted)">Anhänge können Sie hinzufügen, sobald das Schreiben als Entwurf gespeichert ist.</p>
+            <p style="color:var(--color-text-muted)">Anhänge können Sie hinzufügen, sobald das Schreiben als Entwurf gespeichert ist.</p>
         @else
             @if ($attachments->isNotEmpty())
                 <ul style="list-style:none;margin:0 0 var(--space-4);padding:0">
                     @foreach ($attachments as $attachment)
                         <li style="display:flex;gap:var(--space-3);align-items:center;margin-bottom:var(--space-2)">
                             <a href="{{ route($base.'.attachments.download', [$draft, $attachment]) }}">{{ $attachment->original_name }}</a>
-                            <span style="color:var(--text-muted)">{{ number_format($attachment->size / 1024, 0, ',', '.') }} KB</span>
+                            <span style="color:var(--color-text-muted)">{{ number_format($attachment->size / 1024, 0, ',', '.') }} KB</span>
                             <form method="post" action="{{ route($base.'.attachments.destroy', [$draft, $attachment]) }}">@csrf @method('delete')<x-vdbs.actions.button type="submit" size="s" variant="danger-text">Entfernen</x-vdbs.actions.button></form>
                         </li>
                     @endforeach
@@ -123,7 +123,7 @@
                     </ul>
                 </x-vdbs.feedback.alert>
             @endif
-            <p style="color:var(--text-muted)">So sieht die Nachricht für Sie aus (Name und Angaben eingesetzt). Das Schreiben geht an {{ $total }} Personen.</p>
+            <p style="color:var(--color-text-muted)">So sieht die Nachricht für Sie aus (Name und Angaben eingesetzt). Das Schreiben geht an {{ $total }} Personen.</p>
             <div class="vdbs-article__box" style="display:block">
                 <p><strong>Betreff:</strong> {{ $preview['subject'] }}</p>
                 <x-vdbs.content.prose>{!! rich_text($preview['html']) !!}</x-vdbs.content.prose>

@@ -44,6 +44,13 @@ Das Format orientiert sich an Keep a Changelog. Releases verwenden Semantic Vers
   bisherigen Grauwerte für Seitenhintergrund, Kartenflächen, Rahmen und gedämpfte Schrift (mehr statt
   weniger Kontrast, siehe Docs 36); Primitive-Ansicht in der Design-Bibliothek zeigt jetzt für alle Gruppen
   Farbkarten mit Hex-Code und Namen
+- Corporate-Design-Vorgabe (Demokratiebildungsverein) vollständig umgesetzt: Links bleiben Grün, Grau-Rollen
+  korrigiert, Überschriften (nur Display/H1) in Lila, neue Button-Rolle „Aktivierend” (Mint/Lila), Fußzeile
+  in Lila mit neuem weißen Logo, neue Komponenten Wissensbox/Reflexionsbox/Markierungsfläche, fluide
+  Schriftgrößen-Skala (`clamp()`), neue Abstandsstufe 128 px, semantische Tokens auf die Vorgabe-Namen
+  umbenannt (`--color-primary`, `--color-background`, `--color-text`, `--color-border`/`-input`, …), siehe
+  Docs 36 für alle Einzelentscheidungen und die Namenstabelle. Offen: Lato Semibold fehlt in der
+  bereitgestellten Schriftdatei (kein künstlicher Schriftschnitt), Navigation bleibt bei Medium (500).
 - SSO/OIDC: Rollen- und Kontofreigabe einer Anbindung wird nicht mehr nur beim Anmelden geprüft, sondern bei jedem Aufruf von `/oauth/userinfo` und bei jeder Tokenausstellung (auch über das Refresh-Token); ein Rollenentzug, eine Kontosperrung oder eine nachträglich verengte Rollenauswahl wirkt damit beim nächsten Abruf statt erst beim Ablauf des Tokens
 - „Ihre Aufgaben“ von der öffentlichen Startseite ins Konto und in die Bereichsübersichten verschoben; neuer Bereich „Aufgaben“
 - Vorstandsaufgaben ziehen per Migration ins Projekt „Vorstand“ um (Tabellen `board_tasks` und `board_task_user` entfallen; vorher Datenbank sichern)

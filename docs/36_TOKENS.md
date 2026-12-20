@@ -15,10 +15,10 @@ Die beiden Blöcke müssen identisch bleiben.
 
 ## Entscheidungen
 
-- **Aktion:** `--bg-action` ist Lila (`--color-lila`, im Dark Mode `--color-lila-nacht` - heller, sonst zu wenig
-  Kontrast zur dunklen Seite), `--text-on-action` ist Weiß, Hover `--bg-action-hover`. Primäre und tertiäre Buttons,
-  Login und Pfeilflächen der Teaser nutzen es; ebenso `--text-link`/`--text-link-hover` (Standardfarbe für Links).
-- **Markengrün:** `--bg-brand` bleibt das helle Grün; Schrift darauf ist immer Ink (`--text-on-brand`), nie Weiß.
+- **Aktion:** `--color-primary` ist Lila (`--color-lila`, im Dark Mode `--color-lila-nacht` - heller, sonst zu wenig
+  Kontrast zur dunklen Seite), `--color-on-primary` ist Weiß, Hover `--color-primary-hover`. Primäre und tertiäre Buttons,
+  Login und Pfeilflächen der Teaser nutzen es; ebenso `--color-link`/`--color-link-hover` (Standardfarbe für Links).
+- **Markengrün:** `--color-secondary` bleibt das helle Grün; Schrift darauf ist immer Ink (`--color-on-secondary`), nie Weiß.
   Grün ist seit der Farbrollen-Korrektur (s. u.) nur noch Statusfarbe (Erfolg) sowie Hintergrund von Titel-/
   Statement-Flächen und eigenständig wählbare, nicht voreingestellte Button-Tonfarbe (`tone="green"`).
 - **Flächen mit eigener Farbe:** `--on-dark-*` (Lila, Ink, Bild) und `--on-brand-*` (helles Grün) gelten in beiden Themes
@@ -31,10 +31,10 @@ Die beiden Blöcke müssen identisch bleiben.
 - **Ebenen:** `--z-raised`, `--z-overlay`, `--z-link`, `--z-dropdown`, `--z-sticky`.
 - **Breiten:** Container `narrow/medium/default/wide`, `--gutter`; Breakpoints als Zahlen in `--bp-*` (in Media Queries
   nicht verwendbar, dort steht der Wert, z. B. 1100 px für die Navigation).
-- **Dark Mode:** neutrales Graphit (`--color-graphit-*`: Seite 950, Karte 900, erhöht 800) ohne Lila-Stich; Lila und Grün sind nur Akzente (`--color-gruen-nacht*`, `--color-lila-nacht*`). Rahmen `--border-input` ist `--color-graphit-500` (mind. 3:1 gegen alle dunklen Flächen, Abweichung vom Styleguide). Entwurf und Werte: `docs/60_BUTTONS_KRITERIEN.md`.
+- **Dark Mode:** neutrales Graphit (`--color-graphit-*`: Seite 950, Karte 900, erhöht 800) ohne Lila-Stich; Lila und Grün sind nur Akzente (`--color-gruen-nacht*`, `--color-lila-nacht*`). Rahmen `--color-border-input` ist `--color-graphit-500` (mind. 3:1 gegen alle dunklen Flächen, Abweichung vom Styleguide). Entwurf und Werte: `docs/60_BUTTONS_KRITERIEN.md`.
 - **Corporate Design 2026-12:** Primitiv-Werte stammen jetzt aus dem neuen VDBS-Styleguide (Dezember 2026, löst das
-  vorherige Markenpaket v7.2/Farbsystem v6.0 ab). Neues Primitiv `--color-off-white` (`--bg-page`); Karten
-  (`--bg-surface`) bleiben bewusst reines Weiß, um sich davon abzuheben. Night-Töne (`--color-gruen-nacht*`,
+  vorherige Markenpaket v7.2/Farbsystem v6.0 ab). Neues Primitiv `--color-off-white` (`--color-background`); Karten
+  (`--color-surface`) bleiben bewusst reines Weiß, um sich davon abzuheben. Night-Töne (`--color-gruen-nacht*`,
   `--color-lila-nacht*`) wurden auf den neuen Farbton verschoben, dabei Helligkeit/Kontrast gezielt neu austariert
   (`scripts/token_contrast.py`, `button_contrast.py`, `form_contrast.py` und `DarkModeTokensTest.php` geprüft). Neues
   Typografie-Primitiv `--font-family-display` (NeulandFont) ausschließlich für `--font-size-display`
@@ -44,14 +44,14 @@ Die beiden Blöcke müssen identisch bleiben.
   Markenfarbe (Schrift, Flächen, Standard-Button, Links), Grün bleibt nur noch Statusfarbe (Erfolg) sowie
   Hintergrund von Titel-/Statement-Flächen und eine eigenständig wählbare, nicht voreingestellte
   Button-Tonfarbe - analog zur selben Korrektur in MethodenMatrix (dortiges `docs/DECISIONS.md`, 2026-12-19).
-  Betroffen: `--bg-action`/`--bg-action-hover`/`--text-link`/`--text-link-hover` (Hell **und** Dunkel, inkl.
-  einer neuen, helleren Dunkel-Fläche `--color-lila-nacht` für `--bg-action`, da die helle Lila-Primitive zu
+  Betroffen: `--color-primary`/`--color-primary-hover`/`--color-link`/`--color-link-hover` (Hell **und** Dunkel, inkl.
+  einer neuen, helleren Dunkel-Fläche `--color-lila-nacht` für `--color-primary`, da die helle Lila-Primitive zu
   wenig Kontrast zur dunklen Seite hätte), `--text-org` im Dark Mode (war inkonsistent noch grün, obwohl Hell
   schon auf Lila zeigte), der Standard-Button-Ton (`.vdbs-btn`/`<x-vdbs.actions.button>` ohne `tone`-Angabe:
   jetzt Lila statt Grün) sowie die lila Kopfzeile (Zeile 1) mit weißem statt farbigem Logo (neue Datei
   `vdbs-bildmarke-breit-weiss.png`, per Pillow aus der bestehenden Bildmarke erzeugt, keine neue Grafik) ohne
   die bisherige weiße Logo-Box; im Dark Mode nutzt die Kopfzeile weiterhin die neutrale Graphit-Fläche
-  (`--bg-header-footer`), nicht Lila. `--bg-brand` (Titel-/Statement-Flächen) und die Statusfarben (Erfolg)
+  (`--bg-header-footer`), nicht Lila. `--color-secondary` (Titel-/Statement-Flächen) und die Statusfarben (Erfolg)
   bleiben bewusst unverändert grün. `scripts/token_contrast.py`/`form_contrast.py` erneut geprüft (0 Verstöße);
   `scripts/button_contrast.py` ist unabhängig davon bereits vor dieser Korrektur defekt (veraltete Rollen-/
   Formnamen, `KeyError: '--t-solid'`) und damit kein verlässlicher Prüfpfad. Design-Bibliothek: neuer
@@ -61,9 +61,9 @@ Die beiden Blöcke müssen identisch bleiben.
   Beschreibung, fehlende Lila-Primitive in der Farbliste) und wurde korrigiert.
 - **Graustufen-Palette (2026-12-20):** Die vier hellen Grau-Primitive bekommen neue, als Skala benannte Werte
   (White/Porcelain/Alabaster Grey/Dim Grey/Carbon Black): `--color-grau-hell` bleibt `#ffffff` (White),
-  `--color-off-white` (`--bg-page`) wird `#fdfcf9` statt `#faf8f5` (Porcelain), `--color-grau-linie`
-  (`--border-default`) wird `#e8e8e8` statt `#d0ced3` (Alabaster Grey), `--color-grau-rahmen`
-  (`--border-input`) wird `#666666` statt `#706d78` (Dim Grey), `--color-grau-text` (`--text-muted`) wird
+  `--color-off-white` (`--color-background`) wird `#fdfcf9` statt `#faf8f5` (Porcelain), `--color-grau-linie`
+  (`--color-border`) wird `#e8e8e8` statt `#d0ced3` (Alabaster Grey), `--color-grau-rahmen`
+  (`--color-border-input`) wird `#666666` statt `#706d78` (Dim Grey), `--color-grau-text` (`--color-text-muted`) wird
   `#222222` statt `#5c5a65` (Carbon Black, deutlich dunkler und kontrastreicher). `--color-grau-band` und
   `--color-grau-deaktiviert` (eigene Rollen, nicht Teil dieser Skala) bleiben unverändert. Technische
   Variablennamen bleiben bestehen, nur die Werte ändern sich, um den Diff auf `tokens.css` zu begrenzen -
@@ -72,6 +72,72 @@ Die beiden Blöcke müssen identisch bleiben.
   Kontrast). Die Primitive-Ansicht in `/design/farben` zeigt jetzt für alle Primitiv-Gruppen (Marke, Grau,
   Status, Dark Mode, Gruppenfarben) Karten mit Farbfläche, Hex-Code und Namen statt kleiner Flächen mit nur
   dem Variablennamen.
+
+- **Corporate-Design-Vorgabe (2026-12-20, vollständige Umsetzung):** Nach Prüfung der hochgeladenen
+  Markenrichtlinie ("Demokratiebildungsverein") gegen den damaligen Stand wurden zwei direkte Widersprüche
+  sowie zehn weitere Lücken mit Entscheidungsoptionen vorgelegt; alle wurden vom Projektverantwortlichen
+  entschieden und umgesetzt:
+  1. Links bleiben Grün (nicht Lila) - Korrektur der Farbrollen-Entscheidung vom selben Morgen.
+  2. Grau-Primitiv-Rollen korrigiert: `--color-text-muted` zeigt auf Dim Grey (666666, "sekundäre
+     Textinformation" laut Vorgabe), nicht mehr auf Carbon Black (222222); Carbon Black bleibt als Primitiv
+     ohne semantische Rolle (Standardschrift nutzt weiterhin `--color-ink`).
+  3. Rand-Rollen: Vorgabe kennt nur eine Rand-Farbe (Alabaster Grey E8E8E8); ein Test ergab jedoch einen
+     WCAG-Verstoß (1,2:1 statt mind. 3:1) für Formularrahmen. Nach Rückfrage: zwei Rand-Rollen bleiben -
+     `--color-border` (dekorativ, Alabaster Grey) und `--color-border-input` (funktional, Dim Grey, hält
+     3:1 gegen die Fläche).
+  4. `--color-heading` (Lila) neu eingeführt, aber bewusst nur für Display/H1 verdrahtet
+     (`resources/css/vdbs/base.css`, `error-page.css`); H2-H4 bleiben Ink.
+  5. Neue Button-Rolle „Aktivierend" (`--btn-activating-*`, CSS-Klasse `.vdbs-btn--activating`, Blade-Variante
+     `variant="activating"`): Mint-Fläche mit Lila-Schrift. Im Dark Mode keine Lila/Mint-Kombination
+     erreicht 4,5:1 (Lila auf Nacht-Grün nur 3,24:1), daher dort bewusste Abweichung auf die bereits
+     geprüfte `--night-green-solid`-Familie (Weiß auf Grün) statt der Vorgabe-Farbkombination.
+  6. Fußzeile auf Lila/Dunkellila umgestellt (`components/navigation/footer.css` nutzt jetzt
+     On-Dark-Semantik statt Seiten-Semantik), neues weißes Logo `vdbs-logo-weiss.png` (alphakanalerhaltend
+     aus der bestehenden Bildmarke erzeugt).
+  7. Zwei neue Inhaltskomponenten: Wissensbox (`--color-surface-mint`-Fläche, grüne Überschrift über
+     `--text-success`, damit der Dark Mode automatisch den richtigen Grünton erbt) und Reflexionsbox
+     (`--color-surface-purple`-Fläche, Lila-Überschrift, Prompt-Variante in NeulandFont) - registriert in der
+     Design-Bibliothek unter `wissens-und-reflexionsboxen`.
+  9. Schriftgrößen-Skala auf `clamp()` umgestellt (fluide Werte zwischen 400 px und 1280 px Viewportbreite
+     gemäß der Vorgabe-Tabelle Mobil/Desktop); neuer Alias `--font-size-button`.
+  10. Neue Abstandsstufe `--space-14` (128 px).
+  11. Neue Komponente „Markierungsfläche" (`<x-vdbs.content.highlight>`, zwei Töne Mint/Lila, gekippte
+      Darstellung als bewusst statisches Gestaltungselement ohne Reduced-Motion-Sonderfall), neue Tokens
+      `--bg-highlight(-alt)`/`--text-on-highlight(-alt)`.
+  12. **Token-Umbenennung auf die Vorgabe-Namen**, siehe eigener Abschnitt unten.
+  Ausgenommen blieb die Schriftschnitt-Vorgabe „Lato Semibold" (Punkt 8): die bereitgestellte Schriftdatei
+  enthält diesen Schnitt nicht, ein künstlich erzeugter Schnitt ist laut Vorgabe ausdrücklich untersagt;
+  Navigation bleibt vorerst bei Lato Medium (500), bis eine echte Semibold-Datei vorliegt.
+  `scripts/token_contrast.py`/`form_contrast.py` nach jedem Schritt geprüft (0 Verstöße);
+  `scripts/button_contrast.py` bleibt unabhängig davon defekt (s. o.).
+
+## Token-Umbenennung auf die Vorgabe-Namen (2026-12-20)
+
+Die semantischen Tokens (Ebene 2) wurden mechanisch auf die in der Corporate-Design-Vorgabe wörtlich
+genannten Namen umbenannt (Entscheidung 12, s. o.), nur die Namen - Werte und Verweise auf Primitive bleiben
+unverändert. Betroffen: `resources/css/vdbs/tokens.css` (alle drei Theme-Blöcke), rund 110 weitere CSS-/
+Blade-/Python-Dateien sowie die Kontrast-Skripte. Zwei Rollen wurden dabei bewusst anders benannt als die
+Vorgabe, weil das Portal (anders als die Vorgabe) zwei Rand-Rollen braucht (s. Entscheidung 3 oben):
+
+| Bisheriger Name | Neuer Name |
+|---|---|
+| `--bg-action` / `--bg-action-hover` | `--color-primary` / `--color-primary-hover` |
+| `--text-on-action` | `--color-on-primary` |
+| `--bg-brand` | `--color-secondary` |
+| `--text-on-brand` | `--color-on-secondary` |
+| `--bg-page` | `--color-background` |
+| `--bg-surface` | `--color-surface` |
+| `--text-default` | `--color-text` |
+| `--text-muted` | `--color-text-muted` |
+| `--border-default` | `--color-border` |
+| `--border-input` | `--color-border-input` (neu, Vorgabe kennt nur eine Rand-Rolle) |
+| `--text-heading` | `--color-heading` |
+| `--text-link` / `--text-link-hover` | `--color-link` / `--color-link-hover` |
+| `--bg-surface-purple` | `--color-surface-purple` |
+| `--bg-accent-soft` | `--color-surface-mint` |
+
+Ältere Abschnitte dieser Datei, die noch die linke Spalte nennen, beschreiben den Stand **vor** dieser
+Umbenennung; die beschriebenen Entscheidungen und Werte gelten unverändert fort, nur unter neuem Namen.
 
 ## Neue Farbe hinzufügen
 
