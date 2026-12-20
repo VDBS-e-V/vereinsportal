@@ -1,6 +1,8 @@
-/* Quick-Link (einzelne Kachel): Gruppenfarbe nur als Akzent, Schrift bleibt Ink */
+/* Quick-Link (einzelne Kachel): Tonfarbe (tone 1–6) nur als Akzent, Schrift bleibt Ink. Seit der
+   Farbrollen-Entscheidung vom 2026-12-20 ist die Tonfarbe einheitlich die Markenfarbe Lila (--group-N
+   zeigt jetzt auf --color-primary), statt je Gruppe eine eigene Farbe. */
 
-.vdbs-quick-link { --tone: var(--bg-brand); }
+.vdbs-quick-link { --tone: var(--color-secondary); }
 
 .vdbs-quick-link--tone-1 { --tone: var(--group-1); }
 .vdbs-quick-link--tone-2 { --tone: var(--group-2); }
@@ -17,20 +19,20 @@
     min-height: 4.5rem;
     padding: var(--space-3) var(--space-4);
     border-top: 8px solid var(--tone);
-    background: var(--bg-surface);
-    color: var(--text-default);
+    background: var(--color-surface);
+    color: var(--color-text);
     font-weight: var(--font-weight-bold);
     text-align: center;
     text-decoration: none;
     transition: background-color var(--transition-fast);
 }
 
-.vdbs-quick-link__link:hover { background: var(--bg-accent-soft); color: var(--text-default); }
+.vdbs-quick-link__link:hover { background: var(--color-surface-mint); color: var(--color-text); }
 
 .vdbs-quick-link__icon { flex: 0 0 auto; }
 .vdbs-quick-link__label { overflow-wrap: anywhere; }
 
-/* Variante solid: ganze Kachel in der Gruppenfarbe (Schrift hell oder dunkel je nach Gruppe) */
+/* Variante solid: ganze Kachel in der Tonfarbe (seit 2026-12-20 einheitlich Lila, Schrift immer hell) */
 .vdbs-quick-links--solid .vdbs-quick-link__link {
     min-height: 5.5rem;
     border-top: 0;
@@ -38,6 +40,4 @@
     color: var(--text-on-group-light);
     font-size: var(--font-size-body-lg);
 }
-.vdbs-quick-links--solid .vdbs-quick-link--tone-3 .vdbs-quick-link__link,
-.vdbs-quick-links--solid .vdbs-quick-link--tone-5 .vdbs-quick-link__link { color: var(--text-on-group-dark); }
-.vdbs-quick-links--solid .vdbs-quick-link__link:hover { background: color-mix(in srgb, var(--tone) 85%, var(--text-default)); color: inherit; text-decoration: underline; }
+.vdbs-quick-links--solid .vdbs-quick-link__link:hover { background: color-mix(in srgb, var(--tone) 85%, var(--color-text)); color: inherit; text-decoration: underline; }

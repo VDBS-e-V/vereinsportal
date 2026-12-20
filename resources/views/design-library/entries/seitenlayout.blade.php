@@ -18,7 +18,7 @@
 
 <h2>Breiten im Vergleich</h2>
 @foreach (['narrow', 'medium', 'default', 'wide'] as $w)
-    <div style="margin-bottom:var(--space-2);max-width:var(--container-{{ $w }});background:var(--bg-accent-soft);border-left:6px solid var(--bg-brand);padding:var(--space-2) var(--space-3)">
+    <div style="margin-bottom:var(--space-2);max-width:var(--container-{{ $w }});background:var(--color-surface-mint);border-left:6px solid var(--color-secondary);padding:var(--space-2) var(--space-3)">
         <code>{{ $w }}</code>
     </div>
 @endforeach

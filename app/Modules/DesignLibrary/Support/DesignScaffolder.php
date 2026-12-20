@@ -34,6 +34,20 @@ final class DesignScaffolder
     /** Stand der gemeinsamen Umgestaltung je Komponente. */
     public const REDESIGN_STATES = ['open' => 'Offen', 'in-progress' => 'In Arbeit', 'done' => 'Fertig'];
 
+    /**
+     * Ebene-2-Rollen, die seit der Umbenennung auf die Corporate-Design-Vorgabe (2026-12-20) ebenfalls mit
+     * --color- beginnen (vorher eindeutig an diesem Präfix als Primitive erkennbar). Jedes --color-/--alpha-
+     * außerhalb dieser Liste ist eine Ebene-1-Primitive und darf nicht direkt im Komponenten-CSS stehen.
+     */
+    public const SEMANTIC_COLOR_ROLES = [
+        'color-primary', 'color-primary-hover', 'color-on-primary',
+        'color-secondary', 'color-on-secondary',
+        'color-background', 'color-surface', 'color-surface-mint', 'color-surface-purple',
+        'color-text', 'color-text-muted', 'color-heading',
+        'color-border', 'color-border-input',
+        'color-link', 'color-link-hover',
+    ];
+
     /** @var list<string> */
     private array $log = [];
 
@@ -195,8 +209,10 @@ final class DesignScaffolder
                         $problems[] = "{$pkg}/{$name}: Farbcode im CSS (nur Tokens aus tokens.css verwenden).";
                     }
 
-                    if (preg_match('/var\(--(color|alpha)-/', $code)) {
-                        $problems[] = "{$pkg}/{$name}: Primitive Farb-Tokens im CSS (nur semantische Tokens wie --bg-*, --text-*, --border-*).";
+                    preg_match_all('/var\(--((?:color|alpha)-[a-z0-9-]+)\)/', $code, $colorVars);
+
+                    if (array_diff(array_unique($colorVars[1]), self::SEMANTIC_COLOR_ROLES) !== []) {
+                        $problems[] = "{$pkg}/{$name}: Primitive Farb-Tokens im CSS (nur semantische Tokens wie --color-text, --color-surface, --color-border).";
                     }
 
                     if (! str_contains($code, '.vdbs-'.$name)) {

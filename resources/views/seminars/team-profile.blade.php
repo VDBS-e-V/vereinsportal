@@ -13,7 +13,7 @@
 
         <x-vdbs.forms.radio-group name="gender" legend="Geschlecht (freiwillig)" :optional="true" layout="inline" :options="['' => 'keine Angabe'] + $genders" :value="$profile?->gender?->value ?? ''" hint="Nur die Koordination sieht diese Angabe, ausschließlich für ausgewogen zusammengesetzte Teams. Sie können sie jederzeit ändern oder entfernen." />
 
-        <p style="color:var(--text-muted)">Ihr Alter entnimmt die Koordination dem Geburtsdatum in Ihren Stammdaten{{ $birth ? '' : ' (dort ist keines eingetragen)' }}.</p>
+        <p style="color:var(--color-text-muted)">Ihr Alter entnimmt die Koordination dem Geburtsdatum in Ihren Stammdaten{{ $birth ? '' : ' (dort ist keines eingetragen)' }}.</p>
 
         <x-slot:actions>
             <x-vdbs.actions.button type="submit" icon="save">Speichern</x-vdbs.actions.button>

@@ -1,6 +1,6 @@
 @props([
     'variant' => 'primary',
-    'tone' => 'green',
+    'tone' => 'lila',
     'size' => 'm',
     'on' => 'default',
     'href' => null,
@@ -18,14 +18,16 @@
 {{--
     Das Button-System (Paket "actions"): ein Baustein für Buttons und Links im Button-Stil.
 
-    variant  primary | secondary | tertiary | text | danger | danger-text   Wichtigkeit der Aktion
-             primary    dunkle Fläche, weiße Schrift
-             secondary  helle Fläche, Ink-Schrift
-             tertiary   weiße Fläche, Schrift und Rahmen in Farbe
-             text       nur Schrift in Farbe (Fläche und Unterstrich erst bei Hover)
-             danger     Gefahr (rot, gefüllt): Hauptaktion eines Löschens, immer mit Text
-             danger-text  Gefahr als Text (rot, ohne Fläche): zurückhaltendes Entfernen, z. B. in Tabellenzeilen
-    tone     green | lila                                           Tonfarbe von primary, secondary, tertiary und text (Standard green = Aktion)
+    variant  primary | secondary | tertiary | text | activating | danger | danger-text   Wichtigkeit der Aktion
+             primary     dunkle Fläche, weiße Schrift
+             secondary   helle Fläche, Ink-Schrift
+             tertiary    weiße Fläche, Schrift und Rahmen in Farbe
+             text        nur Schrift in Farbe (Fläche und Unterstrich erst bei Hover)
+             activating  Mint-Fläche, Lila-Schrift; ignoriert tone (Corporate-Design-Vorgabe 2026-12-20);
+                         für besondere, eigenständige Handlungsaufforderungen, nicht für Standard-Aktionen
+             danger      Gefahr (rot, gefüllt): Hauptaktion eines Löschens, immer mit Text
+             danger-text Gefahr als Text (rot, ohne Fläche): zurückhaltendes Entfernen, z. B. in Tabellenzeilen
+    tone     lila | green                                           Tonfarbe von primary, secondary, tertiary und text (Standard lila = Aktion)
     size     s | m | l                                              36, 44, 52 px Höhe
     on       default | night | dark | brand                         Fläche, auf der der Button steht
              night = Fläche des Dunkelmodus (Graphit), Töne des Dunkelmodus; dark = Lila/Ink/Bild (Heros); brand = helles Markengrün
@@ -43,10 +45,10 @@
 --}}
 
 @php
-    $variant = in_array($variant, ['primary', 'secondary', 'tertiary', 'text', 'danger', 'danger-text'], true) ? $variant : 'primary';
-    $tone = $tone === 'lila' ? 'lila' : 'green';
+    $variant = in_array($variant, ['primary', 'secondary', 'tertiary', 'text', 'activating', 'danger', 'danger-text'], true) ? $variant : 'primary';
+    $tone = $tone === 'green' ? 'green' : 'lila';
 
-    $form = ['primary' => 'solid', 'secondary' => 'solid', 'tertiary' => 'outline', 'text' => 'text', 'danger' => 'solid', 'danger-text' => 'text'][$variant];
+    $form = ['primary' => 'solid', 'secondary' => 'solid', 'tertiary' => 'outline', 'text' => 'text', 'activating' => 'solid', 'danger' => 'solid', 'danger-text' => 'text'][$variant];
 
     $size = in_array($size, ['s', 'm', 'l'], true) ? $size : 'm';
     $on = in_array($on, ['default', 'night', 'dark', 'brand'], true) ? $on : 'default';
@@ -79,7 +81,7 @@
     {{ $attributes->class([
         'vdbs-btn',
         "vdbs-btn--{$variant}",
-        'vdbs-btn--tone-lila' => $tone === 'lila',
+        'vdbs-btn--tone-green' => $tone === 'green',
         "vdbs-btn--form-{$form}",
         "vdbs-btn--size-{$size}",
         "vdbs-btn--on-{$on}" => $on !== 'default',

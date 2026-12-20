@@ -21,6 +21,6 @@
     <x-vdbs.content.prose>{!! $page->html() !!}</x-vdbs.content.prose>
 
     @if ($page->updated_at)
-        <p style="margin-top:var(--space-6);color:var(--text-muted);font-size:var(--font-size-small)">Stand: {{ $page->updated_at->format('d.m.Y') }}</p>
+        <p style="margin-top:var(--space-6);color:var(--color-text-muted);font-size:var(--font-size-small)">Stand: {{ $page->updated_at->format('d.m.Y') }}</p>
     @endif
 </x-layouts.app>

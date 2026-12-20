@@ -11,18 +11,18 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from button_contrast import load_tokens, over, parse_color, ratio  # noqa: E402
 
 TEXT = [
-    ('text-default', ['bg-page', 'bg-surface', 'bg-accent-soft']),
-    ('text-muted', ['bg-page', 'bg-surface']),
-    ('text-link', ['bg-page', 'bg-surface']),
-    ('text-link-hover', ['bg-page']),
-    ('text-error', ['bg-page', 'bg-surface', 'bg-error-soft']),
-    ('text-success', ['bg-page']),
-    ('text-on-success-soft', ['bg-accent-soft']),
+    ('color-text', ['color-background', 'color-surface', 'color-surface-mint']),
+    ('color-text-muted', ['color-background', 'color-surface']),
+    ('color-link', ['color-background', 'color-surface']),
+    ('color-link-hover', ['color-background']),
+    ('text-error', ['color-background', 'color-surface', 'bg-error-soft']),
+    ('text-success', ['color-background']),
+    ('text-on-success-soft', ['color-surface-mint']),
     ('text-warning', ['bg-warning-soft']),
-    ('text-org', ['bg-page']),
+    ('text-org', ['color-background']),
     ('text-on-dark', ['bg-header-footer']),
-    ('text-on-brand', ['bg-brand']),
-    ('text-on-action', ['bg-action', 'bg-action-hover']),
+    ('color-on-secondary', ['color-secondary']),
+    ('color-on-primary', ['color-primary', 'color-primary-hover']),
     ('text-on-danger', ['bg-danger', 'bg-danger-hover']),
     ('text-on-group-light', ['group-1', 'group-2', 'group-4', 'group-6']),
     ('text-on-group-dark', ['group-3', 'group-5']),
@@ -31,12 +31,12 @@ TEXT = [
 ]
 
 GRAPHIC = [
-    ('border-input', ['bg-page', 'bg-surface']),
+    ('color-border-input', ['color-background', 'color-surface']),
     ('border-error', ['bg-error-soft']),
     ('border-warning', ['bg-warning-soft']),
-    ('border-success', ['bg-accent-soft']),
-    ('focus-ring', ['bg-page', 'bg-surface']),
-    ('bg-action', ['bg-page']),
+    ('border-success', ['color-surface-mint']),
+    ('focus-ring', ['color-background', 'color-surface']),
+    ('color-primary', ['color-background']),
 ]
 
 
@@ -49,7 +49,7 @@ def main():
             for fg, bgs in rules:
                 for bg in bgs:
                     # Schleier und Flächen mit Transparenz liegen auf der Seitenfläche
-                    back = over(parse_color(f'var(--{bg})', theme), parse_color('var(--bg-page)', theme))
+                    back = over(parse_color(f'var(--{bg})', theme), parse_color('var(--color-background)', theme))
                     front = over(parse_color(f'var(--{fg})', theme), back)
                     cr = ratio(front, back)
                     checked += 1

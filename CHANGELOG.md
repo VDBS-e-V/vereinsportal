@@ -32,6 +32,38 @@ Das Format orientiert sich an Keep a Changelog. Releases verwenden Semantic Vers
   abgestimmter Dark-Mode-Töne), NeulandFont zusätzlich zu Lato für Hero-/Kampagnentitel (Lato jetzt auch mit
   Kursiv-Schnitt), neue Logo-Dateien (`public/images/brand/`); E-Mail-Vorlagen und der Briefkopf für gedruckte
   Kostenvoranschläge (`vdbs-briefkopf.jpg`) bleiben bewusst unverändert (Docs 36)
+- Farbrollen korrigiert: Lila ist die im Portal sichtbare Markenfarbe (Standard-Button, Links, Login,
+  primäre Aktion), Grün bleibt Statusfarbe (Erfolg) sowie eigenständig wählbare, nicht voreingestellte
+  Button-Tonfarbe; Kopfzeile (Zeile 1) jetzt mit lila/dunkler Fläche (im Dunkelmodus Graphit) und weißem
+  statt farbigem Logo, ohne die bisherige weiße Logo-Box (Doc 36)
+- Design-Bibliothek: neuer Sammel-Eintrag „Markenauftritt” zeigt Kopfzeile, Logo, Hintergründe, Farbrollen,
+  Buttons, Schrift und Fußzeile der Lila-Korrektur an einem Ort; veraltete Grün-Beschreibung im Eintrag
+  „Farben & semantische Tokens” korrigiert und fehlende Lila-Primitive (`lila-hover`, `lila-nacht-hover`,
+  `lila-nacht-text-hover`) ergänzt
+- Graustufen-Palette neu aufgebaut: White/Porcelain/Alabaster Grey/Dim Grey/Carbon Black ersetzt die
+  bisherigen Grauwerte für Seitenhintergrund, Kartenflächen, Rahmen und gedämpfte Schrift (mehr statt
+  weniger Kontrast, siehe Docs 36); Primitive-Ansicht in der Design-Bibliothek zeigt jetzt für alle Gruppen
+  Farbkarten mit Hex-Code und Namen
+- Corporate-Design-Vorgabe (Demokratiebildungsverein) vollständig umgesetzt: Links bleiben Grün, Grau-Rollen
+  korrigiert, Überschriften (nur Display/H1) in Lila, neue Button-Rolle „Aktivierend” (Mint/Lila), Fußzeile
+  in Lila mit neuem weißen Logo, neue Komponenten Wissensbox/Reflexionsbox/Markierungsfläche, fluide
+  Schriftgrößen-Skala (`clamp()`), neue Abstandsstufe 128 px, semantische Tokens auf die Vorgabe-Namen
+  umbenannt (`--color-primary`, `--color-background`, `--color-text`, `--color-border`/`-input`, …), siehe
+  Docs 36 für alle Einzelentscheidungen und die Namenstabelle. Offen: Lato Semibold fehlt in der
+  bereitgestellten Schriftdatei (kein künstlicher Schriftschnitt), Navigation bleibt bei Medium (500).
+- Druckoptimierung (Kap. 12 der Corporate-Design-Vorgabe): Print-Stylesheet biegt alle Flächen-/
+  Markenfarben auf Weiß/Schwarz um, blendet Navigation und Bedienelemente aus und sorgt für sinnvolle
+  Seitenumbrüche (Docs 36)
+- Texteditor: eigene Knöpfe zum Einfügen von Wissensbox, Reflexionsbox, Statement-Karte und Markierungsfläche
+  (Mint/Lila) in formatierte Texte; serverseitige Bereinigung (`RichText`) lässt dafür `div`/`span`/`p`/`h3`
+  jetzt ausschließlich mit genau diesen festen VDBS-Klassen zu, jeder andere class-Wert wird weiterhin
+  entfernt (Doc 57)
+- Gemeinsame Umgestaltung auf die Corporate-Design-Vorgabe abgeschlossen: alle 95 Komponenten aller elf
+  Design-Pakete unter `/design/pakete` stehen jetzt auf „Fertig” (Doc 36)
+- Gruppenfarben entfernt: Gruppen-Marke, Chips, Quick-Link-Kacheln und Kategorie-Badges (damit auch die frei
+  wählbaren Aufgaben-Label-Farben im Tasks-Modul) stehen nicht mehr in sechs eigenen Farben, sondern
+  einheitlich in der Markenfarbe Lila; Gruppen bleiben weiterhin über Form und Zahl der Gruppen-Marke
+  unterscheidbar (Doc 36)
 - SSO/OIDC: Rollen- und Kontofreigabe einer Anbindung wird nicht mehr nur beim Anmelden geprüft, sondern bei jedem Aufruf von `/oauth/userinfo` und bei jeder Tokenausstellung (auch über das Refresh-Token); ein Rollenentzug, eine Kontosperrung oder eine nachträglich verengte Rollenauswahl wirkt damit beim nächsten Abruf statt erst beim Ablauf des Tokens
 - „Ihre Aufgaben“ von der öffentlichen Startseite ins Konto und in die Bereichsübersichten verschoben; neuer Bereich „Aufgaben“
 - Vorstandsaufgaben ziehen per Migration ins Projekt „Vorstand“ um (Tabellen `board_tasks` und `board_task_user` entfallen; vorher Datenbank sichern)

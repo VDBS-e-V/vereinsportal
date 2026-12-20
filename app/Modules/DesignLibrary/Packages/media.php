@@ -12,7 +12,7 @@ return [
             'description' => 'Bild mit Unterschrift und Quelle.',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/media/figure.blade.php',
             'css' => [
                 'figure.css',
@@ -31,7 +31,7 @@ return [
             'description' => 'Hero.',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/media/hero.blade.php',
             'css' => [
                 'hero.css',
@@ -47,7 +47,7 @@ return [
             'description' => 'Bildkachel im Hero (Variante panel, Slot "aside"): Bild, Titel und ein Link über die ganze Kachel.',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/media/hero-tile.blade.php',
             'css' => [
                 'hero-tile.css',
@@ -62,7 +62,7 @@ return [
             'description' => 'Bild mit Pflicht-Quelle.',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/media/image.blade.php',
             'css' => [
                 'image.css',
@@ -79,7 +79,7 @@ return [
             'description' => 'Quellenangabe eines Bildes.',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/media/image-credit.blade.php',
             'css' => [
                 'image-credit.css',

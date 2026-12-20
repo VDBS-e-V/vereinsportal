@@ -29,7 +29,7 @@
 
         @foreach ($open as $row)
             @php($seminar = $row['seminar'])
-            <article style="margin-bottom:var(--space-6);padding:var(--space-5);background:var(--bg-surface)">
+            <article style="margin-bottom:var(--space-6);padding:var(--space-5);background:var(--color-surface)">
                 <h3 style="margin-top:0;font-size:var(--font-size-h4)">{{ $seminar->title }}
                     <x-vdbs.data.badge>{{ $seminar->type->label() }}</x-vdbs.data.badge>
                 </h3>

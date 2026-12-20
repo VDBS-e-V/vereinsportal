@@ -13,7 +13,7 @@
         @foreach ($views as $view)
             <section aria-labelledby="view-{{ $loop->index }}-heading" class="vdbs-profile-card">
                 <h2 id="view-{{ $loop->index }}-heading" style="font-size:var(--font-size-h4)">{{ $view['title'] }}</h2>
-                <p style="color:var(--text-muted)">{{ $view['hint'] }}</p>
+                <p style="color:var(--color-text-muted)">{{ $view['hint'] }}</p>
 
                 @if ($view['shown'] === [])
                     <p>Hier ist nichts sichtbar.</p>

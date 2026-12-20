@@ -12,7 +12,7 @@ return [
             'description' => 'Sprung zum Seitenanfang. Ziel-ID muss auf der Seite existieren (z. B. id="top" am body).',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/actions/back-to-top.blade.php',
             'css' => [
                 'back-to-top.css',
@@ -28,7 +28,7 @@ return [
             'description' => 'Das Button-System: ein Baustein für Buttons und Links im Button-Stil.',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'in-progress',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/actions/button.blade.php',
             'css' => [
                 'button-contexts.css',
@@ -63,7 +63,7 @@ return [
             'description' => 'Gruppe von Buttons. align: start | center | end | between. stack: auf dem Handy untereinander.',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/actions/button-group.blade.php',
             'css' => [],
             'entries' => [

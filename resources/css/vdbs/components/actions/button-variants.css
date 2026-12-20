@@ -1,6 +1,6 @@
 /* Button-Rollen (Wichtigkeit) und Tonfarben.
  *
- * Tonfarbe (tone="green|lila", Standard Grün) setzt die lokalen Variablen --t-*; die Rollen setzen daraus die Farbvariablen des Buttons:
+ * Tonfarbe (tone="lila|green", Standard Lila) setzt die lokalen Variablen --t-*; die Rollen setzen daraus die Farbvariablen des Buttons:
  *   primary    dunkle Fläche, helle Schrift
  *   secondary  helle Fläche, Ink-Schrift
  *   tertiary   Rahmen und Schrift in Farbe (Form outline)
@@ -11,17 +11,6 @@
  */
 
 .vdbs-btn,
-.vdbs-btn--tone-green {
-    --t-solid: var(--btn-green-solid);
-    --t-solid-hover: var(--btn-green-solid-hover);
-    --t-solid-press: var(--btn-green-solid-press);
-    --t-soft: var(--btn-green-soft);
-    --t-soft-hover: var(--btn-green-soft-hover);
-    --t-soft-press: var(--btn-green-soft-press);
-    --t-text: var(--btn-green-text);
-    --t-text-hover: var(--btn-green-text-hover);
-}
-
 .vdbs-btn--tone-lila {
     --t-solid: var(--btn-lila-solid);
     --t-solid-hover: var(--btn-lila-solid-hover);
@@ -31,6 +20,17 @@
     --t-soft-press: var(--btn-lila-soft-press);
     --t-text: var(--btn-lila-text);
     --t-text-hover: var(--btn-lila-text-hover);
+}
+
+.vdbs-btn--tone-green {
+    --t-solid: var(--btn-green-solid);
+    --t-solid-hover: var(--btn-green-solid-hover);
+    --t-solid-press: var(--btn-green-solid-press);
+    --t-soft: var(--btn-green-soft);
+    --t-soft-hover: var(--btn-green-soft-hover);
+    --t-soft-press: var(--btn-green-soft-press);
+    --t-text: var(--btn-green-text);
+    --t-text-hover: var(--btn-green-text-hover);
 }
 
 .vdbs-btn--primary {
@@ -80,6 +80,20 @@
     --btn-press-fg: var(--t-text-hover);
     --btn-fill: var(--t-soft);
     --btn-fill-fg: var(--t-text-hover);
+}
+
+/* Aktivierend: eigene, tonfarben-unabhängige Rolle für besondere Handlungsaufforderungen
+ * (Corporate-Design-Vorgabe 2026-12-20) - Mint-Fläche, Lila-Schrift, unabhängig von tone="lila|green". */
+.vdbs-btn--activating {
+    --btn-bg: var(--btn-activating-bg);
+    --btn-fg: var(--btn-activating-fg);
+    --btn-line: var(--btn-activating-fg);
+    --btn-hover-bg: var(--btn-activating-bg-hover);
+    --btn-hover-fg: var(--btn-activating-fg);
+    --btn-press-bg: var(--btn-activating-bg-press);
+    --btn-press-fg: var(--btn-activating-fg);
+    --btn-fill: var(--btn-activating-bg);
+    --btn-fill-fg: var(--btn-activating-fg);
 }
 
 .vdbs-btn--danger {

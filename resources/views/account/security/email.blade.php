@@ -21,7 +21,7 @@
         @csrf
         <x-vdbs.actions.button type="submit" variant="text" icon="send">Code erneut senden</x-vdbs.actions.button>
         @if ($resendIn > 0)
-            <p style="margin:var(--space-1) 0 0;color:var(--text-muted);font-size:var(--font-size-small)">Ein neuer Code ist in {{ $resendIn }} Sekunden möglich.</p>
+            <p style="margin:var(--space-1) 0 0;color:var(--color-text-muted);font-size:var(--font-size-small)">Ein neuer Code ist in {{ $resendIn }} Sekunden möglich.</p>
         @endif
     </form>
 </x-layouts.app>

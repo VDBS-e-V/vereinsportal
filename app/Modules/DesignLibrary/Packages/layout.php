@@ -15,7 +15,7 @@ return [
             'description' => 'Inhalt mit Bild, Fläche oder Seitenleiste daneben. Für Login, Anmeldung, Formulare,',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/layout/aside-layout.blade.php',
             'css' => [
                 'aside-layout.css',
@@ -33,7 +33,7 @@ return [
             'description' => 'Container: begrenzt die Inhaltsbreite und setzt den Seitenrand.',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/layout/container.blade.php',
             'css' => [
                 'container.css',
@@ -46,7 +46,7 @@ return [
             'description' => 'Gleichmäßiges Raster: columns 2 | 3 | 4. as: div | ul (Kinder dann <li>).',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/layout/grid.blade.php',
             'css' => [
                 'grid.css',
@@ -69,7 +69,7 @@ return [
             'description' => 'Seitenkopf: Brotkrumen, Titel, Einleitung, Statusangaben und Aktionen; darunter optional Tabs.',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/layout/page-header.blade.php',
             'css' => [
                 'page-header.css',
@@ -84,7 +84,7 @@ return [
             'description' => 'Abschnitt einer Seite.',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/layout/section.blade.php',
             'css' => [
                 'section.css',
@@ -102,7 +102,7 @@ return [
             'description' => 'Text neben Bild, Vorbild: FU "Studium/Forschung", "Zugang zum Portal".',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/layout/split.blade.php',
             'css' => [
                 'split.css',

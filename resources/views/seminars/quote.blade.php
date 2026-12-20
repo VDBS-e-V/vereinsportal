@@ -63,7 +63,7 @@
     @endforeach
 
     <p style="margin-top:var(--space-6)"><strong>Endsumme: {{ $money($data['total_cents']) }}</strong></p>
-    <p style="color:var(--text-muted);font-size:var(--font-size-small)">Unverbindlicher Kostenvoranschlag. Alle Beträge in Euro, die Preise stammen aus der Preisliste „{{ $data['price_list']->label }}“.</p>
+    <p style="color:var(--color-text-muted);font-size:var(--font-size-small)">Unverbindlicher Kostenvoranschlag. Alle Beträge in Euro, die Preise stammen aus der Preisliste „{{ $data['price_list']->label }}“.</p>
 
     <section aria-labelledby="versions-heading" style="margin-top:var(--space-8)">
         <h2 id="versions-heading" style="font-size:var(--font-size-h3)">Versionsverlauf</h2>

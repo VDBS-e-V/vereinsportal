@@ -17,7 +17,7 @@ return [
             'description' => '$items: list of [\'label\' => string, \'href\' => ?string]; letztes Element ist die aktuelle Seite',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/navigation/breadcrumb.blade.php',
             'css' => [
                 'breadcrumb.css',
@@ -32,7 +32,7 @@ return [
             'description' => 'Aufklappmenü: Knopf mit einer Liste von Links und Aktionen.',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/navigation/dropdown.blade.php',
             'css' => [
                 'dropdown.css',
@@ -47,7 +47,7 @@ return [
             'description' => 'Eintrag im Aufklappmenü: Link (href) oder Button (z. B. in einem Formular zum Abmelden).',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/navigation/dropdown-item.blade.php',
             'css' => [],
             'entries' => [
@@ -60,7 +60,7 @@ return [
             'description' => '$items: list of [\'label\' => string, \'href\' => string, \'icon\' => ?string, \'current\' => bool, \'mark\' => ?int]',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/navigation/nav-main.blade.php',
             'css' => [
                 'nav-main.css',
@@ -75,7 +75,7 @@ return [
             'description' => 'Paginierung: Zurück, Seitenzahlen mit Auslassung, Weiter und "Seite x von y".',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/navigation/pagination.blade.php',
             'css' => [
                 'pagination.css',
@@ -91,7 +91,7 @@ return [
             'description' => '',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/navigation/portal-footer.blade.php',
             'css' => [],
             'entries' => [],
@@ -102,7 +102,7 @@ return [
             'description' => 'Kopfbereich. Zeile 1: die Bereiche des Nutzers (App\\Support\\PortalNavigation) und die Systeme; Zeile 2: Name',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/navigation/portal-header.blade.php',
             'css' => [],
             'entries' => [],
@@ -113,7 +113,7 @@ return [
             'description' => 'Seitennavigation für Konto und Verwaltung; steht z. B. in <x-vdbs.layout.aside-layout variant="sidebar">.',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/navigation/side-nav.blade.php',
             'css' => [
                 'side-nav.css',
@@ -129,7 +129,7 @@ return [
             'description' => 'Schritt-Anzeige, z. B. für die Einrichtung der Zwei-Faktor-Anmeldung oder das Onboarding.',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/navigation/stepper.blade.php',
             'css' => [
                 'stepper.css',
@@ -145,7 +145,7 @@ return [
             'description' => 'Ein Tab-Inhalt, Kind von <x-vdbs.navigation.tabs>.',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/navigation/tab.blade.php',
             'css' => [],
             'entries' => [
@@ -158,7 +158,7 @@ return [
             'description' => 'Tabs als Links: jeder Tab ist eine eigene Seite, z. B. Konto > Profil | Sicherheit | Sitzungen.',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/navigation/tab-nav.blade.php',
             'css' => [
                 'tab-nav.css',
@@ -174,7 +174,7 @@ return [
             'description' => 'Tabs mit Inhalt auf derselben Seite. Kinder: <x-vdbs.navigation.tab id="..." label="...">.',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/navigation/tabs.blade.php',
             'css' => [
                 'tabs.css',

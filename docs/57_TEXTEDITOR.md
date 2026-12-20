@@ -29,9 +29,22 @@ Bausteine: Komponente `<x-vdbs.forms.textarea :rich="true">`, Skript `resources/
 
 **Bewusst ohne Editor** bleiben Felder, deren Text als reiner Text weiterverwendet wird: das öffentliche Kontaktformular (geht als Nur-Text-Mail raus und ist öffentlich), kurze Notizen und Begründungen im Verlauf (Zeitleiste, Ablehnungsgründe), die Standardtexte der Kostenvoranschläge (Platzhalter, Druckzeilen), Profil-Freitexte der Teamenden sowie Einwilligungs- und Dokumentnotizen. Weitere Felder lassen sich nach demselben Muster umstellen (`:rich="true"`, beim Speichern `RichText::clean()` bzw. `normalize()`, bei der Ausgabe `rich_text()`).
 
+## VDBS-Komponenten im Fließtext (Corporate-Design-Vorgabe 2026-12-20)
+
+Über eigene Knöpfe in der Werkzeugleiste lassen sich die wichtigsten VDBS-Komponenten direkt in formatierte Texte einfügen (gilt für **alle** Felder mit Editor aus der Tabelle oben, da es nur eine gemeinsame Editor-Einrichtung gibt):
+
+| Knopf | Fügt ein |
+|---|---|
+| Wissensbox | `<x-vdbs.content.knowledge-box>` – Pastellmint-Fläche für Hintergrundwissen |
+| Reflexionsbox | `<x-vdbs.content.reflection-box>` – Pastelllila-Fläche für Reflexions-/Diskussionsfragen |
+| Statement | `<x-vdbs.cards.card variant="statement">` – hervorgehobene Aussage |
+| Hervorh. Mint / Hervorh. Lila | `<x-vdbs.content.highlight>` – Markierungsfläche für kurze, wichtige Textstellen |
+
+Die Bausteine werden mit Platzhaltertext eingefügt und direkt im Editor weiterbearbeitet (Überschrift/Text ersetzen). Die Markup-Struktur ist absichtlich fest verdrahtet (kein freies Verschachteln), damit sie unverändert durch die serverseitige Bereinigung passt und optisch exakt den Blade-Komponenten entspricht.
+
 ## Sicherheit
 
-- Der Editor liefert HTML. Das wird **beim Speichern und beim Ausgeben** über eine **Positivliste** bereinigt (`RichText::sanitize`): erlaubt sind Absätze, Zeilenumbruch, Überschriften (h2 bis h4), fett, kursiv, unterstrichen, Listen, Zitat, Trennlinie und **Links** (`http`, `https`, `mailto`, `tel` und relative Adressen, mit `rel="noopener noreferrer"`). Alles andere wird entfernt, auch alle Attribute außer `href`; Skripte, Formulare, Frames, Bilder und Tabellen fallen weg. Der Editor selbst ist auf dieselbe Liste eingestellt, die Prüfung auf dem Server entscheidet aber immer.
+- Der Editor liefert HTML. Das wird **beim Speichern und beim Ausgeben** über eine **Positivliste** bereinigt (`RichText::sanitize`): erlaubt sind Absätze, Zeilenumbruch, Überschriften (h2 bis h4), fett, kursiv, unterstrichen, Listen, Zitat, Trennlinie, **Links** (`http`, `https`, `mailto`, `tel` und relative Adressen, mit `rel="noopener noreferrer"`) sowie `div`/`span`/`p`/`h3` **ausschließlich** mit den festen class-Werten der VDBS-Komponenten oben (`RichText::ALLOWED_CLASSES`) – jeder andere class-Wert wird entfernt, ein `div`/`span` ganz ohne erlaubte Klasse verschwindet wie ein unbekanntes Element (Hülle weg, Inhalt bleibt). Alles andere wird entfernt, auch alle sonstigen Attribute; Skripte, Formulare, Frames, Bilder und Tabellen fallen weg. Der Editor selbst ist auf dieselbe Liste eingestellt, die Prüfung auf dem Server entscheidet aber immer.
 - **Leere Eingaben:** Der Editor schickt „`<p></p>`“; das gilt serverseitig als leer, „Pflichtfeld“ greift also.
 - **Ältere Texte** (Markdown oder einfacher Text) bleiben unverändert gespeichert und werden beim Ausgeben als Markdown ohne rohes HTML dargestellt. Im Editor erscheinen sie als formatierter Text und werden beim nächsten Speichern in HTML umgewandelt. Eine Datenmigration ist nicht nötig.
 - Längenprüfungen gelten für den gespeicherten HTML-Text (großzügige Grenzen, z. B. 60.000 Zeichen bei Artikeln); der Zähler entfällt im Editor.

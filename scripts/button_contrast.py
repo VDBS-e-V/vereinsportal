@@ -112,9 +112,9 @@ def main():
 
     for theme_name, theme in (('hell', light), ('dunkel', dark)):
         surfaces = {
-            'default': [('bg-page', theme['--bg-page']), ('bg-surface', theme['--bg-surface'])],
+            'default': [('color-background', theme['--color-background']), ('color-surface', theme['--color-surface'])],
             'dark': [('bg-header-footer', theme['--bg-header-footer']), ('ink', 'var(--color-ink)')],
-            'brand': [('bg-brand', theme['--bg-brand'])],
+            'brand': [('color-secondary', theme['--color-secondary'])],
         }
         for surface, bgs in surfaces.items():
             for bg_name, bg_val in bgs:
@@ -131,7 +131,7 @@ def main():
                                 if state == 'Ruhe':
                                     fill = bg
                                     if shape == 'line':
-                                        text_val = v.get('--btn-line-fg', theme['--text-default'])
+                                        text_val = v.get('--btn-line-fg', theme['--color-text'])
                                     else:
                                         text_val = v['--btn-line']
                                     text = over(parse_color(text_val, theme), fill)

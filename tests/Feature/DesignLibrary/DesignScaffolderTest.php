@@ -67,7 +67,7 @@ it('creates a component with blade, css, example page, manifest entry and tests'
     $blade = file_get_contents($root.'/resources/views/components/vdbs/karten/info-box.blade.php');
     expect($blade)->toContain("'variant' => 'default', 'icon' => null, 'toneName' => null")->toContain('vdbs-info-box')->toContain('Paket "Karten"');
 
-    expect(file_get_contents($root.'/resources/css/vdbs/components/karten/info-box.css'))->toContain('.vdbs-info-box {')->toContain('var(--bg-surface)')
+    expect(file_get_contents($root.'/resources/css/vdbs/components/karten/info-box.css'))->toContain('.vdbs-info-box {')->toContain('var(--color-surface)')
         ->and(file_get_contents($root.'/resources/css/vdbs/components/karten/index.css'))->toContain("@import './info-box.css';")
         ->and(file_get_contents($root.'/resources/views/design-library/entries/karten-info-box.blade.php'))->toContain('<x-vdbs.karten.info-box');
 

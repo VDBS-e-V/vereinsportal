@@ -45,12 +45,12 @@ function dmContrast(string $a, string $b): float
 }
 
 it('uses neutral graphite surfaces in dark mode without any purple tint', function () {
-    expect(dmHex('--bg-page'))->toBe('#121416')
-        ->and(dmHex('--bg-surface'))->toBe('#1b1e21')
-        ->and(dmHex('--bg-accent-soft'))->toBe('#25292d')
+    expect(dmHex('--color-background'))->toBe('#121416')
+        ->and(dmHex('--color-surface'))->toBe('#1b1e21')
+        ->and(dmHex('--color-surface-mint'))->toBe('#25292d')
         ->and(dmHex('--bg-header-footer'))->toBe('#1b1e21')
-        ->and(dmHex('--border-input'))->toBe('#80888e')
-        ->and(dmHex('--text-muted'))->toBe('#9aa1a6');
+        ->and(dmHex('--color-border-input'))->toBe('#80888e')
+        ->and(dmHex('--color-text-muted'))->toBe('#9aa1a6');
 
     expect(dmTokens())->not->toContain('aubergine')->not->toContain('mauve');
 });
@@ -71,16 +71,16 @@ it('defines the dark button colors exactly as designed', function () {
 });
 
 it('keeps the contrast of the dark buttons above the thresholds', function () {
-    $surfaces = ['--bg-page', '--bg-surface', '--bg-accent-soft'];
+    $surfaces = ['--color-background', '--color-surface', '--color-surface-mint'];
 
     foreach (['green', 'lila'] as $tone) {
         foreach (['solid', 'solid-hover', 'solid-press'] as $state) {
             expect(dmContrast(dmHex('--btn-on-solid'), dmHex("--btn-{$tone}-{$state}")))->toBeGreaterThanOrEqual(4.5, "{$tone} {$state}: weiße Schrift");
         }
 
-        expect(dmContrast(dmHex("--btn-{$tone}-solid"), dmHex('--bg-page')))->toBeGreaterThanOrEqual(3.0, "{$tone}: Fläche zur Seite")
-            ->and(dmContrast(dmHex("--btn-{$tone}-solid"), dmHex('--bg-surface')))->toBeGreaterThanOrEqual(3.0)
-            ->and(dmContrast(dmHex("--btn-{$tone}-solid"), dmHex('--bg-accent-soft')))->toBeGreaterThanOrEqual(3.0);
+        expect(dmContrast(dmHex("--btn-{$tone}-solid"), dmHex('--color-background')))->toBeGreaterThanOrEqual(3.0, "{$tone}: Fläche zur Seite")
+            ->and(dmContrast(dmHex("--btn-{$tone}-solid"), dmHex('--color-surface')))->toBeGreaterThanOrEqual(3.0)
+            ->and(dmContrast(dmHex("--btn-{$tone}-solid"), dmHex('--color-surface-mint')))->toBeGreaterThanOrEqual(3.0);
 
         foreach (['soft', 'soft-hover', 'soft-press'] as $state) {
             expect(dmContrast(dmHex('--btn-on-soft'), dmHex("--btn-{$tone}-{$state}")))->toBeGreaterThanOrEqual(4.5, "{$tone} {$state}: Sekundär");
@@ -90,14 +90,14 @@ it('keeps the contrast of the dark buttons above the thresholds', function () {
             expect(dmContrast(dmHex("--btn-{$tone}-text"), dmHex($surface)))->toBeGreaterThanOrEqual(4.5, "{$tone} Schrift auf {$surface}");
         }
 
-        expect(dmContrast(dmHex("--btn-{$tone}-text"), dmHex('--bg-page')))->toBeGreaterThanOrEqual(3.0)
+        expect(dmContrast(dmHex("--btn-{$tone}-text"), dmHex('--color-background')))->toBeGreaterThanOrEqual(3.0)
             ->and(dmContrast(dmHex("--btn-{$tone}-text-hover"), dmHex("--btn-{$tone}-soft")))->toBeGreaterThanOrEqual(4.5);
     }
 
     expect(dmContrast(dmHex('--btn-disabled-fg'), dmHex('--btn-disabled-bg')))->toBeGreaterThanOrEqual(4.5)
-        ->and(dmContrast(dmHex('--border-input'), dmHex('--bg-accent-soft')))->toBeGreaterThanOrEqual(3.0)
-        ->and(dmContrast(dmHex('--text-muted'), dmHex('--bg-accent-soft')))->toBeGreaterThanOrEqual(4.5)
-        ->and(dmContrast(dmHex('--focus-ring'), dmHex('--bg-page')))->toBeGreaterThanOrEqual(3.0);
+        ->and(dmContrast(dmHex('--color-border-input'), dmHex('--color-surface-mint')))->toBeGreaterThanOrEqual(3.0)
+        ->and(dmContrast(dmHex('--color-text-muted'), dmHex('--color-surface-mint')))->toBeGreaterThanOrEqual(4.5)
+        ->and(dmContrast(dmHex('--focus-ring'), dmHex('--color-background')))->toBeGreaterThanOrEqual(3.0);
 });
 
 it('gives the night surface exactly the tones of the dark mode', function () {
@@ -107,7 +107,7 @@ it('gives the night surface exactly the tones of the dark mode', function () {
         }
     }
 
-    expect(dmHex('--night-bg'))->toBe(dmHex('--bg-page'))
+    expect(dmHex('--night-bg'))->toBe(dmHex('--color-background'))
         ->and(dmHex('--night-on-solid'))->toBe(dmHex('--btn-on-solid'))
         ->and(dmHex('--night-on-soft'))->toBe(dmHex('--btn-on-soft'))
         ->and(dmHex('--night-disabled-bg'))->toBe(dmHex('--btn-disabled-bg'));

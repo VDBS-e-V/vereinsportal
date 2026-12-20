@@ -72,7 +72,7 @@
                     @include('seminars._lines', ['lines' => $position['lines'], 'total' => $position['total_cents'], 'days' => $position['inputs']['days'], 'totalLabel' => 'Summe der Position'])
                 @endforeach
                 <p><strong>Endsumme: {{ \App\Modules\Seminars\Support\Money::format($preview['total_cents']) }}</strong></p>
-                <p style="color:var(--text-muted);font-size:var(--font-size-small)">Preisstand: {{ $preview['price_list']->label }} (gültig ab {{ $preview['price_list']->valid_from->format('d.m.Y') }}). Noch nicht gespeichert.</p>
+                <p style="color:var(--color-text-muted);font-size:var(--font-size-small)">Preisstand: {{ $preview['price_list']->label }} (gültig ab {{ $preview['price_list']->valid_from->format('d.m.Y') }}). Noch nicht gespeichert.</p>
             @endif
         </section>
     </x-vdbs.layout.grid>

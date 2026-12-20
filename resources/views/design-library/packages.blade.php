@@ -15,7 +15,7 @@
 
     @foreach ($packages as $key => $package)
         <section aria-labelledby="package-{{ $key }}" style="margin-top:var(--space-8)">
-            <h2 id="package-{{ $key }}">{{ $package['title'] }} <small style="color:var(--text-muted)">({{ $key }})</small></h2>
+            <h2 id="package-{{ $key }}">{{ $package['title'] }} <small style="color:var(--color-text-muted)">({{ $key }})</small></h2>
             <p>{{ $package['description'] }}</p>
 
             <x-vdbs.data.table :caption="'Komponenten des Pakets '.$package['title']" :columns="[['key' => 'c', 'label' => 'Komponente'], ['key' => 's', 'label' => 'Stand'], ['key' => 'e', 'label' => 'Beispielseiten'], ['key' => 'f', 'label' => 'Dateien']]">

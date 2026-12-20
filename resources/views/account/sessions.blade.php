@@ -17,7 +17,7 @@
     </x-vdbs.data.table>
 
     @unless ($listAll)
-        <p style="color:var(--text-muted);font-size:var(--font-size-small)">In dieser Umgebung wird nur die aktuelle Sitzung aufgelistet. „Alle anderen abmelden“ beendet trotzdem alle weiteren Sitzungen.</p>
+        <p style="color:var(--color-text-muted);font-size:var(--font-size-small)">In dieser Umgebung wird nur die aktuelle Sitzung aufgelistet. „Alle anderen abmelden“ beendet trotzdem alle weiteren Sitzungen.</p>
     @endunless
 
     <p style="margin-top:var(--space-5)">
