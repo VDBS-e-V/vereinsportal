@@ -1,7 +1,7 @@
-<x-vdbs.feedback.alert variant="info">Diese Seite zeigt die mit der Farbrollen-Korrektur (2026-12-20) geänderten Bausteine zusammen an einem Ort. Die vollständigen Token-Listen stehen weiterhin unter <a href="{{ route('design-library.show', 'farben') }}">Farben &amp; semantische Tokens</a> und <a href="{{ route('design-library.show', 'buttons') }}">Buttons</a>.</x-vdbs.feedback.alert>
+<x-vdbs.feedback.alert variant="info">Diese Seite zeigt die mit der Farbrollen-Korrektur (2026-12-20) geänderten Bausteine zusammen an einem Ort: Kopf- und Fußzeile, Logo, Hintergründe, Farbrollen, Buttons und Schrift. Kopf- und Fußzeile dieser Seite selbst sind bereits die echten, aktuellen Komponenten (oben und ganz unten) – jede Seite der Anwendung nutzt dieselben. Die vollständigen Token-Listen stehen weiterhin unter <a href="{{ route('design-library.show', 'farben') }}">Farben &amp; semantische Tokens</a> und <a href="{{ route('design-library.show', 'buttons') }}">Buttons</a>.</x-vdbs.feedback.alert>
 
 <h2>Kopfzeile</h2>
-<p>Zeile 1 (<code>.vdbs-header__top</code>) mit lila Fläche (<code>--bg-header-footer</code>) und weißem statt farbigem Logo. Statische Vorschau mit den echten Klassen aus <code>x-vdbs.navigation.portal-header</code>; ohne IDs/Zustände, damit sie nicht mit der echten Kopfzeile dieser Seite kollidiert.</p>
+<p>Zeile 1 (<code>.vdbs-header__top</code>) mit lila Fläche (<code>--bg-header-footer</code>) und weißem statt farbigem Logo. Nachfolgend eine isolierte, statische Vorschau mit den echten Klassen aus <code>x-vdbs.navigation.portal-header</code> (ohne IDs/Zustände, damit sie nicht mit der echten, lebenden Kopfzeile oben auf dieser Seite kollidiert).</p>
 <header class="vdbs-header" style="border:1px solid var(--border-default)">
     <div class="vdbs-header__top">
         <div class="vdbs-container vdbs-header__top-inner">
@@ -27,6 +27,16 @@
         </nav>
     </div>
 </header>
+
+<h2>Hintergründe</h2>
+<p>Die Seitenstruktur baut auf fünf Flächen-Rollen auf, vom neutralen Standard bis zur Markenfläche. Unverändert durch die Korrektur, hier zur Einordnung neben der lila Kopfzeile:</p>
+<div style="display:flex;flex-direction:column;gap:var(--space-2)">
+    <div style="background:var(--bg-page);border:1px solid var(--border-default);padding:var(--space-3)"><code>--bg-page</code> · Standard-Seitenhintergrund</div>
+    <div style="background:var(--bg-surface);border:1px solid var(--border-default);padding:var(--space-3)"><code>--bg-surface</code> · Karten und Flächen über dem Seitenhintergrund</div>
+    <div style="background:var(--bg-band);border:1px solid var(--border-default);padding:var(--space-3)"><code>--bg-band</code> · graues Band für Seitenabschnitte</div>
+    <div style="background:var(--bg-header-footer);color:var(--on-dark-fg);border:1px solid var(--border-default);padding:var(--space-3)"><code style="color:inherit">--bg-header-footer</code> · Kopf-/Fußbereich (jetzt Lila, im Dark Mode Graphit)</div>
+    <div style="background:var(--bg-brand);color:var(--text-on-brand);border:1px solid var(--border-default);padding:var(--space-3)"><code style="color:inherit">--bg-brand</code> · Titel-/Statement-Flächen (weiterhin Grün)</div>
+</div>
 
 <h2>Logo</h2>
 <p>Weißes Logo ausschließlich auf dunklen/lila Flächen, farbige Fassung ausschließlich auf hellen Flächen (Druck, Zertifikate). Keine zusätzliche weiße Logo-Box mehr hinter dem weißen Logo.</p>
@@ -61,3 +71,33 @@
 <p style="font-family:var(--font-family-display);font-size:var(--font-size-display);margin:0">Hero-Titel</p>
 <p style="font-family:var(--font-family-base);font-weight:var(--font-weight-bold);font-size:var(--font-size-h3);margin:var(--space-2) 0 0">Überschrift (Lato Bold)</p>
 <p style="font-family:var(--font-family-base);margin:0">Fließtext in Lato Regular, für alle übrigen Texte der Anwendung.</p>
+
+<h2>Fußzeile</h2>
+<p>Bleibt bewusst hell (<code>--bg-page</code>), nicht lila – Lila ist die Aktionsfarbe, keine durchgängige Rahmenfarbe. Statische Vorschau mit den echten Klassen aus <code>x-vdbs.navigation.portal-footer</code> (gekürzt auf zwei Spalten, ohne IDs/Zustände, damit sie nicht mit der echten Fußzeile ganz unten auf dieser Seite kollidiert).</p>
+<footer class="vdbs-footer" style="border:1px solid var(--border-default)">
+    <div class="vdbs-container">
+        <div class="vdbs-footer__columns">
+            <nav aria-label="Über uns (Vorschau)">
+                <h2 class="vdbs-footer__heading">Über uns</h2>
+                <ul class="vdbs-footer__list">
+                    <li><a href="#">Verband</a></li>
+                    <li><a href="#">Kontakt</a></li>
+                </ul>
+            </nav>
+            <nav aria-label="Rechtliches (Vorschau)">
+                <h2 class="vdbs-footer__heading">Rechtliches</h2>
+                <ul class="vdbs-footer__list">
+                    <li><a href="#">Impressum</a></li>
+                    <li><a href="#">Datenschutz</a></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="vdbs-footer__bottom">
+            <img class="vdbs-footer__logo" src="{{ asset('images/brand/vdbs-logo.png') }}" alt="" width="64" height="64">
+            <div>
+                <p class="vdbs-footer__org">Verband für Demokratiebildung und Bibliotheken an Schulen e.&nbsp;V.</p>
+                <p class="vdbs-footer__claim">Weil Schule uns alle angeht!</p>
+            </div>
+        </div>
+    </div>
+</footer>
