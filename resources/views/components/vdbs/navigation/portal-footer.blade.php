@@ -39,7 +39,7 @@
         </div>
 
         <div class="vdbs-footer__bottom">
-            <img class="vdbs-footer__logo" src="{{ asset('images/brand/vdbs-logo.png') }}" alt="" width="128" height="128">
+            <img class="vdbs-footer__logo" src="{{ asset('images/brand/vdbs-logo-weiss.png') }}" alt="" width="128" height="128">
             <div>
                 <p class="vdbs-footer__org">Verband für Demokratiebildung und Bibliotheken an Schulen e.&nbsp;V.</p>
                 <p class="vdbs-footer__claim">Weil Schule uns alle angeht!</p>

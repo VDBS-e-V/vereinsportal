@@ -50,7 +50,7 @@
 </div>
 
 <h2>Farbrollen</h2>
-<p>Lila ist die sichtbare Markenfarbe (primäre Aktion, Links, Kopfzeile). Grün ist auf Statusfarbe, Titel-/Statement-Flächen und eine eigenständig wählbare, nicht voreingestellte Button-Tonfarbe reduziert.</p>
+<p>Lila ist die sichtbare Markenfarbe (primäre Aktion, Überschriften, Kopf-/Fußzeile). Links bleiben bewusst Grün (Corporate-Design-Vorgabe 2026-12-20) - Grün ist sonst auf Statusfarbe, Titel-/Statement-Flächen und eine eigenständig wählbare, nicht voreingestellte Button-Tonfarbe reduziert.</p>
 <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:var(--space-3)">
     <div style="background:var(--bg-action);color:var(--text-on-action);padding:var(--space-3);border:1px solid var(--border-default)"><strong>Primäre Aktion</strong><br><code style="color:inherit">--bg-action</code></div>
     <div style="background:var(--bg-page);color:var(--text-link);padding:var(--space-3);border:1px solid var(--border-default)"><strong>Textlink</strong><br><code style="color:inherit">--text-link</code></div>
@@ -73,7 +73,7 @@
 <p style="font-family:var(--font-family-base);margin:0">Fließtext in Lato Regular, für alle übrigen Texte der Anwendung.</p>
 
 <h2>Fußzeile</h2>
-<p>Bleibt bewusst hell (<code>--bg-page</code>), nicht lila – Lila ist die Aktionsfarbe, keine durchgängige Rahmenfarbe. Statische Vorschau mit den echten Klassen aus <code>x-vdbs.navigation.portal-footer</code> (gekürzt auf zwei Spalten, ohne IDs/Zustände, damit sie nicht mit der echten Fußzeile ganz unten auf dieser Seite kollidiert).</p>
+<p>Jetzt Lila/Dunkellila mit weißer Schrift (Corporate-Design-Vorgabe 2026-12-20, vorher hell). Hover-Akzent ist Markenmint (10,5:1 Kontrast auf Lila). Statische Vorschau mit den echten Klassen aus <code>x-vdbs.navigation.portal-footer</code> (gekürzt auf zwei Spalten, ohne IDs/Zustände, damit sie nicht mit der echten Fußzeile ganz unten auf dieser Seite kollidiert).</p>
 <footer class="vdbs-footer" style="border:1px solid var(--border-default)">
     <div class="vdbs-container">
         <div class="vdbs-footer__columns">
@@ -93,7 +93,7 @@
             </nav>
         </div>
         <div class="vdbs-footer__bottom">
-            <img class="vdbs-footer__logo" src="{{ asset('images/brand/vdbs-logo.png') }}" alt="" width="64" height="64">
+            <img class="vdbs-footer__logo" src="{{ asset('images/brand/vdbs-logo-weiss.png') }}" alt="" width="64" height="64">
             <div>
                 <p class="vdbs-footer__org">Verband für Demokratiebildung und Bibliotheken an Schulen e.&nbsp;V.</p>
                 <p class="vdbs-footer__claim">Weil Schule uns alle angeht!</p>

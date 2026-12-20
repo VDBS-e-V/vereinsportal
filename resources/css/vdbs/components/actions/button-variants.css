@@ -82,6 +82,20 @@
     --btn-fill-fg: var(--t-text-hover);
 }
 
+/* Aktivierend: eigene, tonfarben-unabhängige Rolle für besondere Handlungsaufforderungen
+ * (Corporate-Design-Vorgabe 2026-12-20) - Mint-Fläche, Lila-Schrift, unabhängig von tone="lila|green". */
+.vdbs-btn--activating {
+    --btn-bg: var(--btn-activating-bg);
+    --btn-fg: var(--btn-activating-fg);
+    --btn-line: var(--btn-activating-fg);
+    --btn-hover-bg: var(--btn-activating-bg-hover);
+    --btn-hover-fg: var(--btn-activating-fg);
+    --btn-press-bg: var(--btn-activating-bg-press);
+    --btn-press-fg: var(--btn-activating-fg);
+    --btn-fill: var(--btn-activating-bg);
+    --btn-fill-fg: var(--btn-activating-fg);
+}
+
 .vdbs-btn--danger {
     --btn-bg: var(--bg-danger);
     --btn-fg: var(--text-on-danger);
