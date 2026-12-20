@@ -37,7 +37,7 @@
     --color-gruen: #24f09b;
     --color-ink: #211f2b;
     --color-weiss: #ffffff;
-    --color-off-white: #faf8f5; /* Corporate-Design-2026-12-Hintergrundfarbe (--bg-page); Karten/Oberflächen bleiben bewusst reines Weiß zur Abgrenzung */
+    --color-off-white: #fdfcf9; /* "Porcelain" (Graustufen-Palette 2026-12-20) -- Hintergrundfarbe (--bg-page); Karten/Oberflächen bleiben bewusst reines Weiß zur Abgrenzung */
     --color-lila: #3c005a;
     --color-schwarz: #000000; /* nur für Schatten im Dark Mode */
 
@@ -82,12 +82,13 @@
     --color-grau-deaktiviert: #e5e3e7; /* deaktivierte Buttons */
     --color-grau-deaktiviert-text: #706d78;
 
-    /* Graustufen (hell) */
-    --color-grau-hell: #ffffff;
+    /* Graustufen (hell) -- Skala "White/Porcelain/Alabaster Grey/Dim Grey/Carbon Black" (2026-12-20),
+       Porcelain siehe --color-off-white oben; Carbon Black ersetzt das bisherige, hellere Graustufen-Text (5C5A65) */
+    --color-grau-hell: #ffffff; /* "White" */
     --color-grau-band: #e5e3e7; /* graue Streifen über die volle Breite (Abschnitt „band“) */
-    --color-grau-linie: #d0ced3;
-    --color-grau-rahmen: #706d78;
-    --color-grau-text: #5c5a65;
+    --color-grau-linie: #e8e8e8; /* "Alabaster Grey" */
+    --color-grau-rahmen: #666666; /* "Dim Grey" */
+    --color-grau-text: #222222; /* "Carbon Black" */
 
     /* Vereinsname im Footer: kein eigenständiges Marineblau mehr - der Corporate-Design-2026-12-Styleguide
        sieht keinen Navyton vor; zeigt jetzt auf die Sekundärfarbe (Lila) */

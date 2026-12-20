@@ -59,6 +59,19 @@ Die beiden Blöcke müssen identisch bleiben.
   `markenauftritt`) zeigt Kopfzeile, Logo, Farbrollen, Buttons und Schrift dieser Korrektur an einem Ort;
   der bestehende Eintrag `farben.blade.php` war noch nicht angepasst (veraltete "Aktion und Markengrün"-
   Beschreibung, fehlende Lila-Primitive in der Farbliste) und wurde korrigiert.
+- **Graustufen-Palette (2026-12-20):** Die vier hellen Grau-Primitive bekommen neue, als Skala benannte Werte
+  (White/Porcelain/Alabaster Grey/Dim Grey/Carbon Black): `--color-grau-hell` bleibt `#ffffff` (White),
+  `--color-off-white` (`--bg-page`) wird `#fdfcf9` statt `#faf8f5` (Porcelain), `--color-grau-linie`
+  (`--border-default`) wird `#e8e8e8` statt `#d0ced3` (Alabaster Grey), `--color-grau-rahmen`
+  (`--border-input`) wird `#666666` statt `#706d78` (Dim Grey), `--color-grau-text` (`--text-muted`) wird
+  `#222222` statt `#5c5a65` (Carbon Black, deutlich dunkler und kontrastreicher). `--color-grau-band` und
+  `--color-grau-deaktiviert` (eigene Rollen, nicht Teil dieser Skala) bleiben unverändert. Technische
+  Variablennamen bleiben bestehen, nur die Werte ändern sich, um den Diff auf `tokens.css` zu begrenzen -
+  die neuen Namen stehen als Kommentar und in der Design-Bibliothek. `scripts/token_contrast.py` und
+  `form_contrast.py` erneut geprüft (0 Verstöße, `text-muted`/`border-input` jetzt mit mehr statt weniger
+  Kontrast). Die Primitive-Ansicht in `/design/farben` zeigt jetzt für alle Primitiv-Gruppen (Marke, Grau,
+  Status, Dark Mode, Gruppenfarben) Karten mit Farbfläche, Hex-Code und Namen statt kleiner Flächen mit nur
+  dem Variablennamen.
 
 ## Neue Farbe hinzufügen
 

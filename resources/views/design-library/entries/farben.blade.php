@@ -1,9 +1,63 @@
 @php
+    // Hex-Werte und Namen hier von Hand parallel zu resources/css/vdbs/tokens.css gepflegt (wie die
+    // Schlüssellisten schon zuvor) - die Karten unten brauchen den Code auch als Text, nicht nur als
+    // var()-Hintergrund, und ein CSS-Custom-Property lässt sich serverseitig nicht auslesen.
     $primitive = [
-        'Marke' => ['gruen', 'gruen-dunkel', 'gruen-dunkler', 'gruen-hell', 'gruen-leuchtend', 'gruen-pastell', 'ink', 'weiss', 'off-white', 'lila', 'lila-hover', 'lila-hell', 'marine'],
-        'Grau' => ['grau-hell', 'grau-linie', 'grau-rahmen', 'grau-text'],
-        'Status' => ['fehler', 'fehler-dunkel', 'fehler-hell', 'fehler-leuchtend', 'warnung-hell', 'warnung-rand', 'warnung-text', 'warnung-leuchtend'],
-        'Dark Mode' => ['graphit-950', 'graphit-900', 'graphit-800', 'graphit-750', 'graphit-700', 'graphit-500', 'graphit-400', 'nebel', 'gruen-nacht', 'gruen-nacht-text', 'lila-nacht', 'lila-nacht-hover', 'lila-nacht-text', 'lila-nacht-text-hover'],
+        'Marke' => [
+            'gruen' => ['#24f09b', 'Markengrün'],
+            'gruen-dunkel' => ['#087749', 'Grün dunkel'],
+            'gruen-dunkler' => ['#06683f', 'Grün dunkler'],
+            'gruen-hell' => ['#e9fdf5', 'Grün hell'],
+            'gruen-leuchtend' => ['#2de095', 'Grün leuchtend'],
+            'gruen-pastell' => ['#92f8cd', 'Grün pastell'],
+            'ink' => ['#211f2b', 'Ink'],
+            'weiss' => ['#ffffff', 'Weiß'],
+            'off-white' => ['#fdfcf9', 'Porcelain'],
+            'lila' => ['#3c005a', 'Lila'],
+            'lila-hover' => ['#250038', 'Lila Hover'],
+            'lila-hell' => ['#ebe5ef', 'Lila hell'],
+            'marine' => ['#3c005a', 'Marine (= Lila)'],
+        ],
+        'Grau' => [
+            'grau-hell' => ['#ffffff', 'White'],
+            'grau-linie' => ['#e8e8e8', 'Alabaster Grey'],
+            'grau-rahmen' => ['#666666', 'Dim Grey'],
+            'grau-text' => ['#222222', 'Carbon Black'],
+        ],
+        'Status' => [
+            'fehler' => ['#b42318', 'Fehler'],
+            'fehler-dunkel' => ['#8f1a10', 'Fehler dunkel'],
+            'fehler-hell' => ['#fde8e6', 'Fehler hell'],
+            'fehler-leuchtend' => ['#ff8a80', 'Fehler leuchtend'],
+            'warnung-hell' => ['#fff4d6', 'Warnung hell'],
+            'warnung-rand' => ['#8a5a00', 'Warnung Rand'],
+            'warnung-text' => ['#6b4500', 'Warnung Text'],
+            'warnung-leuchtend' => ['#ffd36b', 'Warnung leuchtend'],
+        ],
+        'Dark Mode' => [
+            'graphit-950' => ['#121416', 'Graphit 950 (Seite)'],
+            'graphit-900' => ['#1b1e21', 'Graphit 900 (Karte/Kopf-Fuß)'],
+            'graphit-800' => ['#25292d', 'Graphit 800 (erhöhte Fläche)'],
+            'graphit-750' => ['#2d3135', 'Graphit 750 (deaktiviert)'],
+            'graphit-700' => ['#343a40', 'Graphit 700 (Trennlinie)'],
+            'graphit-500' => ['#80888e', 'Graphit 500 (Rahmen)'],
+            'graphit-400' => ['#9aa1a6', 'Graphit 400 (gedämpfte Schrift)'],
+            'nebel' => ['#f1f4f2', 'Nebel (Text)'],
+            'gruen-nacht' => ['#128253', 'Grün Nacht'],
+            'gruen-nacht-text' => ['#1ab876', 'Grün Nacht Text'],
+            'lila-nacht' => ['#aa3edf', 'Lila Nacht'],
+            'lila-nacht-hover' => ['#881fbd', 'Lila Nacht Hover'],
+            'lila-nacht-text' => ['#c16cec', 'Lila Nacht Text'],
+            'lila-nacht-text-hover' => ['#d08ff1', 'Lila Nacht Text Hover'],
+        ],
+        'Gruppenfarben' => [
+            'group-1' => ['#52bdf2', 'Hellblau'],
+            'group-2' => ['#ffcb1f', 'Gelb'],
+            'group-3' => ['#0a7fa0', 'Petrol'],
+            'group-4' => ['#f76ca3', 'Rosa'],
+            'group-5' => ['#d93425', 'Rot'],
+            'group-6' => ['#f5912b', 'Orange'],
+        ],
     ];
     $semantic = [
         'Flächen' => ['bg-page', 'bg-surface', 'bg-band', 'bg-accent-soft', 'bg-header-footer', 'bg-brand', 'bg-action', 'bg-action-hover', 'bg-media', 'bg-danger'],
@@ -19,20 +73,20 @@
 <x-vdbs.feedback.alert variant="info">Im Code nur semantische Tokens verwenden, nie Primitive oder Farbcodes. Schrift auf hellem Markengrün (<code>--bg-brand</code>) ist Ink, Schrift auf dem dunklen Aktionslila (<code>--bg-action</code>) ist Weiß. Ein Test (<code>TokensTest</code>) prüft das. Alle Bausteine der Farbrollen-Korrektur (2026-12-20) zusammen: <a href="{{ route('design-library.show', 'markenauftritt') }}">Markenauftritt</a>.</x-vdbs.feedback.alert>
 
 <h2>Primitive · die festen Werte</h2>
-@foreach ($primitive as $group => $keys)
+@foreach ($primitive as $group => $swatches)
     <h3>{{ $group }}</h3>
-    <div style="display:flex;flex-wrap:wrap;gap:var(--space-4)">
-        @foreach ($keys as $key)
-            <div><div style="width:6rem;height:3rem;background:var(--color-{{ $key }});border:1px solid var(--border-input)"></div><code>--color-{{ $key }}</code></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(9rem,1fr));gap:var(--space-3)">
+        @foreach ($swatches as $key => [$hex, $name])
+            <div style="border:1px solid var(--border-input)">
+                <div style="height:5rem;background:var(--color-{{ $key }})"></div>
+                <div style="padding:var(--space-2);background:var(--bg-surface)">
+                    <strong style="display:block;font-family:monospace">{{ strtoupper(ltrim($hex, '#')) }}</strong>
+                    <span style="color:var(--text-muted);font-size:var(--font-size-small)">{{ $name }}</span>
+                </div>
+            </div>
         @endforeach
     </div>
 @endforeach
-<h3>Gruppenfarben</h3>
-<div style="display:flex;flex-wrap:wrap;gap:var(--space-4)">
-    @foreach (range(1, 6) as $n)
-        <div><div style="width:6rem;height:3rem;background:var(--color-group-{{ $n }})"></div><code>--color-group-{{ $n }}</code></div>
-    @endforeach
-</div>
 
 <h2>Semantik · Rollen im Code</h2>
 @foreach ($semantic as $group => $keys)
