@@ -7,7 +7,7 @@
     box-shadow: var(--shadow-sm);
 }
 
-.vdbs-header__top { border-bottom: 1px solid var(--border-default); }
+.vdbs-header__top { background: var(--bg-header-footer); border-bottom: none; } /* Corporate Design 2026: lila Kopfzeile */
 
 .vdbs-header > .vdbs-container,
 .vdbs-header__top > .vdbs-container { max-width: none; padding-inline: var(--space-8); }
@@ -29,15 +29,19 @@
 .vdbs-header__top-inner { padding-block: var(--space-2); }
 .vdbs-header__main { padding-block: var(--space-4); }
 
-.vdbs-header__logo { display: inline-flex; align-items: center; gap: var(--space-3); color: var(--text-default); text-decoration: none; }
-.vdbs-header__logo:hover { color: var(--text-default); }
-.vdbs-header__logo { background: var(--bg-logo); padding: var(--space-1); }
+/* Sitzt auf der lila Kopfzeile (.vdbs-header__top, s.o.): weißes Logo auf Lila statt der sonst
+   üblichen hellen Schrift - die Bildmarke selbst ist hier bereits die weiße Variante, eine
+   zusätzliche weiße Hinterlegung (ehemals --bg-logo) wäre überflüssig. */
+.vdbs-header__logo { display: inline-flex; align-items: center; gap: var(--space-3); color: var(--on-dark-fg); text-decoration: none; }
+.vdbs-header__logo:hover { color: var(--on-dark-fg); }
 .vdbs-header__logo img { display: block; width: auto; height: 2.5rem; }
 .vdbs-header__wordmark { padding-left: var(--space-3); border-left: 1px solid var(--text-default); font-family: Georgia, "Times New Roman", serif; font-size: var(--font-size-h2); font-weight: var(--font-weight-medium); line-height: 1; }
 
 .vdbs-header__links { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-5); margin: 0; padding: 0; list-style: none; }
 
 .vdbs-header__links a {
+    position: relative;
+    z-index: 0;
     display: inline-flex;
     align-items: center;
     min-height: var(--size-touch);
@@ -47,15 +51,68 @@
     font-size: var(--font-size-small);
 }
 
-.vdbs-header__links a:hover { color: var(--text-default); text-decoration: underline; }
-.vdbs-header__links a[aria-current="page"],
-.vdbs-header__links a[aria-current="true"] { text-decoration: underline; text-decoration-color: var(--bg-brand); text-decoration-thickness: 3px; }
+/*
+ * Markierungsfläche (.vdbs-highlight-Prinzip) bei Hover/Fokus/aktivem Link statt Unterstreichung
+ * (Corporate Design 2026). Rahmen knapp an der Textzeile statt an der ganzen, höheren Link-Fläche
+ * (min-height: var(--size-touch)), sonst fiele die Rotation unverhältnismäßig groß aus.
+ *
+ * Bewusst `> li > a` (nur die oberste Ebene): Submenü (.vdbs-main-nav__submenu) und Überlaufmenü
+ * (.vdbs-main-nav__more-list) hängen als <ul> ebenfalls unter .vdbs-header__links, bekommen aber ihr
+ * eigenes, schwebendes Kartenmenü (siehe unten) statt der Ribbon-Markierung der Nav-Zeile.
+ */
+.vdbs-header__links > li > a::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: calc(-0.3em - 2px);
+    right: calc(-0.3em - 2px);
+    height: calc(1.15em + 4px);
+    z-index: -1;
+    background: var(--bg-highlight);
+    clip-path: polygon(2% 12%, 100% 0%, 97% 90%, 0% 100%);
+    transform: translateY(-50%) rotate(-3deg) scale(0.8);
+    opacity: 0;
+    transition: transform var(--transition-base), opacity var(--transition-fast);
+}
 
-.vdbs-header__links--large a { font-size: var(--font-size-h4); }
+.vdbs-header__links > li > a:hover::before,
+.vdbs-header__links > li > a:focus-visible::before,
+.vdbs-header__links > li > a[aria-current="page"]::before,
+.vdbs-header__links > li > a[aria-current="true"]::before { opacity: 1; transform: translateY(-50%) rotate(-3deg) scale(1); }
+
+.vdbs-header__links > li > a:hover,
+.vdbs-header__links > li > a:focus-visible,
+.vdbs-header__links > li > a[aria-current="page"],
+.vdbs-header__links > li > a[aria-current="true"] { color: var(--text-on-highlight); text-decoration: none; }
+
+@media (prefers-reduced-motion: reduce) {
+    .vdbs-header__links > li > a,
+    .vdbs-header__links > li > a::before { transition: none; }
+}
+
+/* Die Bereiche-Links (.vdbs-header__links--areas) sitzen in der lila Kopfzeile (.vdbs-header__top):
+   helle statt dunkler Grundschrift, sonst zu wenig Kontrast auf Lila (Hover/Fokus/aktiv zeigen die
+   Markierungsfläche oben, die auf jedem Untergrund ausreichend Kontrast hat). Gilt nur für die oberste
+   Ebene - Submenü und Überlaufmenü haben ihre eigene, helle Kartenfläche (siehe unten) und bleiben Ink. */
+.vdbs-header__top .vdbs-header__links > li > a { color: var(--on-dark-fg); }
+.vdbs-header__top .vdbs-main-nav__more-toggle { color: var(--on-dark-fg); }
+.vdbs-header__top .vdbs-main-nav__more-toggle:hover { background: var(--on-dark-hover); }
+
+/* Ohne diese höhere Spezifität gewinnt sonst die helle Grundschrift oben gegen die Ribbon-Lila-Schrift
+   (dieselbe Spezifität, aber später in der Datei) - weiße statt lila Schrift auf dem Mint-Ribbon. */
+.vdbs-header__top .vdbs-header__links > li > a:hover,
+.vdbs-header__top .vdbs-header__links > li > a:focus-visible,
+.vdbs-header__top .vdbs-header__links > li > a[aria-current="page"],
+.vdbs-header__top .vdbs-header__links > li > a[aria-current="true"] { color: var(--text-on-highlight); }
+
+/* Heller statt dunkler Fokusring auf der lila Kopfzeile, sonst kaum sichtbar (WCAG 2.4.7/1.4.11) */
+.vdbs-header__top :focus-visible { outline-color: var(--on-dark-fg); }
+
+.vdbs-header__links--large a { font-size: 1.125rem; } /* 18px fest statt der fluiden --font-size-h4 (Rückmeldung Live-Abnahme) */
 .vdbs-header__links--large { gap: var(--space-1) var(--space-6); }
 
 .vdbs-header__eyebrow { margin: 0; color: var(--text-muted); font-weight: var(--font-weight-medium); font-size: var(--font-size-body); }
-.vdbs-header__title { margin: 0; font-size: var(--font-size-h3); font-weight: var(--font-weight-black); line-height: var(--line-height-heading); }
+.vdbs-header__title { margin: 0; font-size: var(--font-size-h5); font-weight: var(--font-weight-black); line-height: var(--line-height-heading); }
 
 .vdbs-header__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-5); }
 
@@ -72,17 +129,18 @@
     padding: 0;
     border: 0;
     background: transparent;
-    color: var(--text-default);
+    /* Sitzt auf der lila Kopfzeile (.vdbs-header__top): helle Schrift-/Icon-Farbe statt --text-default */
+    color: var(--on-dark-fg);
     cursor: pointer;
 }
 
-.vdbs-header__menu-toggle:hover { background: var(--bg-surface); }
+.vdbs-header__menu-toggle:hover { background: var(--on-dark-hover); }
 .vdbs-header__menu-icon-close { display: none; }
 .vdbs-header__menu-toggle[aria-expanded="true"] .vdbs-header__menu-icon-open { display: none; }
 .vdbs-header__menu-toggle[aria-expanded="true"] .vdbs-header__menu-icon-close { display: inline-block; }
 
-/* Bis 1099 px (Handy und Tablet): Bereiche und Aktionen erst nach dem Klick auf die Bars */
-@media (max-width: 1099px) {
+/* Bis 1535 px (Handy und Tablet): Bereiche und Aktionen erst nach dem Klick auf die Bars */
+@media (max-width: 1535px) {
     .vdbs-header__top-inner { flex-wrap: wrap; }
 
     .vdbs-js .vdbs-header:not(.is-menu-open) .vdbs-header__menu-panel { display: none; }
@@ -93,8 +151,9 @@
     .vdbs-header__links--large { flex-direction: column; gap: 0; }
 
     .vdbs-header__links li { border-top: 1px solid var(--border-default); }
+    .vdbs-header__top .vdbs-header__links li { border-top-color: var(--on-dark-line); }
     .vdbs-header__links a { width: 100%; }
-    .vdbs-header__links--large a { font-size: var(--font-size-body); }
+    .vdbs-header__links--large a { font-size: 1.125rem; } /* 18px fest, wie oberhalb von 1536px */
 
     .vdbs-header__actions { flex-direction: column; align-items: stretch; width: 100%; }
     .vdbs-header__actions form { display: contents; }
@@ -103,8 +162,8 @@
     .vdbs-header__main { gap: var(--space-2); }
 }
 
-/* Tablet (768–1099 px): Links in zwei Spalten, Aktionen in einer Zeile */
-@media (min-width: 768px) and (max-width: 1099px) {
+/* Tablet (768–1535 px): Links in zwei Spalten, Aktionen in einer Zeile */
+@media (min-width: 768px) and (max-width: 1535px) {
     .vdbs-header__links,
     .vdbs-header__links--large { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-6); }
 
@@ -114,13 +173,13 @@
     .vdbs-header__actions form { display: block; }
 }
 
-@media (min-width: 1100px) {
+@media (min-width: 1536px) {
     .vdbs-js .vdbs-header__menu-toggle { display: none; }
 }
 
 /* Nutzermenü: Name neben dem Avatar, auf dem Handy mit Umbruch statt Abschneiden */
 .vdbs-header__user-name { max-width: 16rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-@media (max-width: 1099px) { .vdbs-header__user-name { max-width: none; white-space: normal; text-align: left; } }
+@media (max-width: 1535px) { .vdbs-header__user-name { max-width: none; white-space: normal; text-align: left; } }
 
 
 /* Seitenleiste des Bereichs (Zeile 2) mit optionalem Untermenü: <li class="vdbs-main-nav__item"> mit <ul class="vdbs-main-nav__submenu"> */
@@ -128,7 +187,10 @@
 
 .vdbs-main-nav__submenu { margin: 0; padding: 0; list-style: none; }
 
-@media (min-width: 1100px) {
+@media (min-width: 1536px) {
+    /* Kartenmenü (Corporate Design 2026): lila Markenkante oben statt der bisherigen reinen
+       Rahmenlinie, einheitlich mit dem Überlaufmenü (.vdbs-main-nav__more-list, s.u.) und dem
+       generischen Aufklappmenü (dropdown.css). */
     .vdbs-main-nav__submenu {
         display: none;
         position: absolute;
@@ -138,6 +200,7 @@
         min-width: 14rem;
         background: var(--bg-page);
         border: 1px solid var(--border-default);
+        border-top: 3px solid var(--bg-header-footer);
         box-shadow: var(--shadow-md);
     }
 
@@ -145,12 +208,11 @@
     .vdbs-main-nav__item--has-submenu:focus-within > .vdbs-main-nav__submenu { display: block; }
 
     .vdbs-main-nav__submenu a { display: block; width: 100%; padding: var(--space-3) var(--space-4); font-size: var(--font-size-body); text-decoration: none; }
-    .vdbs-main-nav__submenu a:hover, .vdbs-main-nav__submenu a:focus-visible { background: var(--bg-surface); }
-    .vdbs-main-nav__submenu li + li { border-top: 1px solid var(--border-default); }
+    .vdbs-main-nav__submenu a:hover, .vdbs-main-nav__submenu a:focus-visible { background: var(--bg-accent-soft); }
 }
 
 /* Handy und Tablet: Untermenü eingerückt direkt unter dem Eintrag */
-@media (max-width: 1099px) {
+@media (max-width: 1535px) {
     .vdbs-main-nav__submenu { padding-inline-start: var(--space-5); }
 }
 
@@ -167,12 +229,13 @@ a.vdbs-header__brand .vdbs-header__eyebrow, a.vdbs-header__brand .vdbs-header__t
 .vdbs-main-nav__item--has-submenu:hover .vdbs-main-nav__chevron,
 .vdbs-main-nav__item--has-submenu:focus-within .vdbs-main-nav__chevron { transform: rotate(180deg); }
 
-.vdbs-main-nav__overview a { font-weight: var(--font-weight-bold); text-decoration: underline; text-underline-offset: 0.2em; }
+.vdbs-main-nav__overview { border-bottom: 1px solid var(--border-default); }
+.vdbs-main-nav__overview a { font-weight: var(--font-weight-bold); }
 
 .vdbs-area-pages__children { margin: var(--space-2) 0 0; padding-inline-start: var(--space-5); }
 
 
-/* Überlaufmenü (Issue #94): ab 1100 px stehen die Einträge einer Zeile nebeneinander; was nicht passt, liegt hinter dem Knopf mit den drei Punkten */
+/* Überlaufmenü (Issue #94): ab 1536 px stehen die Einträge einer Zeile nebeneinander; was nicht passt, liegt hinter dem Knopf mit den drei Punkten */
 .vdbs-main-nav__more { position: relative; }
 .vdbs-main-nav__more[hidden], .vdbs-main-nav__more-list[hidden] { display: none; }
 
@@ -190,8 +253,11 @@ a.vdbs-header__brand .vdbs-header__eyebrow, a.vdbs-header__brand .vdbs-header__t
 }
 
 .vdbs-main-nav__more-toggle:hover { background: var(--bg-surface); }
-.vdbs-main-nav__more-toggle.is-active { text-decoration: underline; text-decoration-color: var(--bg-brand); text-decoration-thickness: 3px; }
+.vdbs-main-nav__more-toggle.is-active { background: var(--bg-highlight); color: var(--text-on-highlight); } /* ersetzt die frühere Unterstreichung - einheitlich zur Ribbon-Markierung der Links */
 
+/* Kartenmenü (Corporate Design 2026): lila Markenkante oben, einheitlich mit dem Submenü (s. o.)
+   und dem generischen Aufklappmenü (dropdown.css). Bleibt eine helle Karte, unabhängig davon, ob der
+   auslösende Knopf gerade auf der lila Kopfzeile oder der Seitenfläche sitzt (s. u. .vdbs-header__top). */
 .vdbs-main-nav__more-list {
     position: absolute;
     inset-block-start: 100%;
@@ -203,24 +269,31 @@ a.vdbs-header__brand .vdbs-header__eyebrow, a.vdbs-header__brand .vdbs-header__t
     list-style: none;
     background: var(--bg-page);
     border: 1px solid var(--border-default);
+    border-top: 3px solid var(--bg-header-footer);
     box-shadow: var(--shadow-md);
 }
 
-.vdbs-main-nav__more-list > li + li { border-top: 1px solid var(--border-default); }
-.vdbs-main-nav__more-list a { display: block; width: 100%; padding: var(--space-3) var(--space-4); font-size: var(--font-size-body); text-decoration: none; }
-.vdbs-main-nav__more-list a:hover, .vdbs-main-nav__more-list a:focus-visible { background: var(--bg-surface); }
+.vdbs-main-nav__more-list a {
+    display: block;
+    width: 100%;
+    padding: var(--space-3) var(--space-4);
+    color: var(--text-default); /* immer Ink, unabhängig vom Untergrund des auslösenden Knopfs */
+    font-size: var(--font-size-body);
+    text-decoration: none;
+}
+.vdbs-main-nav__more-list a:hover, .vdbs-main-nav__more-list a:focus-visible { background: var(--bg-accent-soft); }
 
 /* Untermenüs wandernder Einträge stehen eingerückt direkt darunter */
 .vdbs-main-nav__more-list .vdbs-main-nav__submenu { display: block; position: static; min-width: 0; border: 0; box-shadow: none; padding-inline-start: var(--space-4); }
 .vdbs-main-nav__more-list .vdbs-main-nav__chevron { display: none; }
 
-@media (min-width: 1100px) {
+@media (min-width: 1536px) {
     .vdbs-js .vdbs-header [data-vdbs-overflow] { flex-wrap: nowrap; white-space: nowrap; }
     .vdbs-js .vdbs-header__links--areas { justify-content: flex-end; }
     .vdbs-js .vdbs-header #portal-menu-areas,
     .vdbs-js .vdbs-header .vdbs-header__actions > .vdbs-main-nav { flex: 1 1 0; min-width: 0; }
 }
 
-@media (max-width: 1099px) {
+@media (max-width: 1535px) {
     .vdbs-main-nav__more { display: none; }
 }

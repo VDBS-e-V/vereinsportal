@@ -63,6 +63,10 @@ it('rejects a filled honeypot', function () {
     botPost([BotGuard::HONEYPOT_FIELD => 'https://spam.example'])->assertSessionHas('bot_guard_failed');
 });
 
+it('accepts the empty honeypot that browsers send for a human', function () {
+    botPost([BotGuard::HONEYPOT_FIELD => ''])->assertSessionMissing('bot_guard_failed');
+});
+
 it('rejects a tampered token', function () {
     $token = app(BotGuard::class)->issue();
 

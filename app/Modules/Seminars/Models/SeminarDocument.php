@@ -28,11 +28,11 @@ class SeminarDocument extends Model
     /** Nach dem Abschluss geschützt: Löschen nur durch den Vorstand mit Begründung. */
     public const PROTECTED_KINDS = ['contract', 'quote', 'invoice'];
 
-    protected $fillable = ['seminar_id', 'kind', 'title', 'original_name', 'path', 'mime', 'size', 'is_snapshot', 'uploaded_by_user_id', 'retention_until'];
+    protected $fillable = ['seminar_id', 'kind', 'title', 'original_name', 'path', 'mime', 'size', 'is_snapshot', 'visible_to_team', 'uploaded_by_user_id', 'retention_until'];
 
     protected function casts(): array
     {
-        return ['is_snapshot' => 'boolean', 'size' => 'integer', 'retention_until' => 'date'];
+        return ['is_snapshot' => 'boolean', 'visible_to_team' => 'boolean', 'size' => 'integer', 'retention_until' => 'date'];
     }
 
     protected static function booted(): void

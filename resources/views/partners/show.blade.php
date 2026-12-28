@@ -16,6 +16,9 @@
                 @can('seminars.manage')
                     <x-vdbs.actions.button variant="secondary" :href="route('seminars.create', ['schule' => $partner->id])" icon="calendar">Seminar anlegen</x-vdbs.actions.button>
                 @endcan
+                @if ($partner->status === \App\Modules\Partners\Enums\PartnerStatus::Active && $partner->coordination)
+                    <button type="button" style="background:none;border:0;padding:0;cursor:pointer;font:inherit;font-size:var(--font-size-small);color:var(--text-link);" data-vdbs-dialog-open="coord-mail-show">Der Koordination schreiben</button>
+                @endif
                 <x-vdbs.actions.button variant="danger" icon="trash-2" data-vdbs-dialog-open="delete-partner">Löschen</x-vdbs.actions.button>
             </x-slot:actions>
         @endif
@@ -26,6 +29,7 @@
             <h2 id="school-heading" style="font-size:var(--font-size-h3)">Schule</h2>
             <x-vdbs.data.detail-list layout="inline">
                 <x-vdbs.data.detail-item label="Name">{{ $partner->name }}</x-vdbs.data.detail-item>
+                <x-vdbs.data.detail-item label="Zuständige Koordination">{{ $partner->coordination?->name ?? 'Noch keine Koordination' }}</x-vdbs.data.detail-item>
                 <x-vdbs.data.detail-item label="Träger oder offizieller Name">{{ $partner->legal_name }}</x-vdbs.data.detail-item>
                 <x-vdbs.data.detail-item label="Schulart">{{ $schoolType }}</x-vdbs.data.detail-item>
                 <x-vdbs.data.detail-item label="Bundesland">{{ $federalState }}</x-vdbs.data.detail-item>
@@ -98,6 +102,10 @@
 
     @if ($history !== null)
         <x-admin.history :entries="$history" :href="route('admin.audit.index', ['subject' => 'partner:'.$partner->id])" />
+    @endif
+
+    @if ($canManage && $partner->status === \App\Modules\Partners\Enums\PartnerStatus::Active && $partner->coordination)
+        @include('partners._coordination-message', ['partner' => $partner, 'id' => 'coord-mail-show'])
     @endif
 
     @if ($canManage)

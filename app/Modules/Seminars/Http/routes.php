@@ -3,11 +3,9 @@
 use App\Modules\Seminars\Http\Controllers\SeminarClosureController;
 use App\Modules\Seminars\Http\Controllers\SeminarController;
 use App\Modules\Seminars\Http\Controllers\SeminarDocumentController;
-use App\Modules\Seminars\Http\Controllers\SeminarPriceController;
-use App\Modules\Seminars\Http\Controllers\SeminarQuoteController;
+use App\Modules\Seminars\Http\Controllers\SeminarReportController;
 use App\Modules\Seminars\Http\Controllers\SeminarStatisticsController;
 use App\Modules\Seminars\Http\Controllers\SeminarTeamController;
-use App\Modules\Seminars\Http\Controllers\SeminarTextController;
 use App\Modules\Seminars\Http\Controllers\TeamInfoController;
 use App\Modules\Seminars\Http\Controllers\TeamInviteController;
 use App\Modules\Seminars\Http\Controllers\TeamProfileController;
@@ -15,8 +13,7 @@ use App\Modules\Seminars\Http\Controllers\TeamSeminarController;
 use Illuminate\Support\Facades\Route;
 
 /*
- * Seminarplanung im Bereich Koordination: /koordination/seminare (Schulseminare mit Terminen, Verlauf und Kostenvoranschlägen) und
- * /koordination/kostenvoranschlaege (Kostenvoranschläge mit Positionen) /koordination/texte (Titel und Standardbeschreibung der Produkte) und /koordination/preise (Preisliste). Berechtigungen seminars.view, seminars.manage und seminars.prices (Support\Capabilities).
+ * Seminarplanung im Bereich Koordination: /koordination/seminare (Schulseminare mit Terminen, Verlauf und Honorar). Berechtigungen seminars.view und seminars.manage (Support\Capabilities).
  */
 Route::middleware(['web', 'auth'])->group(function (): void {
     Route::prefix('koordination/seminare')->name('seminars.')->group(function (): void {
@@ -30,6 +27,10 @@ Route::middleware(['web', 'auth'])->group(function (): void {
             Route::post('/{seminar}/notiz', [SeminarController::class, 'note'])->whereNumber('seminar')->name('note');
             Route::post('/{seminar}/termine', [SeminarController::class, 'storeSession'])->whereNumber('seminar')->name('sessions.store');
             Route::put('/{seminar}/bedarf', [SeminarTeamController::class, 'need'])->whereNumber('seminar')->name('team.need');
+            Route::post('/{seminar}/vertrag', [SeminarTeamController::class, 'contract'])->whereNumber('seminar')->name('team.contract');
+            Route::post('/{seminar}/einsatzplan', [SeminarTeamController::class, 'sendDays'])->whereNumber('seminar')->name('team.days');
+            Route::post('/{seminar}/ausschreiben', [SeminarTeamController::class, 'publish'])->whereNumber('seminar')->name('team.publish');
+            Route::post('/{seminar}/ausschreibung-zurueckziehen', [SeminarTeamController::class, 'unpublish'])->whereNumber('seminar')->name('team.unpublish');
             Route::post('/{seminar}/bewerbungslink', [SeminarTeamController::class, 'createInvite'])->whereNumber('seminar')->middleware('throttle:20,10')->name('team.invite.create');
             Route::delete('/{seminar}/bewerbungslink', [SeminarTeamController::class, 'revokeInvite'])->whereNumber('seminar')->name('team.invite.revoke');
             Route::get('/{seminar}/team/information', [TeamInfoController::class, 'show'])->whereNumber('seminar')->name('team.info');
@@ -53,6 +54,7 @@ Route::middleware(['web', 'auth'])->group(function (): void {
             Route::post('/{seminar}/dokumente/erzeugen', [SeminarDocumentController::class, 'generate'])->whereNumber('seminar')->middleware('throttle:20,10')->name('documents.generate');
             Route::post('/{seminar}/dokumente/loeschen', [SeminarDocumentController::class, 'destroy'])->whereNumber('seminar')->name('documents.destroy');
             Route::get('/{seminar}/dokumente/{document}', [SeminarDocumentController::class, 'download'])->whereNumber(['seminar', 'document'])->name('documents.download');
+            Route::post('/{seminar}/dokumente/{document}/freigabe', [SeminarDocumentController::class, 'share'])->whereNumber(['seminar', 'document'])->name('documents.share');
             Route::get('/{seminar}/mappe', [SeminarDocumentController::class, 'folder'])->whereNumber('seminar')->middleware('throttle:10,10')->name('folder');
         });
 
@@ -67,36 +69,6 @@ Route::middleware(['web', 'auth'])->group(function (): void {
         Route::get('/export', [SeminarStatisticsController::class, 'export'])->name('export');
     });
 
-    Route::prefix('geschaeftsstelle/kostenvoranschlaege')->name('seminar-quotes.')->group(function (): void {
-        Route::middleware('can:seminars.manage')->group(function (): void {
-            Route::get('/neu', [SeminarQuoteController::class, 'create'])->name('create');
-            Route::post('/', [SeminarQuoteController::class, 'store'])->name('store');
-            Route::get('/{quote}/bearbeiten', [SeminarQuoteController::class, 'edit'])->whereNumber('quote')->name('edit');
-            Route::put('/{quote}', [SeminarQuoteController::class, 'update'])->whereNumber('quote')->name('update');
-            Route::delete('/{quote}', [SeminarQuoteController::class, 'destroy'])->whereNumber('quote')->name('destroy');
-        });
-
-        Route::middleware('can:seminars.view')->group(function (): void {
-            Route::get('/', [SeminarQuoteController::class, 'index'])->name('index');
-            Route::get('/{quote}', [SeminarQuoteController::class, 'show'])->whereNumber('quote')->name('show');
-            Route::get('/{quote}/druck', [SeminarQuoteController::class, 'print'])->whereNumber('quote')->name('print');
-        });
-    });
-
-    Route::prefix('geschaeftsstelle/texte')->name('seminar-texts.')->group(function (): void {
-        Route::put('/', [SeminarTextController::class, 'update'])->middleware('can:seminars.prices')->name('update');
-        Route::get('/', [SeminarTextController::class, 'index'])->middleware('can:seminars.view')->name('index');
-    });
-
-    Route::prefix('geschaeftsstelle/preise')->name('seminar-prices.')->group(function (): void {
-        Route::middleware('can:seminars.prices')->group(function (): void {
-            Route::get('/neu', [SeminarPriceController::class, 'create'])->name('create');
-            Route::post('/', [SeminarPriceController::class, 'store'])->name('store');
-        });
-
-        Route::get('/', [SeminarPriceController::class, 'index'])->middleware('can:seminars.view')->name('index');
-    });
-
     Route::prefix('teamende/profil')->name('team-profile.')->middleware('can:seminars.apply')->group(function (): void {
         Route::get('/', [TeamProfileController::class, 'edit'])->name('edit');
         Route::put('/', [TeamProfileController::class, 'update'])->name('update');
@@ -107,6 +79,13 @@ Route::middleware(['web', 'auth'])->group(function (): void {
         Route::get('/kalender.ics', [TeamSeminarController::class, 'calendar'])->name('calendar');
         Route::post('/{seminar}/bewerbung', [TeamSeminarController::class, 'apply'])->whereNumber('seminar')->middleware('throttle:20,10')->name('apply');
         Route::delete('/{seminar}/bewerbung', [TeamSeminarController::class, 'withdraw'])->whereNumber('seminar')->name('withdraw');
+        Route::get('/{seminar}', [TeamSeminarController::class, 'show'])->whereNumber('seminar')->name('show');
+        Route::get('/{seminar}/dokumente/{document}', [TeamSeminarController::class, 'download'])->whereNumber(['seminar', 'document'])->name('document');
+    });
+
+    Route::prefix('teamende/seminare')->name('seminar-applications.')->group(function (): void {
+        Route::get('/{seminar}/bericht', [SeminarReportController::class, 'show'])->whereNumber('seminar')->name('report');
+        Route::put('/{seminar}/bericht', [SeminarReportController::class, 'save'])->whereNumber('seminar')->name('report.save');
     });
 });
 

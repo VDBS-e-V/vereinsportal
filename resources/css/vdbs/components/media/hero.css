@@ -5,6 +5,7 @@
     --hero-height: clamp(18rem, 42vw, 28rem);
 
     position: relative;
+    margin-top: var(--space-8);
     margin-bottom: var(--space-8);
     color: var(--text-default);
 }

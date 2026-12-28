@@ -8,6 +8,7 @@ use App\Modules\Audit\Support\AuditLog;
 use App\Modules\Feedback\Models\FeedbackArchive;
 use App\Modules\Feedback\Models\FeedbackLink;
 use App\Modules\Feedback\Models\FeedbackResponse;
+use App\Modules\Feedback\Support\FeedbackDefaults;
 use App\Modules\Seminars\Models\Seminar;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
@@ -215,25 +216,36 @@ final class FeedbackEvaluation
 
             switch ($type) {
                 case 'scale':
-                    $values = $values->filter(fn ($v) => is_numeric($v) && $v >= 1 && $v <= 5)->values();
+                case 'emoji':
+                    $steps = $type === 'emoji' ? count(FeedbackDefaults::EMOJIS) : (int) ($question['steps'] ?? 5);
+                    $values = $values->filter(fn ($v) => is_numeric($v) && $v >= 1 && $v <= $steps)->values();
                     $row['n'] = $values->count();
-                    $dist = array_fill(1, 5, 0);
+                    $dist = array_fill(1, $steps, 0);
                     foreach ($values as $value) {
                         $dist[(int) $value] = ($dist[(int) $value] ?? 0) + 1;
                     }
                     $row['avg'] = $values->count() > 0 ? round($values->avg(), 2) : null;
                     $row['dist'] = $dist;
-                    $row['labels'] = $question['labels'] ?? [];
+                    $row['steps'] = $steps;
+                    $row['labels'] = $type === 'emoji' ? FeedbackDefaults::EMOJIS : ($question['labels'] ?? []);
+                    break;
+                case 'number':
+                    $numbers = $values->filter(fn ($v) => is_numeric($v))->values();
+                    $row['n'] = $numbers->count();
+                    $row['avg'] = $numbers->count() > 0 ? round($numbers->avg(), 2) : null;
                     break;
                 case 'yesno':
                     $row['counts'] = ['yes' => $values->filter(fn ($v) => $v === 'yes')->count(), 'no' => $values->filter(fn ($v) => $v === 'no')->count()];
                     break;
+                case 'single':
                 case 'choice':
                     $row['counts'] = $this->counts($question['options'] ?? [], $values->all());
                     break;
                 case 'multi':
                     $row['counts'] = $this->counts($question['options'] ?? [], $values->flatten()->all());
                     break;
+                case 'short':
+                case 'long':
                 case 'text':
                     if ($withTexts) {
                         $row['texts'] = $values->shuffle()->values()->all();

@@ -17,7 +17,7 @@ use Illuminate\Support\Facades\Mail;
 use Throwable;
 
 /**
- * Was Schulen im Portal tun können: ein Seminar anfragen, Termin und Kostenvoranschlag bestätigen und Rückmeldungen schicken.
+ * Was Schulen im Portal tun können: ein Seminar anfragen, den Termin bestätigen und Rückmeldungen schicken.
  * Alles steht im Verlauf des Seminars; die Koordination bekommt eine Mail ohne Inhalt der Nachricht.
  */
 final class SchoolRequests
@@ -34,6 +34,7 @@ final class SchoolRequests
             'title' => $type->label().' – '.$partner->name,
             'type' => $type->value,
             'partner_id' => $partner->id,
+            'coordination_id' => $partner->coordination_id,
             'grade_level' => $data['grade_level'] ?? null,
             'expected_participants' => $data['expected_participants'] ?? null,
             'notes' => $data['notes'] ?? null,
@@ -47,13 +48,13 @@ final class SchoolRequests
     }
 
     /**
-     * Die Schule bestätigt Termin und Kostenvoranschlag. Möglich im Status „Terminiert“ mit mindestens einem Kostenvoranschlag, einmal je Seminar.
+     * Die Schule bestätigt den Termin. Möglich im Status „Terminiert“, einmal je Seminar.
      *
      * @throws DomainException
      */
     public function confirm(Seminar $seminar, PartnerUser $account): void
     {
-        if ($seminar->status !== SeminarStatus::Scheduled || ! $seminar->quotes()->exists()) {
+        if ($seminar->status !== SeminarStatus::Scheduled) {
             throw new DomainException('Dieses Seminar lässt sich zurzeit nicht bestätigen.');
         }
 
@@ -89,7 +90,18 @@ final class SchoolRequests
 
     private function notify(string $kind, Seminar $seminar): void
     {
-        $seminar->loadMissing('partner');
+        $seminar->loadMissing(['partner', 'coordination']);
+
+        // Die Koordination hat ein gemeinsames Postfach; ohne Adresse gehen die Nachrichten an alle Konten der Rolle.
+        if (filled($seminar->coordination?->email)) {
+            try {
+                Mail::to($seminar->coordination->email)->send(new SchoolMessageMail($kind, $seminar, route('seminars.show', $seminar)));
+            } catch (Throwable $exception) {
+                report($exception);
+            }
+
+            return;
+        }
 
         foreach (app(NotificationPreferences::class)->filter(CoordinationRecipients::users(), 'school_requests') as $recipient) {
             try {

@@ -10,4 +10,5 @@
 @endphp
 <x-layouts.app :title="$title" width="narrow">
     <x-vdbs.layout.page-header :title="$title" :lead="$text" />
+    <p>Wenn du meinst, dass hier etwas nicht stimmt, sprich die Person an, die dir das Seminar oder den Link gegeben hat.</p>
 </x-layouts.app>

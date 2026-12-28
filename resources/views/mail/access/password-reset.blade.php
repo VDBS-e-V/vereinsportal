@@ -1,10 +1,8 @@
-<!DOCTYPE html>
-<html lang="de">
-<body style="font-family: Arial, Helvetica, sans-serif; color: #0f172a; line-height: 1.5;">
-    <p>Guten Tag,</p>
-    <p>für Ihr Konto im VDBS-Portal wurde das Zurücksetzen des Passworts angefordert. Über diesen Link vergeben Sie ein neues Passwort:</p>
-    <p><a href="{{ $url }}">Neues Passwort festlegen</a></p>
-    <p>Der Link ist {{ $validMinutes }} Minuten gültig. Wenn Sie das nicht angefordert haben, brauchen Sie nichts zu tun; Ihr Passwort bleibt unverändert.</p>
-    <p>Verband für Demokratiebildung und Bibliotheken an Schulen e. V.</p>
-</body>
-</html>
+@extends('mail.layouts.vdbs')
+
+@section('content')
+<p style="margin:0 0 16px;">Guten Tag,</p>
+    <p style="margin:0 0 16px;">für Ihr Konto im VDBS-Portal wurde das Zurücksetzen des Passworts angefordert. Über diesen Link vergeben Sie ein neues Passwort:</p>
+    <table role="presentation" cellpadding="0" cellspacing="0" style="margin:8px 0 20px;"><tr><td style="background:#087749;padding:12px 22px;"><a href="{{ $url }}" style="font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:bold;color:#ffffff;text-decoration:none;">Neues Passwort festlegen</a></td></tr></table>
+    <p style="margin:0 0 16px;">Der Link ist {{ $validMinutes }} Minuten gültig. Wenn Sie das nicht angefordert haben, brauchen Sie nichts zu tun; Ihr Passwort bleibt unverändert.</p>
+@endsection

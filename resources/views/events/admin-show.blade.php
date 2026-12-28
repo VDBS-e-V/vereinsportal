@@ -35,7 +35,7 @@
                             <div class="vdbs-btn-group">
                                 <x-vdbs.actions.button size="s" :href="route('events.admin.attendance', [$event, $session])" icon="list-checks">Anwesenheit</x-vdbs.actions.button>
                                 @if ($canManage)
-                                    <form method="post" action="{{ route('events.admin.sessions.destroy', [$event, $session]) }}">@csrf @method('delete')<x-vdbs.actions.button type="submit" size="s" variant="danger-text">Entfernen</x-vdbs.actions.button></form>
+                                    <x-vdbs.actions.button size="s" variant="danger-text" data-vdbs-dialog-open="remove-session-{{ $session->id }}">Entfernen</x-vdbs.actions.button>
                                 @endif
                             </div>
                         </td>
@@ -95,7 +95,7 @@
                                     <x-vdbs.actions.button size="s" variant="tertiary" :href="route('events.admin.registrations.certificate', [$event, $row])">Bestätigung</x-vdbs.actions.button>
                                 @endif
                                 @if ($canManage)
-                                    <form method="post" action="{{ route('events.admin.registrations.destroy', [$event, $row]) }}">@csrf @method('delete')<x-vdbs.actions.button type="submit" size="s" variant="danger-text">Entfernen</x-vdbs.actions.button></form>
+                                    <x-vdbs.actions.button size="s" variant="danger-text" data-vdbs-dialog-open="remove-registration-{{ $row->id }}">Entfernen</x-vdbs.actions.button>
                                 @endif
                             </div>
                         </td>
@@ -125,7 +125,27 @@
 
     @if ($canManage && ! $event->registrations()->exists())
         <section style="margin-top:var(--space-8)">
-            <form method="post" action="{{ route('events.admin.destroy', $event) }}">@csrf @method('delete')<x-vdbs.actions.button type="submit" variant="danger" icon="trash-2">Veranstaltung löschen</x-vdbs.actions.button></form>
+            <x-vdbs.actions.button variant="danger" icon="trash-2" data-vdbs-dialog-open="delete-event">Veranstaltung löschen</x-vdbs.actions.button>
         </section>
+    @endif
+
+    @if ($canManage)
+        @foreach ($event->sessions as $session)
+            <x-vdbs.overlays.confirm-dialog id="remove-session-{{ $session->id }}" title="Termin entfernen?" variant="danger" :action="route('events.admin.sessions.destroy', [$event, $session])" method="delete" confirm-label="Termin entfernen">
+                <p>Der Termin {{ $session->period() }} wird entfernt.</p>
+            </x-vdbs.overlays.confirm-dialog>
+        @endforeach
+
+        @foreach ($registrations as $row)
+            <x-vdbs.overlays.confirm-dialog id="remove-registration-{{ $row->id }}" title="Anmeldung entfernen?" variant="danger" :action="route('events.admin.registrations.destroy', [$event, $row])" method="delete" confirm-label="Anmeldung entfernen">
+                <p>Die Anmeldung von <strong>{{ $row->name }}</strong> wird entfernt.</p>
+            </x-vdbs.overlays.confirm-dialog>
+        @endforeach
+
+        @if (! $event->registrations()->exists())
+            <x-vdbs.overlays.confirm-dialog id="delete-event" title="Veranstaltung löschen?" variant="danger" :action="route('events.admin.destroy', $event)" method="delete" confirm-label="Veranstaltung löschen">
+                <p>Die Veranstaltung <strong>{{ $event->title }}</strong> wird mit Terminen und Verlauf dauerhaft gelöscht.</p>
+            </x-vdbs.overlays.confirm-dialog>
+        @endif
     @endif
 </x-layouts.app>

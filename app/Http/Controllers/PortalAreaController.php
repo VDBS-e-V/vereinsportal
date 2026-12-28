@@ -110,15 +110,21 @@ class PortalAreaController extends Controller
         ]);
     }
 
-    /** Mitarbeitende: Hinweise, Anträge (folgen) und der Weg zu Nextcloud. */
+    /** Mitarbeitende: Hinweise, eigene Anträge und der Weg zu Nextcloud. */
     public function employee(Request $request): View
     {
         $user = $request->user();
+
+        $applications = $user->can('forms.submit')
+            ? \App\Modules\Forms\Models\FormApplication::query()->where('applicant_user_id', $user->id)->where('data->audience', 'employee')
+            : null;
 
         return view('portal.employee', [
             'name' => $user->person?->fullName() ?: $user->email,
             'roles' => collect(Capabilities::activeRoleKeys($user))->map(fn (string $key): ?string => RoleKey::tryFrom($key)?->label())->filter()->values()->all(),
             'nextcloud' => (string) config('portal.systems.0.url'),
+            'formsOpenCount' => $applications !== null ? (clone $applications)->whereNotIn('status', ['paid', 'rejected', 'closed'])->count() : null,
+            'formsTotalCount' => $applications !== null ? (clone $applications)->count() : null,
         ]);
     }
 

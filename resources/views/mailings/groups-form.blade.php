@@ -59,21 +59,23 @@
             <x-mailings.placeholders :placeholders="$placeholders" />
         </x-vdbs.forms.form-section>
 
-        <x-vdbs.forms.form-section title="Angaben zu Termin oder Versammlung (optional)">
-            <p style="margin:0">Diese Angaben füllen die Platzhalter {versammlung}, {termin}, {datum}, {uhrzeit}, {ort}, {link} und {frist}. Wer einen davon im Text nutzt, muss die zugehörige Angabe machen.</p>
-            <x-vdbs.forms.input name="meeting_title" label="Titel" :optional="true" maxlength="150" :value="$prefill['meeting_title'] ?? null" hint="z. B. Mitgliederversammlung 2026" />
-            <x-vdbs.forms.form-grid :columns="2">
-                <x-vdbs.forms.input name="meeting_date" type="date" label="Datum" :optional="true" :value="$prefill['meeting_date'] ?? null" />
-                <x-vdbs.forms.input name="meeting_time" type="time" label="Uhrzeit" :optional="true" width="10" :value="$prefill['meeting_time'] ?? null" />
-            </x-vdbs.forms.form-grid>
-            <x-vdbs.forms.input name="meeting_place" label="Ort" :optional="true" maxlength="200" :value="$prefill['meeting_place'] ?? null" />
-            <x-vdbs.forms.input name="meeting_link" type="url" label="Link (Online-Teilnahme oder Unterlagen)" :optional="true" maxlength="300" :value="$prefill['meeting_link'] ?? null" hint="Mit https:// beginnen" />
-            <x-vdbs.forms.input name="meeting_deadline" type="date" label="Frist (Anmeldung oder Anträge)" :optional="true" :value="$prefill['meeting_deadline'] ?? null" />
-        </x-vdbs.forms.form-section>
+        <x-vdbs.disclosure.accordion style="margin-top:var(--space-5)">
+            <x-vdbs.disclosure.accordion-item title="Angaben zu Termin oder Versammlung (optional)" :open="$prefill['meeting_title'] ?? $prefill['meeting_date'] ?? $prefill['meeting_place'] ?? $prefill['meeting_link'] ?? $prefill['meeting_deadline'] ?? false">
+                <p style="margin:0">Diese Angaben füllen die Platzhalter {versammlung}, {termin}, {datum}, {uhrzeit}, {ort}, {link} und {frist}. Wer einen davon im Text nutzt, muss die zugehörige Angabe machen.</p>
+                <x-vdbs.forms.input name="meeting_title" label="Titel" :optional="true" maxlength="150" :value="$prefill['meeting_title'] ?? null" hint="z. B. Mitgliederversammlung 2026" />
+                <x-vdbs.forms.form-grid :columns="2">
+                    <x-vdbs.forms.input name="meeting_date" type="date" label="Datum" :optional="true" :value="$prefill['meeting_date'] ?? null" />
+                    <x-vdbs.forms.input name="meeting_time" type="time" label="Uhrzeit" :optional="true" width="10" :value="$prefill['meeting_time'] ?? null" />
+                </x-vdbs.forms.form-grid>
+                <x-vdbs.forms.input name="meeting_place" label="Ort" :optional="true" maxlength="200" :value="$prefill['meeting_place'] ?? null" />
+                <x-vdbs.forms.input name="meeting_link" type="url" label="Link (Online-Teilnahme oder Unterlagen)" :optional="true" maxlength="300" :value="$prefill['meeting_link'] ?? null" hint="Mit https:// beginnen" />
+                <x-vdbs.forms.input name="meeting_deadline" type="date" label="Frist (Anmeldung oder Anträge)" :optional="true" :value="$prefill['meeting_deadline'] ?? null" />
+            </x-vdbs.disclosure.accordion-item>
 
-        <x-vdbs.forms.form-section title="Versand planen (optional)">
-            <x-vdbs.forms.input name="send_at" type="datetime-local" label="Senden am" :optional="true" :value="$prefill['send_at'] ?? null" hint="Leer lassen: sofort senden. Mit Zeitpunkt startet der Planer den Versand dann. Die Empfänger werden erst zu diesem Zeitpunkt bestimmt." />
-        </x-vdbs.forms.form-section>
+            <x-vdbs.disclosure.accordion-item title="Versand planen (optional)" :open="filled($prefill['send_at'] ?? null)">
+                <x-vdbs.forms.input name="send_at" type="datetime-local" label="Senden am" :optional="true" :value="$prefill['send_at'] ?? null" hint="Leer lassen: sofort senden. Mit Zeitpunkt startet der Planer den Versand dann. Die Empfänger werden erst zu diesem Zeitpunkt bestimmt." />
+            </x-vdbs.disclosure.accordion-item>
+        </x-vdbs.disclosure.accordion>
 
         <x-slot:actions>
             <x-vdbs.actions.button type="submit" icon="eye">Vorschau</x-vdbs.actions.button>
@@ -124,10 +126,10 @@
                 </x-vdbs.feedback.alert>
             @endif
             <p style="color:var(--text-muted)">So sieht die Nachricht für Sie aus (Name und Angaben eingesetzt). Das Schreiben geht an {{ $total }} Personen.</p>
-            <div class="vdbs-article__box" style="display:block">
+            <x-vdbs.layout.panel>
                 <p><strong>Betreff:</strong> {{ $preview['subject'] }}</p>
                 <x-vdbs.content.prose>{!! rich_text($preview['html']) !!}</x-vdbs.content.prose>
-            </div>
+            </x-vdbs.layout.panel>
 
             <form method="post" action="{{ route($base.'.store') }}" style="margin-top:var(--space-4)">
                 @csrf

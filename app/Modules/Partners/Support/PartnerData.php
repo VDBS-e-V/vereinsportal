@@ -18,7 +18,7 @@ use Illuminate\Validation\Rule;
  */
 final class PartnerData
 {
-    public const ATTRIBUTES = ['school_type', 'federal_state', 'school_number', 'student_count'];
+    public const ATTRIBUTES = ['school_type', 'federal_state', 'district', 'school_number', 'student_count'];
 
     /** Schulnummer: Ziffern, Buchstaben und Bindestriche (z. B. 08K06), ohne Schrägstrich und Leerzeichen. */
     public const NUMBER_PATTERN = '/^[0-9A-Za-z][0-9A-Za-z\-]*$/';
@@ -49,9 +49,11 @@ final class PartnerData
             'legal_name' => ['nullable', 'string', 'max:200'],
             'school_type' => ['nullable', Rule::enum(SchoolType::class)],
             'federal_state' => ['nullable', Rule::enum(FederalState::class), 'required_with:school_number'],
+            'district' => ['nullable', 'string', 'max:60'],
             'school_number' => ['nullable', 'string', 'max:20', 'regex:'.self::NUMBER_PATTERN],
             'student_count' => ['nullable', 'integer', 'min:0', 'max:20000'],
             'status' => ['required', Rule::enum(PartnerStatus::class)],
+            'coordination_id' => ['required', 'integer', Rule::exists('coordinations', 'id')],
             'street' => ['nullable', 'string', 'max:150'],
             'house_number' => ['nullable', 'string', 'max:30'],
             'postal_code' => ['nullable', 'string', 'max:20'],
@@ -74,6 +76,8 @@ final class PartnerData
     {
         return [
             'name.required' => 'Bitte geben Sie den Namen der Schule ein.',
+            'coordination_id.required' => 'Bitte ordnen Sie die Schule einer Koordination zu.',
+            'coordination_id.exists' => 'Bitte wählen Sie eine Koordination aus der Liste.',
             'school_type.enum' => 'Bitte wählen Sie eine bekannte Schulart.',
             'federal_state.enum' => 'Bitte wählen Sie ein Bundesland aus der Liste.',
             'federal_state.required_with' => 'Zur Schulnummer gehört das Bundesland (interne Kennung, z. B. BE/08K06).',
@@ -111,6 +115,7 @@ final class PartnerData
 
         $columns['email'] = $columns['email'] !== null ? mb_strtolower($columns['email']) : null;
         $columns['status'] = (string) ($data['status'] ?? PartnerStatus::Active->value);
+        $columns['coordination_id'] = ($data['coordination_id'] ?? null) !== null && $data['coordination_id'] !== '' ? (int) $data['coordination_id'] : null;
 
         $attributes = [];
 
@@ -191,9 +196,11 @@ final class PartnerData
             'legal_name' => $partner->legal_name,
             'school_type' => $attributes['school_type'] ?? null,
             'federal_state' => $attributes['federal_state'] ?? null,
+            'district' => $attributes['district'] ?? null,
             'school_number' => $attributes['school_number'] ?? null,
             'student_count' => $attributes['student_count'] ?? null,
             'status' => $partner->status->value,
+            'coordination_id' => $partner->coordination_id,
             'street' => $partner->street,
             'house_number' => $partner->house_number,
             'postal_code' => $partner->postal_code,

@@ -12,7 +12,7 @@ return [
             'description' => '',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/feedback/alert.blade.php',
             'css' => [
                 'alert.css',
@@ -28,7 +28,7 @@ return [
             'description' => 'Leerzustand: erklärt, warum eine Liste oder Tabelle leer ist, und bietet den nächsten Schritt an.',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/feedback/empty-state.blade.php',
             'css' => [
                 'empty-state.css',
@@ -44,12 +44,14 @@ return [
             'description' => 'Fehlerseite: Fehlernummer, Titel, Erklärung und Wege zurück.',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/feedback/error-page.blade.php',
             'css' => [
                 'error-page.css',
             ],
-            'entries' => [],
+            'entries' => [
+                'feedback-error-page',
+            ],
         ],
         [
             'name' => 'flash',
@@ -57,10 +59,12 @@ return [
             'description' => 'Zeigt die Flash-Meldungen der Sitzung als Toasts, z. B. nach',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/feedback/flash.blade.php',
             'css' => [],
-            'entries' => [],
+            'entries' => [
+                'toast',
+            ],
         ],
         [
             'name' => 'progress',
@@ -68,7 +72,7 @@ return [
             'description' => 'Fortschrittsbalken auf Basis von <progress>.',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/feedback/progress.blade.php',
             'css' => [
                 'progress.css',
@@ -83,7 +87,7 @@ return [
             'description' => 'Platzhalter während des Ladens, z. B. Livewire-Inhalte oder nachgeladene Listen.',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/feedback/skeleton.blade.php',
             'css' => [
                 'skeleton.css',
@@ -98,7 +102,7 @@ return [
             'description' => 'Toast: kurze Rückmeldung nach einer Aktion, z. B. "Gespeichert". Gehört in <x-vdbs.feedback.toast-region>.',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/feedback/toast.blade.php',
             'css' => [
                 'toast.css',
@@ -113,10 +117,12 @@ return [
             'description' => 'Bereich für Toasts. Mit JavaScript schwebt er unten rechts über der Seite (Handy: unten über die',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/feedback/toast-region.blade.php',
             'css' => [],
-            'entries' => [],
+            'entries' => [
+                'toast',
+            ],
         ],
         [
             'name' => 'tooltip',
@@ -124,7 +130,7 @@ return [
             'description' => 'Tooltip: kurze Zusatzerklärung zu einem bedienbaren Element, z. B. einem Icon-Button.',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/feedback/tooltip.blade.php',
             'css' => [
                 'tooltip.css',
@@ -132,6 +138,14 @@ return [
             'entries' => [
                 'tooltip',
             ],
+        ],
+        [
+            'name' => 'danger-zone',
+            'title' => 'Danger Zone',
+            'description' => 'Umrandete Fläche für folgenreiche Kontoeinstellungen (z. B. Konto löschen).',
+            'status' => 'experimental',
+            'width' => 'default',
+            'docs' => true,
         ],
     ],
 ];

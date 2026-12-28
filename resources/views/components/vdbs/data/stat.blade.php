@@ -13,13 +13,17 @@
     $trend = in_array($trend, ['up', 'down', 'flat'], true) ? $trend : null;
     $trendIcon = ['up' => 'arrow-up', 'down' => 'arrow-down', 'flat' => 'minus'][$trend] ?? null;
     $trendText = ['up' => 'gestiegen', 'down' => 'gesunken', 'flat' => 'unverändert'][$trend] ?? null;
+    // Kurze Zahlenwerte dürfen groß sein; längere Textwerte ("keine geplant") brauchen eine kleinere Schrift, sonst brechen sie hässlich um.
+    $longValue = mb_strlen((string) $value) > 6;
 @endphp
 
-<div {{ $attributes->class(['vdbs-stat', "vdbs-stat--{$tone}", 'vdbs-stat--link' => $href]) }}>
+<div {{ $attributes->class(['vdbs-stat', "vdbs-stat--{$tone}", 'vdbs-stat--link' => $href, 'vdbs-stat--long-value' => $longValue]) }}>
     <dl class="vdbs-stat__body">
         <dt class="vdbs-stat__label">
-            @if ($icon) <x-vdbs.icon :name="$icon" :size="18" /> @endif
-            @if ($href) <a class="vdbs-stat__link" href="{{ $href }}">{{ $label }}</a> @else {{ $label }} @endif
+            @if ($icon) <span class="vdbs-stat__icon"><x-vdbs.icon :name="$icon" :size="18" /></span> @endif
+            <span class="vdbs-stat__label-text">
+                @if ($href) <a class="vdbs-stat__link" href="{{ $href }}">{{ $label }}</a> @else {{ $label }} @endif
+            </span>
         </dt>
         <dd class="vdbs-stat__value">{{ $value }}</dd>
     </dl>

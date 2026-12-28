@@ -20,7 +20,6 @@ Route::get('/', [HomeController::class, 'index'])->middleware('web')->name('home
 // Start-Bereich: öffentliche Informationsseiten (Zeile 2 des Kopfbereichs, siehe docs/43_BEREICHE.md).
 Route::middleware('web')->group(function (): void {
     Route::view('/ueber-das-portal', 'portal.about')->name('portal.about');
-    Route::view('/design-pakete', 'portal.design-packages')->name('portal.design-packages');
     Route::get('/kontakt', [ContactController::class, 'show'])->name('portal.contact');
     Route::post('/kontakt', [ContactController::class, 'send'])->middleware(['bot.guard', 'throttle:5,10'])->name('portal.contact.send');
 });
@@ -51,7 +50,6 @@ Route::middleware(['web', 'auth', 'can:school.area'])->prefix('schulen')->name('
     Route::get('/veranstaltungen/{event}/vorlage', [SchoolAreaController::class, 'eventTemplate'])->whereNumber('event')->name('events.template');
     Route::post('/veranstaltungen/{event}/liste', [SchoolAreaController::class, 'eventImport'])->whereNumber('event')->middleware('throttle:10,10')->name('events.import');
     Route::delete('/veranstaltungen/{event}/anmeldungen/{registration}', [SchoolAreaController::class, 'eventRegistrationDestroy'])->whereNumber(['event', 'registration'])->name('events.registrations.destroy');
-    Route::get('/kostenvoranschlaege/{quote}/druck', [SchoolAreaController::class, 'quote'])->whereNumber('quote')->name('quotes.print');
     Route::post('/seminare/{seminar}/bestaetigen', [SchoolAreaController::class, 'confirm'])->whereNumber('seminar')->middleware('throttle:10,10')->name('seminars.confirm');
     Route::post('/seminare/{seminar}/rueckmeldung', [SchoolAreaController::class, 'feedback'])->whereNumber('seminar')->middleware('throttle:10,10')->name('seminars.feedback');
 });

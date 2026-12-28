@@ -1,0 +1,85 @@
+{
+    "format": "vdbs-feedback-bundle",
+    "version": 1,
+    "audience": "teachers",
+    "variants": [
+        {
+            "title": "Beispiel: Rückmeldung Lehrkräfte",
+            "intro": "Danke für Ihre Rückmeldung. Sie ist anonym und dauert etwa fünf Minuten.",
+            "questions": [
+                {
+                    "id": "l1",
+                    "type": "scale",
+                    "text": "Wie gut war die Vorbereitung durch die Koordination?",
+                    "required": true,
+                    "steps": 5,
+                    "labels": [
+                        "sehr schlecht",
+                        "schlecht",
+                        "mittel",
+                        "gut",
+                        "sehr gut"
+                    ],
+                    "group": "Organisation"
+                },
+                {
+                    "id": "l2",
+                    "type": "number",
+                    "text": "Wie viele Schülerinnen und Schüler haben teilgenommen?",
+                    "required": false,
+                    "group": "Organisation"
+                },
+                {
+                    "id": "l3",
+                    "type": "single",
+                    "text": "Wie zufrieden waren Sie mit dem Ablauf?",
+                    "required": true,
+                    "options": [
+                        "sehr zufrieden",
+                        "zufrieden",
+                        "weniger zufrieden"
+                    ],
+                    "display": "list",
+                    "group": "Ablauf"
+                },
+                {
+                    "id": "l4",
+                    "type": "long",
+                    "text": "Was würden Sie beim nächsten Seminar anders machen?",
+                    "required": false,
+                    "group": "Ausblick"
+                }
+            ]
+        },
+        {
+            "title": "Beispiel: Kurzfassung Lehrkräfte",
+            "intro": "Kurz und knapp: drei Fragen.",
+            "questions": [
+                {
+                    "id": "k1",
+                    "type": "scale",
+                    "text": "Wie zufrieden waren Sie insgesamt?",
+                    "required": true,
+                    "steps": 4,
+                    "labels": [],
+                    "group": ""
+                },
+                {
+                    "id": "k2",
+                    "type": "emoji",
+                    "text": "Wie war die Stimmung in der Klasse?",
+                    "required": false,
+                    "preselect": true,
+                    "group": ""
+                },
+                {
+                    "id": "k3",
+                    "type": "short",
+                    "text": "Ein Wort zum Seminar",
+                    "required": false,
+                    "group": ""
+                }
+            ]
+        }
+    ]
+}

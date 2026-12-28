@@ -52,7 +52,9 @@ final class FeedbackLinks
             throw new DomainException('Bitte wählen Sie, für wen der Link gilt.');
         }
 
-        $form = $this->forms->forAudience($audience);
+        $form = filled($input['form_id'] ?? null)
+            ? FeedbackForm::query()->whereKey((int) $input['form_id'])->where('audience', $audience)->where('active', true)->first()
+            : $this->forms->forAudience($audience);
 
         if ($form === null) {
             throw new DomainException('Für diese Gruppe gibt es kein aktives Formular.');

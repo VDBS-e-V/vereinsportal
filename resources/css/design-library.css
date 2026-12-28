@@ -1,0 +1,15 @@
+/*
+ * Design-Bibliothek: Chrome der Bibliothek selbst (resources/views/design-library/), nicht Teil des
+ * Produkt-Designsystems (resources/css/vdbs/) und nicht in Fachmodulen verwenden.
+ *
+ * Rahmen um Beispiele: trennt sichtbar die Live-Vorschau einer Komponente vom Erklärtext davor/danach -
+ * vorher lagen beide ohne jede Abgrenzung direkt im Textfluss.
+ */
+.vdbs-library-demo {
+    padding: var(--space-5);
+    margin-block: var(--space-4);
+    border: 1px solid var(--border-default);
+    background: var(--bg-band);
+}
+
+.vdbs-library-demo + .vdbs-library-demo { margin-top: var(--space-3); }

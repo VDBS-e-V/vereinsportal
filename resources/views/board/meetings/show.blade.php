@@ -18,8 +18,23 @@
         <x-vdbs.data.detail-item label="Entschuldigt">{{ $excused->isNotEmpty() ? $names($excused) : '–' }}</x-vdbs.data.detail-item>
     </x-vdbs.data.detail-list>
 
-    <section style="margin-top:var(--space-6)">
-        <h2 style="font-size:var(--font-size-h3)">Tagesordnung</h2>
+    <nav class="vdbs-prose" aria-labelledby="toc-heading" style="margin-top:var(--space-6)">
+        <h2 id="toc-heading" style="font-size:var(--font-size-h3)">Auf dieser Seite</h2>
+        <ol>
+            <li><a href="#agenda-heading">Tagesordnung</a></li>
+            <li><a href="#minutes-heading">Protokoll</a></li>
+            <li><a href="#resolutions-heading">Beschlüsse</a></li>
+            <li><a href="#tasks-heading">Aufgaben</a></li>
+            <li><a href="#guests-heading">Externe Gäste</a></li>
+            <li><a href="#documents-heading">Anhänge</a></li>
+            @if ($invitations)
+                <li><a href="#invite-heading">Einladung</a></li>
+            @endif
+        </ol>
+    </nav>
+
+    <section aria-labelledby="agenda-heading" style="margin-top:var(--space-6)">
+        <h2 id="agenda-heading" style="font-size:var(--font-size-h3)">Tagesordnung</h2>
         @if (\App\Support\Html\RichText::isEmpty($meeting->agenda))
             <p>Noch keine Tagesordnung.</p>
         @else
@@ -27,8 +42,8 @@
         @endif
     </section>
 
-    <section style="margin-top:var(--space-6)">
-        <h2 style="font-size:var(--font-size-h3)">Protokoll @if ($meeting->minutes_approved_on)<x-vdbs.data.badge tone="success">genehmigt am {{ $meeting->minutes_approved_on->format('d.m.Y') }}</x-vdbs.data.badge>@elseif ($meeting->hasMinutes())<x-vdbs.data.badge tone="warning">Entwurf</x-vdbs.data.badge>@endif</h2>
+    <section aria-labelledby="minutes-heading" style="margin-top:var(--space-6)">
+        <h2 id="minutes-heading" style="font-size:var(--font-size-h3)">Protokoll @if ($meeting->minutes_approved_on)<x-vdbs.data.badge tone="success">genehmigt am {{ $meeting->minutes_approved_on->format('d.m.Y') }}</x-vdbs.data.badge>@elseif ($meeting->hasMinutes())<x-vdbs.data.badge tone="warning">Entwurf</x-vdbs.data.badge>@endif</h2>
         @if ($meeting->hasMinutes())
             <div class="vdbs-prose">{!! \App\Support\Html\RichText::clean($meeting->minutes) !!}</div>
             @unless ($meeting->minutes_approved_on)

@@ -8,6 +8,7 @@ use App\Modules\Audit\Support\AuditLog;
 use App\Modules\Partners\Enums\FederalState;
 use App\Modules\Partners\Enums\PartnerStatus;
 use App\Modules\Partners\Enums\SchoolType;
+use App\Modules\Partners\Models\Coordination;
 use App\Modules\Partners\Models\PartnerContact;
 use App\Modules\Partners\Support\PartnerData;
 use Illuminate\Support\Facades\DB;
@@ -31,6 +32,7 @@ final class PartnerImporter
         'interne kennung' => 'internal_id', 'kennung' => 'internal_id', 'schulkennung' => 'internal_id',
         'schulart' => 'school_type',
         'bundesland' => 'federal_state',
+        'bezirk' => 'district',
         'schulnummer' => 'school_number',
         'straße' => 'street', 'strasse' => 'street',
         'hausnummer' => 'house_number',
@@ -39,6 +41,7 @@ final class PartnerImporter
         'e-mail der schule' => 'email', 'telefon der schule' => 'phone', 'webseite' => 'website', 'website' => 'website',
         'schülerzahl' => 'student_count', 'schüler:innen' => 'student_count', 'schueler' => 'student_count',
         'status' => 'status',
+        'koordination' => 'coordination',
         'notiz' => 'notes', 'notizen' => 'notes',
     ];
 
@@ -55,14 +58,14 @@ final class PartnerImporter
     /** Kopfzeile mit der angegebenen Zahl von Ansprechpersonen-Gruppen. @return list<string> */
     public static function header(int $contactGroups = 2): array
     {
-        $header = ['Name', 'Träger', 'Interne Kennung', 'Schulart', 'Bundesland', 'Schulnummer', 'Straße', 'Hausnummer', 'PLZ', 'Ort', 'E-Mail der Schule', 'Telefon der Schule', 'Webseite'];
+        $header = ['Name', 'Träger', 'Interne Kennung', 'Schulart', 'Bundesland', 'Schulnummer', 'Straße', 'Hausnummer', 'PLZ', 'Ort', 'Bezirk', 'E-Mail der Schule', 'Telefon der Schule', 'Webseite'];
 
         foreach (range(1, max(1, min(PartnerContact::MAX_PER_PARTNER, $contactGroups))) as $group) {
             $suffix = $group === 1 ? '' : ' '.$group;
             array_push($header, 'Ansprechperson'.$suffix, 'Funktion'.$suffix, 'E-Mail'.$suffix, 'Telefon'.$suffix);
         }
 
-        return array_merge($header, ['Schülerzahl', 'Status', 'Notiz']);
+        return array_merge($header, ['Koordination', 'Schülerzahl', 'Status', 'Notiz']);
     }
 
     /** Vorlage für den Download: Kopfzeile und eine Beispielzeile. @return list<list<string>> */
@@ -70,10 +73,10 @@ final class PartnerImporter
     {
         return [
             self::header(2),
-            ['Beispielschule', 'Land Berlin', 'BE/08K06', 'Gymnasium', 'Berlin', '08K06', 'Schulstraße', '1', '10115', 'Berlin', 'sekretariat@beispiel.example', '030 654321', 'https://www.beispiel.example',
+            ['Beispielschule', 'Land Berlin', 'BE/08K06', 'Gymnasium', 'Berlin', '08K06', 'Schulstraße', '1', '10115', 'Berlin', 'Mitte', 'sekretariat@beispiel.example', '030 654321', 'https://www.beispiel.example',
                 'Frau Beispiel', 'Schulleitung', 'leitung@beispiel.example', '030 123456',
                 'Herr Muster', 'Bibliothek', 'bibliothek@beispiel.example', '',
-                '650', 'aktiv', ''],
+                'Koordination Nord', '650', 'aktiv', ''],
         ];
     }
 
@@ -103,7 +106,8 @@ final class PartnerImporter
                 continue;
             }
 
-            $validator = Validator::make($row, PartnerData::rules(), PartnerData::messages());
+            // Im Import darf die Koordination fehlen; im Formular bleibt sie Pflicht und lässt sich dort nachtragen.
+            $validator = Validator::make($row, ['coordination_id' => ['nullable', 'integer']] + PartnerData::rules(), PartnerData::messages());
 
             if ($validator->fails()) {
                 $errors[] = "Zeile {$line}: ".implode(' ', $validator->errors()->all());
@@ -283,6 +287,23 @@ final class PartnerImporter
         }
 
         $row['status'] = PartnerStatus::fromInput($row['status'] ?? '')?->value ?? $row['status'];
+
+        // Koordination über den Namen: Jede Schule gehört zu genau einer Koordination.
+        $coordinationName = trim((string) ($row['coordination'] ?? ''));
+        unset($row['coordination']);
+
+        if ($coordinationName !== '') {
+            $coordinationId = Coordination::query()->whereRaw('LOWER(name) = ?', [mb_strtolower($coordinationName)])->value('id');
+
+            if ($coordinationId === null) {
+                return $row + ['_error' => "Die Koordination „{$coordinationName}“ gibt es nicht. Legen Sie sie unter Geschäftsstelle › Koordinationen an."];
+            }
+
+            $row['coordination_id'] = $coordinationId;
+        } else {
+            $row['coordination_id'] = null;
+        }
+
 
         $contacts = [];
 

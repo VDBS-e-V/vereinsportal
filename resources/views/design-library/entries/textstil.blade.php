@@ -12,7 +12,7 @@
 </x-vdbs.content.prose>
 
 <h2>Zitat</h2>
-<div style="display:grid;gap:var(--space-5)">
+<div class="vdbs-library-demo" style="display:grid;gap:var(--space-5)">
     <x-vdbs.content.quote source="Erika Mustermann" role="Schulbibliothek, Beispielstadt">Seit wir das Portal nutzen, finden wir alle Unterlagen an einem Ort.</x-vdbs.content.quote>
     <x-vdbs.content.quote tone="brand" source="Max Mustermann" role="Teamleitung">Der Austausch zwischen den Schulen ist deutlich einfacher geworden.</x-vdbs.content.quote>
 </div>

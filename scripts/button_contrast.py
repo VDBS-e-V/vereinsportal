@@ -19,8 +19,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CSS = ROOT / 'resources/css/vdbs'
 
-ROLES = ['primary', 'secondary', 'tertiary', 'danger', 'quiet']
-SHAPES = ['solid', 'outline', 'link', 'arrow', 'line']
+# Rolle -> Form, so wie sie die Blade-Komponente vergibt (resources/views/components/vdbs/actions/button.blade.php)
+FORM = {'primary': 'solid', 'secondary': 'solid', 'danger': 'solid', 'activating': 'solid', 'tertiary': 'outline', 'text': 'text', 'danger-text': 'text'}
+ROLES = list(FORM)
 
 
 def blocks(text):
@@ -31,6 +32,7 @@ def blocks(text):
 
 def load_tokens():
     text = (CSS / 'tokens.css').read_text()
+    text = re.sub(r'@media print\s*\{.*?\n\}', '', text, flags=re.S)
     light, dark = {}, {}
     for sels, decls in blocks(text):
         if sels == [':root']:
@@ -85,17 +87,27 @@ def ratio(a, b):
     return (hi + 0.05) / (lo + 0.05)
 
 
+def selector_roles(sel):
+    """Rollen, die eine Selektorzeile benennt (vdbs-btn--primary, vdbs-btn--danger-text, …); Flächen- und Tonklassen zählen nicht."""
+    return [r for r in re.findall(r'vdbs-btn--([a-z-]+)', sel) if not r.startswith(('on-', 'tone-'))]
+
+
 def role_vars(role, surface, variants, contexts):
     v = dict(variants[role])
     for sels, decls in contexts:
         for sel in sels:
             if f'on-{surface}' not in sel:
                 continue
-            found = re.findall(r'vdbs-btn--(primary|secondary|tertiary|danger|quiet)', sel)
-            if found and role not in found:
+            named = selector_roles(sel)
+            if named and role not in named:
                 continue
             v.update(decls)
     return v
+
+
+def defined_on(role, surface, contexts):
+    """Ob die Rolle auf dieser Fläche eine eigene Gestaltung hat. Ohne eigene Gestaltung ist die Kombination nicht vorgesehen."""
+    return any(f'on-{surface}' in sel and role in selector_roles(sel) for sels, _ in contexts for sel in sels)
 
 
 def main():
@@ -103,14 +115,21 @@ def main():
     light, dark = load_tokens()
     variants = {}
     for sels, decls in blocks((CSS / 'components/actions/button-variants.css').read_text()):
-        m = re.fullmatch(r'\.vdbs-btn--(\w+)', sels[0])
+        m = re.fullmatch(r'\.vdbs-btn--([\w-]+)', sels[0])
         if m:
             variants[m.group(1)] = decls
     contexts = list(blocks((CSS / 'components/actions/button-contexts.css').read_text()))
+    tones = {}
+    for sels, decls in blocks((CSS / 'components/actions/button-variants.css').read_text()):
+        if '.vdbs-btn--tone-lila' in sels:
+            tones['lila'] = decls
+        if '.vdbs-btn' in sels or '.vdbs-btn--tone-green' in sels:
+            tones.setdefault('green', {}).update(decls)
 
     failures, checked = [], 0
 
-    for theme_name, theme in (('hell', light), ('dunkel', dark)):
+    themes = ((f'{name}/{tone_name}', {**base, **tone}) for name, base in (('hell', light), ('dunkel', dark)) for tone_name, tone in tones.items())
+    for theme_name, theme in themes:
         surfaces = {
             'default': [('bg-page', theme['--bg-page']), ('bg-surface', theme['--bg-surface'])],
             'dark': [('bg-header-footer', theme['--bg-header-footer']), ('ink', 'var(--color-ink)')],
@@ -120,9 +139,11 @@ def main():
             for bg_name, bg_val in bgs:
                 bg = parse_color(bg_val, theme)
                 for role in ROLES:
+                    if surface != 'default' and not defined_on(role, surface, contexts):
+                        continue
                     v = role_vars(role, surface, variants, contexts)
                     get = lambda k: parse_color(v[k], theme)
-                    for shape in SHAPES:
+                    for shape in [FORM[role]]:
                         for state in ('Ruhe', 'Hover', 'Gedrückt'):
                             if shape in ('solid', 'arrow'):
                                 fill = over(get('--btn-bg' if state == 'Ruhe' else '--btn-hover-bg'), bg)
@@ -130,10 +151,7 @@ def main():
                             else:  # outline, line, link
                                 if state == 'Ruhe':
                                     fill = bg
-                                    if shape == 'line':
-                                        text_val = v.get('--btn-line-fg', theme['--text-default'])
-                                    else:
-                                        text_val = v['--btn-line']
+                                    text_val = v['--btn-line']
                                     text = over(parse_color(text_val, theme), fill)
                                 else:
                                     fill = over(get('--btn-fill'), bg)
@@ -147,12 +165,12 @@ def main():
                                 print('ok  ', *row[:7], f'{cr:.2f}')
                         # Rand (outline) bzw. Linie unten (line) gegen die Fläche. Der seitliche Rand der
                         # Linien-Form ist Zierde: Beschriftung und Linie unten kennzeichnen den Button.
-                        if shape in ('outline', 'line'):
+                        if shape == 'outline':
                             edge = over(get('--btn-line'), bg)
                             cr = ratio(edge, bg)
                             checked += 1
                             if cr < 3:
-                                failures.append((theme_name, surface, bg_name, role, shape, 'Rand' if shape == 'outline' else 'Linie unten', 'Grafik', cr, 3))
+                                failures.append((theme_name, surface, bg_name, role, shape, 'Rand', 'Grafik', cr, 3))
 
     print(f'{checked} Prüfungen, {len(failures)} unter dem Grenzwert')
     for f in sorted(set(failures)):

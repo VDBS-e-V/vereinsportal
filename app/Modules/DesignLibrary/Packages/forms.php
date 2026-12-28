@@ -16,12 +16,14 @@ return [
             'description' => 'Schutz vor automatisierten Eingaben. Gehört in jedes öffentliche Formular, dessen Route die',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/forms/bot-guard.blade.php',
             'css' => [
                 'bot-guard.css',
             ],
-            'entries' => [],
+            'entries' => [
+                'forms-bot-guard',
+            ],
         ],
         [
             'name' => 'checkbox',
@@ -29,7 +31,7 @@ return [
             'description' => 'Einzelne Checkbox: "Angemeldet bleiben", Einwilligungen.',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/forms/checkbox.blade.php',
             'css' => [],
             'entries' => [
@@ -46,7 +48,7 @@ return [
             'description' => 'Checkbox-Gruppe: beliebig viele Optionen, Feldname wird zu name[].',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/forms/checkbox-group.blade.php',
             'css' => [],
             'entries' => [
@@ -59,7 +61,7 @@ return [
             'description' => 'Code-Eingabe für 2FA- und E-Mail-Codes.',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/forms/code.blade.php',
             'css' => [
                 'code.css',
@@ -75,7 +77,7 @@ return [
             'description' => 'Fehlerübersicht über dem Formular, Styleguide/WCAG: eine Liste aller Fehler mit Sprungmarken',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/forms/error-summary.blade.php',
             'css' => [
                 'error-summary.css',
@@ -91,7 +93,7 @@ return [
             'description' => 'Feld-Rahmen: Label mit Pflicht-/Optional-Kennzeichnung, Hinweis, Steuerelement (Slot)',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/forms/field.blade.php',
             'css' => [
                 'field.css',
@@ -104,7 +106,7 @@ return [
             'description' => 'Feldgruppe mit Legende: Adresse, Gruppen von Optionen.',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/forms/fieldset.blade.php',
             'css' => [],
             'entries' => [
@@ -117,7 +119,7 @@ return [
             'description' => 'Datei-Upload.',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/forms/file.blade.php',
             'css' => [
                 'file.css',
@@ -133,7 +135,7 @@ return [
             'description' => 'Formular: setzt CSRF und Methoden-Tarnung (put/patch/delete), schaltet die Browser-Validierung',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/forms/form.blade.php',
             'css' => [
                 'form.css',
@@ -151,7 +153,7 @@ return [
             'description' => 'Raster für Felder: columns 1 | 2 | 3. Am Handy immer eine Spalte.',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/forms/form-grid.blade.php',
             'css' => [],
             'entries' => [
@@ -167,7 +169,7 @@ return [
             'description' => 'Abschnitt eines langen Formulars: Überschrift, Beschreibung, Felder.',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/forms/form-section.blade.php',
             'css' => [],
             'entries' => [
@@ -180,7 +182,7 @@ return [
             'description' => 'Eingabefeld.',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'in-progress',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/forms/input.blade.php',
             'css' => [
                 'input-group.css',
@@ -199,7 +201,7 @@ return [
             'description' => 'Fehler- oder Erfolgsmeldung eines Feldes. Icon und Text, nie nur Farbe.',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/forms/messages.blade.php',
             'css' => [],
             'entries' => [],
@@ -210,7 +212,7 @@ return [
             'description' => 'Mehrfachauswahl: ausgewählte Einträge stehen als Chips im Feld (mit JavaScript entfernbar),',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/forms/multi-select.blade.php',
             'css' => [
                 'multi-select.css',
@@ -225,7 +227,7 @@ return [
             'description' => 'Passwortfeld mit Anzeigen/Verbergen.',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/forms/password.blade.php',
             'css' => [
                 'password.css',
@@ -241,7 +243,7 @@ return [
             'description' => 'Radio-Gruppe: genau eine Option.',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/forms/radio-group.blade.php',
             'css' => [],
             'entries' => [
@@ -255,7 +257,7 @@ return [
             'description' => 'Suchfeld mit Suchen-Knopf. Ein eigenes Formular (role="search", GET).',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/forms/search.blade.php',
             'css' => [
                 'search.css',
@@ -270,7 +272,7 @@ return [
             'description' => 'Auswahlliste.',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/forms/select.blade.php',
             'css' => [],
             'entries' => [
@@ -288,7 +290,7 @@ return [
             'description' => 'Schalter für Einstellungen, die sofort gelten (Benachrichtigungen an/aus).',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/forms/switch.blade.php',
             'css' => [
                 'switch.css',
@@ -303,7 +305,7 @@ return [
             'description' => 'Mehrzeiliges Textfeld. resize: vertical | none | both. counter + maxlength: "n / max".',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/forms/textarea.blade.php',
             'css' => [],
             'entries' => [

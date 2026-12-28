@@ -2,10 +2,11 @@
     $crumbs = [['label' => 'Start', 'href' => route('home')], ['label' => 'Koordination'], ['label' => 'Schulen']];
     $total = $partners->total();
     $count = $total === 1 ? '1 Schule' : $total.' Schulen';
+    $seminarsAllowed = \Illuminate\Support\Facades\Gate::allows('seminars.manage');
 @endphp
 
 <x-layouts.app title="Schulen" width="wide">
-    <x-vdbs.layout.page-header title="Schulen" lead="Partnerschulen des Vereins mit Ansprechpersonen und Angaben zur Schule." :breadcrumb="$crumbs">
+    <x-vdbs.layout.page-header title="Schulen" lead="Schulen aus der Schuldatenbank und Partnerschulen des Vereins." :breadcrumb="$crumbs">
         <x-slot:actions>
             <x-vdbs.actions.button variant="secondary" :href="$exportUrl" icon="download">Als CSV exportieren</x-vdbs.actions.button>
             @if ($canManage)
@@ -21,10 +22,17 @@
         <x-vdbs.data.stat label="In Anbahnung" value="{{ $stats['pipeline'] }}" icon="clock" />
     </x-vdbs.layout.grid>
 
-    <x-vdbs.data.toolbar label="Schulen filtern" :count="$count" :active="$active" :reset-href="route('partners.index')" search-placeholder="Name, Kennung (z. B. BE/08K06), Ort oder Ansprechperson suchen">
+    <x-vdbs.navigation.tab-nav label="Ansicht" :items="$tabs" style="margin-bottom:var(--space-4)" />
+
+    <x-vdbs.data.toolbar label="Schulen filtern" :count="$count" :active="$active" :reset-href="route('partners.index')" filters-menu="Filter" search-placeholder="Name, Kennung (z. B. BE/08K06), Ort oder Ansprechperson suchen">
         <x-vdbs.forms.select name="status" label="Status" placeholder="Alle" :options="$statusOptions" :value="$filters['status']" />
         <x-vdbs.forms.select name="school_type" label="Schulart" placeholder="Alle" :options="$typeOptions" :value="$filters['school_type']" />
-        <x-vdbs.forms.select name="federal_state" label="Bundesland" placeholder="Alle" :options="$stateOptions" :value="$filters['federal_state']" />
+        @if ($showState)
+            <x-vdbs.forms.select name="federal_state" label="Bundesland" placeholder="Alle" :options="$stateOptions" :value="$filters['federal_state']" />
+        @endif
+        @if ($districtOptions !== [])
+            <x-vdbs.forms.select name="district" label="Bezirk" placeholder="Alle" :options="$districtOptions" :value="$filters['district']" />
+        @endif
         <input type="hidden" name="sort" value="{{ $sort }}">
         <input type="hidden" name="direction" value="{{ $direction }}">
     </x-vdbs.data.toolbar>
@@ -41,18 +49,79 @@
                     $attributes = $row->getAttribute('attributes') ?? [];
                     $type = isset($attributes['school_type']) ? \App\Modules\Partners\Enums\SchoolType::tryFrom($attributes['school_type'])?->label() : null;
                     $state = isset($attributes['federal_state']) ? \App\Modules\Partners\Enums\FederalState::tryFrom($attributes['federal_state'])?->label() : null;
+                    $cityLine = trim(($row->postal_code ?? '').' '.($row->city ?? '')) ?: null;
+                    $streetLine = trim(($row->street ?? '').' '.($row->house_number ?? '')) ?: null;
+                    $fullAddress = implode(', ', array_filter([$streetLine, $cityLine]));
+                    $site = $row->website ? preg_replace('#^https?://(www\.)?#', '', rtrim($row->website, '/')) : null;
                 @endphp
                 <tr class="vdbs-table__row--link">
+                    <td>
+                        <button type="button" style="background:none;border:0;padding:0;cursor:pointer;" data-vdbs-dialog-open="status-{{ $row->id }}" aria-label="Status von {{ $row->name }} ändern">
+                            <x-vdbs.data.badge :tone="$row->status->tone()">{{ $row->status->label() }}</x-vdbs.data.badge>
+                        </button>
+                    </td>
                     <td><a class="vdbs-table__row-link" href="{{ route('partners.show', $row) }}">{{ $row->name }}</a></td>
                     <td>{{ $row->internalId() ?? '–' }}</td>
-                    <td>{{ trim(($row->postal_code ?? '').' '.($row->city ?? '')) ?: '–' }}</td>
-                    <td>{{ $type ?? '–' }}</td>
-                    <td>{{ $state ?? '–' }}</td>
-                    <td>@if ($row->contacts->isEmpty()) – @else {{ $row->contacts->first()->name }}@if ($row->contacts->count() > 1) <span class="vdbs-sr-only">und</span> +{{ $row->contacts->count() - 1 }}@endif @endif</td>
-                    <td><x-vdbs.data.badge :tone="$row->status->tone()">{{ $row->status->label() }}</x-vdbs.data.badge></td>
+                    <td style="white-space:nowrap">
+                        @if ($fullAddress !== '')
+                            <x-vdbs.data.copy-text :text="$cityLine ?? $fullAddress" :copy="$fullAddress" />
+                        @else
+                            –
+                        @endif
+                    </td>
+                    <td style="white-space:nowrap">{{ $type ?? '–' }}</td>
+                    <td>
+                        @if ($row->coordination)
+                            @if ($canManage && $row->status === \App\Modules\Partners\Enums\PartnerStatus::Active)
+                                <button type="button" style="background:none;border:0;padding:0;cursor:pointer;font:inherit;font-size:var(--font-size-small);color:var(--text-link);text-align:left;" data-vdbs-dialog-open="coord-mail-{{ $row->id }}" aria-label="Der Koordination schreiben: {{ $row->coordination->name }}">{{ $row->coordination->name }}</button>
+                            @else
+                                {{ $row->coordination->name }}
+                            @endif
+                        @endif
+                    </td>
+                    @if ($showState)
+                        <td>{{ $state ?? '–' }}</td>
+                    @endif
+                    <td>
+                        @if ($site)
+                            <a href="{{ $row->website }}" rel="noopener noreferrer" target="_blank" title="{{ $site }}">{{ \Illuminate\Support\Str::limit($site, 24) }}</a>
+                        @else
+                            –
+                        @endif
+                    </td>
+                    <td style="white-space:nowrap">
+                        <div class="vdbs-btn-group vdbs-btn-group--nowrap" style="gap:0;">
+                            <x-vdbs.actions.button variant="text" size="s" icon="eye" label="Ansicht" :href="route('partners.show', $row)" />
+                            @if ($canManage)
+                                <x-vdbs.actions.button variant="text" size="s" icon="pencil" label="Bearbeiten" :href="route('partners.edit', $row)" />
+                            @endif
+                            @if ($seminarsAllowed)
+                                <x-vdbs.actions.button variant="text" size="s" icon="graduation-cap" label="Seminar planen" :href="route('seminars.create', ['schule' => $row->id])" />
+                            @endif
+                        </div>
+                    </td>
                 </tr>
             @endforeach
         </x-vdbs.data.table>
+
+        @foreach ($partners as $row)
+            <x-vdbs.overlays.confirm-dialog :id="'status-'.$row->id" title="Status ändern" :action="route('partners.status', $row)" method="patch" confirm-label="Speichern">
+                <p style="margin:0 0 var(--space-4);">{{ $row->name }}<br>
+                    <span style="color:var(--text-muted);">{{ implode(', ', array_filter([trim(($row->street ?? '').' '.($row->house_number ?? '')) ?: null, trim(($row->postal_code ?? '').' '.($row->city ?? '')) ?: null])) }}</span>
+                </p>
+                <x-slot:fields>
+                    <x-vdbs.forms.select name="status" label="Status" :options="$statusOptions" :value="$row->status->value" />
+                </x-slot:fields>
+            </x-vdbs.overlays.confirm-dialog>
+        @endforeach
+
+        @if ($canManage)
+            @foreach ($partners as $row)
+                @if ($row->status === \App\Modules\Partners\Enums\PartnerStatus::Active && $row->coordination)
+                    @include('partners._coordination-message', ['partner' => $row, 'id' => 'coord-mail-'.$row->id])
+                @endif
+            @endforeach
+        @endif
 
         <div style="margin-top:var(--space-4)"><x-vdbs.navigation.pagination :paginator="$partners" /></div>
     @endif

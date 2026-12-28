@@ -14,7 +14,6 @@ use App\Modules\Seminars\Enums\SeminarType;
 use App\Modules\Seminars\Models\Seminar;
 use App\Modules\Seminars\Models\SeminarApplication;
 use App\Modules\Seminars\Models\SeminarClosure;
-use App\Modules\Seminars\Models\SeminarQuote;
 use App\Modules\Seminars\Models\SeminarSession;
 use Carbon\Carbon;
 
@@ -51,10 +50,6 @@ final class YearReport
         foreach (SeminarType::cases() as $type) {
             $add('Seminare', $type->label(), (clone $seminars)->where('type', $type->value)->count());
         }
-
-        $quotes = SeminarQuote::query()->whereBetween('created_at', [$from, $to]);
-        $add('Kostenvoranschläge', 'Erstellte Kostenvoranschläge', (clone $quotes)->count());
-        $add('Kostenvoranschläge', 'Summe der Endsummen (€)', number_format(((int) (clone $quotes)->sum('total_cents')) / 100, 2, ',', '.'));
 
         $confirmed = SeminarApplication::query()->where('status', ApplicationStatus::Confirmed->value)->whereIn('seminar_id', $seminarIds);
         $add('Teamende', 'Teamende im Einsatz', (clone $confirmed)->distinct('user_id')->count('user_id') + (clone $confirmed)->distinct('contact_id')->count('contact_id'));

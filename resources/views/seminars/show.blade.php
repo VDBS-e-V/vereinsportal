@@ -9,7 +9,6 @@
         return match ($event->type) {
             \App\Modules\Seminars\Enums\SeminarEventType::StatusChanged => (\App\Modules\Seminars\Enums\SeminarStatus::tryFrom($data['von'] ?? '')?->label() ?? '').' → '.(\App\Modules\Seminars\Enums\SeminarStatus::tryFrom($data['nach'] ?? '')?->label() ?? '').($event->comment ? ': '.$event->comment : ''),
             \App\Modules\Seminars\Enums\SeminarEventType::SessionAdded, \App\Modules\Seminars\Enums\SeminarEventType::SessionRemoved => (string) ($data['termin'] ?? ''),
-            \App\Modules\Seminars\Enums\SeminarEventType::QuoteCreated => ($data['positionen'] ?? 1).' Position(en), Endsumme '.($data['summe'] ?? ''),
             \App\Modules\Seminars\Enums\SeminarEventType::Updated => 'Geändert: '.implode(', ', $data['felder'] ?? []),
             default => (string) $event->comment,
         };
@@ -25,7 +24,6 @@
                 @if ($statusChoices !== [])
                     <x-vdbs.actions.button icon="refresh-cw" data-vdbs-dialog-open="change-status">Status ändern</x-vdbs.actions.button>
                 @endif
-                <x-vdbs.actions.button variant="secondary" :href="route('seminar-quotes.create', ['seminar' => $seminar->id])" icon="clipboard-list">Kostenvoranschlag berechnen</x-vdbs.actions.button>
                 <x-vdbs.actions.button variant="secondary" :href="route('seminars.edit', $seminar)" icon="pencil">Bearbeiten</x-vdbs.actions.button>
                 @can('mailings.team')
                     <x-vdbs.actions.button variant="secondary" :href="route('mailings.team.create', ['seminar' => $seminar->id])" icon="mail">Teamende anschreiben</x-vdbs.actions.button>
@@ -46,13 +44,13 @@
                 <x-vdbs.data.detail-item label="Nummer">{{ $seminar->number }}</x-vdbs.data.detail-item>
                 <x-vdbs.data.detail-item label="Titel">{{ $seminar->title }}</x-vdbs.data.detail-item>
                 <x-vdbs.data.detail-item label="Leistung">{{ $seminar->type->label() }}</x-vdbs.data.detail-item>
-                <x-vdbs.data.detail-item label="Schule"><a href="{{ route('partners.show', $seminar->partner) }}">{{ $seminar->partner->name }}</a></x-vdbs.data.detail-item>
+                <x-vdbs.data.detail-item label="Schule">@if ($seminar->partner)<a href="{{ route('partners.show', $seminar->partner) }}">{{ $seminar->partner->name }}</a>@else Großveranstaltung @endif</x-vdbs.data.detail-item>
                 <x-vdbs.data.detail-item label="Klassenstufe">{{ $seminar->grade_level }}</x-vdbs.data.detail-item>
                 <x-vdbs.data.detail-item label="Erwartete Teilnehmende">{{ $seminar->expected_participants }}</x-vdbs.data.detail-item>
                 <x-vdbs.data.detail-item label="Anzahl Klassen oder Gruppen">{{ $seminar->classes_count }}</x-vdbs.data.detail-item>
                 <x-vdbs.data.detail-item label="Räume und Hinweise zum Ort">{{ $seminar->location_notes }}</x-vdbs.data.detail-item>
                 <x-vdbs.data.detail-item label="Kostenstelle">{{ $seminar->cost_center }}</x-vdbs.data.detail-item>
-                <x-vdbs.data.detail-item label="Verantwortliche Koordination">{{ $person($seminar->coordinator) }}</x-vdbs.data.detail-item>
+                <x-vdbs.data.detail-item label="Zuständige Koordination">{{ $seminar->coordination ? $seminar->coordination->name.' · '.$seminar->coordination->email : '–' }}</x-vdbs.data.detail-item>
                 <x-vdbs.data.detail-item label="Status">{{ $seminar->status->label() }}</x-vdbs.data.detail-item>
             </x-vdbs.data.detail-list>
 
@@ -66,20 +64,17 @@
             </p>
         </section>
 
-        <section aria-labelledby="quotes-heading">
-            <h2 id="quotes-heading" style="font-size:var(--font-size-h3)">Kostenvoranschläge</h2>
-            @if ($seminar->quotes->isEmpty())
-                <p>Noch kein Kostenvoranschlag.</p>
+        <section aria-labelledby="honorar-heading">
+            <h2 id="honorar-heading" style="font-size:var(--font-size-h3)">Honorar</h2>
+            @if ($seminar->honorarium_cents === null)
+                <p>Noch kein Honorar eingetragen. Ohne Honorar lässt sich das Seminar nicht ausschreiben und nicht bestätigen.</p>
             @else
-                <x-vdbs.data.table caption="Kostenvoranschläge" :columns="[['key' => 'date', 'label' => 'Erstellt'], ['key' => 'positions', 'label' => 'Positionen'], ['key' => 'total', 'label' => 'Endsumme']]">
-                    @foreach ($seminar->quotes as $quote)
-                        <tr class="vdbs-table__row--link">
-                            <td><a class="vdbs-table__row-link" href="{{ route('seminar-quotes.show', $quote) }}">{{ $quote->created_at?->format('d.m.Y') }}</a></td>
-                            <td>{{ collect($quote->positions)->pluck('title')->implode(', ') }}</td>
-                            <td>{{ \App\Modules\Seminars\Support\Money::format($quote->total_cents) }}</td>
-                        </tr>
-                    @endforeach
-                </x-vdbs.data.table>
+                <x-vdbs.data.detail-list>
+                    <x-vdbs.data.detail-item label="Je Person">{{ \App\Modules\Seminars\Support\Money::format($seminar->honorarium_cents) }}</x-vdbs.data.detail-item>
+                    @if ($seminar->leader_rate_cents !== null)
+                        <x-vdbs.data.detail-item label="Zuschlag Seminarleitung">{{ \App\Modules\Seminars\Support\Money::format($seminar->leader_rate_cents) }} je Person</x-vdbs.data.detail-item>
+                    @endif
+                </x-vdbs.data.detail-list>
             @endif
         </section>
     </x-vdbs.layout.grid>
@@ -112,7 +107,7 @@
                     <x-vdbs.forms.input name="date" label="Datum" type="date" :required="true" />
                     <x-vdbs.forms.input name="start" label="Beginn" type="time" :required="true" value="09:00" />
                     <x-vdbs.forms.input name="end" label="Ende" type="time" :required="true" value="15:00" />
-                    <x-vdbs.forms.input name="location" label="Ort" :optional="true" :value="$seminar->partner->name" hint="Standard: die Schule" />
+                    <x-vdbs.forms.input name="location" label="Ort" :optional="true" :value="$seminar->partner?->name" hint="Standard: die Schule" />
                     <x-vdbs.forms.input name="notes" label="Hinweis" :optional="true" />
                 </x-vdbs.forms.form-grid>
                 <x-slot:actions><x-vdbs.actions.button type="submit" variant="secondary" icon="plus">Termin eintragen</x-vdbs.actions.button></x-slot:actions>
@@ -162,7 +157,7 @@
     @if ($canManage)
         @if ($statusChoices !== [])
             <x-vdbs.overlays.confirm-dialog id="change-status" title="Status ändern?" :action="route('seminars.status', $seminar)" confirm-label="Status ändern">
-                <p>Der Wechsel steht im Verlauf. Für „Terminiert“ und „Bestätigt“ braucht das Seminar einen Termin, für „Bestätigt“ zusätzlich einen Kostenvoranschlag.</p>
+                <p>Der Wechsel steht im Verlauf. Für „Terminiert“ und „Bestätigt“ braucht das Seminar einen Termin, für „Bestätigt“ zusätzlich das Honorar.</p>
                 <x-slot:fields>
                     <x-vdbs.forms.select id="status-new" name="status" label="Neuer Status" :required="true" :options="$statusChoices" />
                     <x-vdbs.forms.textarea id="status-comment" name="comment" label="Notiz" :optional="true" maxlength="500" :rows="2" />
@@ -172,7 +167,7 @@
 
         @if ($deletable)
             <x-vdbs.overlays.confirm-dialog id="delete-seminar" title="Seminar löschen?" variant="danger" :action="route('seminars.destroy', $seminar)" method="delete" confirm-label="Seminar löschen">
-                <p>Das Seminar <strong>{{ $seminar->title }}</strong> wird mit Terminen, Verlauf und Kostenvoranschlägen dauerhaft gelöscht.</p>
+                <p>Das Seminar <strong>{{ $seminar->title }}</strong> wird mit Terminen, Verlauf und Honorar dauerhaft gelöscht.</p>
             </x-vdbs.overlays.confirm-dialog>
         @endif
 

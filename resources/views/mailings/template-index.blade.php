@@ -25,12 +25,12 @@
                 <x-slot:actions><x-vdbs.actions.button :href="route('mailings.templates.create')">Neue Vorlage</x-vdbs.actions.button></x-slot:actions>
             </x-vdbs.feedback.empty-state>
         @else
-            <form method="post" action="{{ route('mailings.templates.destroy-many') }}">
+            <form id="templates-form" method="post" action="{{ route('mailings.templates.destroy-many') }}">
             @csrf
-            <x-vdbs.data.table caption="Vorlagen für Rundschreiben" :columns="[['key' => 'sel', 'label' => 'Auswahl'], ['key' => 'name', 'label' => 'Name'], ['key' => 'category', 'label' => 'Kategorie'], ['key' => 'subject', 'label' => 'Betreff'], ['key' => 'changed', 'label' => 'Geändert']]">
+            <x-vdbs.data.table caption="Vorlagen für Rundschreiben" :columns="[['key' => 'sel', 'label' => 'Auswahl', 'selectAll' => 'templates-form'], ['key' => 'name', 'label' => 'Name'], ['key' => 'category', 'label' => 'Kategorie'], ['key' => 'subject', 'label' => 'Betreff'], ['key' => 'changed', 'label' => 'Geändert']]">
                 @foreach ($templates as $template)
                     <tr class="vdbs-table__row--link">
-                        <td><input type="checkbox" name="ids[]" value="{{ $template->id }}" aria-label="{{ $template->name }} auswählen"></td>
+                        <td class="vdbs-table__select"><span class="vdbs-choice vdbs-choice--checkbox"><input class="vdbs-choice__input" type="checkbox" name="ids[]" value="{{ $template->id }}" form="templates-form" aria-label="{{ $template->name }} auswählen"></span></td>
                         <td><a class="vdbs-table__row-link" href="{{ route('mailings.templates.edit', $template) }}">{{ $template->name }}</a>@if (filled($template->description))<br><small>{{ $template->description }}</small>@endif</td>
                         <td>{{ \App\Modules\Mailings\Support\MailCategories::templateLabel($template->category) }}</td>
                         <td>{{ $template->subject }}</td>
@@ -38,8 +38,14 @@
                     </tr>
                 @endforeach
             </x-vdbs.data.table>
-            <x-vdbs.actions.button type="submit" variant="danger-text" size="s" onclick="return confirm('Die ausgewählten Vorlagen löschen?')">Ausgewählte löschen</x-vdbs.actions.button>
+            <p class="vdbs-table__select-count" role="status" data-vdbs-select-count="templates-form">Nichts ausgewählt.</p>
+            <x-vdbs.actions.button type="button" variant="danger-text" size="s" data-vdbs-dialog-open="delete-templates">Ausgewählte löschen</x-vdbs.actions.button>
             </form>
+
+            <x-vdbs.overlays.confirm-dialog id="delete-templates" title="Ausgewählte Vorlagen löschen?" variant="danger">
+                <x-slot:submit><x-vdbs.actions.button type="submit" variant="danger" form="templates-form">Ausgewählte löschen</x-vdbs.actions.button></x-slot:submit>
+                Die ausgewählten Vorlagen werden gelöscht. Das lässt sich nicht rückgängig machen.
+            </x-vdbs.overlays.confirm-dialog>
         @endif
     </section>
 

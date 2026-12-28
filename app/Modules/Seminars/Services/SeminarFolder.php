@@ -99,7 +99,7 @@ final class SeminarFolder
             'Nummer' => $s['number'] ?? '', 'Titel' => $s['title'] ?? '', 'Leistung' => $s['type'] ?? '', 'Schule' => $s['school'] ?? '',
             'Termine' => (string) ($s['sessions'] ?? 0).' ('.($s['hours'] ?? 0).' Stunden)', 'Zeitraum' => trim(($s['first_day'] ?? '').' bis '.($s['last_day'] ?? '')),
             'Erwartete Teilnehmende' => (string) ($s['expected_participants'] ?? '–'), 'Teamgröße' => (string) ($s['team_size'] ?? 0),
-            'Kostenvoranschlag (Endsumme)' => isset($s['quote_total_cents']) ? number_format($s['quote_total_cents'] / 100, 2, ',', '.').' €' : '–',
+            'Honorar gesamt' => isset($s['honorarium_total_cents']) ? number_format($s['honorarium_total_cents'] / 100, 2, ',', '.').' €' : '–',
         ];
         $check = collect($closure->checklist)->map(fn (array $item): string => '<li>'.e($item['label']).': '.match ($item['state']) {
             'auto' => 'erfüllt', 'confirmed' => 'bestätigt', default => 'übersprungen – '.e((string) ($item['reason'] ?? ''))

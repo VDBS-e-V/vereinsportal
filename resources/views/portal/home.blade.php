@@ -12,15 +12,17 @@
     <x-vdbs.layout.container>
         <x-vdbs.media.hero variant="image" align="center" :title="$home['title']" :image="asset($home['hero_image']['src'])" :image-alt="$home['hero_image']['alt']" :credit="$home['hero_image']['credit']">
             <x-slot:footer>
-                <x-vdbs.cards.quick-links label="Schnellzugriff" variant="solid">
-                    <x-vdbs.cards.quick-link label="Über das Portal" :href="route('portal.about')" :tone="3" />
-                    <x-vdbs.cards.quick-link label="Zugang zum Portal" :href="route('portal.access')" :tone="5" />
+                {{-- Gruppenfarben (tone 1-6) sind nur für Kategorien/Diagramme vorgesehen (siehe tokens.css), nicht
+                     für diese gleichrangigen Schnellzugriffe - daher bewusst ohne tone, helle Kacheln mit Icon. --}}
+                <x-vdbs.cards.quick-links label="Schnellzugriff">
+                    <x-vdbs.cards.quick-link label="Über das Portal" icon="info" :href="route('portal.about')" />
+                    <x-vdbs.cards.quick-link label="Zugang zum Portal" icon="key-round" :href="route('portal.access')" :primary="auth()->guest()" />
                     @auth
-                        <x-vdbs.cards.quick-link label="Mein Konto" :href="route('account.home')" :tone="1" />
+                        <x-vdbs.cards.quick-link label="Mein Konto" icon="user" :href="route('account.home')" :primary="true" />
                     @else
-                        <x-vdbs.cards.quick-link label="Anmelden" :href="route('login')" :tone="1" />
+                        <x-vdbs.cards.quick-link label="Anmelden" icon="log-in" :href="route('login')" />
                     @endauth
-                    <x-vdbs.cards.quick-link label="Hilfe" :href="route('portal.about').'#portal-faq'" :tone="6" />
+                    <x-vdbs.cards.quick-link label="Hilfe" icon="circle-help" :href="route('portal.about').'#portal-faq'" />
                 </x-vdbs.cards.quick-links>
             </x-slot:footer>
         </x-vdbs.media.hero>
@@ -29,7 +31,7 @@
     <x-vdbs.layout.section :title="$home['areas']['title']" :lead="$home['areas']['lead']" align="center" variant="band">
         <x-vdbs.data.chip-list label="Bereiche des Portals">
             @foreach ($areas as $area)
-                <x-vdbs.data.chip :label="$area->label()" :href="$areaLink($area)" :group="$area->groupMark()" />
+                <x-vdbs.data.chip :label="$area->label()" :href="$areaLink($area)" />
             @endforeach
         </x-vdbs.data.chip-list>
     </x-vdbs.layout.section>

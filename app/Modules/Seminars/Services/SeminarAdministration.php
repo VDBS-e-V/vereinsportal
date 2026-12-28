@@ -60,6 +60,13 @@ final class SeminarAdministration
     }
 
     /** @throws DomainException bei einem nicht erlaubten Wechsel */
+    /** Bestätigt, dass für dieses Seminar ein Schulvertrag vorliegt (Voraussetzung für die Ausschreibung). */
+    public function setContractConfirmed(Seminar $seminar, bool $confirmed, User $by): void
+    {
+        $seminar->fill(['contract_confirmed_at' => $confirmed ? now() : null, 'updated_by_user_id' => $by->id])->save();
+        $this->record($seminar, SeminarEventType::Updated, $by, $confirmed ? 'Schulvertrag bestätigt.' : 'Bestätigung des Schulvertrags zurückgenommen.');
+    }
+
     public function changeStatus(Seminar $seminar, SeminarStatus $target, User $by, ?string $comment = null): void
     {
         $from = $seminar->status;
@@ -72,8 +79,8 @@ final class SeminarAdministration
             throw new DomainException('Tragen Sie zuerst mindestens einen Termin ein.');
         }
 
-        if ($target === SeminarStatus::Confirmed && ! $seminar->quotes()->exists()) {
-            throw new DomainException('Erstellen Sie zuerst einen Kostenvoranschlag.');
+        if ($target === SeminarStatus::Confirmed && $seminar->honorarium_cents === null) {
+            throw new DomainException('Tragen Sie zuerst das Honorar je Person ein.');
         }
 
         $seminar->forceFill(['status' => $target, 'updated_by_user_id' => $by->id])->save();
@@ -122,14 +129,17 @@ final class SeminarAdministration
         return [
             'title' => trim((string) $data['title']),
             'type' => $data['type'],
-            'partner_id' => (int) $data['partner_id'],
+            'partner_id' => filled($data['partner_id'] ?? null) ? (int) $data['partner_id'] : null,
+            'large_event' => (bool) ($data['large_event'] ?? false),
+            'coordination_id' => filled($data['coordination_id'] ?? null) ? (int) $data['coordination_id'] : null,
+            'honorarium_cents' => $data['honorarium_cents'] ?? null,
+            'leader_rate_cents' => $data['leader_rate_cents'] ?? null,
             'grade_level' => $clean($data['grade_level'] ?? null),
             'expected_participants' => ($data['expected_participants'] ?? null) !== null && $data['expected_participants'] !== '' ? (int) $data['expected_participants'] : null,
             'notes' => $clean($data['notes'] ?? null),
             'classes_count' => ($data['classes_count'] ?? null) !== null && $data['classes_count'] !== '' ? (int) $data['classes_count'] : null,
             'location_notes' => $clean($data['location_notes'] ?? null),
             'cost_center' => $clean($data['cost_center'] ?? null),
-            'coordinator_user_id' => ($data['coordinator_user_id'] ?? null) !== null && $data['coordinator_user_id'] !== '' ? (int) $data['coordinator_user_id'] : null,
         ];
     }
 

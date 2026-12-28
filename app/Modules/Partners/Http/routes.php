@@ -1,5 +1,6 @@
 <?php
 
+use App\Modules\Partners\Http\Controllers\CoordinationController;
 use App\Modules\Partners\Http\Controllers\PartnerController;
 use Illuminate\Support\Facades\Route;
 
@@ -22,6 +23,8 @@ Route::middleware(['web', 'auth'])->prefix('koordination/schulen')->name('partne
 
         Route::get('/{partner}/bearbeiten', [PartnerController::class, 'edit'])->whereNumber('partner')->name('edit');
         Route::put('/{partner}', [PartnerController::class, 'update'])->whereNumber('partner')->name('update');
+        Route::patch('/{partner}/status', [PartnerController::class, 'status'])->whereNumber('partner')->name('status');
+        Route::post('/{partner}/koordination/nachricht', [PartnerController::class, 'messageCoordination'])->whereNumber('partner')->middleware('throttle:10,10')->name('coordination.message');
         Route::delete('/{partner}', [PartnerController::class, 'destroy'])->whereNumber('partner')->name('destroy');
     });
 
@@ -30,4 +33,18 @@ Route::middleware(['web', 'auth'])->prefix('koordination/schulen')->name('partne
         Route::get('/export', [PartnerController::class, 'export'])->name('export');
         Route::get('/{partner}', [PartnerController::class, 'show'])->whereNumber('partner')->name('show');
     });
+});
+
+/*
+ * Koordinationen (Teams, fest an Schulen gebunden) unter /koordination/koordinationen. Ansicht, Anlegen und Pflege: coordinations.manage (Geschäftsstelle, Vorstand).
+ */
+Route::middleware(['web', 'auth'])->prefix('koordination/koordinationen')->name('coordinations.')->group(function (): void {
+    Route::middleware('can:coordinations.manage')->group(function (): void {
+        Route::get('/neu', [CoordinationController::class, 'create'])->name('create');
+        Route::post('/', [CoordinationController::class, 'store'])->name('store');
+        Route::get('/{coordination}/bearbeiten', [CoordinationController::class, 'edit'])->whereNumber('coordination')->name('edit');
+        Route::put('/{coordination}', [CoordinationController::class, 'update'])->whereNumber('coordination')->name('update');
+        Route::get('/', [CoordinationController::class, 'index'])->name('index');
+    });
+
 });

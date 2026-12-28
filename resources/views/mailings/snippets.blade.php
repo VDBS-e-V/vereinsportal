@@ -17,12 +17,12 @@
         @if ($snippets->isEmpty())
             <p>Keine Textbausteine gefunden.</p>
         @else
-            <form method="post" action="{{ route('mailings.templates.snippets.destroy-many') }}">
+            <form id="snippets-form" method="post" action="{{ route('mailings.templates.snippets.destroy-many') }}">
             @csrf
-            <x-vdbs.data.table caption="Textbausteine" :columns="[['key' => 'sel', 'label' => 'Auswahl'], ['key' => 'name', 'label' => 'Name'], ['key' => 'category', 'label' => 'Kategorie'], ['key' => 'actions', 'label' => 'Aktionen']]">
+            <x-vdbs.data.table caption="Textbausteine" :columns="[['key' => 'sel', 'label' => 'Auswahl', 'selectAll' => 'snippets-form'], ['key' => 'name', 'label' => 'Name'], ['key' => 'category', 'label' => 'Kategorie'], ['key' => 'actions', 'label' => 'Aktionen']]">
                 @foreach ($snippets as $snippet)
                     <tr>
-                        <td><input type="checkbox" name="ids[]" value="{{ $snippet->id }}" aria-label="{{ $snippet->name }} auswählen"></td>
+                        <td class="vdbs-table__select"><span class="vdbs-choice vdbs-choice--checkbox"><input class="vdbs-choice__input" type="checkbox" name="ids[]" value="{{ $snippet->id }}" form="snippets-form" aria-label="{{ $snippet->name }} auswählen"></span></td>
                         <td>{{ $snippet->name }}</td>
                         <td>{{ \App\Modules\Mailings\Support\MailCategories::snippetLabel($snippet->category) }}</td>
                         <td>
@@ -31,8 +31,14 @@
                     </tr>
                 @endforeach
             </x-vdbs.data.table>
-            <x-vdbs.actions.button type="submit" variant="danger-text" size="s" onclick="return confirm('Die ausgewählten Bausteine löschen?')">Ausgewählte löschen</x-vdbs.actions.button>
+            <p class="vdbs-table__select-count" role="status" data-vdbs-select-count="snippets-form">Nichts ausgewählt.</p>
+            <x-vdbs.actions.button type="button" variant="danger-text" size="s" data-vdbs-dialog-open="delete-snippets">Ausgewählte löschen</x-vdbs.actions.button>
             </form>
+
+            <x-vdbs.overlays.confirm-dialog id="delete-snippets" title="Ausgewählte Textbausteine löschen?" variant="danger">
+                <x-slot:submit><x-vdbs.actions.button type="submit" variant="danger" form="snippets-form">Ausgewählte löschen</x-vdbs.actions.button></x-slot:submit>
+                Die ausgewählten Textbausteine werden gelöscht. Das lässt sich nicht rückgängig machen.
+            </x-vdbs.overlays.confirm-dialog>
         @endif
     </section>
 

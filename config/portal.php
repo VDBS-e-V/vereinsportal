@@ -254,6 +254,13 @@ return [
      * Zugangsanträge (öffentliche Seite „Zugang zum Portal“): Aufbewahrung in Tagen (entschiedene Anträge, liegengebliebene offene Anträge),
      * Hinweis an die Geschäftsstelle bei neuen Anträgen und die Fassung der Nutzungsbedingungen, der zugestimmt wird.
      */
+    /*
+     * Schulen: Bundesländer, in denen der Verein arbeitet (Kürzel nach FederalState). Die Liste „Alle Schulen“ zeigt nur Schulen aus diesen Ländern.
+     */
+    'partners' => [
+        'working_states' => ['BE'],
+    ],
+
     'access_requests' => [
         'notify_staff' => (bool) env('ACCESS_REQUESTS_NOTIFY_STAFF', true),
         'retention_days' => (int) env('ACCESS_REQUESTS_RETENTION_DAYS', 180),
@@ -271,7 +278,7 @@ return [
     ],
 
     /*
-     * Briefkopf und Fußzeile für gedruckte Schreiben (Kostenvoranschlag). Anschrift, Bankverbindung und Kontakt des Vereins.
+     * Briefkopf und Fußzeile für gedruckte Schreiben. Anschrift, Bankverbindung und Kontakt des Vereins.
      */
     'letter' => [
         'logo' => 'images/brand/vdbs-briefkopf.jpg',

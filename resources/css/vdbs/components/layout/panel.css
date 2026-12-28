@@ -1,0 +1,9 @@
+/* Panel (Paket "Layout"): generische Fläche mit Hintergrund und Innenabstand, z. B. für Vorschauen oder
+   gruppierte Inhalte - ohne eigene Bedeutung wie Karte (.vdbs-card) oder Hinweis (.vdbs-alert). */
+
+.vdbs-panel {
+    padding: var(--space-5);
+    background: var(--bg-surface);
+}
+
+.vdbs-panel--default { }

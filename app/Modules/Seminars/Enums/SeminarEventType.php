@@ -9,10 +9,10 @@ enum SeminarEventType: string
     case StatusChanged = 'status_changed';
     case SessionAdded = 'session_added';
     case SessionRemoved = 'session_removed';
-    case QuoteCreated = 'quote_created';
-    case QuoteUpdated = 'quote_updated';
     case Note = 'note';
     case TeamNeedChanged = 'team_need_changed';
+    case TeamPublished = 'team_published';
+    case TeamUnpublished = 'team_unpublished';
     case TeamApplied = 'team_applied';
     case TeamWithdrawn = 'team_withdrawn';
     case TeamConfirmed = 'team_confirmed';
@@ -29,8 +29,6 @@ enum SeminarEventType: string
             self::StatusChanged => 'Status geändert',
             self::SessionAdded => 'Termin hinzugefügt',
             self::SessionRemoved => 'Termin entfernt',
-            self::QuoteCreated => 'Kostenvoranschlag erstellt',
-            self::QuoteUpdated => 'Kostenvoranschlag geändert',
             self::Note => 'Notiz',
             self::TeamNeedChanged => 'Bedarf an Teamenden geändert',
             self::TeamApplied => 'Interesse bekundet',
@@ -46,7 +44,7 @@ enum SeminarEventType: string
     public function tone(): string
     {
         return match ($this) {
-            self::StatusChanged, self::QuoteCreated, self::QuoteUpdated, self::TeamConfirmed, self::SchoolConfirmed => 'success',
+            self::StatusChanged, self::TeamConfirmed, self::SchoolConfirmed => 'success',
             self::SessionRemoved, self::TeamWithdrawn, self::TeamDeclined => 'warning',
             default => 'neutral',
         };

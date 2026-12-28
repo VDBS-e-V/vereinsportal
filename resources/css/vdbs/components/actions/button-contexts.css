@@ -154,12 +154,12 @@
 .vdbs-on-dark .vdbs-btn--danger-text {
     --btn-fg: var(--on-dark-danger);
     --btn-line: var(--on-dark-danger);
-    --btn-hover-bg: var(--on-dark-hover);
-    --btn-hover-fg: var(--on-dark-danger);
-    --btn-press-bg: var(--on-dark-fill-soft);
-    --btn-press-fg: var(--on-dark-danger);
-    --btn-fill: var(--on-dark-fill-soft);
-    --btn-fill-fg: var(--on-dark-danger);
+    --btn-hover-bg: var(--alpha-weiss-12);
+    --btn-hover-fg: var(--on-dark-danger-hover);
+    --btn-press-bg: var(--alpha-weiss-12);
+    --btn-press-fg: var(--on-dark-danger-hover);
+    --btn-fill: var(--alpha-weiss-12);
+    --btn-fill-fg: var(--on-dark-danger-hover);
 }
 
 .vdbs-btn--on-brand.vdbs-btn--danger-text,

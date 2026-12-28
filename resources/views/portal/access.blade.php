@@ -95,6 +95,10 @@
                         <label>Website <input type="text" name="website" value="" tabindex="-1" autocomplete="off"></label>
                     </div>
 
+                    <x-vdbs.feedback.alert variant="info">
+                        Ihr Antrag wird von der Geschäftsstelle geprüft, bevor ein Konto entsteht. Eingereichte Nachweise werden mit der Entscheidung gelöscht.
+                    </x-vdbs.feedback.alert>
+
                     <div class="vdbs-btn-group">
                         <x-vdbs.actions.button type="button" variant="secondary" size="m" class="vdbs-js-only" data-vdbs-step-prev>Zurück</x-vdbs.actions.button>
                         <x-vdbs.actions.button type="submit" icon="send">Antrag absenden</x-vdbs.actions.button>

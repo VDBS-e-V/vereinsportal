@@ -1,0 +1,61 @@
+/*
+ * Schieberegler (z. B. Skala im Feedbackformular): eckig wie alles im Portal, Farben aus den Tokens.
+ * Spur und Daumen ohne Rundung, Fokus wie bei den übrigen Feldern.
+ */
+
+.vdbs-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 1.5rem;
+    margin: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.vdbs-slider:focus {
+    outline: none;
+}
+
+.vdbs-slider:focus-visible {
+    outline: var(--focus-width) solid var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
+}
+
+.vdbs-slider::-webkit-slider-runnable-track {
+    height: 0.25rem;
+    background: var(--color-grau-linie);
+    border: 0;
+    border-radius: 0;
+}
+
+.vdbs-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 1rem;
+    height: 1rem;
+    margin-top: -0.375rem;
+    background: var(--bg-action);
+    border: 2px solid var(--bg-surface);
+    border-radius: 0;
+}
+
+.vdbs-slider::-moz-range-track {
+    height: 0.25rem;
+    background: var(--color-grau-linie);
+    border: 0;
+    border-radius: 0;
+}
+
+.vdbs-slider::-moz-range-thumb {
+    width: 1rem;
+    height: 1rem;
+    background: var(--bg-action);
+    border: 2px solid var(--bg-surface);
+    border-radius: 0;
+}
+
+.vdbs-slider:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}

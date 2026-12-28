@@ -10,13 +10,15 @@ use Illuminate\Mail\Mailables\Envelope;
 /** Nachricht an Teamende nach der Teamzusammenstellung: im Team (mit Schule und Terminen), nicht berücksichtigt oder Seminar abgesagt (nur Titel). */
 final class SeminarTeamMail extends Mailable
 {
-    public function __construct(public readonly string $kind, public readonly Seminar $seminar, public readonly string $url) {}
+    /** @param  list<string>  $myDays  Termine dieser Person (nur bei der Art „days“) */
+    public function __construct(public readonly string $kind, public readonly Seminar $seminar, public readonly string $url, public readonly array $myDays = []) {}
 
     public function envelope(): Envelope
     {
         return new Envelope(subject: match ($this->kind) {
             'confirmed' => 'Sie sind im Team: '.$this->seminar->title,
             'cancelled' => 'Seminar abgesagt: '.$this->seminar->title,
+            'days' => 'Ihre Termine im Team: '.$this->seminar->title,
             default => 'Ihr Interesse an '.$this->seminar->title,
         });
     }

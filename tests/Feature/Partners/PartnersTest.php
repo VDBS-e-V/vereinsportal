@@ -38,6 +38,7 @@ function ptUser(?RoleKey $role = null): User
 function ptForm(array $overrides = []): array
 {
     return $overrides + [
+        'coordination_id' => \App\Modules\Partners\Models\Coordination::factory()->create()->id,
         'name' => 'Gesamtschule Musterstadt',
         'legal_name' => 'Stadt Musterstadt',
         'school_type' => 'gesamtschule',
@@ -98,6 +99,8 @@ it('shows the schools page in the area Koordination', function () {
 // ---------- Liste ----------
 
 it('lists schools with stats, search, filters, sorting and a row link', function () {
+    config(['portal.partners.working_states' => ['BE', 'SN', 'HH']]);
+
     $a = Partner::factory()->create(['name' => 'Anne-Frank-Schule', 'city' => 'Leipzig', 'attributes' => ['school_type' => 'gymnasium', 'federal_state' => 'SN']]);
     Partner::factory()->create(['name' => 'Berufsschule Dresden', 'city' => 'Dresden', 'attributes' => ['school_type' => 'berufsschule', 'federal_state' => 'SN']]);
     Partner::factory()->past()->create(['name' => 'Alte Grundschule', 'city' => 'Hamburg', 'attributes' => ['school_type' => 'grundschule', 'federal_state' => 'HH']]);
@@ -125,9 +128,33 @@ it('escapes wildcards in the search and shows an empty state', function () {
 });
 
 it('paginates with twenty schools per page', function () {
+    config(['portal.partners.working_states' => ['BE', 'SN']]);
     Partner::factory()->count(21)->create();
 
     $this->actingAs(ptUser(RoleKey::Coordination))->get(route('partners.index'))->assertOk()->assertSee('21 Schulen')->assertSee('page=2', false);
+});
+
+it('splits the list into all schools in our federal states and the schools we work or worked with', function () {
+    config(['portal.partners.working_states' => ['BE']]);
+    Partner::factory()->create(['name' => 'Berliner Schule', 'attributes' => ['school_type' => 'gymnasium', 'federal_state' => 'BE']]);
+    Partner::factory()->create(['name' => 'Anbahnung Berlin', 'status' => 'to_approach', 'attributes' => ['school_type' => 'gymnasium', 'federal_state' => 'BE']]);
+    Partner::factory()->create(['name' => 'Sachsen Aktiv', 'attributes' => ['school_type' => 'gymnasium', 'federal_state' => 'SN']]);
+    Partner::factory()->past()->create(['name' => 'Ehemalige Schule', 'attributes' => ['school_type' => 'grundschule', 'federal_state' => 'HH']]);
+    Partner::factory()->create(['name' => 'Anbahnung Sachsen', 'status' => 'planned', 'attributes' => ['school_type' => 'gymnasium', 'federal_state' => 'SN']]);
+    $this->actingAs(ptUser(RoleKey::Coordination));
+
+    $this->get(route('partners.index'))->assertSee('Berliner Schule')->assertSee('Anbahnung Berlin')
+        ->assertDontSee('Sachsen Aktiv')->assertDontSee('Ehemalige Schule')->assertDontSee('Anbahnung Sachsen');
+
+    $this->get(route('partners.index', ['ansicht' => 'partner']))->assertSee('Sachsen Aktiv')->assertSee('Ehemalige Schule')
+        ->assertDontSee('Berliner Schule')->assertDontSee('Anbahnung Berlin')->assertDontSee('Anbahnung Sachsen');
+});
+
+it('shows nothing from our federal states when none are configured', function () {
+    config(['portal.partners.working_states' => []]);
+    Partner::factory()->create(['name' => 'Berliner Schule', 'attributes' => ['school_type' => 'gymnasium', 'federal_state' => 'BE']]);
+
+    $this->actingAs(ptUser(RoleKey::Coordination))->get(route('partners.index'))->assertDontSee('Berliner Schule');
 });
 
 // ---------- Anlegen und ändern ----------

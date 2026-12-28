@@ -39,8 +39,7 @@
                         <form method="post" action="{{ route('tasks.store', $project) }}">
                             @csrf
                             <input type="hidden" name="task_status_id" value="{{ $status->id }}">
-                            <label class="vdbs-sr-only" for="add-{{ $status->id }}">Neue Aufgabe in {{ $status->name }}</label>
-                            <input id="add-{{ $status->id }}" class="vdbs-input" type="text" name="title" maxlength="200" placeholder="Neue Aufgabe" required>
+                            <x-vdbs.forms.input id="{{ 'add-'.$status->id }}" name="title" label="{{ 'Neue Aufgabe in '.$status->name }}" :label-hidden="true" maxlength="200" placeholder="Neue Aufgabe" required />
                             <x-vdbs.actions.button type="submit" size="s" variant="secondary" icon="plus">Hinzufügen</x-vdbs.actions.button>
                         </form>
                     </x-slot:footer>

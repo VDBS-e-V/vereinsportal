@@ -27,11 +27,13 @@ class FeedbackLinkController extends Controller
             'max_responses' => ['nullable', 'integer', 'min:1', 'max:5000'],
             'min_responses' => ['nullable', 'integer', 'min:1', 'max:50'],
             'label' => ['nullable', 'string', 'max:100'],
+            'forms' => ['nullable', 'array'],
+            'forms.*' => ['nullable', 'integer', 'exists:feedback_forms,id'],
         ], ['audiences.required' => 'Bitte wählen Sie mindestens eine Gruppe.']);
 
         try {
             foreach ($data['audiences'] as $audience) {
-                $this->links->create($seminar, $audience, $data, $request->user());
+                $this->links->create($seminar, $audience, $data + ['form_id' => $data['forms'][$audience] ?? null], $request->user());
             }
         } catch (DomainException $exception) {
             return back()->withInput()->withErrors(['feedback' => $exception->getMessage()]);

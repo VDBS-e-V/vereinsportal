@@ -7,6 +7,7 @@ use App\Modules\Access\Models\User;
 use App\Modules\Seminars\Enums\ApplicationStatus;
 use App\Modules\Seminars\Models\Seminar;
 use App\Modules\Seminars\Models\SeminarApplication;
+use App\Modules\Seminars\Models\SeminarDocument;
 use App\Modules\Seminars\Models\TeamProfile;
 use App\Modules\Seminars\Services\TeamApplications;
 use DomainException;
@@ -14,6 +15,8 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Storage;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 /** Seminare für Teamende (Bereich Teamende, Berechtigung seminars.apply): offene Seminare, Bewerbung, eigene Seminare, Kalender. */
 class TeamSeminarController extends Controller
@@ -24,7 +27,7 @@ class TeamSeminarController extends Controller
     {
         $user = $this->actor($request);
 
-        $mine = SeminarApplication::query()->where('user_id', $user->id)->with(['seminar.partner', 'seminar.sessions', 'seminar.quotes'])->latest('updated_at')->get()
+        $mine = SeminarApplication::query()->where('user_id', $user->id)->with(['seminar.partner', 'seminar.sessions'])->latest('updated_at')->get()
             ->filter(fn (SeminarApplication $application): bool => $application->seminar !== null);
         $applied = $mine->keyBy('seminar_id');
 
@@ -36,7 +39,7 @@ class TeamSeminarController extends Controller
                 'application' => $application,
                 'canApply' => $application === null || $application->status === ApplicationStatus::Withdrawn,
                 'conflicts' => $this->team->conflicts($user, $seminar),
-                'honorarium' => $this->honorarium($seminar),
+                'honorarium' => $seminar->honorarium_cents,
             ];
         });
 
@@ -50,10 +53,13 @@ class TeamSeminarController extends Controller
 
     public function apply(Request $request, Seminar $seminar): RedirectResponse
     {
-        $data = $request->validate(['note' => ['nullable', 'string', 'max:300'], 'wants_lead' => ['nullable', 'boolean']], ['note.max' => 'Die Nachricht darf höchstens 300 Zeichen lang sein.']);
+        $data = $request->validate(
+            ['note' => ['nullable', 'string', 'max:300'], 'wants_lead' => ['nullable', 'boolean'], 'days' => ['nullable', 'array'], 'days.*' => ['integer']],
+            ['note.max' => 'Die Nachricht darf höchstens 300 Zeichen lang sein.'],
+        );
 
         try {
-            $this->team->apply($seminar, $this->actor($request), $data['note'] ?? null, $request->boolean('wants_lead'));
+            $this->team->apply($seminar, $this->actor($request), $data['note'] ?? null, $request->boolean('wants_lead'), array_key_exists('days', $data) ? array_map('intval', (array) $data['days']) : null);
         } catch (DomainException $exception) {
             return redirect()->route('seminar-applications.index')->withErrors(['apply' => $exception->getMessage()]);
         }
@@ -74,6 +80,36 @@ class TeamSeminarController extends Controller
         return redirect()->route('seminar-applications.index')->with('success', 'Ihr Interesse wurde zurückgezogen.');
     }
 
+    /** Seminaransicht für bestätigte Teamende: Termine, freigegebene Unterlagen, Hinweis zur Seminarleitung. */
+    public function show(Request $request, Seminar $seminar): View
+    {
+        $application = $this->memberApplication($request, $seminar);
+
+        $seminar->load(['partner', 'sessions']);
+
+        return view('seminars.team-seminar', [
+            'seminar' => $seminar,
+            'application' => $application,
+            'documents' => $seminar->documents()->where('visible_to_team', true)->orderBy('kind')->orderBy('id')->get(),
+        ]);
+    }
+
+    /** Freigegebenes Dokument für bestätigte Teamende herunterladen. */
+    public function download(Request $request, Seminar $seminar, SeminarDocument $document): StreamedResponse
+    {
+        $this->memberApplication($request, $seminar);
+        abort_unless($document->seminar_id === $seminar->id && $document->visible_to_team, 404);
+        abort_unless(Storage::disk(SeminarDocument::DISK)->exists($document->path), 404);
+
+        return Storage::disk(SeminarDocument::DISK)->download($document->path, $document->original_name, ['Content-Type' => $document->mime, 'X-Content-Type-Options' => 'nosniff']);
+    }
+
+    private function memberApplication(Request $request, Seminar $seminar): SeminarApplication
+    {
+        return SeminarApplication::query()->where('seminar_id', $seminar->id)->where('user_id', $this->actor($request)->id)
+            ->where('status', ApplicationStatus::Confirmed->value)->firstOrFail();
+    }
+
     public function calendar(Request $request): Response
     {
         return response($this->team->calendar($this->actor($request)), 200, [
@@ -81,22 +117,6 @@ class TeamSeminarController extends Controller
             'Content-Disposition' => 'attachment; filename="vdbs-seminare.ics"',
             'Cache-Control' => 'private, no-store',
         ]);
-    }
-
-    /** Honorar je Teamende und Tag aus dem neuesten Kostenvoranschlag (Überblick, ohne Pauschalen). */
-    private function honorarium(Seminar $seminar): ?int
-    {
-        foreach ($seminar->quotes as $quote) {
-            foreach ((array) $quote->positions as $position) {
-                foreach ((array) ($position['lines'] ?? []) as $line) {
-                    if (($line['key'] ?? null) === 'honorarium') {
-                        return (int) $line['unit_cents'];
-                    }
-                }
-            }
-        }
-
-        return null;
     }
 
     private function actor(Request $request): User

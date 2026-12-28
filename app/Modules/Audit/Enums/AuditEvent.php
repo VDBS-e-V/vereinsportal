@@ -49,11 +49,6 @@ enum AuditEvent: string
     case SeminarUpdated = 'seminar.updated';
     case SeminarDeleted = 'seminar.deleted';
     case SeminarStatusChanged = 'seminar.status_changed';
-    case SeminarQuoteCreated = 'seminar.quote_created';
-    case SeminarQuoteUpdated = 'seminar.quote_updated';
-    case SeminarQuoteDeleted = 'seminar.quote_deleted';
-    case SeminarPricesChanged = 'seminar.prices_changed';
-    case SeminarTextsChanged = 'seminar.texts_changed';
     case SeminarTeamDecided = 'seminar.team_decided';
 
     case ArticleCreated = 'article.created';
@@ -173,11 +168,6 @@ enum AuditEvent: string
             self::SeminarUpdated => 'Seminar geändert',
             self::SeminarDeleted => 'Seminar gelöscht',
             self::SeminarStatusChanged => 'Seminarstatus geändert',
-            self::SeminarQuoteCreated => 'Kostenvoranschlag erstellt',
-            self::SeminarQuoteUpdated => 'Kostenvoranschlag geändert',
-            self::SeminarQuoteDeleted => 'Kostenvoranschlag gelöscht',
-            self::SeminarPricesChanged => 'Preisliste der Seminare geändert',
-            self::SeminarTextsChanged => 'Texte der Seminarprodukte geändert',
             self::SeminarTeamDecided => 'Bewerbung auf Seminar entschieden',
             self::ArticleCreated => 'Artikel angelegt',
             self::ArticleUpdated => 'Artikel geändert',
@@ -257,7 +247,7 @@ enum AuditEvent: string
             self::RoleAssigned, self::RoleEnded => 'roles',
             self::PersonCreated, self::PersonUpdated, self::PersonDeleted => 'people',
             self::PartnerCreated, self::PartnerUpdated, self::PartnerDeleted, self::PartnersImported => 'partners',
-            self::SeminarCreated, self::SeminarUpdated, self::SeminarDeleted, self::SeminarStatusChanged, self::SeminarQuoteCreated, self::SeminarQuoteUpdated, self::SeminarQuoteDeleted, self::SeminarPricesChanged, self::SeminarTextsChanged, self::SeminarTeamDecided, self::SeminarDocumentAdded, self::SeminarDocumentRemoved, self::SeminarClosed, self::SeminarReopened, self::SeminarFolderDownloaded => 'seminars',
+            self::SeminarCreated, self::SeminarUpdated, self::SeminarDeleted, self::SeminarStatusChanged, self::SeminarTeamDecided, self::SeminarDocumentAdded, self::SeminarDocumentRemoved, self::SeminarClosed, self::SeminarReopened, self::SeminarFolderDownloaded => 'seminars',
             self::ArticleCreated, self::ArticleUpdated, self::ArticleDeleted => 'articles',
             self::PageUpdated => 'pages',
             self::EventCreated, self::EventUpdated, self::EventDeleted, self::EventRegistrationsImported, self::EventRegistrationRemoved, self::EventMessageSent => 'events',
@@ -314,7 +304,7 @@ enum AuditEvent: string
     public function tone(): string
     {
         return match ($this) {
-            self::LoginFailed, self::TwoFactorFailed, self::PersonDeleted, self::PartnerDeleted, self::SeminarDeleted, self::SeminarQuoteDeleted, self::AccountAnonymized, self::AccessRequestRejected, self::ArticleDeleted, self::EventDeleted, self::OauthClientDeleted, self::BoardMeetingDeleted, self::BoardResolutionDeleted, self::TaskProjectDeleted => 'error',
+            self::LoginFailed, self::TwoFactorFailed, self::PersonDeleted, self::PartnerDeleted, self::SeminarDeleted, self::AccountAnonymized, self::AccessRequestRejected, self::ArticleDeleted, self::EventDeleted, self::OauthClientDeleted, self::BoardMeetingDeleted, self::BoardResolutionDeleted, self::TaskProjectDeleted => 'error',
             self::SystemTaskRun, self::UserDisabled, self::UserTwoFactorReset, self::TwoFactorDisabled, self::RoleEnded, self::AccountDeletionRequested, self::QualificationDeactivated, self::QualificationRevoked => 'warning',
             self::Login, self::UserEnabled, self::TwoFactorEnabled, self::TeamOnboardingCompleted => 'success',
             default => 'neutral',

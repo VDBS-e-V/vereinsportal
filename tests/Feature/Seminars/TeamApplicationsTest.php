@@ -47,7 +47,7 @@ function taUser(?RoleKey $role = null): User
 
 function taSeminar(array $attributes = [], ?string $start = null): Seminar
 {
-    $seminar = Seminar::factory()->create($attributes + ['status' => SeminarStatus::Scheduled, 'team_needed' => 2, 'application_deadline' => now()->addWeek()->toDateString()]);
+    $seminar = Seminar::factory()->create($attributes + ['status' => SeminarStatus::Scheduled, 'team_needed' => 2, 'published_at' => now(), 'application_deadline' => now()->addWeek()->toDateString()]);
     $day = $start ?? now()->addMonth()->toDateString();
     app(SeminarAdministration::class)->addSession($seminar, ['date' => $day, 'start' => '09:00', 'end' => '15:00'], taUser(RoleKey::Coordination));
 

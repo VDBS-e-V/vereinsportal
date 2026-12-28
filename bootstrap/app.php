@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\CleanRichTextInput;
 use App\Http\Middleware\VerifyBotGuard;
 use App\Modules\Access\Http\Middleware\EnforceTwoFactorSetup;
 use App\Modules\Access\Http\Middleware\EnsureSessionVersion;
@@ -28,7 +29,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias(['bot.guard' => VerifyBotGuard::class]);
 
         // Beendet Sitzungen, deren Version nicht mehr zum Konto passt (Passwortwechsel, E-Mail-Wechsel, "alle abmelden")
-        $middleware->web(append: [EnsureSessionVersion::class]);
+        $middleware->web(append: [CleanRichTextInput::class, EnsureSessionVersion::class]);
 
         // Zwei-Faktor-Pflicht für Rollen mit Verwaltungsrechten (siehe TwoFactorPolicy); danach die Sitzungsprüfung
         $middleware->web(append: [EnforceTwoFactorSetup::class]);

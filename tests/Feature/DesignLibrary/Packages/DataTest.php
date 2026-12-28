@@ -23,3 +23,33 @@ it('renders the data kanban card as link, draggable only with a move url, and fa
     $plain = Blade::render('<x-vdbs.data.kanban-card title="Nur Text" priority="dringend" />');
     expect($plain)->toContain('vdbs-kanban-card--normal')->not->toContain('draggable')->not->toContain('<a ')->toContain('Nur Text');
 });
+
+it('renders data record-item with its class, the slot and the default variant', function () {
+    $html = Blade::render('<x-vdbs.data.record-item>Inhalt</x-vdbs.data.record-item>');
+
+    expect($html)->toContain('vdbs-record-item')->toContain('vdbs-record-item--default')->toContain('Inhalt');
+});
+
+it('falls back to the default variant for unknown values of data record-item', function () {
+    expect(Blade::render('<x-vdbs.data.record-item variant="gibt-es-nicht">x</x-vdbs.data.record-item>'))->toContain('vdbs-record-item--default');
+});
+
+it('renders data record-list with its class, the slot and the default variant', function () {
+    $html = Blade::render('<x-vdbs.data.record-list>Inhalt</x-vdbs.data.record-list>');
+
+    expect($html)->toContain('vdbs-record-list')->toContain('vdbs-record-list--default')->toContain('Inhalt');
+});
+
+it('falls back to the default variant for unknown values of data record-list', function () {
+    expect(Blade::render('<x-vdbs.data.record-list variant="gibt-es-nicht">x</x-vdbs.data.record-list>'))->toContain('vdbs-record-list--default');
+});
+
+it('renders data related-links with its class, the slot and the default variant', function () {
+    $html = Blade::render('<x-vdbs.data.related-links>Inhalt</x-vdbs.data.related-links>');
+
+    expect($html)->toContain('vdbs-related-links')->toContain('vdbs-related-links--default')->toContain('Inhalt');
+});
+
+it('falls back to the default variant for unknown values of data related-links', function () {
+    expect(Blade::render('<x-vdbs.data.related-links variant="gibt-es-nicht">x</x-vdbs.data.related-links>'))->toContain('vdbs-related-links--default');
+});

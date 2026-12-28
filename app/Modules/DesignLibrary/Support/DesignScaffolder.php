@@ -119,6 +119,48 @@ final class DesignScaffolder
     }
 
     /**
+     * Legt die Erklärseite einer vorhandenen Komponente an (Paket + Name müssen schon im Manifest stehen,
+     * siehe createComponent/adopt). Ergänzt im Manifest-Eintrag 'docs' => true.
+     */
+    public function createDocs(string $package, string $name, ?string $title = null): void
+    {
+        $package = self::slug($package);
+        $name = self::slug($name);
+        $manifest = $this->manifest($package);
+        $index = null;
+
+        foreach ($manifest['components'] as $i => $component) {
+            if ($component['name'] === $name) {
+                $index = $i;
+            }
+        }
+
+        if ($index === null) {
+            throw new RuntimeException("Die Komponente „{$name}“ gibt es im Paket „{$package}“ nicht. Erst anlegen: php artisan design:component {$package} {$name}");
+        }
+
+        $component = $manifest['components'][$index];
+        $title = $title !== null && $title !== '' ? $title : $component['title'];
+        $target = "resources/views/design-library/docs/{$package}-{$name}.blade.php";
+
+        if (is_file($this->path($target)) && ! $this->force) {
+            throw new RuntimeException("Die Datei gibt es schon: {$target}. Mit --force überschreiben.");
+        }
+
+        // Aufgenommene Bestandskomponenten haben ihre Beispielseite oft unter einem anderen (Kapitel-)Slug
+        // als <paket>-<name>; neu angelegte (nicht aufgenommene) Komponenten folgen immer diesem Muster.
+        $entrySlug = ($component['adopted'] ?? false) === true
+            ? ($component['entries'][0] ?? "{$package}-{$name}")
+            : "{$package}-{$name}";
+
+        $replace = ['__NAME__' => $name, '__PACKAGE__' => $package, '__TITLE__' => $title, '__PACKAGE_TITLE__' => $manifest['title'], '__PROPS__' => '', '__ENTRY_SLUG__' => $entrySlug];
+        $this->write($this->path($target), $this->render('docs.blade.stub', $replace), true);
+
+        $manifest['components'][$index]['docs'] = true;
+        $this->writeManifest($package, $manifest);
+    }
+
+    /**
      * Prüft ein Paket (oder alle): Dateien, CSS-Import, Beispielseite, Test, keine Farbcodes im CSS.
      *
      * @return list<string> die Probleme (leer = alles in Ordnung)

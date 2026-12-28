@@ -16,7 +16,7 @@
         <x-vdbs.data.stat label="Seminare" value="{{ $t['seminars'] }}" icon="calendar" />
         <x-vdbs.data.stat label="Termine" value="{{ $t['sessions'] }} ({{ str_replace('.', ',', (string) $t['hours']) }} Std.)" icon="clock" />
         <x-vdbs.data.stat label="Teamende (Plätze)" value="{{ $t['team_size'] }}" icon="users" />
-        <x-vdbs.data.stat label="Kostenvoranschläge" value="{{ $euro($t['quote_cents']) }}" icon="clipboard-list" />
+        <x-vdbs.data.stat label="Honorar gesamt" value="{{ $euro($t['honorarium_cents']) }}" icon="clipboard-list" />
     </x-vdbs.layout.grid>
 
     <x-vdbs.data.toolbar label="Statistik filtern" :count="$count" :active="$tags" :reset-href="route('seminar-stats.index')" :search="false">
@@ -30,7 +30,7 @@
             <p>Sobald Seminare abgeschlossen sind, erscheinen sie hier. Zu den gewählten Filtern gibt es nichts.</p>
         </x-vdbs.feedback.empty-state>
     @else
-        <x-vdbs.data.table caption="Abgeschlossene Seminare" :columns="[['key' => 'number', 'label' => 'Nr.'], ['key' => 'title', 'label' => 'Seminar'], ['key' => 'school', 'label' => 'Schule'], ['key' => 'year', 'label' => 'Jahr'], ['key' => 'sessions', 'label' => 'Termine'], ['key' => 'hours', 'label' => 'Stunden'], ['key' => 'team', 'label' => 'Team'], ['key' => 'participants', 'label' => 'Teilnehmende'], ['key' => 'quote', 'label' => 'Kostenvoranschlag']]">
+        <x-vdbs.data.table caption="Abgeschlossene Seminare" :columns="[['key' => 'number', 'label' => 'Nr.'], ['key' => 'title', 'label' => 'Seminar'], ['key' => 'school', 'label' => 'Schule'], ['key' => 'year', 'label' => 'Jahr'], ['key' => 'sessions', 'label' => 'Termine'], ['key' => 'hours', 'label' => 'Stunden'], ['key' => 'team', 'label' => 'Team'], ['key' => 'participants', 'label' => 'Teilnehmende'], ['key' => 'honorarium', 'label' => 'Honorar gesamt']]">
             @foreach ($report['rows'] as $row)
                 <tr>
                     <td style="white-space:nowrap">{{ $row['number'] }}</td>
@@ -41,7 +41,7 @@
                     <td>{{ str_replace('.', ',', (string) $row['hours']) }}</td>
                     <td>{{ $row['team_size'] }}</td>
                     <td>{{ $row['participants'] ?: '–' }}</td>
-                    <td style="white-space:nowrap">{{ $row['quote_cents'] ? $euro($row['quote_cents']) : '–' }}</td>
+                    <td style="white-space:nowrap">{{ $row['honorarium_cents'] ? $euro($row['honorarium_cents']) : '–' }}</td>
                 </tr>
             @endforeach
             <tr>
@@ -50,7 +50,7 @@
                 <td><strong>{{ str_replace('.', ',', (string) $t['hours']) }}</strong></td>
                 <td><strong>{{ $t['team_size'] }}</strong></td>
                 <td><strong>{{ $t['participants'] }}</strong></td>
-                <td style="white-space:nowrap"><strong>{{ $euro($t['quote_cents']) }}</strong></td>
+                <td style="white-space:nowrap"><strong>{{ $euro($t['honorarium_cents']) }}</strong></td>
             </tr>
         </x-vdbs.data.table>
     @endif

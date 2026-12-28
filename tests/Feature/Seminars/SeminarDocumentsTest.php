@@ -59,7 +59,7 @@ function sdUpload($test, Seminar $seminar, array $files, string $kind = 'other',
 
 function sdClose(Seminar $seminar, User $by): SeminarClosure
 {
-    return app(SeminarClosures::class)->close($seminar, [], ['quote' => 'k', 'invoice' => 'k', 'team' => 'k', 'evaluation' => 'k', 'payments' => 'k'], $by);
+    return app(SeminarClosures::class)->close($seminar, [], ['invoice' => 'k', 'team' => 'k', 'evaluation' => 'k', 'payments' => 'k'], $by);
 }
 
 it('stores a pdf privately with kind, title and retention and logs no file name', function () {
@@ -188,13 +188,13 @@ it('shows the checklist with automatic points and refuses a closure without reas
     $coordination = sdUser();
     $this->actingAs($coordination);
 
-    $this->get(route('seminars.closure', $seminar))->assertOk()->assertSee('Checkliste')->assertSee('Kostenvoranschlag liegt vor');
+    $this->get(route('seminars.closure', $seminar))->assertOk()->assertSee('Checkliste');
     $this->post(route('seminars.closure.store', $seminar), [])->assertSessionHasErrors('closure');
     expect($seminar->fresh()->status)->toBe(SeminarStatus::Done);
 
     sdUpload($this, $seminar, [sdPdf('r.pdf')], 'invoice');
     $checklist = app(SeminarClosures::class)->checklist($seminar->fresh());
-    expect($checklist['invoice']['auto'])->toBeTrue()->and($checklist['quote']['auto'])->toBeFalse()->and($checklist['evaluation']['auto'])->toBeFalse();
+    expect($checklist['invoice']['auto'])->toBeTrue()->and($checklist['evaluation']['auto'])->toBeFalse();
 });
 
 it('closes with confirmations and reasons, keeps numbers only in the snapshot and writes the status', function () {
@@ -204,12 +204,12 @@ it('closes with confirmations and reasons, keeps numbers only in the snapshot an
     $this->actingAs(sdUser());
     sdUpload($this, $seminar, [sdPdf('a.pdf')], 'evaluation');
 
-    $this->post(route('seminars.closure.store', $seminar), ['done' => ['payments' => '1'], 'skip_reason' => ['quote' => 'Mündlich vereinbart', 'invoice' => 'Ehrenamtlich']])->assertRedirect(route('seminars.show', $seminar))->assertSessionHas('success');
+    $this->post(route('seminars.closure.store', $seminar), ['done' => ['payments' => '1'], 'skip_reason' => ['invoice' => 'Ehrenamtlich']])->assertRedirect(route('seminars.show', $seminar))->assertSessionHas('success');
 
     $closure = SeminarClosure::query()->first();
     expect($seminar->fresh()->status)->toBe(SeminarStatus::Completed)
         ->and($closure->checklist['team']['state'])->toBe('auto')->and($closure->checklist['evaluation']['state'])->toBe('auto')
-        ->and($closure->checklist['payments']['state'])->toBe('confirmed')->and($closure->checklist['quote'])->toMatchArray(['state' => 'skipped', 'reason' => 'Mündlich vereinbart'])
+        ->and($closure->checklist['payments']['state'])->toBe('confirmed')
         ->and($closure->snapshot)->toMatchArray(['sessions' => 1, 'hours' => 6.0, 'team_size' => 1, 'expected_participants' => 40])
         ->and(json_encode($closure->snapshot))->not->toContain('Geheimer Teamname')->and(json_encode($closure->snapshot))->not->toContain('team@example.org')
         ->and(AuditEntry::query()->where('event', 'seminar.closed')->count())->toBe(1);
@@ -220,7 +220,7 @@ it('lets only durchgeführte seminars be closed and sends the status change to t
     $planned = sdSeminar(SeminarStatus::Confirmed);
 
     $this->get(route('seminars.closure', $planned))->assertRedirect(route('seminars.show', $planned));
-    $this->post(route('seminars.closure.store', $planned), ['skip_reason' => ['quote' => 'x', 'invoice' => 'x', 'team' => 'x', 'evaluation' => 'x', 'payments' => 'x']]);
+    $this->post(route('seminars.closure.store', $planned), ['skip_reason' => ['invoice' => 'x', 'team' => 'x', 'evaluation' => 'x', 'payments' => 'x']]);
     expect($planned->fresh()->status)->toBe(SeminarStatus::Confirmed);
 
     $done = sdSeminar();

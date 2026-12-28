@@ -73,7 +73,7 @@ final class MailDefaults
             ['name' => 'Kontaktblock Vorstand', 'category' => 'kontakt', 'body' => '<p>Der Vorstand<br>{verein}<br>Bei Fragen antworten Sie bitte auf diese Nachricht.</p>'],
             ['name' => 'Ablaufhinweis für Schulen', 'category' => 'seminare', 'body' => '<p>Bitte sorgen Sie dafür, dass ein Raum und die technische Ausstattung bereitstehen und die Klassen pünktlich anwesend sind. Eine Lehrkraft sollte während des Seminars erreichbar sein.</p>'],
             ['name' => 'Hinweis für Teamende (Treffpunkt und Material)', 'category' => 'seminare', 'body' => '<p>Bitte seien Sie rechtzeitig vor Beginn am Treffpunkt. Das Material finden Sie im Portal auf der Seite des Seminars.</p>'],
-            ['name' => 'Hinweis zum Kostenvoranschlag', 'category' => 'seminare', 'body' => '<p>Den Kostenvoranschlag erhalten Sie vor dem Seminar. Er ist bis zum angegebenen Datum gültig.</p>'],
+            ['name' => 'Hinweis zum Honorar', 'category' => 'seminare', 'body' => '<p>Das Honorar entnehmen Sie bitte Ihrem Vertrag. Bei Fragen wenden Sie sich an die Koordination.</p>'],
             ['name' => 'Hinweis auf den Feedbackbogen', 'category' => 'seminare', 'body' => '<p>Nach dem Seminar bitten wir um eine kurze, anonyme Rückmeldung. Den Link finden Sie auf der Seite des Seminars im Portal.</p>'],
             ['name' => 'Hinweis zur Kostenerstattung', 'category' => 'seminare', 'body' => '<p>Auslagen können Sie im Portal als Antrag einreichen: <a href="{antraglink}">{antraglink}</a>. Bitte reichen Sie die Belege mit ein.</p>'],
             ['name' => 'Danke an Ehrenamtliche', 'category' => 'allgemein', 'body' => '<p>Vielen Dank für Ihr ehrenamtliches Engagement. Ohne Sie wäre unsere Arbeit nicht möglich.</p>'],

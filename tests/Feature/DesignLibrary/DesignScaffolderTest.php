@@ -227,6 +227,6 @@ it('has a manifest for every package of the design system and passes the check',
     $this->artisan('design:status')->assertSuccessful();
 });
 
-it('shows the packages page to people with the design permission only', function () {
-    $this->get(route('design-library.packages'))->assertRedirect(route('login'));
+it('shows the design library to people with the design permission only', function () {
+    $this->get(route('design-library.index'))->assertRedirect(route('login'));
 });

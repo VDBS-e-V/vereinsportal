@@ -50,7 +50,10 @@ it('shows the hero image with centered title and solid quick links below', funct
     $html = $this->get('/')->assertOk()->getContent();
 
     expect($html)->toContain('vdbs-hero--image')->toContain('images/portal/hero-bibliothek.jpg')->toContain('vdbs-quick-links--solid')
-        ->toContain('vdbs-quick-link--tone-5')->toContain('Über das Portal')->toContain('Hilfe');
+        ->toContain('Über das Portal')->toContain('Hilfe')
+        // Gruppenfarben (tone 1-6) sind nur für Kategorien/Diagramme vorgesehen, nicht für diese
+        // gleichrangigen Schnellzugriffe (Corporate Design 2026) - einheitliche Markenfläche statt Regenbogen.
+        ->not->toContain('vdbs-quick-link--tone-');
 
     expect(is_file(public_path('images/portal/hero-bibliothek.jpg')) && is_file(public_path('images/portal/kontakt.jpg')))->toBeTrue();
 });

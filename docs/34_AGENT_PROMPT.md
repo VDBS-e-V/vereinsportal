@@ -46,7 +46,6 @@ Arbeite eigenständig, in kleinen, getesteten Schritten. Fragen nur, wenn eine E
 - Jede neue Komponente: Bibliothekseintrag (Registry + resources/views/design-library/entries/<slug>.blade.php),
   Feature-Test (Blade::render), Eintrag in docs/33_DESIGN_SYSTEM_PAKETE.md.
 - Platzhalterbilder: placeholder('hero'), placeholder('teaser', 2) (Konvention in public/images/placeholder/README.md).
-- Dateien unter resources/css/vdbs/components/_legacy/ nicht anfassen, nicht einbinden.
 - CSS des Nutzers (falls er es bereits geschrieben hat) nie überschreiben; bei Konflikten zuerst `git diff` prüfen.
 
 ## Kernregeln Backend

@@ -4,6 +4,7 @@ namespace Database\Factories;
 
 use App\Modules\Partners\Enums\PartnerStatus;
 use App\Modules\Partners\Enums\PartnerType;
+use App\Modules\Partners\Models\Coordination;
 use App\Modules\Partners\Models\Partner;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
@@ -21,6 +22,7 @@ class PartnerFactory extends Factory
         return [
             'public_id' => (string) Str::ulid(),
             'type' => PartnerType::School,
+            'coordination_id' => Coordination::factory(),
             'name' => fake()->unique()->company().' Schule',
             'city' => fake()->city(),
             'country_code' => 'DE',

@@ -11,9 +11,7 @@ use App\Modules\Partners\Models\PartnerUser;
 use App\Modules\Partners\Services\SchoolAccounts;
 use App\Modules\Seminars\Enums\SeminarStatus;
 use App\Modules\Seminars\Enums\SeminarType;
-use App\Modules\Seminars\Http\Controllers\SeminarQuoteController;
 use App\Modules\Seminars\Models\Seminar;
-use App\Modules\Seminars\Models\SeminarQuote;
 use App\Modules\Seminars\Services\SchoolRequests;
 use App\Support\Html\RichText;
 use DomainException;
@@ -24,8 +22,8 @@ use Illuminate\Validation\Rule;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 /**
- * Bereich Schulen: Konten mit der Rolle Schule sehen nur Seminare und Kostenvoranschläge der eigenen Schule, können ein Seminar anfragen,
- * Termin und Kostenvoranschlag bestätigen und der Koordination eine Rückmeldung schicken. Alles andere bleibt der Koordination vorbehalten.
+ * Bereich Schulen: Konten mit der Rolle Schule sehen nur Seminare der eigenen Schule, können ein Seminar anfragen,
+ * den Termin bestätigen und der Koordination eine Rückmeldung schicken. Alles andere bleibt der Koordination vorbehalten.
  */
 class SchoolAreaController extends Controller
 {
@@ -35,7 +33,7 @@ class SchoolAreaController extends Controller
     {
         $account = $this->account($request);
 
-        $seminars = Seminar::query()->where('partner_id', $account->partner_id)->whereNotIn('status', [SeminarStatus::Cancelled->value])->with(['sessions', 'quotes'])
+        $seminars = Seminar::query()->where('partner_id', $account->partner_id)->whereNotIn('status', [SeminarStatus::Cancelled->value])->with(['sessions'])
             ->orderByDesc('updated_at')->get();
 
         return view('school.home', [
@@ -72,18 +70,6 @@ class SchoolAreaController extends Controller
         return redirect()->route('school.home')->with('success', 'Ihre Anfrage ist bei der Koordination eingegangen. Sie meldet sich bei Ihnen.');
     }
 
-    /** Der Kostenvoranschlag der eigenen Schule als Druckansicht (immer die aktuelle Fassung). */
-    public function quote(Request $request, SeminarQuote $quote): View
-    {
-        $account = $this->account($request);
-
-        abort_unless($quote->partner_id === $account->partner_id, 404);
-
-        $request->query->remove('fassung');
-
-        return app(SeminarQuoteController::class)->print($request, $quote)->with('back', route('school.home'));
-    }
-
     public function confirm(Request $request, Seminar $seminar): RedirectResponse
     {
         $account = $this->account($request);
@@ -96,7 +82,7 @@ class SchoolAreaController extends Controller
             return redirect()->route('school.home')->withErrors(['school' => $exception->getMessage()]);
         }
 
-        return redirect()->route('school.home')->with('success', 'Danke! Die Koordination weiß jetzt, dass Sie Termin und Kostenvoranschlag bestätigt haben.');
+        return redirect()->route('school.home')->with('success', 'Danke! Die Koordination weiß jetzt, dass Sie den Termin bestätigt haben.');
     }
 
     public function feedback(Request $request, Seminar $seminar): RedirectResponse

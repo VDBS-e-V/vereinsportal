@@ -7,6 +7,7 @@ use App\Modules\Contacts\Models\TeamContact;
 use App\Modules\Seminars\Enums\ApplicationStatus;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /** Modul: Seminars. Bewerbung eines Teamenden-Kontos auf ein Seminar. */
 class SeminarApplication extends Model
@@ -16,6 +17,12 @@ class SeminarApplication extends Model
     protected function casts(): array
     {
         return ['status' => ApplicationStatus::class, 'decided_at' => 'datetime', 'wants_lead' => 'boolean', 'is_lead' => 'boolean', 'guest_competences' => 'array', 'guest_consent_contact' => 'boolean', 'confirmed_at' => 'datetime'];
+    }
+
+    /** @return HasMany<SeminarApplicationDay, $this> */
+    public function days(): HasMany
+    {
+        return $this->hasMany(SeminarApplicationDay::class, 'seminar_application_id');
     }
 
     /** @return BelongsTo<Seminar, $this> */

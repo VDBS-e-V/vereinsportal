@@ -61,8 +61,20 @@
 .vdbs-dropdown__menu form { display: contents; }
 .vdbs-dropdown__menu hr { margin: var(--space-1) 0; border: 0; border-top: var(--border-width) solid var(--border-default); }
 
+/* Profilkopf: wer gerade angemeldet ist, bevor die Aktionen folgen (z. B. Nutzermenü im Kopfbereich) */
+.vdbs-dropdown__profile { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-3); }
+.vdbs-dropdown__profile-text { min-width: 0; }
+.vdbs-dropdown__profile-name { margin: 0; overflow: hidden; font-weight: var(--font-weight-bold); text-overflow: ellipsis; white-space: nowrap; }
+.vdbs-dropdown__profile-email { margin: 0; overflow: hidden; color: var(--text-muted); font-size: var(--font-size-small); text-overflow: ellipsis; white-space: nowrap; }
+
+/* Im Kopfbereich (Corporate Design 2026): lila Markenkante oben, Hover in Mint - einheitlich mit den
+   anderen Aufklappmenüs der Kopfzeile (Submenü, Überlaufmenü, siehe header.css). Andere Einsatzorte
+   von <x-vdbs.navigation.dropdown> (z. B. Telefonnummern) bleiben beim neutralen Grundstil. */
+.vdbs-header .vdbs-dropdown__menu { border-top: 3px solid var(--bg-header-footer); }
+.vdbs-header .vdbs-dropdown__item:hover { background: var(--bg-accent-soft); }
+
 /* Menü im aufgeklappten Kopfbereich (Handy/Tablet): Liste in der Seite statt schwebend */
-@media (max-width: 1099px) {
+@media (max-width: 1535px) {
     .vdbs-header .vdbs-dropdown { display: block; width: 100%; }
     .vdbs-header .vdbs-dropdown__trigger { width: 100%; justify-content: space-between; }
     .vdbs-header .vdbs-dropdown__menu { position: static; box-shadow: none; }

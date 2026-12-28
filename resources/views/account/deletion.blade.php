@@ -20,9 +20,9 @@
     </x-vdbs.content.prose>
 
     @if ($blockers === [])
-        <p style="margin-top:var(--space-6)">
+        <x-vdbs.feedback.danger-zone title="Konto löschen" :description="'Ihr Konto wird gesperrt und nach '.$graceDays.' Tagen endgültig gelöscht, wenn Sie nicht vorher abbrechen.'" style="margin-top:var(--space-6)">
             <x-vdbs.actions.button variant="danger" icon="trash-2" data-vdbs-dialog-open="delete-account">Konto löschen</x-vdbs.actions.button>
-        </p>
+        </x-vdbs.feedback.danger-zone>
 
         <x-vdbs.overlays.confirm-dialog id="delete-account" title="Konto löschen?" variant="danger" :action="route('account.deletion.request')" :phrase="$phrase" confirm-label="Löschung beantragen">
             <p>Ihr Konto wird gesperrt und nach {{ $graceDays }} Tagen endgültig gelöscht, wenn Sie nicht vorher abbrechen.</p>

@@ -2,7 +2,7 @@
 
 namespace App\Modules\Seminars\Enums;
 
-/** Leistungsart eines Seminars. Bestimmt die Voreinstellungen des Kostenrechners (siehe QuoteCalculator::defaults). */
+/** Art eines Seminars (SV-Tage, SV-Coaching, SV-Wahl, Begleitung GSV-Sitzungen). */
 enum SeminarType: string
 {
     case SvDays = 'sv_days';
@@ -17,16 +17,6 @@ enum SeminarType: string
             self::Coaching => 'SV-Coaching',
             self::Election => 'SV-Wahl',
             self::GsvSupport => 'Begleitung GSV-Sitzungen',
-        };
-    }
-
-    /** Was die Stückzahl des Produkts zählt (Tage, Treffen, Sitzungen). */
-    public function unit(): string
-    {
-        return match ($this) {
-            self::SvDays => 'Tage',
-            self::Coaching, self::Election => 'Treffen',
-            self::GsvSupport => 'Sitzungen',
         };
     }
 

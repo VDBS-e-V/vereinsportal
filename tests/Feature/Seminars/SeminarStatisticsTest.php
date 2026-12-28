@@ -45,7 +45,7 @@ function ssClosed(array $attributes = [], string $day = '2026-03-10', ?User $by 
     $seminar = Seminar::factory()->create($attributes + ['status' => SeminarStatus::Done, 'expected_participants' => 30]);
     $by ??= ssUser();
     app(SeminarAdministration::class)->addSession($seminar, ['date' => $day, 'start' => '09:00', 'end' => '15:00'], $by);
-    app(SeminarClosures::class)->close($seminar->fresh(), [], ['quote' => 'x', 'invoice' => 'x', 'team' => 'x', 'evaluation' => 'x', 'payments' => 'x'], $by);
+    app(SeminarClosures::class)->close($seminar->fresh(), [], ['invoice' => 'x', 'team' => 'x', 'evaluation' => 'x', 'payments' => 'x'], $by);
 
     return $seminar->fresh();
 }

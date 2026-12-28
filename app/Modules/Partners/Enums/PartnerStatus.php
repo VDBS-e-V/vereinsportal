@@ -5,6 +5,7 @@ namespace App\Modules\Partners\Enums;
 /** Stand der Partnerschaft: von „soll angesprochen werden“ bis „vergangen“. */
 enum PartnerStatus: string
 {
+    case InList = 'in_list';
     case ToApproach = 'to_approach';
     case Planned = 'planned';
     case Discussion = 'discussion';
@@ -15,6 +16,7 @@ enum PartnerStatus: string
     public function label(): string
     {
         return match ($this) {
+            self::InList => 'In der Liste',
             self::ToApproach => 'Soll angesprochen werden',
             self::Planned => 'In Planung',
             self::Discussion => 'In Vorbesprechung',
@@ -37,6 +39,18 @@ enum PartnerStatus: string
     public function isPipeline(): bool
     {
         return in_array($this, [self::ToApproach, self::Planned, self::Discussion], true);
+    }
+
+    /** Mit dem Verein zusammengearbeitet: aktuell oder früher. */
+    public static function collaboratedValues(): array
+    {
+        return [self::Active->value, self::Paused->value, self::Past->value];
+    }
+
+    /** Reihenfolge für die Sortierung nach Status (nicht alphabetisch). @return list<string> */
+    public static function sortOrder(): array
+    {
+        return array_map(fn (self $case): string => $case->value, [self::Active, self::Discussion, self::Planned, self::Paused, self::ToApproach, self::Past, self::InList]);
     }
 
     /** @return list<string> Werte der Anbahnung */
@@ -62,6 +76,7 @@ enum PartnerStatus: string
 
         return match ($key) {
             'inaktiv', 'inactive' => self::Paused,
+            'in der liste', 'liste' => self::InList,
             'angesprochen werden', 'ansprechen' => self::ToApproach,
             'planung' => self::Planned,
             'vorbesprechung' => self::Discussion,

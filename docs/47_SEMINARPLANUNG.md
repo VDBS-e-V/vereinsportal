@@ -64,7 +64,9 @@ Modul `app/Modules/Seminars`.
 Das Protokoll (Audit) bekommt Ereignisse wie `seminar.created`, `seminar.status_changed`, `seminar.quote_created`, nur mit Feldnamen. Namen und
 Geburtsdaten der Anmeldungen stehen nie im allgemeinen Protokoll.
 
-## 6 Kostenrechner (Kostenvoranschlag)
+## 6 Kostenrechner (entfallen)
+
+**Stand: entfallen.** Angebote und der Kostenrechner sind aus dem Seminarbereich entfernt. Das Honorar wird direkt am Seminar als Betrag eingetragen (siehe `48_SEMINARE.md`, Abschnitt Honorar). Der folgende Abschnitt beschreibt nur die frühere Planung.
 
 Nur Kostenvoranschläge. Grundlage ist die Excel-Tabelle. Die Grunddaten werden im Portal gepflegt und **versioniert**, damit alte Voranschläge ihren
 Preisstand behalten (Preisstand Excel: Oktober 2025).

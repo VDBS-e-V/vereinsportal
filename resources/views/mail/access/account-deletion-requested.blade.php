@@ -1,11 +1,9 @@
-<!DOCTYPE html>
-<html lang="de">
-<body style="font-family: Arial, Helvetica, sans-serif; color: #0f172a; line-height: 1.5;">
-    <p>Guten Tag,</p>
-    <p>für Ihr Konto im Portal des Verbands für Demokratiebildung und Bibliotheken an Schulen e. V. wurde die Löschung beantragt. Das Konto ist ab sofort gesperrt und wird am {{ $until }} ({{ $graceDays }} Tage nach dem Antrag) endgültig gelöscht.</p>
-    <p>Wenn Sie es sich anders überlegen, brechen Sie die Löschung bis dahin über diesen Link ab:</p>
-    <p><a href="{{ $cancelUrl }}">Löschung abbrechen</a></p>
-    <p>Haben Sie die Löschung nicht beantragt, brechen Sie sie bitte ebenfalls ab und ändern Sie Ihr Passwort.</p>
-    <p>Verband für Demokratiebildung und Bibliotheken an Schulen e. V.</p>
-</body>
-</html>
+@extends('mail.layouts.vdbs')
+
+@section('content')
+<p style="margin:0 0 16px;">Guten Tag,</p>
+    <p style="margin:0 0 16px;">für Ihr Konto im Portal des Verbands für Demokratiebildung und Bibliotheken an Schulen e. V. wurde die Löschung beantragt. Das Konto ist ab sofort gesperrt und wird am {{ $until }} ({{ $graceDays }} Tage nach dem Antrag) endgültig gelöscht.</p>
+    <p style="margin:0 0 16px;">Wenn Sie es sich anders überlegen, brechen Sie die Löschung bis dahin über diesen Link ab:</p>
+    <table role="presentation" cellpadding="0" cellspacing="0" style="margin:8px 0 20px;"><tr><td style="background:#087749;padding:12px 22px;"><a href="{{ $cancelUrl }}" style="font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:bold;color:#ffffff;text-decoration:none;">Löschung abbrechen</a></td></tr></table>
+    <p style="margin:0 0 16px;">Haben Sie die Löschung nicht beantragt, brechen Sie sie bitte ebenfalls ab und ändern Sie Ihr Passwort.</p>
+@endsection

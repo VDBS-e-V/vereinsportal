@@ -9,16 +9,18 @@
 <x-layouts.app title="Offene Seminare" width="wide">
     <x-vdbs.layout.page-header title="Offene Seminare für Sie" lead="Angemeldet als {{ $contact->email }}. Der Zugang gilt nur für Bewerbungen auf Seminare." :breadcrumb="$crumbs">
         <x-slot:actions>
-            <form method="post" action="{{ route('access.logout') }}">@csrf
-                <x-vdbs.actions.button type="submit" variant="secondary" icon="log-out">Abmelden</x-vdbs.actions.button>
-            </form>
+            <x-vdbs.forms.form :action="route('access.logout')" :summary="false">
+                <x-slot:actions>
+                    <x-vdbs.actions.button type="submit" variant="secondary" icon="log-out">Abmelden</x-vdbs.actions.button>
+                </x-slot:actions>
+            </x-vdbs.forms.form>
         </x-slot:actions>
     </x-vdbs.layout.page-header>
 
     <x-vdbs.forms.error-summary />
 
     <section aria-labelledby="open-heading">
-        <h2 id="open-heading" style="font-size:var(--font-size-h3)">Seminare mit Teambedarf</h2>
+        <h2 id="open-heading">Seminare mit Teambedarf</h2>
         @if ($seminars->isEmpty())
             <x-vdbs.feedback.empty-state title="Zurzeit sucht kein Seminar ein Team" icon="calendar">
                 <p>Sobald ein Seminar Teamende sucht, erscheint es hier und Sie bekommen eine Nachricht.</p>
@@ -72,7 +74,7 @@
 
     @if ($mine->isNotEmpty())
         <section aria-labelledby="mine-heading" style="margin-top:var(--space-8)">
-            <h2 id="mine-heading" style="font-size:var(--font-size-h3)">Ihre Bewerbungen</h2>
+            <h2 id="mine-heading">Ihre Bewerbungen</h2>
             <x-vdbs.data.table caption="Ihre Bewerbungen" :columns="[['key' => 'select', 'label' => 'Auswahl', 'selectAll' => 'withdraw-form'], ['key' => 'title', 'label' => 'Seminar'], ['key' => 'state', 'label' => 'Stand']]">
                 @foreach ($mine as $application)
                     <tr>
@@ -96,7 +98,7 @@
     @endif
 
     <section aria-labelledby="profile-heading" style="margin-top:var(--space-8)">
-        <h2 id="profile-heading" style="font-size:var(--font-size-h3)">Ihre Angaben</h2>
+        <h2 id="profile-heading">Ihre Angaben</h2>
         <p>Für eine Bewerbung brauchen wir Ihren Namen. Telefon und Anschrift sind freiwillig; die Anschrift brauchen wir erst für einen Vertrag.</p>
         <x-vdbs.forms.form :action="route('access.profile')">
             <x-vdbs.forms.form-grid :columns="2">

@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 /** Modul: Feedback. Ein Rückmeldeformular für eine Zielgruppe (SuS, Lehrkräfte, Teamende) mit Fragen; jede Änderung erzeugt eine neue Version. */
 class FeedbackForm extends Model
 {
-    public const AUDIENCES = ['students' => 'Schülerinnen und Schüler', 'teachers' => 'Lehrkräfte', 'team' => 'Teamende'];
+    public const AUDIENCES = ['students' => 'Schüler:innen (SuS)', 'teachers' => 'Lehrkräfte (LuL)', 'team' => 'Teamende'];
 
     protected $fillable = ['key', 'audience', 'title', 'intro', 'version', 'questions', 'active', 'updated_by_user_id'];
 

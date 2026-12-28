@@ -4,6 +4,16 @@
  * Quelle: VDBS-Web-Styleguide.md (Stand 2026-10-26, VDBS-Markenpaket v7.2 /
  * Farbsystem v6.0) und die Entscheidungen aus der Entwicklung der Design-Bibliothek.
  *
+ * Primitiv-Werte seit 2026-12 auf das neue, vom Verband vorgelegte Corporate
+ * Design umgestellt ("Corporate_Design.pdf": Primär Mint #24F09B / Sekundär
+ * Lila #3C005A / Hintergrund #FAF8F5 / Schrift #211F2B, Schriften Lato +
+ * NeulandFont) — die MethodenMatrix hat dieselbe Vorgabe bereits zuvor
+ * umgesetzt (siehe docs/WEB_DESIGN_PAKET.md dort). Nur die PRIMITIVE wurden
+ * angepasst; die hier gewachsenen Semantik-Namen (--bg-action, --bg-brand, …)
+ * bleiben bewusst unverändert — das ist die dokumentierte Abweichung
+ * gegenüber der MethodenMatrix, die ihre Semantik-Ebene wörtlich nach dem
+ * Styleguide umbenannt hat.
+ *
  * Drei Ebenen — jede verweist nur auf die darunterliegende:
  *
  *   1. PRIMITIVE   --color-*, --alpha-*       die festen Werte. NUR hier stehen Farbcodes (#…, rgb(…)).
@@ -29,11 +39,12 @@
  * 1. PRIMITIVE — die festen Werte
  * ============================================================ */
 :root {
-    /* Marken-Grundfarben (Markenpaket v7.2) */
-    --color-gruen: #2dc08e;
-    --color-ink: #0f172a;
+    /* Marken-Grundfarben (Corporate Design 2026) */
+    --color-gruen: #24f09b;
+    --color-ink: #211f2b;
     --color-weiss: #ffffff;
-    --color-lila: #58275a;
+    --color-off-white: #faf8f5; /* Styleguide-Hintergrundfarbe der Seitenfläche */
+    --color-lila: #3c005a;
     --color-schwarz: #000000; /* nur für Schatten im Dark Mode */
 
     /* Gruppenfarben — nur für Kategorien/Diagramme/Gruppen-Marken, in dieser Reihenfolge */
@@ -45,19 +56,19 @@
     --color-group-6: #f5912b; /* Orange – Sechseck, ab 6 Gruppen */
 
     /* Grüntöne */
-    --color-gruen-dunkel: #057f5b; /* Aktion (mit Weiß 5,0:1), Links */
-    --color-gruen-dunkler: #046a4d; /* Hover der Aktion und der Links */
-    --color-gruen-hell: #dcf8ea; /* ruhige Hinweisflächen */
+    --color-gruen-dunkel: #087749; /* Aktion (mit Weiß 5,6:1), Links */
+    --color-gruen-dunkler: #065635; /* Hover der Aktion und der Links */
+    --color-gruen-hell: #e9fdf5; /* ruhige Hinweisflächen */
     --color-gruen-leuchtend: #40cd9a; /* Grün auf dunklen Flächen (Dark Mode) */
-    --color-gruen-pastell: #a8e6cf; /* Vereinsname auf dunklen Flächen */
-    --color-gruen-aktion-hover: #046045; /* Button primär Hover (deutlich dunkler als die Fläche) */
-    --color-gruen-gedrueckt: #034532; /* Button primär gedrückt */
-    --color-gruen-hell-hover: #c3ecd6; /* Button sekundär Hover */
-    --color-lila-hover: #301531; /* Button primär Hover */
-    --color-lila-gedrueckt: #1e0e1f;
-    --color-lila-hell: #efe6f0; /* Button sekundär */
-    --color-lila-hell-hover: #e0cfe2;
-    --color-lila-hell-gedrueckt: #d0b6d3;
+    --color-gruen-pastell: #92f8cd; /* Vereinsname auf dunklen Flächen */
+    --color-gruen-aktion-hover: #065635; /* Button primär Hover (deutlich dunkler als die Fläche) */
+    --color-gruen-gedrueckt: #044128; /* Button primär gedrückt */
+    --color-gruen-hell-hover: #b9fadf; /* Button sekundär Hover */
+    --color-lila-hover: #250038; /* Button primär Hover */
+    --color-lila-gedrueckt: #27003a;
+    --color-lila-hell: #ebe5ef; /* Button sekundär */
+    --color-lila-hell-hover: #d1c3d8;
+    --color-lila-hell-gedrueckt: #b199bd;
     --color-gruen-nacht: #1f8362; /* Dark Mode: Button grün */
     --color-gruen-nacht-hover: #18644b;
     --color-gruen-nacht-gedrueckt: #114937;
@@ -74,17 +85,19 @@
     --color-lila-nacht-tint-gedrueckt: #4a3b58;
     --color-lila-nacht-text: #c379d2;
     --color-lila-nacht-text-hover: #d095dc;
-    --color-grau-deaktiviert: #e8ecea; /* deaktivierte Buttons */
-    --color-grau-deaktiviert-text: #5b6863;
+    --color-grau-deaktiviert: #e5e3e7; /* deaktivierte Buttons */
+    --color-grau-deaktiviert-text: #706d78;
 
     /* Graustufen (hell) */
     --color-grau-hell: #f5f7f6;
-    --color-grau-band: #ebefed; /* graue Streifen über die volle Breite (Abschnitt „band“) */
-    --color-grau-linie: #d4dbd8;
-    --color-grau-rahmen: #7f8d88;
-    --color-grau-text: #52605b;
+    --color-grau-band: #e5e3e7; /* graue Streifen über die volle Breite (Abschnitt „band“) */
+    --color-grau-linie: #d0ced3;
+    --color-grau-rahmen: #706d78;
+    --color-grau-text: #5c5a65;
 
-    /* Marineblau: Vereinsname im Footer */
+    /* Marineblau: Vereinsname im Footer — als Vereinsportal-eigene Abweichung bewusst beibehalten
+       (die MethodenMatrix hat diesen Ton auf das Marken-Lila umgestellt; für das Vereinsportal liegt
+       dazu keine Entscheidung vor, siehe docs/DECISIONS.md vor einer etwaigen Angleichung). */
     --color-marine: #0b3a5a;
 
     /* Status */
@@ -138,14 +151,21 @@
  * ============================================================ */
 :root {
     /* Flächen */
-    --bg-page: var(--color-weiss);
-    --bg-surface: var(--color-grau-hell); /* Karten, Infoboxen, Tabellenzeilen */
+    --bg-page: var(--color-off-white); /* Corporate Design 2026: Styleguide-Hintergrundfarbe statt reinem Weiß */
+    --bg-surface: var(--color-grau-hell); /* Karten, Infoboxen, Tabellenzeilen — bleibt heller als --bg-page, damit Karten sich abheben */
     --bg-band: var(--color-grau-band); /* Abschnitte mit grauem Hintergrund (etwas grauer als Karten, damit weiße Karten darauf stehen) */
-    --bg-accent-soft: var(--color-gruen-hell); /* ruhige Hinweisflächen */
+    --bg-accent-soft: var(--color-gruen-hell); /* ruhige Hinweisflächen (z. B. KnowledgeBox) */
+    --bg-accent-soft-lila: var(--color-lila-hell); /* ruhige lila Hinweisflächen (z. B. ReflectionBox) */
     --bg-header-footer: var(--color-lila); /* Kopf-/Fußbereich, Statement-Flächen */
     --bg-brand: var(--color-gruen); /* helles Markengrün: Akzente, Hover-Flächen; Schrift darauf: Ink */
     --bg-action: var(--color-gruen-dunkel); /* Primäre Aktion: Buttons, Login, Pfeilflächen; Schrift darauf: Weiß */
     --bg-action-hover: var(--color-gruen-dunkler);
+
+    /* Markierungsfläche (.vdbs-highlight), Corporate Design 2026 */
+    --bg-highlight: var(--color-gruen); /* Mint-Fläche */
+    --text-on-highlight: var(--color-lila); /* Lila-Schrift */
+    --bg-highlight-alt: var(--bg-header-footer); /* Lila-Fläche */
+    --text-on-highlight-alt: var(--color-gruen-pastell); /* Mint-Schrift */
 
     /* Schrift */
     --text-default: var(--color-ink);
@@ -156,6 +176,7 @@
     --text-link: var(--color-gruen-dunkel);
     --text-link-hover: var(--color-gruen-dunkler);
     --text-org: var(--color-marine);
+    --text-accent-lila: var(--color-lila); /* Überschriften auf Reflexions-/Markenflächen in Lila */
 
     /* Rahmen und Fokus */
     --border-default: var(--color-grau-linie); /* rein dekorativ */
@@ -175,7 +196,7 @@
     --btn-green-soft: var(--color-gruen-hell);
     --btn-green-soft-hover: var(--color-gruen-hell-hover);
     --btn-green-soft-press: var(--color-gruen-pastell);
-    --btn-green-text: var(--color-gruen-dunkel);
+    --btn-green-text: var(--color-gruen-dunkler); /* Textbutton auf grauen Bändern: mind. 4,5:1 */
     --btn-green-text-hover: var(--color-gruen-dunkler);
     --btn-lila-solid: var(--color-lila);
     --btn-lila-solid-hover: var(--color-lila-hover);
@@ -189,6 +210,13 @@
     --btn-on-soft: var(--color-ink);
     --btn-disabled-bg: var(--color-grau-deaktiviert);
     --btn-disabled-fg: var(--color-grau-deaktiviert-text);
+
+    /* Aktivierend: eigene, tonfarben-unabhängige Rolle für besondere Handlungsaufforderungen
+       (Corporate Design 2026) - Mint-Fläche, Lila-Schrift, unabhängig von tone="green|lila". */
+    --btn-activating-bg: var(--color-gruen);
+    --btn-activating-bg-hover: var(--color-gruen-pastell);
+    --btn-activating-bg-press: var(--color-gruen-leuchtend);
+    --btn-activating-fg: var(--color-lila);
 
     /* Status: Schrift, Fläche und Rand; Hinweise und Badges bauen darauf auf */
     --text-error: var(--color-fehler);
@@ -224,17 +252,17 @@
     /* Flächen mit eigener Farbe — gelten in beiden Themes unverändert:
        dunkle Flächen (Lila, Ink, Bild), Markenflächen (Grün), Bilder */
     --on-dark-fg: var(--color-weiss);
-    --on-dark-line: var(--alpha-weiss-60);
+    --on-dark-line: var(--alpha-weiss-85);
     --on-dark-hover: var(--alpha-weiss-15);
     --on-dark-fill-soft: var(--alpha-weiss-25);
     --on-dark-solid: var(--color-weiss);
     --on-dark-solid-fg: var(--color-ink);
     --on-dark-danger: var(--color-fehler-leuchtend);
     --on-dark-danger-hover: var(--color-fehler-pastell);
-    /* Primär auf dunklen Flächen (Lila, Ink, Bild): Grün in mittlerer Helligkeit mit weißer Schrift (gleiche Logik wie die helle Seite) */
-    --on-dark-primary: var(--color-gruen-nacht);
-    --on-dark-primary-hover: var(--color-gruen-nacht-hover);
-    --on-dark-primary-press: var(--color-gruen-nacht-gedrueckt);
+    /* Primär auf dunklen Flächen (Lila, Ink, Bild): Aktionsgrün mit weißer Schrift (mind. 4,5:1, gleiche Logik wie die helle Seite) */
+    --on-dark-primary: var(--color-gruen-dunkel);
+    --on-dark-primary-hover: var(--color-gruen-dunkler);
+    --on-dark-primary-press: var(--color-gruen-gedrueckt);
     --on-dark-primary-fg: var(--color-weiss);
     /* Nachtfläche: die Fläche des Dunkelmodus (Graphit) als Beispiel- und Einbettungsfläche auch im hellen Theme; Buttons darauf nutzen die Töne des Dunkelmodus */
     --night-bg: var(--color-graphit-950);
@@ -308,15 +336,23 @@
     --transition-fast: 150ms ease-out;
     --transition-base: 200ms ease-out;
 
-    /* Typografie — Hausschrift Lato, selbst gehostet (kein Google-Fonts-CDN) */
+    /* Typografie — Hausschrift Lato, selbst gehostet (kein Google-Fonts-CDN).
+       NeulandFont nur für --font-size-display (Hero-/Kampagnentitel, Styleguide:
+       "Überschriften - Neulandfont"); alle anderen Überschriften bleiben Lato Bold/Black
+       (Styleguide: "Kopfzeile Text - Lato Regular Bold"). */
     --font-family-base: "Lato", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --font-family-display: "NeulandFont", "Lato", "Segoe UI", system-ui, -apple-system, sans-serif;
 
-    --font-size-display: 2.5rem; /* 40px – Hero/Kampagnentitel */
-    --font-size-h1: 2rem; /* 32px */
-    --font-size-h2: 1.5rem; /* 24px */
-    --font-size-h3: 1.25rem; /* 20px */
-    --font-size-h4: 1.125rem; /* 18px */
-    --font-size-body-lg: 1.125rem; /* 18px – lange Lesetexte */
+    /* Fluid-Type-Scale (Corporate Design 2026): Überschriften und Hero-Titel wachsen zwischen
+       Mobil- und Desktop-Breite stufenlos mit statt bei fester Größe zu bleiben.
+       clamp(Mobil-Minimum, fluider Zwischenwert, Desktop-Maximum). */
+    --font-size-display: clamp(2.5rem, 1.818rem + 2.727vw, 4rem); /* 40px Mobil / 64px Desktop – Hero/Kampagnentitel */
+    --font-size-h1: clamp(2rem, 1.545rem + 1.818vw, 3rem); /* 32px Mobil / 48px Desktop */
+    --font-size-h2: clamp(1.75rem, 1.523rem + 0.909vw, 2.25rem); /* 28px Mobil / 36px Desktop */
+    --font-size-h3: clamp(1.5rem, 1.386rem + 0.455vw, 1.75rem); /* 24px Mobil / 28px Desktop */
+    --font-size-h4: clamp(1.25rem, 1.193rem + 0.227vw, 1.375rem); /* 20px Mobil / 22px Desktop */
+    --font-size-h5: clamp(1rem, 0.943rem + 0.227vw, 1.125rem); /* 16px Mobil / 18px Desktop – kleinere Überschriftenebene */
+    --font-size-body-lg: clamp(1.125rem, 1.068rem + 0.227vw, 1.25rem); /* 18px Mobil / 20px Desktop – lange Lesetexte */
     --font-size-body: 1rem; /* 16px – Standard, Minimum für Kerninhalte */
     --font-size-small: 0.875rem; /* 14px – Meta, Captions, Labels */
     --font-size-caption: 0.75rem; /* 12px – sparsam, Mindestkontrast bleibt Pflicht */
@@ -342,6 +378,7 @@
     --space-8: 3rem; /* 48px */
     --space-10: 4rem; /* 64px */
     --space-12: 6rem; /* 96px */
+    --space-14: 8rem; /* 128px - Corporate-Design-Vorgabe */
 
     /* Größen und Linien */
     --size-touch: 2.75rem; /* 44px – Mindestgröße für Bedienelemente (WCAG 2.5.5) */
@@ -368,7 +405,9 @@
     /* Breakpoints (Mobile-First, min-width) */
     --bp-sm: 480px; /* große Mobilgeräte */
     --bp-md: 768px; /* Tablet */
-    --bp-menu: 1100px; /* ab hier steht die volle Navigation im Kopfbereich */
+    --bp-menu: 1536px; /* ab hier steht die volle Navigation im Kopfbereich - bewusst erst ab sehr breiten
+        Bildschirmen (wie --bp-2xl), damit Bereiche mit vielen/langen Linktexten (z. B. Konto) nicht in eine
+        Zeile mit Überlauf/horizontalem Scrollen geraten, sondern früher hinter das Hamburger-Menü wechseln */
     --bp-lg: 1024px; /* kleiner Desktop */
     --bp-xl: 1280px; /* Desktop */
     --bp-2xl: 1536px; /* großer Desktop */
@@ -398,6 +437,7 @@
     --text-link: var(--color-gruen-leuchtend);
     --text-link-hover: var(--color-gruen-pastell);
     --text-org: var(--color-gruen-pastell);
+    --text-accent-lila: var(--color-lila-nacht-text); /* heller Lila-Ton, sonst zu wenig Kontrast auf Graphit */
 
     --border-default: var(--color-graphit-700);
     --border-input: var(--color-graphit-500); /* Abweichung vom Styleguide: mind. 3:1 gegen die dunklen Flächen (WCAG 1.4.11) */
@@ -457,6 +497,7 @@
         --text-link: var(--color-gruen-leuchtend);
         --text-link-hover: var(--color-gruen-pastell);
         --text-org: var(--color-gruen-pastell);
+        --text-accent-lila: var(--color-lila-nacht-text);
 
         --border-default: var(--color-graphit-700);
         --border-input: var(--color-graphit-500);
@@ -505,5 +546,39 @@
     :root {
         --transition-fast: 0ms;
         --transition-base: 0ms;
+    }
+}
+
+/*
+ * 4. DRUCK — Corporate-Design-Vorgabe Kap. 12 „Druckoptimierung“. Weißer Papierhintergrund,
+ * schwarze Fließtexte, keine vollflächigen Marken-/Statushintergründe; dünne Akzent-/Rahmenfarben
+ * (Status, Gruppen) bleiben für die inhaltliche Hierarchie erhalten. Struktur- und
+ * Seitenumbruchregeln: resources/css/vdbs/components/layout/print.css.
+ * Kein eigener Dark-Mode-Selektor nötig: Druck überschreibt dieselben Semantik-Tokens unabhängig
+ * vom aktuellen Theme.
+ */
+@media print {
+    :root {
+        --bg-page: var(--color-weiss);
+        --bg-surface: var(--color-weiss);
+        --bg-band: var(--color-weiss);
+        --bg-accent-soft: var(--color-weiss);
+        --bg-accent-soft-lila: var(--color-weiss);
+        --bg-error-soft: var(--color-weiss);
+        --bg-warning-soft: var(--color-weiss);
+        --bg-header-footer: var(--color-weiss);
+        --bg-brand: var(--color-weiss);
+        --text-on-dark: var(--color-ink);
+        --bg-action: var(--color-ink);
+        --bg-action-hover: var(--color-ink);
+        --text-on-action: var(--color-weiss);
+        --text-on-brand: var(--color-ink);
+        --text-default: var(--color-ink);
+        --text-muted: var(--color-grau-text);
+        --text-link: var(--color-ink);
+        --text-link-hover: var(--color-ink);
+        --text-accent-lila: var(--color-ink);
+        --on-dark-fg: var(--color-ink);
+        --on-dark-line: var(--color-ink);
     }
 }

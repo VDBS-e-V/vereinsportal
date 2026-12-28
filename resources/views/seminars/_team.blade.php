@@ -26,6 +26,46 @@
     </p>
 
     @if ($canManage)
+        @php
+            $readiness = app(\App\Modules\Seminars\Services\SeminarReadiness::class)->checks($seminar);
+            $ready = collect($readiness)->every(fn (array $check): bool => $check['ok']);
+        @endphp
+        <h3 style="font-size:var(--font-size-h4)">Bereitschaft für die Ausschreibung</h3>
+        <ul style="list-style:none;padding:0;margin:0 0 var(--space-4);">
+            @foreach ($readiness as $check)
+                <li>{{ $check['ok'] ? '✓' : '✗' }} {{ $check['label'] }}</li>
+            @endforeach
+        </ul>
+        @if ($seminar->contract_confirmed_at === null)
+            <x-vdbs.forms.form :action="route('seminars.team.contract', $seminar)" :summary="false">
+                <input type="hidden" name="confirmed" value="1">
+                <x-slot:actions><x-vdbs.actions.button type="submit" variant="secondary" icon="check">Schulvertrag für dieses Seminar bestätigen</x-vdbs.actions.button></x-slot:actions>
+            </x-vdbs.forms.form>
+        @endif
+        @if (app(\App\Modules\Seminars\Services\TeamApplications::class)->confirmedCount($seminar) > 0)
+            @php($missingDays = app(\App\Modules\Seminars\Services\TeamApplications::class)->missingCoverage($seminar))
+            <x-vdbs.forms.form :action="route('seminars.team.days', $seminar)" :summary="false">
+                @if ($missingDays !== [])
+                    <p>Für diese Termine fehlt noch jemand im Team: {{ implode('; ', $missingDays) }}.</p>
+                @endif
+                <x-slot:actions><x-vdbs.actions.button type="submit" icon="send" :disabled="$missingDays !== []">Einsatzplan an das Team senden</x-vdbs.actions.button></x-slot:actions>
+            </x-vdbs.forms.form>
+        @endif
+        @if ($seminar->published_at)
+            <p>Ausgeschrieben seit {{ $seminar->published_at->format('d.m.Y') }}.</p>
+            @if (app(\App\Modules\Seminars\Services\TeamApplications::class)->confirmedCount($seminar) === 0)
+                <x-vdbs.forms.form :action="route('seminars.team.unpublish', $seminar)" :summary="false">
+                    <x-slot:actions><x-vdbs.actions.button type="submit" variant="secondary" icon="x">Ausschreibung zurückziehen</x-vdbs.actions.button></x-slot:actions>
+                </x-vdbs.forms.form>
+            @endif
+        @else
+            <x-vdbs.forms.form :action="route('seminars.team.publish', $seminar)" :summary="false">
+                <x-slot:actions><x-vdbs.actions.button type="submit" icon="send" :disabled="! $ready">An Team ausschreiben</x-vdbs.actions.button></x-slot:actions>
+            </x-vdbs.forms.form>
+        @endif
+    @endif
+
+    @if ($canManage)
         <x-vdbs.forms.form :action="route('seminars.team.need', $seminar)" method="put" :summary="false">
             <x-vdbs.forms.form-grid :columns="3">
                 <x-vdbs.forms.input name="team_needed" label="Bedarf an Teamenden" type="number" min="0" max="20" :optional="true" :value="$seminar->team_needed" hint="0 oder leer = kein Interesse mehr möglich" />
@@ -82,6 +122,7 @@
                         @if (! empty($row['via_link']))<br><x-vdbs.data.badge tone="info">Persönlicher Zugang</x-vdbs.data.badge>@endif
                         @if ($canManage && ! empty($row['via_link']) && $application->guest_phone)<br><small>{{ $application->guest_phone }}</small>@endif
                         @if ($row['lead'])<br><x-vdbs.data.badge tone="info">möchte leiten</x-vdbs.data.badge>@endif
+                        <br><small>Tage: {{ $row['days'] }}</small>
                         @if ($row['conflicts'])<br><x-vdbs.data.badge tone="warning">Überschneidung: {{ implode(', ', $row['conflicts']) }}</x-vdbs.data.badge>@endif
                     </td>
                     <td>@if ($canManage){{ $row['age'] !== null ? $row['age'].' Jahre' : 'Alter unbekannt' }}<br>{{ $row['gender']?->label() ?? 'keine Angabe' }}@endif</td>

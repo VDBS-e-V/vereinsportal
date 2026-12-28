@@ -5,9 +5,8 @@
 @endphp
 
 <x-layouts.app title="Seminare" width="wide">
-    <x-vdbs.layout.page-header title="Seminare" lead="Schulseminare planen: SV-Tage, SV-Coaching und SV-Wahl mit Terminen, Verlauf und Kostenvoranschlag." :breadcrumb="$crumbs">
+    <x-vdbs.layout.page-header title="Seminare" lead="Schulseminare planen: SV-Tage, SV-Coaching und SV-Wahl mit Terminen, Verlauf und Honorar." :breadcrumb="$crumbs">
         <x-slot:actions>
-            <x-vdbs.actions.button variant="secondary" :href="route('seminar-prices.index')" icon="clipboard-list">Preisliste</x-vdbs.actions.button>
             @if ($canManage)
                 <x-vdbs.actions.button :href="route('seminars.create')" icon="plus">Seminar anlegen</x-vdbs.actions.button>
             @endif
@@ -36,7 +35,7 @@
                 <tr class="vdbs-table__row--link">
                     <td style="white-space:nowrap">{{ $row->number }}</td>
                     <td><a class="vdbs-table__row-link" href="{{ route('seminars.show', $row) }}">{{ $row->title }}</a></td>
-                    <td>{{ $row->partner->name }}</td>
+                    <td>{{ $row->partner?->name ?? 'Großveranstaltung' }}</td>
                     <td>{{ $row->type->label() }}</td>
                     <td>{{ $row->sessions->first()?->starts_at->format('d.m.Y') ?? '–' }}</td>
                     <td><x-vdbs.data.badge :tone="$row->status->tone()">{{ $row->status->label() }}</x-vdbs.data.badge></td>

@@ -15,8 +15,6 @@ use App\Modules\Seminars\Enums\SeminarStatus;
 use App\Modules\Seminars\Models\Seminar;
 use App\Modules\Seminars\Models\SeminarApplication;
 use App\Modules\Seminars\Models\SeminarDocument;
-use App\Modules\Seminars\Models\SeminarPriceList;
-use App\Modules\Seminars\Models\SeminarQuote;
 use App\Modules\Seminars\Models\SeminarSession;
 use App\Modules\Seminars\Services\SeminarAdministration;
 use App\Modules\Seminars\Services\SeminarClosures;
@@ -50,8 +48,7 @@ function ctrSeminar(int $team = 2): array
 {
     $seminar = Seminar::factory()->create(['status' => SeminarStatus::Scheduled, 'title' => 'SV-Tage Nord']);
     app(SeminarAdministration::class)->addSession($seminar, ['date' => now()->addMonth()->toDateString(), 'start' => '09:00', 'end' => '15:00'], ctrUser(RoleKey::Coordination));
-    SeminarQuote::query()->create(['partner_id' => $seminar->partner_id, 'seminar_id' => $seminar->id, 'price_list_id' => SeminarPriceList::current()->id, 'version' => 1, 'total_cents' => 30000,
-        'positions' => [['lines' => [['key' => 'honorarium', 'label' => 'Honorar', 'quantity' => 2.0, 'unit' => 'Teamende', 'unit_cents' => 15000, 'per_day' => true, 'total_cents' => 30000]]]]]);
+    $seminar->forceFill(['honorarium_cents' => 15000])->save();
 
     $applications = [];
 
@@ -62,7 +59,7 @@ function ctrSeminar(int $team = 2): array
     return [$seminar->fresh(), $applications];
 }
 
-it('creates contracts for the confirmed team with person, seminar, dates and the fee from the quote', function () {
+it('creates contracts for the confirmed team with person, seminar, dates and the fee from the seminar', function () {
     [$seminar] = ctrSeminar();
     $this->actingAs(ctrUser(RoleKey::Coordination));
 
@@ -275,10 +272,7 @@ it('reminds the coordination once about missing scans three days after the last 
 
 it('lets the coordination mark the seminar lead and adds the leader rate to that contract only', function () {
     [$seminar, $applications] = ctrSeminar(2);
-    $quote = SeminarQuote::query()->where('seminar_id', $seminar->id)->firstOrFail();
-    $positions = $quote->positions;
-    $positions[0]['lines'][] = ['key' => 'leader', 'label' => 'Satz Seminarleitung', 'quantity' => 1.0, 'unit' => 'Seminarleitung', 'unit_cents' => 5000, 'per_day' => true, 'total_cents' => 5000];
-    $quote->forceFill(['positions' => $positions])->save();
+    $seminar->forceFill(['leader_rate_cents' => 5000])->save();
 
     $this->actingAs(ctrUser(RoleKey::Coordination));
     $this->post(route('seminars.team.lead', [$seminar, $applications[0]]))->assertRedirect()->assertSessionHas('success');

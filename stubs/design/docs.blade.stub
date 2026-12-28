@@ -1,0 +1,27 @@
+<p>Paket <strong>__PACKAGE_TITLE__</strong> · <code>&lt;x-vdbs.__PACKAGE__.__NAME__&gt;</code> ·
+<a href="{{ route('design-library.show', '__ENTRY_SLUG__') }}">Zur Beispielseite</a></p>
+
+<h2>Wofür</h2>
+<p>{{-- Welches Problem löst die Komponente? In einem Satz. --}}</p>
+
+<h2>Wann verwenden</h2>
+<ul>
+    <li>{{-- Typischer Anwendungsfall --}}</li>
+</ul>
+
+<h2>Wann nicht verwenden</h2>
+<ul>
+    <li>{{-- Fall, für den es eine passendere Komponente gibt - mit Verweis darauf --}}</li>
+</ul>
+
+<h2>Eigenschaften</h2>
+<x-vdbs.data.table caption="Eigenschaften von __NAME__" :columns="[
+    ['key' => 'p', 'label' => 'Eigenschaft'],
+    ['key' => 'v', 'label' => 'Werte'],
+    ['key' => 'd', 'label' => 'Bedeutung'],
+]">
+    {{-- <tr><th scope="row"><code>prop</code></th><td>...</td><td>...</td></tr> --}}
+</x-vdbs.data.table>
+
+<h2>Barrierefreiheit</h2>
+<p>{{-- Tastatur, Screenreader, Kontrast - was ist bereits eingebaut, worauf müssen Aufrufende selbst achten? --}}</p>

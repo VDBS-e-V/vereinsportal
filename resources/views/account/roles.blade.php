@@ -5,13 +5,17 @@
         @php $current = $assignments->filter(fn ($assignment) => $assignment->starts_at <= now() && ($assignment->ends_at === null || $assignment->ends_at > now())); @endphp
 
         @if ($current->isEmpty())
-            <p>Sie haben zurzeit keine Rolle.</p>
+            <x-vdbs.feedback.empty-state size="s" title="Keine Rolle" icon="users"><p>Sie haben zurzeit keine Rolle.</p></x-vdbs.feedback.empty-state>
         @else
-            <ul>
+            <x-vdbs.data.table caption="Rollen" :columns="[['key' => 'role', 'label' => 'Rolle'], ['key' => 'since', 'label' => 'Seit'], ['key' => 'until', 'label' => 'Bis']]">
                 @foreach ($current as $assignment)
-                    <li>{{ \App\Modules\AccessGovernance\Enums\RoleKey::tryFrom($assignment->role?->key ?? '')?->label() ?? $assignment->role?->key }}, seit {{ $assignment->starts_at->format('d.m.Y') }}@if ($assignment->ends_at), bis {{ $assignment->ends_at->format('d.m.Y') }}@endif</li>
+                    <tr>
+                        <td>{{ \App\Modules\AccessGovernance\Enums\RoleKey::tryFrom($assignment->role?->key ?? '')?->label() ?? $assignment->role?->key }}</td>
+                        <td>{{ $assignment->starts_at->format('d.m.Y') }}</td>
+                        <td>{{ $assignment->ends_at?->format('d.m.Y') ?? 'unbefristet' }}</td>
+                    </tr>
                 @endforeach
-            </ul>
+            </x-vdbs.data.table>
         @endif
     </section>
 
@@ -20,13 +24,13 @@
         @php $areas = \App\Support\PortalNavigation::visibleAreas($user); @endphp
 
         @if ($areas === [])
-            <p>Für Sie sind keine Bereiche freigeschaltet.</p>
+            <x-vdbs.feedback.empty-state size="s" title="Keine Bereiche" icon="lock"><p>Für Sie sind keine Bereiche freigeschaltet.</p></x-vdbs.feedback.empty-state>
         @else
-            <ul>
+            <x-vdbs.data.chip-list label="Bereiche">
                 @foreach ($areas as $area)
-                    <li><a href="{{ \App\Support\PortalNavigation::home($area) }}">{{ $area->label() }}</a></li>
+                    <x-vdbs.data.chip :label="$area->label()" :href="\App\Support\PortalNavigation::home($area)" />
                 @endforeach
-            </ul>
+            </x-vdbs.data.chip-list>
         @endif
     </section>
 </x-account.shell>

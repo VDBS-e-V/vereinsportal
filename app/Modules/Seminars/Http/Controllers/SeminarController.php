@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Modules\Access\Models\User;
 use App\Modules\Forms\Models\CostCenter;
 use App\Modules\Partners\Enums\PartnerType;
+use App\Modules\Partners\Models\Coordination;
 use App\Modules\Partners\Models\Partner;
 use App\Modules\Seminars\Enums\SeminarStatus;
 use App\Modules\Seminars\Enums\SeminarType;
@@ -13,7 +14,7 @@ use App\Modules\Seminars\Models\Seminar;
 use App\Modules\Seminars\Models\SeminarSession;
 use App\Modules\Seminars\Services\SeminarAdministration;
 use App\Modules\Seminars\Services\TeamApplications;
-use App\Modules\Seminars\Support\CoordinationRecipients;
+use App\Modules\Seminars\Support\Money;
 use App\Support\Html\RichText;
 use DomainException;
 use Illuminate\Contracts\View\View;
@@ -21,6 +22,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 
 /** Schulseminare (Bereich Koordination): Liste, Details, Anlegen, Bearbeiten, Status, Termine und Notizen. */
 class SeminarController extends Controller
@@ -70,7 +72,7 @@ class SeminarController extends Controller
 
     public function show(Seminar $seminar): View
     {
-        $seminar->load(['coordinator.person', 'partner', 'sessions', 'events.actor', 'quotes', 'createdBy.person', 'updatedBy.person', 'applications.user.person', 'applications.contact']);
+        $seminar->load(['coordination', 'coordinator.person', 'partner', 'sessions', 'events.actor', 'createdBy.person', 'updatedBy.person', 'applications.user.person', 'applications.contact']);
         $team = app(TeamApplications::class);
 
         return view('seminars.show', [
@@ -100,7 +102,11 @@ class SeminarController extends Controller
 
     public function edit(Seminar $seminar): View
     {
-        return view('seminars.form', $this->formData($seminar, array_merge($seminar->only(['title', 'partner_id', 'grade_level', 'expected_participants', 'notes', 'classes_count', 'location_notes', 'cost_center', 'coordinator_user_id']), ['type' => $seminar->type->value])));
+        $values = array_merge($seminar->only(['title', 'partner_id', 'grade_level', 'expected_participants', 'notes', 'classes_count', 'location_notes', 'cost_center', 'large_event']), ['type' => $seminar->type->value, 'coordination_id' => $seminar->coordination_id]);
+        $values['honorarium'] = $seminar->honorarium_cents !== null ? Money::toInput($seminar->honorarium_cents) : null;
+        $values['leader_rate'] = $seminar->leader_rate_cents !== null ? Money::toInput($seminar->leader_rate_cents) : null;
+
+        return view('seminars.form', $this->formData($seminar, $values));
     }
 
     public function update(Request $request, Seminar $seminar): RedirectResponse
@@ -189,31 +195,63 @@ class SeminarController extends Controller
     {
         $request->merge(['notes' => RichText::clean($request->input('notes'))]);
 
-        return $request->validate([
+        $data = $request->validate([
             'title' => ['required', 'string', 'max:200'],
             'type' => ['required', Rule::enum(SeminarType::class)],
-            'partner_id' => ['required', 'integer', Rule::exists('partners', 'id')->where('type', PartnerType::School->value)],
+            'large_event' => ['nullable', 'boolean'],
+            'partner_id' => [Rule::requiredIf(fn (): bool => ! $request->boolean('large_event')), 'nullable', 'integer', Rule::exists('partners', 'id')->where('type', PartnerType::School->value)],
             'grade_level' => ['nullable', 'string', 'max:100'],
             'expected_participants' => ['nullable', 'integer', 'min:1', 'max:2000'],
             'notes' => ['nullable', 'string', 'max:10000'],
             'classes_count' => ['nullable', 'integer', 'min:1', 'max:200'],
             'location_notes' => ['nullable', 'string', 'max:500'],
             'cost_center' => ['nullable', 'string', 'max:40'],
-            'coordinator_user_id' => ['nullable', 'integer', Rule::in(CoordinationRecipients::users()->pluck('id')->all())],
+            'coordination_id' => ['nullable', 'integer', Rule::exists('coordinations', 'id')],
+            'honorarium' => ['nullable', 'string', 'max:12'],
+            'leader_rate' => ['nullable', 'string', 'max:12'],
         ], [
             'classes_count.integer' => 'Die Anzahl der Klassen muss eine ganze Zahl sein.',
             'classes_count.min' => 'Die Anzahl der Klassen muss mindestens 1 sein.',
             'classes_count.max' => 'Bitte prüfen Sie die Anzahl der Klassen.',
-            'coordinator_user_id.in' => 'Bitte wählen Sie eine Person aus der Liste.',
+            'coordination_id.exists' => 'Bitte wählen Sie eine Koordination aus der Liste.',
             'title.required' => 'Bitte geben Sie einen Titel ein.',
             'type.required' => 'Bitte wählen Sie die Leistung.',
             'type.enum' => 'Bitte wählen Sie eine bekannte Leistung.',
-            'partner_id.required' => 'Bitte wählen Sie die Schule.',
+            'partner_id.required' => 'Bitte wählen Sie die Schule oder markieren Sie das Seminar als Großveranstaltung.',
             'partner_id.exists' => 'Bitte wählen Sie eine Schule aus der Liste.',
             'expected_participants.integer' => 'Die Teilnehmerzahl muss eine ganze Zahl sein.',
             'expected_participants.min' => 'Die Teilnehmerzahl muss mindestens 1 sein.',
             'expected_participants.max' => 'Bitte prüfen Sie die Teilnehmerzahl.',
         ]);
+
+        // Zuständig ist die Koordination der Schule; bei einer Großveranstaltung wählt man sie selbst.
+        $data['large_event'] = $request->boolean('large_event');
+
+        if ($data['large_event']) {
+            if (blank($data['coordination_id'] ?? null)) {
+                throw ValidationException::withMessages(['coordination_id' => 'Bitte wählen Sie die zuständige Koordination.']);
+            }
+        } else {
+            $data['coordination_id'] = Partner::query()->whereKey($data['partner_id'])->value('coordination_id');
+
+            if ($data['coordination_id'] === null) {
+                throw ValidationException::withMessages(['partner_id' => 'Dieser Schule ist noch keine Koordination zugeordnet. Ordnen Sie sie unter Koordinationen zu.']);
+            }
+        }
+
+        // Honorar in Euro eingetragen, gespeichert als Cent; leer heißt „noch nicht eingetragen“.
+        foreach (['honorarium' => 'honorarium_cents', 'leader_rate' => 'leader_rate_cents'] as $input => $column) {
+            $cents = blank($data[$input] ?? null) ? null : Money::parseEuro((string) $data[$input]);
+
+            if (filled($data[$input] ?? null) && $cents === null) {
+                throw ValidationException::withMessages([$input => 'Bitte geben Sie den Betrag in Euro an, z. B. 32,50.']);
+            }
+
+            $data[$column] = $cents;
+            unset($data[$input]);
+        }
+
+        return $data;
     }
 
     /**
@@ -227,9 +265,9 @@ class SeminarController extends Controller
             'values' => $values,
             'typeOptions' => SeminarType::options(),
             'costCenterOptions' => $this->costCenterOptions((string) ($values['cost_center'] ?? '')),
-            'coordinatorOptions' => CoordinationRecipients::users()->load('person')->mapWithKeys(fn (User $user): array => [$user->id => $user->person?->fullName() ?: $user->email])->all(),
-            'partnerOptions' => Partner::query()->where('type', PartnerType::School->value)->orderBy('name')->get()
-                ->mapWithKeys(fn (Partner $partner): array => [$partner->id => $partner->name.($partner->city ? ' ('.$partner->city.')' : '')])->all(),
+            'coordinationOptions' => Coordination::query()->orderBy('name')->pluck('name', 'id')->all(),
+            'partnerOptions' => Partner::query()->where('type', PartnerType::School->value)->with('coordination')->orderBy('name')->get()
+                ->mapWithKeys(fn (Partner $partner): array => [$partner->id => $partner->name.($partner->city ? ' ('.$partner->city.')' : '').' · '.($partner->coordination?->name ?? 'ohne Koordination')])->all(),
         ];
     }
 

@@ -27,7 +27,7 @@
                 <x-vdbs.data.detail-item label="Zeitraum">{{ $snapshot['first_day'] }} bis {{ $snapshot['last_day'] }}</x-vdbs.data.detail-item>
                 <x-vdbs.data.detail-item label="Erwartete Teilnehmende">{{ $snapshot['expected_participants'] }}</x-vdbs.data.detail-item>
                 <x-vdbs.data.detail-item label="Teamgröße">{{ $snapshot['team_size'] }}</x-vdbs.data.detail-item>
-                <x-vdbs.data.detail-item label="Kostenvoranschlag">{{ $snapshot['quote_total_cents'] !== null ? number_format($snapshot['quote_total_cents'] / 100, 2, ',', '.').' €' : '–' }}</x-vdbs.data.detail-item>
+                <x-vdbs.data.detail-item label="Honorar gesamt">{{ isset($snapshot['honorarium_total_cents']) ? number_format($snapshot['honorarium_total_cents'] / 100, 2, ',', '.').' €' : '–' }}</x-vdbs.data.detail-item>
             </x-vdbs.data.detail-list>
             <p class="vdbs-hint">Nur Zahlen, keine Namen. Danach sind Verträge, Kostenvoranschläge und Rechnungen geschützt; wieder öffnen kann nur der Vorstand mit Begründung.</p>
         </x-vdbs.forms.form-section>

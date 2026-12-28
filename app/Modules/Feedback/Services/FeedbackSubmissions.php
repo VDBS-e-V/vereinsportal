@@ -4,6 +4,7 @@ namespace App\Modules\Feedback\Services;
 
 use App\Modules\Feedback\Models\FeedbackLink;
 use App\Modules\Feedback\Models\FeedbackResponse;
+use App\Modules\Feedback\Support\FeedbackDefaults;
 use DomainException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -57,11 +58,32 @@ final class FeedbackSubmissions
 
             switch ($type) {
                 case 'scale':
-                    if (! in_array($value, ['1', '2', '3', '4', '5'], true)) {
-                        $errors[$key] = 'Bitte wählen Sie einen Wert von 1 bis 5.';
+                    $steps = (int) ($question['steps'] ?? 5);
+                    if (! ctype_digit($value) || (int) $value < 1 || (int) $value > $steps) {
+                        $errors[$key] = "Bitte wählen Sie einen Wert von 1 bis {$steps}.";
                     } else {
                         $answers[$question['id']] = (int) $value;
                     }
+                    break;
+                case 'emoji':
+                    if (! ctype_digit($value) || (int) $value < 1 || (int) $value > count(FeedbackDefaults::EMOJIS)) {
+                        $errors[$key] = 'Bitte wählen Sie eine der Antworten.';
+                    } else {
+                        $answers[$question['id']] = (int) $value;
+                    }
+                    break;
+                case 'number':
+                    if (filter_var($value, FILTER_VALIDATE_INT) === false) {
+                        $errors[$key] = 'Bitte geben Sie eine ganze Zahl ein.';
+                    } else {
+                        $answers[$question['id']] = (int) $value;
+                    }
+                    break;
+                case 'short':
+                    $answers[$question['id']] = mb_substr($value, 0, 150);
+                    break;
+                case 'long':
+                    $answers[$question['id']] = mb_substr($value, 0, 2000);
                     break;
                 case 'yesno':
                     if (! in_array($value, ['yes', 'no'], true)) {
@@ -70,6 +92,7 @@ final class FeedbackSubmissions
                         $answers[$question['id']] = $value;
                     }
                     break;
+                case 'single':
                 case 'choice':
                     if (! in_array($value, $question['options'] ?? [], true)) {
                         $errors[$key] = 'Bitte wählen Sie eine der Antworten.';

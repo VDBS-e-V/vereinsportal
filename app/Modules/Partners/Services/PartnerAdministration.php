@@ -5,6 +5,7 @@ namespace App\Modules\Partners\Services;
 use App\Modules\Access\Models\User;
 use App\Modules\Audit\Enums\AuditEvent;
 use App\Modules\Audit\Support\AuditLog;
+use App\Modules\Partners\Enums\PartnerStatus;
 use App\Modules\Partners\Enums\PartnerType;
 use App\Modules\Partners\Models\Partner;
 use App\Modules\Partners\Models\PartnerContact;
@@ -58,6 +59,17 @@ final class PartnerAdministration
         }
 
         return $partner;
+    }
+
+    public function changeStatus(Partner $partner, PartnerStatus $status, User $by): void
+    {
+        if ($partner->status === $status) {
+            return;
+        }
+
+        $partner->fill(['status' => $status, 'updated_by_user_id' => $by->id])->save();
+
+        AuditLog::record(AuditEvent::PartnerUpdated, $by, $partner, ['felder' => ['status']]);
     }
 
     public function delete(Partner $partner, User $by): void

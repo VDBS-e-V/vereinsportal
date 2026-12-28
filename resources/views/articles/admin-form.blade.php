@@ -63,10 +63,11 @@
             <x-vdbs.forms.checkbox name="featured" label="Auf der Startseite empfehlen" :checked="(bool) ($values['featured'] ?? false)" />
         </x-vdbs.forms.form-section>
 
+        <p class="vdbs-hint">{{ $editing ? 'Speichern bleibt auf dieser Seite. Die anderen Optionen speichern ebenfalls und führen Sie danach weiter.' : 'Erstellen bleibt auf dieser Seite. Die anderen Optionen erstellen den Artikel ebenfalls und führen Sie danach weiter.' }}</p>
         <x-slot:actions>
             <x-vdbs.actions.button type="submit" name="after" value="article" icon="save">{{ $editing ? 'Speichern' : 'Erstellen' }}</x-vdbs.actions.button>
-            <x-vdbs.actions.button type="submit" name="after" value="list" variant="secondary">{{ $editing ? 'Speichern und zur Liste' : 'Erstellen und zur Liste' }}</x-vdbs.actions.button>
-            <x-vdbs.actions.button type="submit" name="after" value="new" variant="secondary">{{ $editing ? 'Speichern und weiteren erstellen' : 'Erstellen und weiteren erstellen' }}</x-vdbs.actions.button>
+            <x-vdbs.actions.button type="submit" name="after" value="list" variant="secondary">{{ $editing ? 'Speichern, zur Liste' : 'Erstellen, zur Liste' }}</x-vdbs.actions.button>
+            <x-vdbs.actions.button type="submit" name="after" value="new" variant="text">{{ $editing ? 'Speichern, weiteren erstellen' : 'Erstellen, weiteren erstellen' }}</x-vdbs.actions.button>
         </x-slot:actions>
     </x-vdbs.forms.form>
 

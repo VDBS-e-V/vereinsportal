@@ -34,3 +34,25 @@ Noch nicht gebaut: Erinnerungen an Lehrkräfte/Teamende, Kennzahlen im Seminarab
 
 ## QR-Code auf dem Plakat
 Das Plakat (Druckansicht des Links) zeigt einen QR-Code mit der Adresse des Fragebogens. Er wird im Browser erzeugt (MIT-lizenzierte Bibliothek „qrcode-generator“ von Kazuhiko Arase, `public/vendor/qrcode/qrcode.js`), es werden keine Daten an Dritte gesendet. Ohne JavaScript bleibt die Adresse als Text.
+
+## Fragen bearbeiten
+
+- **Fragen eines Formulars** (`/koordination/feedback/{formular}/fragen`): Tabelle der Fragen dieses Formulars mit Platz, Typ, Pflicht und Anzahl der Antworten. Erreichbar über „Fragen“ in der Formularliste.
+- **Eine Frage bearbeiten** (`/koordination/feedback/{formular}/fragen/{frage}`): Fragetext, Hinweis, Platz, Pflicht, Antworten (Auswahl, Mehrfachauswahl), Skalenbeschriftungen und Smileys (Skala), Entfernen.
+- Jede Speicherung erzeugt eine neue Fassung. Die übrigen Fragen bleiben unverändert, auch ihre Pflicht-Markierung.
+- Der Typ einer Frage lässt sich nicht ändern. Neue Fragen legt man weiterhin im Formular an.
+
+## Formular und Fragen (Stand 2026-12-28)
+
+- **Die Seite „Formular bearbeiten“ (`/koordination/feedback/{formular}`) entfällt.** Ihre Aufgaben übernimmt die Fragen-Übersicht des Formulars (`/koordination/feedback/{formular}/fragen`): Kopf (Titel, Einleitung), Tabelle der Fragen, neue Frage, Zurücksetzen auf den Standard.
+- **Fragetypen zur Auswahl:** Kurzantwort (eine Zeile), Langantwort (Textfeld), Zahl, Skala mit 4, 5 oder 6 Stufen als Schieberegler (Beschriftungen optional, genau eine Zeile je Stufe), Emojiauswahl (mit oder ohne Vorauswahl des mittleren Emojis), Einfachauswahl und Mehrfachauswahl, jeweils als Liste oder als Dropdown mit Suche.
+- **Der Fragetyp lässt sich in der Frage-Ansicht ändern.** Ältere Fragen (Freitext, Auswahl) sind per Migration auf Langantwort und Einfachauswahl umgestellt; Ja/Nein und das Namensfeld bleiben als ältere Typen lesbar.
+- **Schieberegler:** Ohne Bewegung bleibt die Frage leer. Erst ein Zug setzt den Wert. Ohne JavaScript kann die Skala nicht beantwortet werden.
+- **Antworten bleiben im bisherigen Format:** Skala und Emoji als Zahl (1 bis Stufenzahl bzw. 1 bis 5), Auswahl als Text, Mehrfachauswahl als Liste, Zahl als ganze Zahl.
+- **Nur passende Einstellungen:** In der Frage-Ansicht und beim Anlegen einer Frage erscheinen je nach Fragetyp nur die passenden Angaben (Antworten und Darstellung bei Auswahl, Stufen und Beschriftungen bei Skala, Vorauswahl bei Emoji). Umgesetzt mit `resources/js/feedback-controls.js`; ohne JavaScript bleiben alle Angaben sichtbar.
+
+## Gruppen von Fragen
+
+- Jede Frage hat eine **Gruppe** (optional). Aufeinanderfolgende Fragen mit demselben Gruppennamen erscheinen auf einer Seite; das Formular führt mit Weiter und Zurück durch die Seiten. Ungruppierte Fragen bilden zusammen eine Seite.
+- Gruppen legt man an, indem man sie einer Frage zuweist (Feld „Gruppe“ in der Frage-Ansicht oder beim Anlegen). Vorschläge kommen aus den vorhandenen Gruppen des Formulars.
+- Ohne JavaScript stehen alle Seiten untereinander und werden in einem Zug abgeschickt.

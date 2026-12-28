@@ -9,12 +9,16 @@
                     <td>{{ collect($app['scopes'] ?? [])->map(fn ($scope) => \App\Modules\Sso\Services\OidcClaims::SCOPES[$scope] ?? $scope)->implode('; ') ?: '–' }}</td>
                     <td>{{ $app['since']->format('d.m.Y') }}</td>
                     <td>
-                        <form method="post" action="{{ route('account.apps.destroy', $app['id']) }}" onsubmit="return confirm('Freigabe widerrufen?')">@csrf @method('DELETE')
-                            <x-vdbs.actions.button type="submit" variant="secondary" icon="x">Widerrufen</x-vdbs.actions.button>
-                        </form>
+                        <x-vdbs.actions.button type="button" variant="secondary" icon="x" data-vdbs-dialog-open="revoke-{{ $app['id'] }}">Widerrufen</x-vdbs.actions.button>
                     </td>
                 </tr>
             @endforeach
         </x-vdbs.data.table>
+
+        @foreach ($apps as $app)
+            <x-vdbs.overlays.confirm-dialog id="revoke-{{ $app['id'] }}" title="Freigabe widerrufen?" variant="danger" :action="route('account.apps.destroy', $app['id'])" method="delete" confirm-label="Widerrufen">
+                <p>Die Anmeldung bei <strong>{{ $app['name'] }}</strong> über das Portal wird beendet. Sie können die Freigabe jederzeit erneut erteilen.</p>
+            </x-vdbs.overlays.confirm-dialog>
+        @endforeach
     @endif
 </x-account.shell>

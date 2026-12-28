@@ -1,12 +1,18 @@
+@php
+    $crumbs = [['label' => 'Start', 'href' => route('home')], ['label' => 'Veranstaltungen', 'href' => route('events.public.index')], ['label' => 'Anmeldung bestätigt']];
+@endphp
+
 <x-layouts.app title="Anmeldung bestätigt" width="narrow">
     @if ($registration)
-        <h1>Deine Anmeldung ist bestätigt</h1>
-        <p>Danke, {{ $registration->name }}! Du bist für <strong>{{ $registration->event->title }}</strong> angemeldet.</p>
-        <p>Dein Ticketcode: <strong style="font-size:var(--font-size-h3);letter-spacing:0.1em">{{ $registration->ticket() }}</strong></p>
+        <x-vdbs.layout.page-header title="Deine Anmeldung ist bestätigt" :lead="'Danke, '.$registration->name.'! Du bist für '.$registration->event->title.' angemeldet.'" :breadcrumb="$crumbs" />
+
+        <p>Dein Ticketcode:</p>
+        <x-vdbs.data.code-list :codes="[$registration->ticket()]" label="Ticketcode" />
+
         <p>Wir haben dir die Anmeldebestätigung auch per E-Mail geschickt. Halte den Ticketcode am Veranstaltungstag bereit.</p>
         <p><x-vdbs.actions.button variant="secondary" :href="route('events.public.index')">Zu den Veranstaltungen</x-vdbs.actions.button></p>
     @else
-        <h1>Der Link ist nicht mehr gültig</h1>
+        <x-vdbs.layout.page-header title="Der Link ist nicht mehr gültig" :breadcrumb="$crumbs" />
         <p>Die Anmeldung ist abgelaufen oder die Veranstaltung ist inzwischen ausgebucht. Bitte melde dich bei Bedarf noch einmal an.</p>
         <p><x-vdbs.actions.button :href="route('events.public.index')">Zu den Veranstaltungen</x-vdbs.actions.button></p>
     @endif

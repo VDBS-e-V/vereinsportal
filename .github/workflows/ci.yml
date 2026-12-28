@@ -169,6 +169,23 @@ jobs:
       - name: Build frontend
         run: npm run build
 
+      - name: Check design token and form contrast
+        run: |
+          python3 scripts/token_contrast.py
+          python3 scripts/form_contrast.py
+          python3 scripts/button_contrast.py
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Start application for accessibility check
+        run: |
+          php artisan serve --env=testing --host=127.0.0.1 --port=8000 > serve.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8000/ > /dev/null && break; sleep 1; done
+
+      - name: Check public pages with axe-core
+        run: npm run a11y:public -- --base=http://127.0.0.1:8000
+
       - name: Check whitespace
         run: git diff --check
 

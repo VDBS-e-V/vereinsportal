@@ -1,7 +1,7 @@
 <p>Paket <strong>Overlays</strong> · <code>&lt;x-vdbs.overlays.confirm-dialog&gt;</code></p>
 <p>Für folgenreiche Aktionen. Der Fokus startet auf „Abbrechen“. Mit <code>phrase</code> wird die Bestätigung erst nach der Eingabe des Textes freigegeben; der Server prüft das Feld <code>confirmation</code> zusätzlich.</p>
 
-<div style="display:flex;gap:var(--space-3);flex-wrap:wrap">
+<div class="vdbs-library-demo" style="display:flex;gap:var(--space-3);flex-wrap:wrap">
     <x-vdbs.actions.button variant="secondary" data-vdbs-dialog-open="confirm-default">Einfach bestätigen</x-vdbs.actions.button>
     <x-vdbs.actions.button variant="danger" icon="trash-2" data-vdbs-dialog-open="confirm-danger">Löschen mit Eingabe</x-vdbs.actions.button>
 </div>

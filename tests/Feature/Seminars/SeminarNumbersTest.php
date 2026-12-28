@@ -118,7 +118,7 @@ it('finds seminars by the full number, a part of it and the running number', fun
     }
 });
 
-it('shows the number in the list, the heading and the quote', function () {
+it('shows the number in the list and the heading', function () {
     $user = snCoordination();
     $seminar = Seminar::factory()->create();
 
@@ -126,18 +126,28 @@ it('shows the number in the list, the heading and the quote', function () {
     $this->actingAs($user)->get(route('seminars.show', $seminar))->assertOk()->assertSee($seminar->number);
 });
 
-it('saves the master data and rejects a foreign coordinator', function () {
+it('saves the master data and takes the coordination from the school', function () {
     $user = snCoordination();
-    $partner = Partner::factory()->create();
-    $outsider = User::factory()->create();
+    $coordination = \App\Modules\Partners\Models\Coordination::factory()->create();
+    $partner = Partner::factory()->create(['coordination_id' => $coordination->id]);
 
-    $data = ['title' => 'SV-Tage', 'type' => 'sv_days', 'partner_id' => $partner->id, 'classes_count' => '3', 'location_notes' => 'Raum 12, Hausmeister anrufen', 'cost_center' => 'K-100', 'coordinator_user_id' => $user->id];
+    $data = ['title' => 'SV-Tage', 'type' => 'sv_days', 'partner_id' => $partner->id, 'classes_count' => '3', 'location_notes' => 'Raum 12, Hausmeister anrufen', 'cost_center' => 'K-100'];
 
     $this->actingAs($user)->post(route('seminars.store'), $data)->assertSessionHasNoErrors();
     $seminar = Seminar::query()->latest('id')->first();
-    expect($seminar->classes_count)->toBe(3)->and($seminar->cost_center)->toBe('K-100')->and($seminar->coordinator_user_id)->toBe($user->id);
+    expect($seminar->classes_count)->toBe(3)->and($seminar->cost_center)->toBe('K-100')->and($seminar->coordination_id)->toBe($coordination->id);
+});
 
-    $this->post(route('seminars.store'), array_merge($data, ['coordinator_user_id' => $outsider->id]))->assertSessionHasErrors('coordinator_user_id');
+it('refuses a school without coordination and asks for a coordination with a large event', function () {
+    $user = snCoordination();
+    $loose = Partner::factory()->create(['coordination_id' => null]);
+
+    $this->actingAs($user)->post(route('seminars.store'), ['title' => 'SV-Tage', 'type' => 'sv_days', 'partner_id' => $loose->id])->assertSessionHasErrors('partner_id');
+    $this->post(route('seminars.store'), ['title' => 'Großveranstaltung', 'type' => 'sv_days', 'large_event' => '1'])->assertSessionHasErrors('coordination_id');
+
+    $coordination = \App\Modules\Partners\Models\Coordination::factory()->create();
+    $this->post(route('seminars.store'), ['title' => 'Großveranstaltung', 'type' => 'sv_days', 'large_event' => '1', 'coordination_id' => $coordination->id])->assertSessionHasNoErrors();
+    expect(Seminar::query()->latest('id')->first())->large_event->toBeTrue()->coordination_id->toBe($coordination->id);
 });
 
 it('offers the placeholder for the seminar number in team letters', function () {

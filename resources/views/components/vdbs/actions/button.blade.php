@@ -18,11 +18,13 @@
 {{--
     Das Button-System (Paket "actions"): ein Baustein für Buttons und Links im Button-Stil.
 
-    variant  primary | secondary | tertiary | text | danger | danger-text   Wichtigkeit der Aktion
+    variant  primary | secondary | tertiary | text | activating | danger | danger-text   Wichtigkeit der Aktion
              primary    dunkle Fläche, weiße Schrift
              secondary  helle Fläche, Ink-Schrift
              tertiary   weiße Fläche, Schrift und Rahmen in Farbe
              text       nur Schrift in Farbe (Fläche und Unterstrich erst bei Hover)
+             activating Mint-Fläche, Lila-Schrift: eigenständige, tonfarben-unabhängige Rolle für besondere
+                        Handlungsaufforderungen (Corporate Design 2026); ignoriert die tone-Eigenschaft
              danger     Gefahr (rot, gefüllt): Hauptaktion eines Löschens, immer mit Text
              danger-text  Gefahr als Text (rot, ohne Fläche): zurückhaltendes Entfernen, z. B. in Tabellenzeilen
     tone     green | lila                                           Tonfarbe von primary, secondary, tertiary und text (Standard green = Aktion)
@@ -43,10 +45,10 @@
 --}}
 
 @php
-    $variant = in_array($variant, ['primary', 'secondary', 'tertiary', 'text', 'danger', 'danger-text'], true) ? $variant : 'primary';
+    $variant = in_array($variant, ['primary', 'secondary', 'tertiary', 'text', 'activating', 'danger', 'danger-text'], true) ? $variant : 'primary';
     $tone = $tone === 'lila' ? 'lila' : 'green';
 
-    $form = ['primary' => 'solid', 'secondary' => 'solid', 'tertiary' => 'outline', 'text' => 'text', 'danger' => 'solid', 'danger-text' => 'text'][$variant];
+    $form = ['primary' => 'solid', 'secondary' => 'solid', 'tertiary' => 'outline', 'text' => 'text', 'activating' => 'solid', 'danger' => 'solid', 'danger-text' => 'text'][$variant];
 
     $size = in_array($size, ['s', 'm', 'l'], true) ? $size : 'm';
     $on = in_array($on, ['default', 'night', 'dark', 'brand'], true) ? $on : 'default';

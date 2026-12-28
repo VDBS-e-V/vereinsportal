@@ -32,13 +32,16 @@ enum Capability: string
     /** Schulen anlegen, ändern, löschen und per CSV importieren. */
     case PartnersManage = 'partners.manage';
 
+    /** Koordinationen (Teams für Schulen) anlegen, Mitglieder und die E-Mail-Adresse pflegen (Geschäftsstelle, Vorstand). */
+    case CoordinationsManage = 'coordinations.manage';
+
     /** Importierte Mailingliste (Teamkontakte) und persönliche Zugänge verwalten (Geschäftsstelle). */
     case ContactsManage = 'contacts.manage';
 
     /** Seminare ansehen (Bereich Koordination). */
     case SeminarsView = 'seminars.view';
 
-    /** Seminare anlegen, ändern, Status wechseln, Termine pflegen und Kostenvoranschläge erstellen. */
+    /** Seminare anlegen, ändern, Status wechseln, Termine pflegen und Honorar eintragen. */
     case SeminarsManage = 'seminars.manage';
 
     /** Dokumente zu Seminaren ablegen, herunterladen, löschen und die Seminarmappe laden. */
@@ -52,9 +55,6 @@ enum Capability: string
 
     /** Rückmeldungen zu Seminaren lesen und auswerten (nur Koordination). */
     case FeedbackView = 'feedback.view';
-
-    /** Preisliste der Seminare ändern (neue Fassung anlegen). */
-    case SeminarPricesManage = 'seminars.prices';
 
     /** Einarbeitung der Teamenden ansehen (Bereich Koordination). */
     case TeamView = 'team.view';
@@ -92,7 +92,7 @@ enum Capability: string
     /** Bereich Bildungsreferenten: Überblick über Seminare und Veranstaltungen (nur lesen). */
     case EducationView = 'education.view';
 
-    /** Bereich Schulen: Seminare der eigenen Schule, Kostenvoranschläge, Anfragen und Bestätigungen. */
+    /** Bereich Schulen: Seminare der eigenen Schule, Anfragen und Bestätigungen. */
     case SchoolArea = 'school.area';
 
     /** Jahresberichte mit Kennzahlen ansehen und exportieren (Vorstand). */

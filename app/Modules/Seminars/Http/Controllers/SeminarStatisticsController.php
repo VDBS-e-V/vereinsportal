@@ -46,10 +46,10 @@ class SeminarStatisticsController extends Controller
         return response()->streamDownload(function () use ($report): void {
             $out = fopen('php://output', 'w');
             fwrite($out, "\xEF\xBB\xBF");
-            fputcsv($out, ['Nummer', 'Seminar', 'Leistung', 'Schule', 'Jahr', 'Erster Tag', 'Termine', 'Stunden', 'Team', 'Teilnehmende (erwartet)', 'Kostenvoranschlag (Euro)', 'Abgeschlossen am'], ';', '"', '\\');
+            fputcsv($out, ['Nummer', 'Seminar', 'Leistung', 'Schule', 'Jahr', 'Erster Tag', 'Termine', 'Stunden', 'Team', 'Teilnehmende (erwartet)', 'Honorar gesamt (Euro)', 'Abgeschlossen am'], ';', '"', '\\');
 
             foreach ($report['rows'] as $row) {
-                fputcsv($out, array_map([CsvCell::class, 'safe'], [$row['number'], $row['title'], $row['type'], $row['school'], $row['year'], $row['first_day'], $row['sessions'], number_format($row['hours'], 1, ',', ''), $row['team_size'], $row['participants'], number_format($row['quote_cents'] / 100, 2, ',', ''), $row['closed_at']->format('d.m.Y')]), ';', '"', '\\');
+                fputcsv($out, array_map([CsvCell::class, 'safe'], [$row['number'], $row['title'], $row['type'], $row['school'], $row['year'], $row['first_day'], $row['sessions'], number_format($row['hours'], 1, ',', ''), $row['team_size'], $row['participants'], number_format($row['honorarium_cents'] / 100, 2, ',', ''), $row['closed_at']->format('d.m.Y')]), ';', '"', '\\');
             }
 
             $t = $report['totals'];

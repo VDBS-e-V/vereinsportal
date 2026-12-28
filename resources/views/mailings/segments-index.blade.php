@@ -15,20 +15,26 @@
             <x-slot:actions><x-vdbs.actions.button :href="route('mailings.segments.create')">Neuer Verteiler</x-vdbs.actions.button></x-slot:actions>
         </x-vdbs.feedback.empty-state>
     @else
-        <form method="post" action="{{ route('mailings.segments.destroy-many') }}">
+        <form id="segments-form" method="post" action="{{ route('mailings.segments.destroy-many') }}">
             @csrf
-            <x-vdbs.data.table caption="Verteiler" :columns="[['key' => 'sel', 'label' => 'Auswahl'], ['key' => 'name', 'label' => 'Name'], ['key' => 'count', 'label' => 'Erreichbar jetzt'], ['key' => 'visible', 'label' => 'Nutzbar von']]">
+            <x-vdbs.data.table caption="Verteiler" :columns="[['key' => 'sel', 'label' => 'Auswahl', 'selectAll' => 'segments-form'], ['key' => 'name', 'label' => 'Name'], ['key' => 'count', 'label' => 'Erreichbar jetzt'], ['key' => 'visible', 'label' => 'Nutzbar von']]">
                 @foreach ($rows as $row)
                     @php $segment = $row['segment']; @endphp
                     <tr class="vdbs-table__row--link">
-                        <td><input type="checkbox" name="ids[]" value="{{ $segment->id }}" aria-label="{{ $segment->name }} auswählen"></td>
+                        <td class="vdbs-table__select"><span class="vdbs-choice vdbs-choice--checkbox"><input class="vdbs-choice__input" type="checkbox" name="ids[]" value="{{ $segment->id }}" form="segments-form" aria-label="{{ $segment->name }} auswählen"></span></td>
                         <td><a class="vdbs-table__row-link" href="{{ route('mailings.segments.edit', $segment) }}">{{ $segment->name }}</a>@if (filled($segment->description))<br><small>{{ $segment->description }}</small>@endif</td>
                         <td>{{ $row['count'] }}@if ($row['count'] === 0) <x-vdbs.data.badge tone="warning">Niemand</x-vdbs.data.badge>@endif</td>
                         <td>{{ collect((array) $segment->visible_to)->map(fn ($key) => \App\Modules\Mailings\Models\MailSegment::AREAS[$key] ?? $key)->implode(', ') }}</td>
                     </tr>
                 @endforeach
             </x-vdbs.data.table>
-            <x-vdbs.actions.button type="submit" variant="danger-text" size="s" onclick="return confirm('Die ausgewählten Verteiler löschen?')">Ausgewählte löschen</x-vdbs.actions.button>
+            <p class="vdbs-table__select-count" role="status" data-vdbs-select-count="segments-form">Nichts ausgewählt.</p>
+            <x-vdbs.actions.button type="button" variant="danger-text" size="s" data-vdbs-dialog-open="delete-segments">Ausgewählte löschen</x-vdbs.actions.button>
         </form>
+
+        <x-vdbs.overlays.confirm-dialog id="delete-segments" title="Ausgewählte Verteiler löschen?" variant="danger">
+            <x-slot:submit><x-vdbs.actions.button type="submit" variant="danger" form="segments-form">Ausgewählte löschen</x-vdbs.actions.button></x-slot:submit>
+            Die ausgewählten Verteiler werden gelöscht. Das lässt sich nicht rückgängig machen.
+        </x-vdbs.overlays.confirm-dialog>
     @endif
 </x-layouts.app>

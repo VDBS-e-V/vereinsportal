@@ -27,9 +27,9 @@
 
         <x-vdbs.forms.form-section title="Vorlage der Geschäftsstelle">
             <p style="margin:0;color:var(--text-muted)">Diesen Rahmen gibt die Geschäftsstelle vor. Betreff: <strong>{{ $template['subject'] }}</strong></p>
-            <div class="vdbs-article__box" style="display:block;margin-top:0">
+            <x-vdbs.layout.panel>
                 <x-vdbs.content.prose>{!! rich_text($templateBody) !!}</x-vdbs.content.prose>
-            </div>
+            </x-vdbs.layout.panel>
         </x-vdbs.forms.form-section>
 
         <x-slot:actions>
@@ -43,10 +43,10 @@
         <section aria-labelledby="preview-title" style="margin-top:var(--space-8)">
             <h2 id="preview-title" style="font-size:var(--font-size-h3)">Vorschau</h2>
             <p style="color:var(--text-muted)">So sieht die Nachricht für Sie aus (Name und Seminar eingesetzt).</p>
-            <div class="vdbs-article__box" style="display:block">
+            <x-vdbs.layout.panel>
                 <p><strong>Betreff:</strong> {{ $preview['subject'] }}</p>
                 <x-vdbs.content.prose>{!! rich_text($preview['html']) !!}</x-vdbs.content.prose>
-            </div>
+            </x-vdbs.layout.panel>
 
             <form method="post" action="{{ route('mailings.team.store') }}" style="margin-top:var(--space-4)">
                 @csrf

@@ -33,6 +33,7 @@ class Partner extends Model
     protected $fillable = [
         'public_id',
         'type',
+        'coordination_id',
         'name',
         'legal_name',
         'street',
@@ -65,6 +66,12 @@ class Partner extends Model
         $attributes = $this->getAttribute('attributes') ?? [];
 
         return PartnerData::internalId($attributes['federal_state'] ?? null, $attributes['school_number'] ?? null);
+    }
+
+    /** @return BelongsTo<Coordination, $this> */
+    public function coordination(): BelongsTo
+    {
+        return $this->belongsTo(Coordination::class);
     }
 
     /** @return HasMany<PartnerContact, $this> Hauptansprechperson zuerst */

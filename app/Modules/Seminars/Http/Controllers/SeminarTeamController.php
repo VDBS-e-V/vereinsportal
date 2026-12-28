@@ -7,6 +7,7 @@ use App\Modules\Access\Models\User;
 use App\Modules\Seminars\Enums\ApplicationStatus;
 use App\Modules\Seminars\Models\Seminar;
 use App\Modules\Seminars\Models\SeminarApplication;
+use App\Modules\Seminars\Services\SeminarAdministration;
 use App\Modules\Seminars\Services\TeamApplications;
 use App\Modules\Seminars\Services\TeamInvites;
 use Carbon\Carbon;
@@ -18,7 +19,7 @@ use Illuminate\Validation\Rule;
 /** Bedarf an Teamenden und Entscheidung über Bewerbungen (Bereich Koordination, Berechtigung seminars.manage). */
 class SeminarTeamController extends Controller
 {
-    public function __construct(private readonly TeamApplications $team) {}
+    public function __construct(private readonly TeamApplications $team, private readonly SeminarAdministration $seminars) {}
 
     public function need(Request $request, Seminar $seminar): RedirectResponse
     {
@@ -40,6 +41,48 @@ class SeminarTeamController extends Controller
         $this->team->setNeed($seminar, $needed > 0 ? $needed : null, filled($data['application_deadline'] ?? null) ? Carbon::parse($data['application_deadline']) : null, (array) ($data['team_competences'] ?? []), $this->actor($request));
 
         return redirect()->route('seminars.show', $seminar)->with('success', 'Bedarf, Stichtag und gesuchte Kompetenzen wurden gespeichert.');
+    }
+
+    public function contract(Request $request, Seminar $seminar): RedirectResponse
+    {
+        $data = $request->validate(['confirmed' => ['required', 'boolean']]);
+
+        $this->seminars->setContractConfirmed($seminar, (bool) $data['confirmed'], $this->actor($request));
+
+        return redirect()->route('seminars.show', $seminar)->with('success', $data['confirmed'] ? 'Der Schulvertrag ist bestätigt.' : 'Die Bestätigung wurde zurückgenommen.');
+    }
+
+    public function sendDays(Request $request, Seminar $seminar): RedirectResponse
+    {
+        try {
+            $sent = $this->team->sendTeamDays($seminar, $this->actor($request));
+        } catch (DomainException $exception) {
+            return redirect()->route('seminars.show', $seminar)->with('error', $exception->getMessage());
+        }
+
+        return redirect()->route('seminars.show', $seminar)->with('success', 'Der Einsatzplan wurde an '.$sent.' Personen gesendet.');
+    }
+
+    public function publish(Request $request, Seminar $seminar): RedirectResponse
+    {
+        try {
+            $this->team->publish($seminar, $this->actor($request));
+        } catch (DomainException $exception) {
+            return redirect()->route('seminars.show', $seminar)->with('error', $exception->getMessage());
+        }
+
+        return redirect()->route('seminars.show', $seminar)->with('success', 'Das Seminar ist jetzt für das Team ausgeschrieben.');
+    }
+
+    public function unpublish(Request $request, Seminar $seminar): RedirectResponse
+    {
+        try {
+            $this->team->unpublish($seminar, $this->actor($request));
+        } catch (DomainException $exception) {
+            return redirect()->route('seminars.show', $seminar)->with('error', $exception->getMessage());
+        }
+
+        return redirect()->route('seminars.show', $seminar)->with('success', 'Die Ausschreibung wurde zurückgezogen.');
     }
 
     /** Neuen Bewerbungslink erzeugen; der Link wird einmalig angezeigt. */

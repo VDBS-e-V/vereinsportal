@@ -28,6 +28,14 @@ final class Registry
         return self::all()->get($slug);
     }
 
+    /** Erklärseite zu einer Beispielseite, falls es eine gibt (Slug-Muster <paket>-<name> → <paket>-<name>-doku). */
+    public static function docSlugFor(string $slug): ?string
+    {
+        $docSlug = $slug.'-doku';
+
+        return self::all()->has($docSlug) ? $docSlug : null;
+    }
+
     /** @return Collection<string, Collection<string, array>> nach Kategorie-Wert gruppiert */
     public static function grouped(): Collection
     {
@@ -88,7 +96,44 @@ final class Registry
 
     private static function definitions(): array
     {
-        return array_merge(self::coreDefinitions(), self::packageDefinitions());
+        return array_merge(self::coreDefinitions(), self::packageDefinitions(), self::docsDefinitions());
+    }
+
+    /**
+     * Erklärseiten einzelner Komponenten (php artisan design:docs), zusätzlich zu ihrer Beispielseite.
+     * Eine Komponente trägt dafür im Manifest 'docs' => true.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public static function docsDefinitions(?string $directory = null): array
+    {
+        $definitions = [];
+
+        foreach (glob(($directory ?? __DIR__.'/../Packages').'/*.php') ?: [] as $file) {
+            $manifest = require $file;
+            $package = basename($file, '.php');
+
+            foreach ($manifest['components'] ?? [] as $component) {
+                if (($component['docs'] ?? false) !== true) {
+                    continue;
+                }
+
+                $definitions[] = [
+                    'slug' => $package.'-'.$component['name'].'-doku',
+                    'title' => $component['title'].' – Erklärung',
+                    'description' => 'Wofür, wann verwenden, Eigenschaften und Barrierefreiheit von '.$component['title'].'.',
+                    'category' => LibraryCategory::Components,
+                    'status' => LifecycleStatus::tryFrom((string) ($component['status'] ?? '')) ?? LifecycleStatus::Experimental,
+                    'styleguide' => 'Paket '.$manifest['title'],
+                    'width' => $component['width'] ?? 'default',
+                    // Liegt unter design-library/docs/ statt .../entries/ (siehe all()'s $entry + [...]: ein
+                    // schon gesetztes 'view' hier bleibt erhalten, der Standard-Pfad für Beispielseiten greift nicht).
+                    'view' => 'design-library.docs.'.$package.'-'.$component['name'],
+                ];
+            }
+        }
+
+        return $definitions;
     }
 
     private static function coreDefinitions(): array
@@ -151,6 +196,17 @@ final class Registry
             ['slug' => 'platzhalterbilder', 'title' => 'Platzhalterbilder', 'description' => 'Namenskonvention, Formate und Bestand der Platzhalterbilder, inklusive Helfer placeholder().', 'category' => LibraryCategory::Guidelines, 'status' => LifecycleStatus::Experimental, 'styleguide' => 'Kap. 4'],
             ['slug' => 'barrierefreiheit', 'title' => 'Barrierefreiheit', 'description' => 'WCAG 2.1/2.2 AA: Kontrast, Fokus, Touch-Targets, keine Information nur über Farbe.', 'category' => LibraryCategory::Guidelines, 'status' => LifecycleStatus::Stable, 'styleguide' => 'Kap. 3'],
             ['slug' => 'ton-sprache', 'title' => 'Ton & Sprache', 'description' => 'Ansprache, Schreibweise und Beschriftungen.', 'category' => LibraryCategory::Guidelines, 'status' => LifecycleStatus::Stable, 'styleguide' => 'Kap. 8'],
+
+            // Einzelne, bisher nicht dokumentierte Komponenten (ergänzt statt in eine Kapitel-Sammelseite
+            // eingereiht, da sie zu keiner der obigen Themenseiten eindeutig passen).
+            ['slug' => 'data-copy-text', 'title' => 'Copy Text', 'description' => 'Text, der beim Anklicken in die Zwischenablage kopiert wird, z. B. eine Anschrift (Paket Daten).', 'category' => LibraryCategory::Components, 'status' => LifecycleStatus::Beta, 'styleguide' => 'Kap. 5.5'],
+            ['slug' => 'data-filter-tag', 'title' => 'Filter Tag', 'description' => 'Aktiver Filter als Tag in einer Werkzeugleiste (Paket Daten).', 'category' => LibraryCategory::Components, 'status' => LifecycleStatus::Beta, 'styleguide' => 'Kap. 5.5'],
+            ['slug' => 'data-phone-link', 'title' => 'Phone Link', 'description' => 'Telefonnummer zum Anklicken mit Anrufen/Kopieren-Menü (Paket Daten).', 'category' => LibraryCategory::Components, 'status' => LifecycleStatus::Beta, 'styleguide' => 'Kap. 5.5'],
+            ['slug' => 'feedback-error-page', 'title' => 'Fehlerseite', 'description' => 'Markenelement für ganzseitige Fehlerzustände (403/404/419/429/500/503): Eyebrow, Titel, große Statusnummer, Aktionen (Paket Feedback).', 'category' => LibraryCategory::Components, 'status' => LifecycleStatus::Beta, 'styleguide' => 'Kap. 5.7'],
+            ['slug' => 'forms-bot-guard', 'title' => 'Bot-Schutz', 'description' => 'Unsichtbares Honeypot-Feld gegen automatisiertes Ausfüllen öffentlicher Formulare (Paket Formulare).', 'category' => LibraryCategory::Components, 'status' => LifecycleStatus::Beta, 'styleguide' => 'Kap. 5.2'],
+            ['slug' => 'foundation-icon', 'title' => 'Icons', 'description' => 'Alle verfügbaren Lucide-Icons zum Durchsuchen, mit Name zum Kopieren für <x-vdbs.icon name="…"> (Paket Foundation).', 'category' => LibraryCategory::Components, 'status' => LifecycleStatus::Stable, 'styleguide' => 'Kap. 2'],
+            ['slug' => 'navigation-portal-header', 'title' => 'Kopfbereich', 'description' => 'Der zweizeilige Kopfbereich des Portals: Bereiche, Systeme, Seiten des aktuellen Bereichs, Nutzermenü (Paket Navigation).', 'category' => LibraryCategory::Components, 'status' => LifecycleStatus::Beta, 'styleguide' => 'Kap. 5.4'],
+            ['slug' => 'navigation-portal-footer', 'title' => 'Fußbereich', 'description' => 'Der Fußbereich des Portals: Spalten mit Links, soziale Medien, Seitenaktionen (Drucken, Darstellung, nach oben) (Paket Navigation).', 'category' => LibraryCategory::Components, 'status' => LifecycleStatus::Beta, 'styleguide' => 'Kap. 5.4'],
         ];
     }
 }

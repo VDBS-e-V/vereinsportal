@@ -17,13 +17,9 @@ class DesignLibraryController extends Controller
         return view('design-library.index', [
             'categories' => LibraryCategory::cases(),
             'grouped' => Registry::grouped(),
+            'packages' => Registry::packages(),
+            'states' => DesignScaffolder::REDESIGN_STATES,
         ]);
-    }
-
-    /** Pakete und ihre Komponenten mit Stand der Umgestaltung. */
-    public function packages(): View
-    {
-        return view('design-library.packages', ['packages' => Registry::packages(), 'states' => DesignScaffolder::REDESIGN_STATES]);
     }
 
     public function show(string $slug): View

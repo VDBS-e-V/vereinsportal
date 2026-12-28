@@ -9,7 +9,9 @@
     <x-vdbs.content.prose>
         <p>Wir freuen uns, Ihnen unser Service-Portal vorstellen zu dürfen: eine zentrale Anlaufstelle, die speziell entwickelt wurde, um die Zusammenarbeit zu optimieren und den Informationsaustausch für alle Beteiligten zu vereinfachen. Egal, ob Sie Teamer:in, Vereinsmitglied, Teil der Verwaltung oder eine Schule (Schüler:innen, Lehrkräfte usw.) sind: Dieses Portal bietet Ihnen maßgeschneiderte Funktionen und Zugang zu relevanten Ressourcen.</p>
 
-        <h2>Was erwartet Sie im Portal?</h2>
+        <p>Auf dieser Seite finden Sie: <a href="#portal-angebot">was das Portal bietet</a>, <a href="#portal-vorteile">Ihre Vorteile auf einen Blick</a> und <a href="#portal-faq">häufig gestellte Fragen</a>.</p>
+
+        <h2 id="portal-angebot">Was erwartet Sie im Portal?</h2>
         <p>Unser Verein engagiert sich intensiv in den Bereichen SV-Arbeit, Medienkompetenz, Schulbibliothek und Demokratiebildung. Das Service-Portal bündelt alle wichtigen Informationen und Tools rund um diese Themen und darüber hinaus:</p>
         <dl>
             <dt>Für Teamer:innen</dt>
@@ -22,13 +24,12 @@
             <dd>Schulen können sich über unser Workshop-Angebot informieren, Anfragen stellen und relevante Materialien für den Unterricht oder die SV-Arbeit herunterladen. Das Portal erleichtert die Kommunikation und Koordination zwischen den Schulen und dem Verein.</dd>
         </dl>
 
-        <h2>Ihre Vorteile auf einen Blick</h2>
+        <h2 id="portal-vorteile">Ihre Vorteile auf einen Blick</h2>
         <p>Zentraler Informationszugang · Effiziente Kommunikation · Ressourcenmanagement · Transparenz · Vereinfachte Prozesse</p>
     </x-vdbs.content.prose>
 
-    <section id="portal-faq" aria-labelledby="portal-faq-title" style="margin-top:var(--space-8)">
-        <h2 id="portal-faq-title">Häufig gestellte Fragen</h2>
-        <p>In diesem Abschnitt beantworten wir die häufigsten Fragen zum VDBS Service-Portal. Haben Sie weitere Fragen oder Ergänzungen, schreiben Sie uns jederzeit über das <a href="{{ route('portal.contact') }}">Kontaktformular</a>@if ($supportEmail) oder an <a href="mailto:{{ $supportEmail }}">{{ $supportEmail }}</a>@endif.</p>
+    <x-vdbs.layout.section id="portal-faq" title="Häufig gestellte Fragen" :lead="'Haben Sie weitere Fragen oder Ergänzungen? Schreiben Sie uns über das Kontaktformular'.($supportEmail ? ' oder per E-Mail' : '').'.'">
+        <p><a href="{{ route('portal.contact') }}">Kontaktformular</a>@if ($supportEmail) · <a href="mailto:{{ $supportEmail }}">{{ $supportEmail }}</a>@endif</p>
 
         <x-vdbs.disclosure.accordion>
             <x-vdbs.disclosure.accordion-item title="Was ist das Service-Portal und wofür wurde es entwickelt?" :level="3">
@@ -66,7 +67,7 @@
                 <p>Sollten Sie technische Schwierigkeiten haben oder Fragen zur Nutzung des Portals aufkommen, wenden Sie sich bitte über das <a href="{{ route('portal.contact') }}">Kontaktformular</a> an den Support.</p>
             </x-vdbs.disclosure.accordion-item>
         </x-vdbs.disclosure.accordion>
-    </section>
+    </x-vdbs.layout.section>
 
     <x-vdbs.layout.section style="margin-top:var(--space-8)">
         <x-vdbs.layout.split title="Zugang zum Portal">

@@ -26,17 +26,21 @@
                 <x-slot:actions><x-vdbs.actions.button type="submit" icon="save">Als neue Version speichern</x-vdbs.actions.button></x-slot:actions>
             </x-vdbs.forms.form>
         @else
-            <div class="vdbs-prose">{!! \App\Support\Html\RichText::clean($shown->body) !!}</div>
+            <x-vdbs.content.prose>{!! \App\Support\Html\RichText::clean($shown->body) !!}</x-vdbs.content.prose>
             <p class="vdbs-hint">Den Vertragstext ändert nur der Vorstand.</p>
         @endif
     </section>
 
     <section aria-labelledby="versions-title" style="margin-top:var(--space-8)">
         <h2 id="versions-title" style="font-size:var(--font-size-h3)">Versionen</h2>
-        <ul>
+        <x-vdbs.data.table caption="Versionen" :columns="[['key' => 'version', 'label' => 'Version'], ['key' => 'date', 'label' => 'Erstellt'], ['key' => 'status', 'label' => 'Status']]">
             @foreach ($versions as $version)
-                <li><a href="{{ route('contracts.admin.index', ['version' => $version->version]) }}">Version {{ $version->version }}</a> vom {{ $version->created_at?->format('d.m.Y') }}@if ($version->active) (gültig)@endif</li>
+                <tr>
+                    <td><a href="{{ route('contracts.admin.index', ['version' => $version->version]) }}">Version {{ $version->version }}</a></td>
+                    <td>{{ $version->created_at?->format('d.m.Y') }}</td>
+                    <td>@if ($version->active)<x-vdbs.data.badge tone="success">Gültig</x-vdbs.data.badge>@endif</td>
+                </tr>
             @endforeach
-        </ul>
+        </x-vdbs.data.table>
     </section>
 </x-layouts.app>

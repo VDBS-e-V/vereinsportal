@@ -33,7 +33,7 @@ final class TeamApplications
 {
     public function isOpen(Seminar $seminar): bool
     {
-        return $seminar->status === SeminarStatus::Scheduled && (int) $seminar->team_needed > 0 && ! $seminar->deadlinePassed();
+        return $seminar->status === SeminarStatus::Scheduled && $seminar->published_at !== null && (int) $seminar->team_needed > 0 && ! $seminar->deadlinePassed();
     }
 
     public function confirmedCount(Seminar $seminar): int
@@ -41,12 +41,12 @@ final class TeamApplications
         return $seminar->applications()->where('status', ApplicationStatus::Confirmed->value)->count();
     }
 
-    /** Seminare, für die noch Interesse bekundet werden kann: terminiert, mit Bedarf und vor dem Stichtag (mit Schule, Terminen und Kostenvoranschlag). @return Collection<int, Seminar> */
+    /** Seminare, für die noch Interesse bekundet werden kann: terminiert, mit Bedarf und vor dem Stichtag (mit Schule und Terminen). @return Collection<int, Seminar> */
     public function open(): Collection
     {
         return Seminar::query()
-            ->where('status', SeminarStatus::Scheduled->value)->where('team_needed', '>', 0)
-            ->with(['partner', 'sessions', 'quotes'])->withCount(['applications as confirmed_count' => fn ($query) => $query->where('status', ApplicationStatus::Confirmed->value)])
+            ->where('status', SeminarStatus::Scheduled->value)->where('team_needed', '>', 0)->whereNotNull('published_at')
+            ->with(['partner', 'sessions'])->withCount(['applications as confirmed_count' => fn ($query) => $query->where('status', ApplicationStatus::Confirmed->value)])
             ->get()
             ->reject(fn (Seminar $seminar): bool => $seminar->deadlinePassed())
             ->sortBy(fn (Seminar $seminar): string => (string) $seminar->sessions->first()?->starts_at)
@@ -54,7 +54,8 @@ final class TeamApplications
     }
 
     /** @throws DomainException */
-    public function apply(Seminar $seminar, User $user, ?string $note, bool $wantsLead = false): SeminarApplication
+    /** @param  list<int>|null  $sessionIds  gewählte Termine; null = alle Termine (Standard, wenn die Teilnahme an allen Tagen gewünscht ist) */
+    public function apply(Seminar $seminar, User $user, ?string $note, bool $wantsLead = false, ?array $sessionIds = null): SeminarApplication
     {
         if (! $this->isOpen($seminar)) {
             throw new DomainException($seminar->deadlinePassed() ? 'Der Stichtag ist vorbei. Interesse lässt sich nicht mehr bekunden.' : 'Für dieses Seminar lässt sich kein Interesse bekunden.');
@@ -69,9 +70,61 @@ final class TeamApplications
         $application = $existing ?? new SeminarApplication(['seminar_id' => $seminar->id, 'user_id' => $user->id]);
         $application->fill(['status' => ApplicationStatus::Applied, 'note' => filled($note) ? trim((string) $note) : null, 'wants_lead' => $wantsLead, 'decided_by_user_id' => null, 'decided_at' => null])->save();
 
+        $this->syncDays($application, $seminar, $sessionIds);
+
         $this->record($seminar, SeminarEventType::TeamApplied, $user, $this->name($user));
 
         return $application;
+    }
+
+    /** Kurzangabe der verfügbaren Tage für die Auswahl: „alle Tage“ oder die Daten. */
+    private function daysLabel(SeminarApplication $application, Seminar $seminar): string
+    {
+        $sessions = $seminar->sessions;
+
+        if ($sessions->isEmpty()) {
+            return 'alle Tage';
+        }
+
+        $available = $application->days->where('available', true)->pluck('seminar_session_id')->all();
+
+        if (count($available) === $sessions->count() || $application->days->isEmpty()) {
+            return 'alle Tage';
+        }
+
+        return $sessions->filter(fn ($session): bool => in_array($session->id, $available, true))
+            ->map(fn ($session): string => $session->starts_at->format('d.m.'))
+            ->implode(', ');
+    }
+
+    /**
+     * Speichert, an welchen Terminen die Bewerbung verfügbar ist. Ohne Auswahl gilt jeder Termin.
+     *
+     * @param  list<int>|null  $sessionIds
+     *
+     * @throws DomainException
+     */
+    private function syncDays(SeminarApplication $application, Seminar $seminar, ?array $sessionIds): void
+    {
+        $sessions = $seminar->sessions()->pluck('id')->all();
+
+        if ($sessions === []) {
+            $application->days()->delete();
+
+            return;
+        }
+
+        $chosen = $sessionIds === null ? $sessions : array_values(array_intersect($sessions, array_map('intval', $sessionIds)));
+
+        if ($chosen === []) {
+            throw new DomainException('Bitte wählen Sie mindestens einen Termin, an dem Sie können.');
+        }
+
+        $application->days()->delete();
+
+        foreach ($sessions as $sessionId) {
+            $application->days()->create(['seminar_session_id' => $sessionId, 'available' => in_array($sessionId, $chosen, true)]);
+        }
     }
 
     /**
@@ -108,6 +161,8 @@ final class TeamApplications
             'guest_consent_contact' => (bool) ($details['consent_contact'] ?? false),
             'confirmed_at' => $confirmed ? now() : null,
         ])->save();
+
+        $this->syncDays($application, $seminar, null);
 
         $this->record($seminar, SeminarEventType::TeamApplied, null, $application->guest_name, $confirmed ? 'Persönlicher Zugang' : 'Bewerbungslink');
 
@@ -180,6 +235,34 @@ final class TeamApplications
      *
      * @param  list<string>  $competences  Schlüssel aus portal.team.competences
      */
+    /** Ausschreibung ans Team: nur, wenn die Bereitschaft geprüft ist (Schulvertrag, Termine, Honorar, Bedarf). */
+    public function publish(Seminar $seminar, User $by): void
+    {
+        if ($seminar->status !== SeminarStatus::Scheduled) {
+            throw new DomainException('Ausgeschrieben werden kann nur ein terminiertes Seminar.');
+        }
+
+        $open = collect(app(SeminarReadiness::class)->checks($seminar))->where('ok', false);
+
+        if ($open->isNotEmpty()) {
+            throw new DomainException('Die Ausschreibung ist noch nicht bereit: '.$open->pluck('label')->implode('; ').'.');
+        }
+
+        $seminar->fill(['published_at' => now(), 'updated_by_user_id' => $by->id])->save();
+        $this->record($seminar, SeminarEventType::TeamPublished, $by);
+    }
+
+    /** Ausschreibung zurückziehen, solange noch niemand bestätigt ist. */
+    public function unpublish(Seminar $seminar, User $by): void
+    {
+        if ($this->confirmedCount($seminar) > 0) {
+            throw new DomainException('Es gibt schon bestätigte Teamende. Die Ausschreibung kann nicht mehr zurückgezogen werden.');
+        }
+
+        $seminar->fill(['published_at' => null, 'updated_by_user_id' => $by->id])->save();
+        $this->record($seminar, SeminarEventType::TeamUnpublished, $by);
+    }
+
     public function setNeed(Seminar $seminar, ?int $needed, ?Carbon $deadline, array $competences, User $by): void
     {
         $needed = $needed !== null && $needed > 0 ? $needed : null;
@@ -240,6 +323,7 @@ final class TeamApplications
                     'experience_note' => $application->guest_experience,
                     'seminars_done' => (int) ($contactExperience[$application->contact_id] ?? 0),
                     'lead' => $application->wants_lead,
+                    'days' => $this->daysLabel($application, $seminar),
                     'lead_experience' => false,
                     'conflicts' => $this->conflictsFor($application, $seminar)->pluck('title')->all(),
                     'via_link' => true,
@@ -259,6 +343,7 @@ final class TeamApplications
                 'experience_note' => $profile?->experience,
                 'seminars_done' => (int) ($experience[$user->id] ?? 0),
                 'lead' => $application->wants_lead,
+                'days' => $this->daysLabel($application, $seminar),
                 'lead_experience' => (bool) $profile?->lead_experience,
                 'conflicts' => $this->conflicts($user, $seminar)->pluck('title')->all(),
             ];
@@ -323,6 +408,11 @@ final class TeamApplications
                 if (! $hasLead && ($row['lead'] || $row['lead_experience'])) {
                     $score += 4;
                     $reasons[] = $row['lead_experience'] ? 'kann die Seminarleitung übernehmen (Erfahrung)' : 'würde die Seminarleitung übernehmen';
+                }
+
+                if ($row['days'] === 'alle Tage') {
+                    $score += 2;
+                    $reasons[] = 'kann an allen Tagen';
                 }
 
                 if ($row['seminars_done'] > 0) {
@@ -425,6 +515,69 @@ final class TeamApplications
     }
 
     /** Wird ein Seminar abgesagt, erfahren es alle Bestätigten und Beworbenen. */
+    /** Termine ohne bestätigte Teamperson, die an dem Tag verfügbar ist. @return list<string> */
+    public function missingCoverage(Seminar $seminar): array
+    {
+        $confirmed = $seminar->applications()->where('status', ApplicationStatus::Confirmed->value)->with('days')->get();
+
+        return $seminar->sessions->reject(fn ($session): bool => $confirmed->contains(fn (SeminarApplication $application): bool => $application->days->contains(fn ($day): bool => $day->seminar_session_id === $session->id && $day->available)))
+            ->map(fn ($session): string => $session->period())
+            ->values()->all();
+    }
+
+    /**
+     * Einsatzplan an das bestätigte Team, erst wenn jeder Termin besetzt ist. Versand durch die Koordination.
+     *
+     * @throws DomainException
+     */
+    public function sendTeamDays(Seminar $seminar, User $by): int
+    {
+        $confirmed = $seminar->applications()->where('status', ApplicationStatus::Confirmed->value)->with(['days.session', 'user', 'contact'])->get();
+
+        if ($confirmed->isEmpty()) {
+            throw new DomainException('Es gibt noch niemanden im bestätigten Team.');
+        }
+
+        $missing = $this->missingCoverage($seminar);
+
+        if ($missing !== []) {
+            throw new DomainException('Für diese Termine fehlt noch jemand im Team: '.implode('; ', $missing).'.');
+        }
+
+        $seminar->loadMissing(['partner', 'sessions']);
+        $sent = 0;
+
+        foreach ($confirmed as $application) {
+            $myDays = $application->days->where('available', true)->sortBy(fn ($day): string => (string) $day->session?->starts_at)
+                ->map(fn ($day): string => $day->session?->period() ?? '')->filter()->values()->all();
+
+            $this->notifyDays($application, $seminar, $myDays);
+            $sent++;
+        }
+
+        $this->record($seminar, SeminarEventType::TeamInformed, $by, 'Einsatzplan an das Team gesendet ('.$sent.' Personen).');
+
+        return $sent;
+    }
+
+    /** @param  list<string>  $myDays */
+    private function notifyDays(SeminarApplication $application, Seminar $seminar, array $myDays): void
+    {
+        if (! $application->isContact()) {
+            if (! app(NotificationPreferences::class)->allows($application->user, 'seminar_team')) {
+                return;
+            }
+
+            Mail::to($application->user->email)->send(new SeminarTeamMail('days', $seminar, route('seminar-applications.index'), $myDays));
+
+            return;
+        }
+
+        if ($application->contact !== null && app(ContactAccessSender::class)->canMail($application->contact)) {
+            Mail::to($application->contact->email)->send(new SeminarTeamMail('days', $seminar, route('access.code'), $myDays));
+        }
+    }
+
     public function notifyCancelled(Seminar $seminar): void
     {
         $seminar->applications()->whereIn('status', [ApplicationStatus::Applied->value, ApplicationStatus::Confirmed->value])->with(['user', 'contact'])->get()
@@ -444,7 +597,7 @@ final class TeamApplications
 
         foreach ($seminars as $seminar) {
             foreach ($seminar->sessions as $session) {
-                $place = $session->location ?: trim($seminar->partner->name.', '.trim(($seminar->partner->street ?? '').' '.($seminar->partner->house_number ?? '').', '.($seminar->partner->postal_code ?? '').' '.($seminar->partner->city ?? ''), ' ,'));
+                $place = $session->location ?: trim(($seminar->partner?->name ?? '').', '.trim(($seminar->partner->street ?? '').' '.($seminar->partner->house_number ?? '').', '.($seminar->partner->postal_code ?? '').' '.($seminar->partner->city ?? ''), ' ,'));
 
                 array_push($lines,
                     'BEGIN:VEVENT',

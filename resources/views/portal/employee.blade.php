@@ -26,6 +26,17 @@
 
     <section aria-labelledby="forms-heading" style="margin-top:var(--space-6)">
         <h2 id="forms-heading" style="font-size:var(--font-size-h3)">Anträge</h2>
-        <p>Anträge an die Geschäftsstelle (zum Beispiel Beschaffungen und Erstattungen) kommen mit dem nächsten Ausbau des Portals hierher.</p>
+        @if ($formsTotalCount === null)
+            <x-vdbs.feedback.empty-state title="Keine Berechtigung für Anträge" icon="file-text">
+                <p>Für Ihr Konto sind keine Anträge an die Geschäftsstelle freigeschaltet.</p>
+            </x-vdbs.feedback.empty-state>
+        @elseif ($formsTotalCount === 0)
+            <x-vdbs.feedback.empty-state title="Noch keine Anträge" icon="file-text">
+                <p>Kostenrückerstattung, Fahrtkosten und Bestellungen stellen Sie auf der Seite „Anträge“.</p>
+                <x-slot:actions><x-vdbs.actions.button :href="route('employee-forms.index')" icon="plus">Anträge öffnen</x-vdbs.actions.button></x-slot:actions>
+            </x-vdbs.feedback.empty-state>
+        @else
+            <x-vdbs.data.stat label="Offene Anträge" :value="$formsOpenCount" :hint="$formsTotalCount.' Anträge insgesamt'" icon="file-text" :tone="$formsOpenCount > 0 ? 'warning' : 'success'" :href="route('employee-forms.index')" />
+        @endif
     </section>
 </x-layouts.app>

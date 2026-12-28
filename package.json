@@ -8,6 +8,7 @@
         "audit": "node scripts/npm_audit.mjs",
         "check": "npm run build",
         "design:audit": "node scripts/design_audit.mjs",
+        "a11y:public": "node scripts/a11y_public.mjs",
         "tinymce:copy": "node scripts/copy-tinymce.mjs"
     },
     "devDependencies": {

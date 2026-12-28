@@ -4,6 +4,7 @@ namespace App\Modules\Seminars\Models;
 
 use App\Modules\Access\Models\User;
 use App\Modules\Feedback\Models\FeedbackLink;
+use App\Modules\Partners\Models\Coordination;
 use App\Modules\Partners\Models\Partner;
 use App\Modules\Seminars\Enums\SeminarStatus;
 use App\Modules\Seminars\Enums\SeminarType;
@@ -14,8 +15,9 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
-/** Modul: Seminars. Ein Schulseminar (SV-Tage, SV-Coaching oder SV-Wahl) mit Terminen, Verlauf und Kostenvoranschlägen. */
+/** Modul: Seminars. Ein Schulseminar (SV-Tage, SV-Coaching oder SV-Wahl) mit Terminen, Verlauf und Honorar. */
 #[UseFactory(SeminarFactory::class)]
 class Seminar extends Model
 {
@@ -24,7 +26,7 @@ class Seminar extends Model
 
     protected $attributes = ['status' => 'request'];
 
-    protected $fillable = ['title', 'classes_count', 'location_notes', 'cost_center', 'coordinator_user_id', 'type', 'partner_id', 'status', 'grade_level', 'expected_participants', 'team_needed', 'application_deadline', 'team_competences', 'deadline_notified_at', 'team_informed_at', 'team_informed_key', 'notes', 'created_by_user_id', 'updated_by_user_id'];
+    protected $fillable = ['title', 'large_event', 'classes_count', 'location_notes', 'cost_center', 'coordinator_user_id', 'type', 'partner_id', 'status', 'grade_level', 'expected_participants', 'team_needed', 'coordination_id', 'honorarium_cents', 'leader_rate_cents', 'published_at', 'contract_confirmed_at', 'application_deadline', 'team_competences', 'deadline_notified_at', 'team_informed_at', 'team_informed_key', 'notes', 'created_by_user_id', 'updated_by_user_id'];
 
     /** Jedes Seminar bekommt beim Anlegen eine Nummer; eine vergebene Nummer lässt sich nicht mehr ändern. */
     protected static function booted(): void
@@ -44,7 +46,7 @@ class Seminar extends Model
 
     protected function casts(): array
     {
-        return ['type' => SeminarType::class, 'status' => SeminarStatus::class, 'application_deadline' => 'date', 'team_competences' => 'array', 'deadline_notified_at' => 'datetime', 'team_informed_at' => 'datetime'];
+        return ['type' => SeminarType::class, 'status' => SeminarStatus::class, 'application_deadline' => 'date', 'team_competences' => 'array', 'deadline_notified_at' => 'datetime', 'team_informed_at' => 'datetime', 'published_at' => 'datetime', 'contract_confirmed_at' => 'datetime', 'large_event' => 'boolean', 'honorarium_cents' => 'integer', 'leader_rate_cents' => 'integer'];
     }
 
     /** Der Stichtag für Interessenbekundungen ist vorbei (der Stichtag selbst zählt noch mit). */
@@ -72,6 +74,12 @@ class Seminar extends Model
     }
 
     /** @return HasMany<SeminarApplication, $this> */
+    /** @return HasOne<SeminarReport, $this> */
+    public function report(): HasOne
+    {
+        return $this->hasOne(SeminarReport::class);
+    }
+
     public function applications(): HasMany
     {
         return $this->hasMany(SeminarApplication::class)->orderBy('created_at')->orderBy('id');
@@ -107,10 +115,10 @@ class Seminar extends Model
         return $this->hasMany(SeminarTeamInvite::class);
     }
 
-    /** @return HasMany<SeminarQuote, $this> */
-    public function quotes(): HasMany
+    /** @return BelongsTo<Coordination, $this> */
+    public function coordination(): BelongsTo
     {
-        return $this->hasMany(SeminarQuote::class)->orderByDesc('id');
+        return $this->belongsTo(Coordination::class);
     }
 
     /** @return BelongsTo<User, $this> */

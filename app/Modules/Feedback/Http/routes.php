@@ -12,7 +12,16 @@ use Illuminate\Support\Facades\Route;
 Route::middleware(['web', 'auth', 'can:feedback.manage'])->group(function (): void {
     Route::prefix('koordination/feedback')->name('feedback-forms.')->group(function (): void {
         Route::get('/', [FeedbackFormController::class, 'index'])->name('index');
-        Route::get('/{form}', [FeedbackFormController::class, 'edit'])->whereNumber('form')->name('edit');
+        Route::get('/importieren', [FeedbackFormController::class, 'importForm'])->name('import');
+        Route::get('/beispiel/{name}', [FeedbackFormController::class, 'example'])->where('name', 'variante|gruppenpaket')->name('example');
+        Route::get('/gruppe/{audience}/export', [FeedbackFormController::class, 'exportGroup'])->where('audience', 'students|teachers|team')->name('group.export');
+        Route::post('/importieren', [FeedbackFormController::class, 'storeImport'])->middleware('throttle:10,10')->name('import.store');
+        Route::get('/{form}/fragen', [FeedbackFormController::class, 'questions'])->whereNumber('form')->name('questions');
+        Route::get('/{form}/fragen/{question}', [FeedbackFormController::class, 'editQuestion'])->whereNumber('form')->where('question', '[A-Za-z0-9_-]+')->name('questions.edit');
+        Route::put('/{form}/fragen/{question}', [FeedbackFormController::class, 'updateQuestion'])->whereNumber('form')->where('question', '[A-Za-z0-9_-]+')->name('questions.update');
+        Route::post('/{form}/variante', [FeedbackFormController::class, 'createVariant'])->whereNumber('form')->name('variant.store');
+        Route::post('/{form}/aktiv', [FeedbackFormController::class, 'toggleActive'])->whereNumber('form')->name('toggle');
+        Route::get('/{form}/export', [FeedbackFormController::class, 'export'])->whereNumber('form')->name('export');
         Route::get('/{form}/vorschau', [FeedbackFormController::class, 'preview'])->whereNumber('form')->name('preview');
         Route::put('/{form}', [FeedbackFormController::class, 'update'])->whereNumber('form')->name('update');
         Route::post('/{form}/zuruecksetzen', [FeedbackFormController::class, 'reset'])->whereNumber('form')->name('reset');

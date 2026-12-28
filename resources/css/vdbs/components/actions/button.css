@@ -59,6 +59,7 @@
 
 /* Gruppe */
 .vdbs-btn-group { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+.vdbs-btn-group--nowrap { flex-wrap: nowrap; gap: var(--space-1); }
 .vdbs-btn-group--center { justify-content: center; }
 .vdbs-btn-group--end { justify-content: flex-end; }
 .vdbs-btn-group--between { justify-content: space-between; }

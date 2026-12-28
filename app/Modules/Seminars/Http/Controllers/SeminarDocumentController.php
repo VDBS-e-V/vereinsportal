@@ -74,6 +74,22 @@ class SeminarDocumentController extends Controller
         return redirect()->route('seminars.show', $seminar)->with('success', 'Das Dokument wurde erzeugt und abgelegt.');
     }
 
+    /** Gibt ein Dokument für das bestätigte Team frei oder nimmt die Freigabe zurück. Geschützte Arten bleiben intern. */
+    public function share(Request $request, Seminar $seminar, SeminarDocument $document): RedirectResponse
+    {
+        abort_unless($document->seminar_id === $seminar->id, 404);
+
+        $data = $request->validate(['visible' => ['required', 'boolean']]);
+
+        if ($data['visible'] && $document->isProtected()) {
+            return redirect()->route('seminars.show', $seminar)->with('error', 'Verträge, Kostenvoranschläge, Rechnungen und Abschlussdokumente bleiben intern.');
+        }
+
+        $document->forceFill(['visible_to_team' => (bool) $data['visible']])->save();
+
+        return redirect()->route('seminars.show', $seminar)->with('success', $data['visible'] ? 'Das Dokument ist für das bestätigte Team freigegeben.' : 'Die Freigabe wurde zurückgenommen.');
+    }
+
     public function download(Request $request, Seminar $seminar, SeminarDocument $document): StreamedResponse
     {
         abort_unless($document->seminar_id === $seminar->id, 404);

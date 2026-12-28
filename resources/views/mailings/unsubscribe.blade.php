@@ -6,16 +6,18 @@
     @if ($unsubscribed)
         <x-vdbs.feedback.alert variant="success">Sie bekommen diese Mitteilungen nicht mehr. Andere E-Mails des Portals, etwa zur Anmeldung oder Sicherheit, sind davon nicht betroffen.</x-vdbs.feedback.alert>
 
-        <form method="post" action="{{ route('mailings.unsubscribe.resubscribe', $token) }}" style="margin-top:var(--space-4)">
-            @csrf
-            <x-vdbs.actions.button type="submit" variant="secondary">Doch wieder erhalten</x-vdbs.actions.button>
-        </form>
+        <x-vdbs.forms.form :action="route('mailings.unsubscribe.resubscribe', $token)" :summary="false">
+            <x-slot:actions>
+                <x-vdbs.actions.button type="submit" variant="secondary">Doch wieder erhalten</x-vdbs.actions.button>
+            </x-slot:actions>
+        </x-vdbs.forms.form>
     @else
         <p>Möchten Sie diese Mitteilungen nicht mehr bekommen? Sie können das jederzeit wieder rückgängig machen. Wichtige Pflichtmitteilungen des Vereins an seine Mitglieder (zum Beispiel die Einladung zur Mitgliederversammlung) bleiben davon unberührt.</p>
 
-        <form method="post" action="{{ route('mailings.unsubscribe.store', $token) }}" style="margin-top:var(--space-4)">
-            @csrf
-            <x-vdbs.actions.button type="submit" variant="primary">Abbestellen</x-vdbs.actions.button>
-        </form>
+        <x-vdbs.forms.form :action="route('mailings.unsubscribe.store', $token)" :summary="false">
+            <x-slot:actions>
+                <x-vdbs.actions.button type="submit" variant="primary">Abbestellen</x-vdbs.actions.button>
+            </x-slot:actions>
+        </x-vdbs.forms.form>
     @endif
 </x-layouts.app>

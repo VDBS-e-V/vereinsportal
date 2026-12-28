@@ -32,6 +32,12 @@ Schedule::command('seminars:team-deadlines')->daily();
 // Bewerbungen ohne Konto: Fristen der Aufbewahrung
 Schedule::command('seminars:prune-applicants')->daily();
 Schedule::command('seminars:prune-documents')->daily();
+
+// Bestätigte Seminare nach dem letzten Termin auf „Durchgeführt“ setzen
+Schedule::command('seminars:complete-finished')->daily();
+
+// Seminarleitung einen Tag nach dem letzten Termin an den fehlenden Bericht erinnern
+Schedule::command('seminars:remind-report')->daily();
 Schedule::command('feedback:prune')->daily();
 Schedule::command('feedback:remind')->daily();
 Schedule::command('forms:prune')->daily();

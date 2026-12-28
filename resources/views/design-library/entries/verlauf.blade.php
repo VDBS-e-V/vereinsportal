@@ -1,6 +1,6 @@
 <p>Paket <strong>Daten</strong> · <code>&lt;x-vdbs.data.timeline&gt;</code>, <code>&lt;x-vdbs.data.timeline-item&gt;</code></p>
 
-<div style="max-width:36rem">
+<div class="vdbs-library-demo" style="max-width:36rem">
     <x-vdbs.data.timeline label="Aktivitäten">
         <x-vdbs.data.timeline-item title="Passwort geändert" time="28.10.2026, 14:32" datetime="2026-10-28T14:32" actor="Erika Mustermann" icon="key-round" tone="success" />
         <x-vdbs.data.timeline-item title="Zwei-Faktor aktiviert" time="27.10.2026, 09:10" datetime="2026-10-27T09:10" actor="Erika Mustermann" icon="shield" tone="success">Methode: Authenticator-App.</x-vdbs.data.timeline-item>

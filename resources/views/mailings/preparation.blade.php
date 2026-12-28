@@ -55,10 +55,10 @@
     <section aria-labelledby="preview-title" style="margin-top:var(--space-6)">
         <h2 id="preview-title" style="font-size:var(--font-size-h3)">Vorschau</h2>
         <p style="color:var(--text-muted)">So sieht die Nachricht für Sie aus (Name und Angaben eingesetzt).</p>
-        <div class="vdbs-article__box" style="display:block">
+        <x-vdbs.layout.panel>
             <p><strong>Betreff:</strong> {{ $preview['subject'] }}</p>
             <x-vdbs.content.prose>{!! rich_text($preview['html']) !!}</x-vdbs.content.prose>
-        </div>
+        </x-vdbs.layout.panel>
     </section>
 
     @if ($canApprove)

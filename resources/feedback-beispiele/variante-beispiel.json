@@ -1,0 +1,52 @@
+{
+    "format": "vdbs-feedback-form",
+    "version": 1,
+    "audience": "students",
+    "title": "Beispiel: Kurzfassung Rückmeldung",
+    "intro": "Danke, dass du mitmachst. Du gibst keinen Namen an. Niemand kann sehen, wer was geschrieben hat. Du brauchst etwa zwei Minuten.",
+    "questions": [
+        {
+            "id": "b1",
+            "type": "scale",
+            "text": "Wie hat dir das Seminar insgesamt gefallen?",
+            "required": true,
+            "steps": 5,
+            "labels": ["gar nicht", "eher nicht", "teils, teils", "eher gut", "sehr gut"],
+            "group": "Gesamteindruck"
+        },
+        {
+            "id": "b2",
+            "type": "emoji",
+            "text": "Wie fühlst du dich nach dem Seminar?",
+            "required": false,
+            "preselect": false,
+            "group": "Gesamteindruck"
+        },
+        {
+            "id": "b3",
+            "type": "multi",
+            "text": "Was hat dir gefallen? Mehrere Antworten sind möglich.",
+            "required": false,
+            "options": ["Die Gruppe", "Die Themen", "Die Methoden", "Die Teamenden"],
+            "display": "list",
+            "group": "Rückblick"
+        },
+        {
+            "id": "b4",
+            "type": "single",
+            "text": "Welche Note würdest du dem Seminar geben?",
+            "required": false,
+            "options": ["sehr gut", "gut", "befriedigend", "ausreichend", "nicht ausreichend"],
+            "display": "dropdown",
+            "group": "Rückblick"
+        },
+        {
+            "id": "b5",
+            "type": "long",
+            "text": "Was sollen wir beim nächsten Mal ändern?",
+            "hint": "Freitext, du musst nichts schreiben.",
+            "required": false,
+            "group": "Verbesserungen"
+        }
+    ]
+}

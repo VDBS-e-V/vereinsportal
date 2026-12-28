@@ -77,38 +77,16 @@ final class Contracts
         ];
     }
 
-    /** Honorar je Person aus dem neuesten Kostenvoranschlag (Honorarzeile geteilt durch die Zahl der Teamenden). */
+    /** Honorar je Person, wie am Seminar eingetragen (0, wenn noch keines eingetragen ist). */
     public function honorarium(Seminar $seminar): int
     {
-        $quote = $seminar->quotes()->orderByDesc('id')->first();
-        $sum = 0;
-
-        foreach ((array) ($quote?->positions ?? []) as $position) {
-            foreach ((array) ($position['lines'] ?? []) as $line) {
-                if (($line['key'] ?? null) === 'honorarium') {
-                    $sum += (int) round((int) $line['total_cents'] / max(1, (float) $line['quantity']));
-                }
-            }
-        }
-
-        return $sum;
+        return (int) $seminar->honorarium_cents;
     }
 
-    /** Satz für die Seminarleitung je Person aus dem neuesten Kostenvoranschlag (nur als Hinweis; der Zuschlag wird von Hand in die Vergütung eingerechnet). */
+    /** Zuschlag je Person für die Seminarleitung, wie am Seminar eingetragen (0, wenn keiner eingetragen ist). */
     public function leaderRate(Seminar $seminar): int
     {
-        $quote = $seminar->quotes()->orderByDesc('id')->first();
-        $sum = 0;
-
-        foreach ((array) ($quote?->positions ?? []) as $position) {
-            foreach ((array) ($position['lines'] ?? []) as $line) {
-                if (($line['key'] ?? null) === 'leader') {
-                    $sum += (int) round((int) $line['total_cents'] / max(1, (float) $line['quantity']));
-                }
-            }
-        }
-
-        return $sum;
+        return (int) $seminar->leader_rate_cents;
     }
 
     /**
@@ -163,7 +141,7 @@ final class Contracts
     }
 
     /**
-     * Ändert die Angaben eines noch nicht unterschriebenen Vertrags. Weicht die Vergütung vom Kostenvoranschlag ab, ist ein Vermerk nötig.
+     * Ändert die Angaben eines noch nicht unterschriebenen Vertrags. Weicht die Vergütung vom eingetragenen Honorar ab, ist ein Vermerk nötig.
      *
      * @param  array<string, mixed>  $input
      *
@@ -185,7 +163,7 @@ final class Contracts
         $note = trim((string) ($input['amount_note'] ?? ''));
 
         if ($amount !== (int) ($data['amount_original_cents'] ?? 0) && $note === '') {
-            throw new DomainException('Bitte nennen Sie einen Vermerk, warum die Vergütung vom Kostenvoranschlag abweicht.');
+            throw new DomainException('Bitte nennen Sie einen Vermerk, warum die Vergütung vom Honorar des Seminars abweicht.');
         }
 
         $iban = trim((string) ($input['iban'] ?? ''));

@@ -15,7 +15,11 @@
     <li><strong>Gefahr</strong> (<code>danger</code>): für unwiderrufliche Aktionen, gefüllt, immer mit Text.</li>
     <li><strong>Gefahr (Text)</strong> (<code>danger-text</code>): zurückhaltendes Entfernen ohne Fläche, z. B. in Tabellenzeilen.</li>
 </ul>
-<div class="vdbs-table-wrap">
+
+<h2>Aktivierend</h2>
+<p><strong>Aktivierend</strong> (<code>activating</code>, Corporate Design 2026): Mint-Fläche, Lila-Schrift. Eigenständige, tonfarben-unabhängige Rolle für besondere Handlungsaufforderungen – ignoriert <code>tone</code>.</p>
+<div class="vdbs-library-demo"><x-vdbs.actions.button variant="activating">Aktion</x-vdbs.actions.button></div>
+<div class="vdbs-library-demo vdbs-table-wrap">
     <table class="vdbs-table">
         <caption class="vdbs-sr-only">Rollen in den Tonfarben</caption>
         <thead><tr><th scope="col">Rolle</th>@foreach ($tones as $tone => $toneName)<th scope="col">{{ $toneName }} (<code>tone="{{ $tone }}"</code>)</th>@endforeach</tr></thead>
@@ -39,7 +43,7 @@
 </div>
 
 <h2>Zustände je Rolle und Tonfarbe</h2>
-<div class="vdbs-table-wrap">
+<div class="vdbs-library-demo vdbs-table-wrap">
     <table class="vdbs-table">
         <caption class="vdbs-sr-only">Zustände</caption>
         <thead><tr><th scope="col">Rolle</th>@foreach ($states as $stateName => $props)<th scope="col">{{ $stateName }}</th>@endforeach<th scope="col">Gedrückt (Umschalter)</th></tr></thead>
@@ -61,7 +65,7 @@
 <p>Hover und Aktiv (gedrückte Maustaste): Maus. Fokus: Tab-Taste. Auf dunklen Flächen wird der Fokusring weiß.</p>
 
 <h2>Icons mit und ohne Text</h2>
-<div class="vdbs-table-wrap">
+<div class="vdbs-library-demo vdbs-table-wrap">
     <table class="vdbs-table">
         <caption class="vdbs-sr-only">Icon-Formen je Rolle und Tonfarbe</caption>
         <thead><tr><th scope="col">Rolle</th><th scope="col">Nur Text</th><th scope="col">Icon links</th><th scope="col">Icon rechts</th><th scope="col">Nur Icon</th></tr></thead>
@@ -83,7 +87,7 @@
 <p>Es ist immer ein Icon vor oder nach dem Text möglich. Reine Icon-Buttons sind 44 × 44 px und brauchen <code>label</code> (wird <code>aria-label</code> und <code>title</code>). Gefahr-Buttons tragen Icon <em>und</em> Text, außer in Tabellenzeilen mit Label.</p>
 
 <h2>Größen</h2>
-<div style="display:flex;flex-wrap:wrap;gap:var(--space-4);align-items:center;margin-bottom:var(--space-4)">
+<div class="vdbs-library-demo" style="display:flex;flex-wrap:wrap;gap:var(--space-4);align-items:center;margin-bottom:var(--space-4)">
     @foreach (['s', 'm', 'l'] as $size)
         <x-vdbs.actions.button :size="$size">Größe {{ $size }}</x-vdbs.actions.button>
     @endforeach
@@ -91,7 +95,7 @@
 
 <h2>Flächen (<code>on</code>)</h2>
 @foreach (['default' => 'background:var(--bg-page)', 'night' => 'background:var(--night-bg);color:var(--night-fg)', 'brand' => 'background:var(--bg-brand);color:var(--text-on-brand)'] as $on => $style)
-    <div style="{{ $style }};padding:var(--space-5);margin-bottom:var(--space-3);border:1px solid var(--border-default)">
+    <div class="vdbs-library-demo" style="{{ $style }}">
         <p style="margin:0 0 var(--space-3)"><code>on="{{ $on }}"</code></p>
         <x-vdbs.actions.button-group>
             @foreach ($roles as $variant => $name)
@@ -110,12 +114,14 @@
 <p><code>night</code> ist die Fläche des Dunkelmodus (Graphit) mit den Tönen des Dunkelmodus, auch im hellen Theme. <code>dark</code> und <code>brand</code> sind für Lila-, Bild- und Markenflächen der Heros da. Alternativ gilt eine Fläche für alle Buttons darin: Container mit <code>.vdbs-on-night</code>, <code>.vdbs-on-dark</code> oder <code>.vdbs-on-brand</code>.</p>
 
 <h2>Gruppe und volle Breite</h2>
-<x-vdbs.actions.button-group label="Formular-Aktionen" align="end">
-    <x-vdbs.actions.button variant="text">Abbrechen</x-vdbs.actions.button>
-    <x-vdbs.actions.button variant="secondary">Entwurf speichern</x-vdbs.actions.button>
-    <x-vdbs.actions.button>Speichern</x-vdbs.actions.button>
-</x-vdbs.actions.button-group>
-<div style="max-width:24rem;margin-top:var(--space-4)"><x-vdbs.actions.button :full="true" size="l">Volle Breite</x-vdbs.actions.button></div>
+<div class="vdbs-library-demo">
+    <x-vdbs.actions.button-group label="Formular-Aktionen" align="end">
+        <x-vdbs.actions.button variant="text">Abbrechen</x-vdbs.actions.button>
+        <x-vdbs.actions.button variant="secondary">Entwurf speichern</x-vdbs.actions.button>
+        <x-vdbs.actions.button>Speichern</x-vdbs.actions.button>
+    </x-vdbs.actions.button-group>
+    <div style="max-width:24rem;margin-top:var(--space-4)"><x-vdbs.actions.button :full="true" size="l">Volle Breite</x-vdbs.actions.button></div>
+</div>
 
 <h2>Eigenschaften</h2>
 <x-vdbs.data.table caption="Eigenschaften des Buttons" :columns="[
@@ -123,7 +129,7 @@
     ['key' => 'v', 'label' => 'Werte'],
     ['key' => 'd', 'label' => 'Bedeutung'],
 ]">
-    <tr><th scope="row"><code>variant</code></th><td>primary, secondary, tertiary, text, danger, danger-text</td><td>Wichtigkeit der Aktion</td></tr>
+    <tr><th scope="row"><code>variant</code></th><td>primary, secondary, tertiary, text, activating, danger, danger-text</td><td>Wichtigkeit der Aktion</td></tr>
     <tr><th scope="row"><code>tone</code></th><td>green (Standard), lila</td><td>Tonfarbe von primary, secondary, tertiary und text</td></tr>
         <tr><th scope="row"><code>size</code></th><td>s, m (Standard), l</td><td>36, 44, 52 px Höhe</td></tr>
     <tr><th scope="row"><code>on</code></th><td>default (Standard), night, dark, brand</td><td>Fläche hinter dem Button; default = normale Seitenfläche, folgt dem Theme</td></tr>

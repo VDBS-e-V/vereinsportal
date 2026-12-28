@@ -3,12 +3,26 @@
 namespace App\Modules\Feedback\Support;
 
 /**
- * Die mitgelieferten Standardformulare (Entwurf zur Freigabe durch die Koordination). Fragetypen: scale (1 bis 5), yesno, choice, multi, text, name.
+ * Die mitgelieferten Standardformulare (Entwurf zur Freigabe durch die Koordination). Angebotene Fragetypen: short, long, number, scale, emoji, single, multi.
+ * Älter gespeicherte Fragen: text (wie long), choice (wie single), yesno und name bleiben lesbar, werden aber nicht mehr angeboten.
  * „name“ ist ein freiwilliges Namensfeld und wird nicht zu den Antworten gezählt.
  */
 final class FeedbackDefaults
 {
-    public const TYPES = ['scale' => 'Skala 1 bis 5', 'yesno' => 'Ja oder Nein', 'choice' => 'Auswahl (eine Antwort)', 'multi' => 'Mehrfachauswahl', 'text' => 'Freitext', 'name' => 'Name (freiwillig)'];
+    /** Angebotene Fragetypen (Auswahl im Formular). */
+    public const OFFERED = ['short' => 'Kurzantwort (eine Zeile)', 'long' => 'Langantwort (Textfeld)', 'number' => 'Zahl', 'scale' => 'Skala (Schieberegler)', 'emoji' => 'Emojiauswahl', 'single' => 'Einfachauswahl', 'multi' => 'Mehrfachauswahl'];
+
+    /** Alle Typen mit Namen, auch die älteren (für die Anzeige). */
+    public const TYPES = self::OFFERED + ['yesno' => 'Ja oder Nein (älter)', 'name' => 'Name (freiwillig, älter)'];
+
+    /** Stufen einer Skala. */
+    public const SCALE_STEPS = [4, 5, 6];
+
+    /** Emojis der Emojiauswahl, von 1 bis 5. */
+    public const EMOJIS = ['😞', '🙁', '😐', '🙂', '😀'];
+
+    /** Darstellung einer Auswahl: untereinander oder als Dropdown mit Suche. */
+    public const DISPLAYS = ['list' => 'Untereinander als Liste', 'dropdown' => 'Dropdown mit Suche'];
 
     public const SCALE_LABELS = ['trifft gar nicht zu', 'trifft eher nicht zu', 'teils, teils', 'trifft eher zu', 'trifft voll zu'];
 
@@ -74,7 +88,7 @@ final class FeedbackDefaults
     /** @param  list<string>|null  $labels */
     private static function scale(string $id, string $text, bool $required = true, ?array $labels = null, bool $smileys = false): array
     {
-        return ['id' => $id, 'type' => 'scale', 'text' => $text, 'hint' => '', 'required' => $required, 'labels' => $labels ?? self::SCALE_LABELS, 'smileys' => $smileys];
+        return ['id' => $id, 'type' => 'scale', 'text' => $text, 'hint' => '', 'required' => $required, 'steps' => 5, 'labels' => $labels ?? self::SCALE_LABELS, 'smileys' => $smileys];
     }
 
     private static function yesno(string $id, string $text, bool $required = true, string $hint = ''): array
@@ -85,11 +99,11 @@ final class FeedbackDefaults
     /** @param  list<string>  $options */
     private static function choice(string $id, string $text, array $options, bool $required = true, string $hint = ''): array
     {
-        return ['id' => $id, 'type' => 'choice', 'text' => $text, 'hint' => $hint, 'required' => $required, 'options' => $options];
+        return ['id' => $id, 'type' => 'single', 'text' => $text, 'hint' => $hint, 'required' => $required, 'options' => $options, 'display' => 'list'];
     }
 
     private static function text(string $id, string $text, string $hint = ''): array
     {
-        return ['id' => $id, 'type' => 'text', 'text' => $text, 'hint' => $hint, 'required' => false];
+        return ['id' => $id, 'type' => 'long', 'text' => $text, 'hint' => $hint, 'required' => false];
     }
 }

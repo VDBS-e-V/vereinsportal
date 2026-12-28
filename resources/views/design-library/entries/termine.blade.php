@@ -1,6 +1,6 @@
 <p>Paket <strong>Daten</strong> · <code>&lt;x-vdbs.data.event-list&gt;</code>, <code>&lt;x-vdbs.data.event-item&gt;</code> · Vorbild: FU Berlin Veranstaltungskalender</p>
 
-<div style="max-width: 24rem">
+<div class="vdbs-library-demo" style="max-width: 24rem">
     <x-vdbs.data.event-list href="#">
         <x-vdbs.data.event-item date="29.10. – 30.10." datetime="2026-10-29" title="Workshop | Echoes of Intelligence" href="#" />
         <x-vdbs.data.event-item date="01.11." datetime="2026-11-01" time="13:00" title="Vortrag | The Making and Meaning of „Politics of Dis/Assembling“" href="#" />

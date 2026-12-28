@@ -14,22 +14,16 @@
         @foreach ($result['questions'] as $question)
             <div style="margin-bottom:var(--space-5)">
                 <h4 style="margin:0 0 var(--space-2)">{{ $question['text'] }} <span class="vdbs-hint">({{ $question['n'] }} Antworten)</span></h4>
-                @if ($question['type'] === 'scale')
-                    <p style="margin:0">Durchschnitt: <strong>{{ $num($question['avg']) }}</strong> von 5</p>
-                    <ul style="margin:var(--space-2) 0 0;padding-left:var(--space-5)">
-                        @foreach ($question['dist'] as $step => $count)
-                            <li>{{ $step }} ({{ $question['labels'][$step - 1] ?? '' }}): {{ $count }}</li>
-                        @endforeach
-                    </ul>
+                @if (in_array($question['type'], ['scale', 'emoji'], true))
+                    <p style="margin:0">Durchschnitt: <strong>{{ $num($question['avg']) }}</strong> von {{ $question['steps'] }} (Skala 1 bis {{ $question['steps'] }})</p>
+                    @include('feedback._bars', ['rows' => collect($question['dist'])->mapWithKeys(fn ($count, $step) => [$step.' '.($question['labels'][$step - 1] ?? '') => $count])->all()])
                 @elseif ($question['type'] === 'yesno')
                     <p style="margin:0">Ja: {{ $question['counts']['yes'] }} · Nein: {{ $question['counts']['no'] }}</p>
-                @elseif (in_array($question['type'], ['choice', 'multi'], true))
-                    <ul style="margin:0;padding-left:var(--space-5)">
-                        @foreach ($question['counts'] as $option => $count)
-                            <li>{{ $option }}: {{ $count }}</li>
-                        @endforeach
-                    </ul>
-                @elseif ($question['type'] === 'text')
+                @elseif ($question['type'] === 'number')
+                    <p style="margin:0">Durchschnitt: <strong>{{ $num($question['avg']) }}</strong></p>
+                @elseif (in_array($question['type'], ['choice', 'single', 'multi'], true))
+                    @include('feedback._bars', ['rows' => $question['counts']])
+                @elseif (in_array($question['type'], ['text', 'long', 'short'], true))
                     @if (empty($question['texts']))
                         <p class="vdbs-hint" style="margin:0">Keine Texte.</p>
                     @else

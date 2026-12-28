@@ -20,7 +20,7 @@ und `resources/views/components/vdbs/<paket>/`. Eine Komponente = eine Blade-Dat
 
 Regeln: eine Komponente pro Datei (CSS möglichst unter ~100 Zeilen), BEM-Klassen `.vdbs-name__teil--variante`,
 nur semantische Tokens, jede Komponente bekommt einen Eintrag in `app/Modules/DesignLibrary/Support/Registry.php`
-und einen Test. Alte, noch nicht überarbeitete CSS-Dateien liegen unter `components/_legacy/`.
+und einen Test.
 
 ## Kontrastprüfung Buttons
 

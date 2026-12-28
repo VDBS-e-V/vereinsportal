@@ -17,9 +17,10 @@
     </x-vdbs.data.toolbar>
 
     @if ($report['averages'] !== [])
+        <p class="vdbs-hint" style="margin:0 0 var(--space-3)">Durchschnitt aller Skalenfragen je Gruppe, auf einer Skala von 1 bis 5. Nur Links mit genug Antworten zählen mit.</p>
         <x-vdbs.layout.grid :columns="3">
             @foreach ($report['averages'] as $audience => $avg)
-                <x-vdbs.data.stat :label="\App\Modules\Feedback\Models\FeedbackForm::AUDIENCES[$audience] ?? $audience" value="{{ $avgText($avg['avg']) }}" icon="star" />
+                <x-vdbs.data.stat :label="(\App\Modules\Feedback\Models\FeedbackForm::AUDIENCES[$audience] ?? $audience).' · Ø Skala 1–5'" value="{{ $avgText($avg['avg']) }}" icon="star" />
             @endforeach
         </x-vdbs.layout.grid>
     @endif

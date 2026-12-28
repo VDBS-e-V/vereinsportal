@@ -54,6 +54,28 @@
     unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
+/* NeulandFont — Corporate Design 2026 ("Der Moderations-Font"), nur eine Schnittstärke
+   verfügbar; Lizenz siehe public/fonts/neuland/LICENSE.txt. Ausschließlich über
+   --font-family-display eingebunden (siehe tokens.css), nie direkt als
+   "font-family: NeulandFont" in Komponenten. */
+@font-face {
+    font-family: "NeulandFont";
+    src: url("/fonts/neuland/neuland-latin-400-normal.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: "NeulandFont";
+    src: url("/fonts/neuland/neuland-latin-ext-400-normal.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
 @layer base {
     html {
         min-width: 20rem;
@@ -90,7 +112,7 @@
         font-weight: var(--font-weight-black);
     }
 
-    h1 { font-size: var(--font-size-h1); }
+    h1 { font-size: var(--font-size-h1); color: var(--text-accent-lila); } /* Corporate Design 2026: H1 Lila, H2-H4 bleiben Ink */
     h2 { font-size: var(--font-size-h2); }
     h3 { font-size: var(--font-size-h3); }
     h4 { font-size: var(--font-size-h4); font-weight: var(--font-weight-bold); }

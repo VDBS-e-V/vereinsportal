@@ -18,8 +18,8 @@
             <x-vdbs.data.table caption="Spalten" :columns="[['key' => 'pos', 'label' => 'Reihenfolge'], ['key' => 'name', 'label' => 'Name'], ['key' => 'done', 'label' => 'Gilt als erledigt'], ['key' => 'count', 'label' => 'Aufgaben'], ['key' => 'del', 'label' => 'Löschen']]">
                 @foreach ($statuses as $status)
                     <tr>
-                        <td><input type="number" min="0" max="99" class="vdbs-input" name="statuses[{{ $status->id }}][position]" value="{{ old('statuses.'.$status->id.'.position', $status->position) }}" aria-label="Reihenfolge von {{ $status->name }}" style="width:5rem"></td>
-                        <td><input type="text" maxlength="60" class="vdbs-input" name="statuses[{{ $status->id }}][name]" value="{{ old('statuses.'.$status->id.'.name', $status->name) }}" aria-label="Name der Spalte" required></td>
+                        <td><x-vdbs.forms.input type="number" min="0" max="99" width="4" name="statuses[{{ $status->id }}][position]" label="Reihenfolge von {{ $status->name }}" :label-hidden="true" :value="$status->position" /></td>
+                        <td><x-vdbs.forms.input maxlength="60" name="statuses[{{ $status->id }}][name]" label="Name der Spalte" :label-hidden="true" :value="$status->name" required /></td>
                         <td><input type="checkbox" name="statuses[{{ $status->id }}][done]" value="1" @checked(old('statuses', null) === null ? $status->is_done : old('statuses.'.$status->id.'.done')) aria-label="{{ $status->name }} gilt als erledigt"></td>
                         <td>{{ $status->tasks_count }}</td>
                         <td><input type="checkbox" name="statuses[{{ $status->id }}][delete]" value="1" aria-label="{{ $status->name }} löschen"></td>
@@ -28,7 +28,7 @@
                 @foreach ([0, 1] as $i)
                     <tr>
                         <td>neu</td>
-                        <td><input type="text" maxlength="60" class="vdbs-input" name="new_statuses[{{ $i }}][name]" value="{{ old('new_statuses.'.$i.'.name') }}" aria-label="Name einer neuen Spalte" placeholder="Neue Spalte"></td>
+                        <td><x-vdbs.forms.input maxlength="60" name="new_statuses[{{ $i }}][name]" label="Name einer neuen Spalte" :label-hidden="true" placeholder="Neue Spalte" /></td>
                         <td><input type="checkbox" name="new_statuses[{{ $i }}][done]" value="1" aria-label="Neue Spalte gilt als erledigt"></td>
                         <td>–</td><td>–</td>
                     </tr>
@@ -42,16 +42,16 @@
             <x-vdbs.data.table caption="Labels" :columns="[['key' => 'name', 'label' => 'Name'], ['key' => 'color', 'label' => 'Farbe'], ['key' => 'count', 'label' => 'Aufgaben'], ['key' => 'del', 'label' => 'Löschen']]">
                 @foreach ($labelRows as $label)
                     <tr>
-                        <td><input type="text" maxlength="40" class="vdbs-input" name="labels[{{ $label->id }}][name]" value="{{ old('labels.'.$label->id.'.name', $label->name) }}" aria-label="Name des Labels" required></td>
-                        <td><select class="vdbs-select" name="labels[{{ $label->id }}][color]" aria-label="Farbe von {{ $label->name }}">@foreach ($colors as $value => $text)<option value="{{ $value }}" @selected(old('labels.'.$label->id.'.color', $label->color) === (string) $value)>{{ $text }}</option>@endforeach</select> @include('tasks._label', ['label' => $label])</td>
+                        <td><x-vdbs.forms.input maxlength="40" name="labels[{{ $label->id }}][name]" label="Name des Labels" :label-hidden="true" :value="$label->name" required /></td>
+                        <td><x-vdbs.forms.select name="labels[{{ $label->id }}][color]" label="Farbe von {{ $label->name }}" :label-hidden="true" :options="$colors" :value="$label->color" /> @include('tasks._label', ['label' => $label])</td>
                         <td>{{ $label->tasks_count }}</td>
                         <td><input type="checkbox" name="labels[{{ $label->id }}][delete]" value="1" aria-label="{{ $label->name }} löschen"></td>
                     </tr>
                 @endforeach
                 @foreach ([0, 1] as $i)
                     <tr>
-                        <td><input type="text" maxlength="40" class="vdbs-input" name="new_labels[{{ $i }}][name]" value="{{ old('new_labels.'.$i.'.name') }}" aria-label="Name eines neuen Labels" placeholder="Neues Label"></td>
-                        <td><select class="vdbs-select" name="new_labels[{{ $i }}][color]" aria-label="Farbe des neuen Labels">@foreach ($colors as $value => $text)<option value="{{ $value }}">{{ $text }}</option>@endforeach</select></td>
+                        <td><x-vdbs.forms.input maxlength="40" name="new_labels[{{ $i }}][name]" label="Name eines neuen Labels" :label-hidden="true" placeholder="Neues Label" /></td>
+                        <td><x-vdbs.forms.select name="new_labels[{{ $i }}][color]" label="Farbe des neuen Labels" :label-hidden="true" :options="$colors" /></td>
                         <td>–</td><td>–</td>
                     </tr>
                 @endforeach

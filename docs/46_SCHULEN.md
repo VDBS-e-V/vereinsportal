@@ -20,11 +20,11 @@ eindeutig (dieselbe Schulnummer darf in einem anderen Bundesland vorkommen). Die
 | Feld | Ablage | Hinweis |
 |---|---|---|
 | Name (Pflicht), Träger/offizieller Name | Spalten `name`, `legal_name` | Name + Ort sind eindeutig (ohne Groß-/Kleinschreibung) |
-| Bundesland, Schulnummer (→ interne Kennung), Schulart, Schülerzahl | JSON `attributes` | Schularten: `SchoolType`, Bundesländer: `FederalState` |
+| Bundesland, Bezirk, Schulnummer (→ interne Kennung), Schulart, Schülerzahl | JSON `attributes` | Schularten: `SchoolType`, Bundesländer: `FederalState` |
 | Anschrift | Spalten | Das Land wird nicht abgefragt (gespeichert ist immer DE). In der Ansicht kopiert ein Klick auf die Anschrift sie in die Zwischenablage |
 | **Ansprechpersonen** (beliebig viele, technische Obergrenze 100: Name, Funktion, E-Mail, Telefon) | Tabelle `partner_contacts` | eine ist die **Hauptansprechperson**; optional mit einer bekannten Person verknüpft (`person_id`, noch ohne Oberfläche, bleibt beim Bearbeiten erhalten) |
 | E-Mail, Telefon, Webseite der Schule | Spalten `email`, `phone`, `website` | Webseite mit `https://`. Telefonnummern (auch der Ansprechpersonen) öffnen in der Ansicht ein Menü: Anrufen (`tel:`) oder Nummer kopieren (`resources/js/copy.js`, Komponenten `vdbs.data.phone-link` / `copy-text`) |
-| Status | `to_approach` Soll angesprochen werden, `planned` In Planung, `discussion` In Vorbesprechung, `active` Aktiv, `paused` Pausiert, `past` Vergangen | statt Löschen: auf „Pausiert“ oder „Vergangen“ setzen; der frühere Status „inaktiv“ wurde zu „Pausiert“ migriert |
+| Status | `in_list` In der Liste (aus der Schuldatenbank, noch nicht angesprochen), `to_approach` Soll angesprochen werden, `planned` In Planung, `discussion` In Vorbesprechung, `active` Aktiv, `paused` Pausiert, `past` Vergangen | statt Löschen: auf „Pausiert“ oder „Vergangen“ setzen; der frühere Status „inaktiv“ wurde zu „Pausiert“ migriert |
 | Notiz | `notes` | bis 2000 Zeichen |
 
 Die bisherigen Einzelfelder (`contact_*`) wurden von der Migration `2026_11_03_000001_create_partner_contacts_table` als Hauptansprechperson
@@ -60,3 +60,15 @@ Ereignisse „Schule angelegt/geändert (nur Feldnamen)/gelöscht“ und „Schu
 - Weitere Partnertypen (Sponsoren, andere Vereine), Dokumente und Verträge je Partner.
 
 Tests: `tests/Feature/Partners/PartnersTest.php`. Migration: `php artisan migrate`.
+
+## Liste: Koordination und Nachricht
+
+- Die Liste ist standardmäßig nach Status sortiert (aktive Schulen zuerst), alle Schulen bleiben sichtbar.
+- Spalte „Koordination“: nur bei aktiven Schulen. Ein Klick auf die Koordination öffnet ein Nachrichtenfenster (Berechtigung `partners.manage`).
+- Die Mail geht an die E-Mail-Adresse der Koordination. Der Betreff beginnt mit „Schule {Name} · “, Antworten gehen an die absendende Person. Die Nachricht wird nicht im Protokoll gespeichert.
+- **Anzeige:** Die Koordination steht bei jeder Schule in der Liste, unabhängig vom Status. Die Nachricht an die Koordination gibt es nur für aktive Schulen.
+- **CSV-Export und -Vorlage:** Spalte „Koordination“ (Name der Koordination) vor „Schülerzahl“.
+- **CSV-Import:** Die Spalte „Koordination“ wird über den Namen zugeordnet (ohne Groß- und Kleinschreibung). Ein unbekannter Name ist ein Fehler in dieser Zeile. Fehlt die Spalte oder der Wert, entsteht die Schule ohne Koordination. Die Zuordnung lässt sich dann im Schulformular nachtragen, das die Koordination verlangt.
+
+- **Standardansicht:** Die Liste öffnet mit den Partnerschulen (aktuell oder früher). Die Ansicht „Alle Schulen in unseren Bundesländern“ bleibt über die Reiter erreichbar.
+- **Schreiben an die Koordination:** Bei aktiven Schulen steht in der Liste unter dem Namen der Koordination der Button „Der Koordination schreiben“, auf der Schulseite gibt es ihn in der Aktionsleiste. Der Dialog ist gemeinsam als `partners/_coordination-message` eingebunden.

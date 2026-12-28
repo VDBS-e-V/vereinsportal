@@ -7,6 +7,12 @@
 .vdbs-toolbar__filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-3); }
 .vdbs-toolbar__filters .vdbs-field { min-width: 11rem; margin-bottom: 0; }
 .vdbs-toolbar__filters .vdbs-fieldset { min-width: 16rem; margin-bottom: 0; }
+.vdbs-toolbar__menu { flex-basis: 100%; }
+.vdbs-toolbar__menu > summary { display: inline-flex; align-items: center; gap: var(--space-2); cursor: pointer; font-weight: var(--font-weight-bold); padding: var(--space-2) 0; list-style: none; }
+.vdbs-toolbar__menu > summary::-webkit-details-marker { display: none; }
+.vdbs-toolbar__menu > summary::after { content: "+"; font-weight: var(--font-weight-black); }
+.vdbs-toolbar__menu[open] > summary::after { content: "−"; }
+.vdbs-toolbar__menu > .vdbs-toolbar__filters { padding-top: var(--space-2); }
 .vdbs-toolbar__buttons { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
 .vdbs-toolbar__actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-left: auto; }
 

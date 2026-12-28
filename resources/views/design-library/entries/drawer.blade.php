@@ -1,7 +1,7 @@
 <p>Paket <strong>Overlays</strong> · <code>&lt;x-vdbs.overlays.drawer&gt;</code></p>
 <p>Seitenpanel für Filter am Handy, Details zu einer Zeile oder kurze Formulare. Esc, Klick daneben und das Kreuz schließen; der Fokus kehrt zum Auslöser zurück.</p>
 
-<div style="display:flex;gap:var(--space-3);flex-wrap:wrap">
+<div class="vdbs-library-demo" style="display:flex;gap:var(--space-3);flex-wrap:wrap">
     <x-vdbs.actions.button variant="secondary" icon="filter" data-vdbs-dialog-open="drawer-filter">Filter (rechts)</x-vdbs.actions.button>
     <x-vdbs.actions.button variant="secondary" icon="menu" data-vdbs-dialog-open="drawer-start">Navigation (links, klein)</x-vdbs.actions.button>
 </div>

@@ -13,11 +13,11 @@
     'resize' => 'vertical',
     'labelHidden' => false,
     'counter' => false,
-    'rich' => false,
+    'rich' => true,
 ])
 
 {{-- Mehrzeiliges Textfeld (Paket "forms"). resize: vertical | none | both. counter + maxlength: "n / max".
-    rich = formatierter Text mit dem Editor (TinyMCE, selbst gehostet unter /vendor/tinymce); ohne Skript bleibt es ein normales Textfeld.
+    rich = formatierter Text mit dem Editor (TinyMCE, selbst gehostet unter /vendor/tinymce). Standard für alle Textfelder; nur Listen (ein Eintrag je Zeile) setzen rich=false. Ohne Skript bleibt es ein normales Textfeld.
     Der Wert wird beim Speichern serverseitig bereinigt (App\Support\Html\RichText). Zähler und maxlength entfallen im Editor. --}}
 
 @php

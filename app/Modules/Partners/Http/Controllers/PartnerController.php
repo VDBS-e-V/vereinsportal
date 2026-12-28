@@ -10,6 +10,7 @@ use App\Modules\Partners\Enums\FederalState;
 use App\Modules\Partners\Enums\PartnerStatus;
 use App\Modules\Partners\Enums\PartnerType;
 use App\Modules\Partners\Enums\SchoolType;
+use App\Modules\Partners\Models\Coordination;
 use App\Modules\Partners\Models\Partner;
 use App\Modules\Partners\Models\PartnerContact;
 use App\Modules\Partners\Models\PartnerUser;
@@ -24,8 +25,12 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use App\Modules\Partners\Mail\CoordinationMessageMail;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
+use Throwable;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
@@ -34,7 +39,9 @@ class PartnerController extends Controller
 {
     private const PER_PAGE = 20;
 
-    private const SORTS = ['name', 'internal_id', 'city', 'school_type', 'federal_state'];
+    private const SORTS = ['name', 'internal_id', 'city', 'school_type', 'federal_state', 'status'];
+
+    private const VIEWS = ['alle', 'partner'];
 
     public function __construct(
         private readonly PartnerAdministration $partners,
@@ -43,7 +50,7 @@ class PartnerController extends Controller
 
     public function index(Request $request): View
     {
-        [$query, $filters, $sort, $direction] = $this->filtered($request);
+        [$query, $filters, $sort, $direction, $view] = $this->filtered($request);
 
         $paginator = $query->paginate(self::PER_PAGE)->withQueryString();
 
@@ -53,14 +60,25 @@ class PartnerController extends Controller
             'page' => null,
         ]);
 
+        $schoolsInView = $this->viewScope(Partner::query()->where('type', PartnerType::School->value), $view);
+        $showState = (clone $schoolsInView)->select('attributes')->get()
+            ->map(fn (Partner $partner): ?string => $partner->getAttribute('attributes')['federal_state'] ?? null)
+            ->filter()->unique()->count() > 1;
+
+        $districtOptions = (clone $schoolsInView)->select('attributes')->get()
+            ->map(fn (Partner $partner): ?string => $partner->getAttribute('attributes')['district'] ?? null)
+            ->filter()->unique()->sort()->values()->mapWithKeys(fn (string $name): array => [$name => $name])->all();
+
         $columns = [
+            ['key' => 'status', 'label' => 'Status', 'sortable' => true, 'href' => $sortLink('status')],
             ['key' => 'name', 'label' => 'Schule', 'sortable' => true, 'href' => $sortLink('name')],
             ['key' => 'internal_id', 'label' => 'Kennung', 'sortable' => true, 'href' => $sortLink('internal_id')],
             ['key' => 'city', 'label' => 'Ort', 'sortable' => true, 'href' => $sortLink('city')],
             ['key' => 'school_type', 'label' => 'Schulart', 'sortable' => true, 'href' => $sortLink('school_type')],
-            ['key' => 'federal_state', 'label' => 'Bundesland', 'sortable' => true, 'href' => $sortLink('federal_state')],
-            ['key' => 'contact', 'label' => 'Ansprechpersonen'],
-            ['key' => 'status', 'label' => 'Status'],
+            ['key' => 'coordination', 'label' => 'Koordination'],
+            ...($showState ? [['key' => 'federal_state', 'label' => 'Bundesland', 'sortable' => true, 'href' => $sortLink('federal_state')]] : []),
+            ['key' => 'website', 'label' => 'Webseite'],
+            ['key' => 'actions', 'label' => 'Aktionen'],
         ];
 
         $active = collect([
@@ -68,12 +86,20 @@ class PartnerController extends Controller
             $filters['status'] !== null ? ['label' => 'Status: '.PartnerStatus::from($filters['status'])->label(), 'href' => $request->fullUrlWithoutQuery(['status', 'page'])] : null,
             $filters['school_type'] !== null ? ['label' => 'Schulart: '.SchoolType::from($filters['school_type'])->label(), 'href' => $request->fullUrlWithoutQuery(['school_type', 'page'])] : null,
             $filters['federal_state'] !== null ? ['label' => 'Bundesland: '.FederalState::from($filters['federal_state'])->label(), 'href' => $request->fullUrlWithoutQuery(['federal_state', 'page'])] : null,
+            $filters['district'] !== null ? ['label' => 'Bezirk: '.$filters['district'], 'href' => $request->fullUrlWithoutQuery(['district', 'page'])] : null,
         ])->filter()->values()->all();
 
-        $schools = Partner::query()->where('type', PartnerType::School->value);
+        $schools = $this->viewScope(Partner::query()->where('type', PartnerType::School->value), $view);
 
         return view('partners.index', [
             'partners' => $paginator,
+            'view' => $view,
+            'showState' => $showState,
+            'districtOptions' => $districtOptions,
+            'tabs' => [
+                ['label' => 'Alle Schulen in unseren Bundesländern', 'href' => $request->fullUrlWithQuery(['ansicht' => 'alle', 'page' => null]), 'current' => $view === 'alle'],
+                ['label' => 'Partnerschulen (aktuell oder früher)', 'href' => $request->fullUrlWithQuery(['ansicht' => 'partner', 'page' => null]), 'current' => $view === 'partner'],
+            ],
             'columns' => $columns,
             'sort' => $sort,
             'direction' => $direction,
@@ -87,7 +113,7 @@ class PartnerController extends Controller
                 'active' => (clone $schools)->where('status', PartnerStatus::Active->value)->count(),
                 'pipeline' => (clone $schools)->whereIn('status', PartnerStatus::pipelineValues())->count(),
             ],
-            'exportUrl' => route('partners.export', array_filter($filters, fn ($value): bool => $value !== null) + array_filter(['sort' => $sort, 'direction' => $direction])),
+            'exportUrl' => route('partners.export', array_filter($filters, fn ($value): bool => $value !== null) + array_filter(['sort' => $sort, 'direction' => $direction, 'ansicht' => $view])),
             'canManage' => Gate::allows('partners.manage'),
         ]);
     }
@@ -145,6 +171,47 @@ class PartnerController extends Controller
         return redirect()->route('partners.show', $partner)->with('success', 'Die Angaben wurden gespeichert.');
     }
 
+    public function status(Request $request, Partner $partner): RedirectResponse
+    {
+        abort_unless($partner->type === PartnerType::School, 404);
+
+        $data = $request->validate(['status' => ['required', Rule::enum(PartnerStatus::class)]]);
+
+        $this->partners->changeStatus($partner, PartnerStatus::from($data['status']), $this->actor($request));
+
+        return redirect()->back()->with('success', 'Der Status der Schule wurde geändert.');
+    }
+
+    /** Nachricht aus der Schulliste an die Koordination der Schule: Betreff mit Schulname, Antwort an die absendende Person. */
+    public function messageCoordination(Request $request, Partner $partner): RedirectResponse
+    {
+        abort_unless($partner->type === PartnerType::School, 404);
+
+        $data = $request->validate(
+            ['topic' => ['required', 'string', 'max:200'], 'body' => ['required', 'string', 'max:5000']],
+            ['topic.required' => 'Bitte geben Sie einen Betreff ein.', 'body.required' => 'Bitte schreiben Sie die Nachricht.'],
+        );
+
+        $partner->loadMissing('coordination');
+        $coordination = $partner->coordination;
+
+        if ($partner->status !== PartnerStatus::Active || $coordination === null || blank($coordination->email)) {
+            return redirect()->back()->withErrors(['coordination' => 'An diese Koordination lässt sich zurzeit keine Nachricht senden. Die Schule muss aktiv sein und die Koordination eine E-Mail-Adresse haben.']);
+        }
+
+        $sender = $this->actor($request);
+
+        try {
+            Mail::to($coordination->email)->send(new CoordinationMessageMail($partner, trim($data['topic']), trim($data['body']), $sender->person?->fullName() ?: $sender->email, $sender->email));
+        } catch (Throwable $exception) {
+            report($exception);
+
+            return redirect()->back()->with('warning', 'Die Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es später erneut.');
+        }
+
+        return redirect()->back()->with('success', 'Die Nachricht ging an '.$coordination->name.'.');
+    }
+
     public function destroy(Request $request, Partner $partner): RedirectResponse
     {
         abort_unless($partner->type === PartnerType::School, 404);
@@ -153,8 +220,8 @@ class PartnerController extends Controller
             return redirect()->route('partners.show', $partner)->with('warning', 'Zu dieser Schule gibt es Konten. Sperren Sie die Konten in der Nutzerverwaltung und setzen Sie den Status der Schule stattdessen auf „Pausiert“ oder „Vergangen“.');
         }
 
-        if (DB::table('seminars')->where('partner_id', $partner->id)->exists() || DB::table('seminar_quotes')->where('partner_id', $partner->id)->exists()) {
-            return redirect()->route('partners.show', $partner)->with('warning', 'Zu dieser Schule gibt es Seminare oder Kostenvoranschläge. Setzen Sie den Status stattdessen auf „Pausiert“ oder „Vergangen“.');
+        if (DB::table('seminars')->where('partner_id', $partner->id)->exists()) {
+            return redirect()->route('partners.show', $partner)->with('warning', 'Zu dieser Schule gibt es Seminare. Setzen Sie den Status stattdessen auf „Pausiert“ oder „Vergangen“.');
         }
 
         $this->partners->delete($partner, $this->actor($request));
@@ -196,10 +263,12 @@ class PartnerController extends Controller
                     $partner->house_number,
                     $partner->postal_code,
                     $partner->city,
+                    $attributes['district'] ?? '',
                     $partner->email,
                     $partner->phone,
                     $partner->website,
                 ], $contactCells, [
+                    $partner->coordination?->name ?? '',
                     $attributes['student_count'] ?? '',
                     $partner->status->label(),
                     RichText::toPlain((string) $partner->notes),
@@ -299,12 +368,13 @@ class PartnerController extends Controller
         $status = PartnerStatus::tryFrom((string) $request->query('status', ''));
         $type = SchoolType::tryFrom((string) $request->query('school_type', ''));
         $state = FederalState::tryFrom((string) $request->query('federal_state', ''));
-        $sort = in_array($request->query('sort'), self::SORTS, true) ? (string) $request->query('sort') : 'name';
+        $district = trim((string) $request->query('district', '')) ?: null;
+        $sort = in_array($request->query('sort'), self::SORTS, true) ? (string) $request->query('sort') : 'status';
         $direction = $request->query('direction') === 'desc' ? 'desc' : 'asc';
 
-        $query = Partner::query()
-            ->with('contacts')
-            ->where('type', PartnerType::School->value)
+        $view = in_array($request->query('ansicht'), self::VIEWS, true) ? (string) $request->query('ansicht') : 'partner';
+
+        $query = $this->viewScope(Partner::query()->with(['contacts', 'coordination'])->where('type', PartnerType::School->value), $view)
             ->when($search !== '', function (Builder $builder) use ($search): void {
                 $like = '%'.addcslashes($search, '%_\\').'%';
                 $kennung = PartnerData::parseInternalId($search);
@@ -313,23 +383,38 @@ class PartnerController extends Controller
                     ->where('name', 'like', $like)->orWhere('legal_name', 'like', $like)->orWhere('city', 'like', $like)
                     ->orWhere('postal_code', 'like', $like)
                     ->orWhereHas('contacts', fn (Builder $contacts) => $contacts->where('name', 'like', $like))
-                    ->orWhere('attributes->school_number', 'like', $like)
+                    ->orWhere('attributes->school_number', 'like', $like)->orWhere('attributes->district', 'like', $like)
                     ->when($kennung !== null, fn (Builder $id) => $id->orWhere(fn (Builder $exact) => $exact
                         ->where('attributes->federal_state', $kennung['state'])->where('attributes->school_number', $kennung['number']))));
             })
             ->when($status !== null, fn (Builder $builder) => $builder->where('status', $status?->value))
             ->when($type !== null, fn (Builder $builder) => $builder->where('attributes->school_type', $type?->value))
-            ->when($state !== null, fn (Builder $builder) => $builder->where('attributes->federal_state', $state?->value));
+            ->when($state !== null, fn (Builder $builder) => $builder->where('attributes->federal_state', $state?->value))
+            ->when($district !== null, fn (Builder $builder) => $builder->where('attributes->district', $district));
 
         match ($sort) {
-            'internal_id' => $query->orderByRaw('attributes->"$.federal_state" IS NULL')->orderBy('attributes->federal_state', $direction)->orderBy('attributes->school_number', $direction)->orderBy('name'),
+            'internal_id' => $query->orderByRaw("JSON_EXTRACT(attributes, '$.federal_state') IS NULL")->orderBy('attributes->federal_state', $direction)->orderBy('attributes->school_number', $direction)->orderBy('name'),
             'city' => $query->orderBy('city', $direction)->orderBy('name'),
+            'status' => $query->orderByRaw('FIELD(status, '.implode(', ', array_fill(0, count(PartnerStatus::sortOrder()), '?')).') '.($direction === 'desc' ? 'DESC' : 'ASC'), PartnerStatus::sortOrder())->orderBy('name'),
             'school_type' => $query->orderBy('attributes->school_type', $direction)->orderBy('name'),
             'federal_state' => $query->orderBy('attributes->federal_state', $direction)->orderBy('name'),
             default => $query->orderBy('name', $direction)->orderBy('id'),
         };
 
-        return [$query, ['q' => $search !== '' ? $search : null, 'status' => $status?->value, 'school_type' => $type?->value, 'federal_state' => $state?->value], $sort, $direction];
+        return [$query, ['q' => $search !== '' ? $search : null, 'status' => $status?->value, 'school_type' => $type?->value, 'federal_state' => $state?->value, 'district' => $district], $sort, $direction, $view];
+    }
+
+    private function viewScope(Builder $query, string $view): Builder
+    {
+        if ($view === 'partner') {
+            return $query->whereIn('status', PartnerStatus::collaboratedValues());
+        }
+
+        $states = (array) config('portal.partners.working_states', []);
+
+        return $query->where(fn (Builder $inner) => $states === []
+            ? $inner->whereRaw('1 = 0')
+            : $inner->whereIn('attributes->federal_state', $states));
     }
 
     /** @return array<string, mixed> */
@@ -358,6 +443,7 @@ class PartnerController extends Controller
             'typeOptions' => SchoolType::options(),
             'stateOptions' => FederalState::options(),
             'statusOptions' => collect(PartnerStatus::cases())->mapWithKeys(fn (PartnerStatus $case): array => [$case->value => $case->label()])->all(),
+            'coordinationOptions' => Coordination::query()->orderBy('name')->pluck('name', 'id')->all(),
         ];
     }
 

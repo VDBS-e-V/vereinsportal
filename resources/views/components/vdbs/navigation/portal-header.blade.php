@@ -17,7 +17,7 @@
 
 {{--
     Kopfbereich (Paket "navigation"). Zeile 1: die Bereiche des Nutzers (App\Support\PortalNavigation) und die Systeme; Zeile 2: Name
-    des aktuellen Bereichs und dessen Seiten. Der Bereich wechselt nur durch Klick in Zeile 1. Ab 1100 px zweizeilig; was nicht in eine Zeile passt oder über acht Einträge hinausgeht, wandert hinter einen Knopf mit drei Punkten (Überlaufmenü, JavaScript); darunter (Handy und Tablet) klappen Bereiche, Systeme und
+    des aktuellen Bereichs und dessen Seiten. Der Bereich wechselt nur durch Klick in Zeile 1. Ab 1536 px zweizeilig (bewusst erst ab sehr breiten Bildschirmen, damit lange Linktexten nicht in horizontales Scrollen laufen); was nicht in eine Zeile passt oder über acht Einträge hinausgeht, wandert hinter einen Knopf mit drei Punkten (Überlaufmenü, JavaScript); darunter (Handy und Tablet) klappen Bereiche, Systeme und
     Aktionen hinter dem Bars-Knopf "Menü" (aria-expanded, Esc und Klick daneben schließen). Ohne JavaScript bleibt
     alles sichtbar und untereinander gestapelt.
     safe: true auf Fehlerseiten; liest weder Sitzung noch Datenbank und zeigt die Ansicht für Gäste.
@@ -26,7 +26,7 @@
     <div class="vdbs-header__top">
         <div class="vdbs-container vdbs-header__top-inner">
             <a class="vdbs-header__logo" href="{{ url('/') }}" aria-label="VDBS Vereinsportal – Startseite">
-                <img src="{{ asset('images/brand/vdbs-bildmarke-breit.png') }}" alt="VDBS e. V." height="40">
+                <img src="{{ asset('images/brand/vdbs-bildmarke-breit-weiss.png') }}" alt="VDBS e. V." height="40">
             </a>
 
             <button type="button" class="vdbs-header__menu-toggle vdbs-js-only" data-vdbs-menu-toggle aria-expanded="false" aria-controls="{{ $hasAreaMenu ? 'portal-menu-areas ' : '' }}portal-menu-actions" aria-label="Menü">
@@ -100,10 +100,26 @@
                         <x-vdbs.data.avatar :name="$displayName" :src="$user->avatarUrl()" size="s" aria-hidden="true" />
                         <span class="vdbs-header__user-name">{{ $displayName }}</span>
                     </x-slot:trigger>
+
+                    <div class="vdbs-dropdown__profile">
+                        <x-vdbs.data.avatar :name="$displayName" :src="$user->avatarUrl()" size="m" aria-hidden="true" />
+                        <div class="vdbs-dropdown__profile-text">
+                            <p class="vdbs-dropdown__profile-name">{{ $displayName }}</p>
+                            <p class="vdbs-dropdown__profile-email">{{ $user->email }}</p>
+                        </div>
+                    </div>
+                    <hr>
+
                     @unless ($user->can('school.area'))
                         <x-vdbs.navigation.dropdown-item :href="route('account.profile')" icon="user" :current="request()->routeIs('account.profile*')">Mein Profil</x-vdbs.navigation.dropdown-item>
                     @endunless
                     <x-vdbs.navigation.dropdown-item :href="route('account.home')" icon="settings" :current="request()->routeIs('account.*') && ! request()->routeIs('account.profile*')">Mein Konto</x-vdbs.navigation.dropdown-item>
+                    <x-vdbs.navigation.dropdown-item :href="route('account.security.index')" icon="shield" :current="request()->routeIs('account.security.*')">Sicherheit</x-vdbs.navigation.dropdown-item>
+                    <x-vdbs.navigation.dropdown-item :href="route('account.appearance')" icon="sun" :current="request()->routeIs('account.appearance')">Darstellung</x-vdbs.navigation.dropdown-item>
+                    @can('design.view')
+                        <x-vdbs.navigation.dropdown-item :href="route('design-library.index')" icon="layout-dashboard" :current="request()->routeIs('design-library.*')">Design-Bibliothek</x-vdbs.navigation.dropdown-item>
+                    @endcan
+                    <hr>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
                         <x-vdbs.navigation.dropdown-item type="submit" icon="log-out">Abmelden</x-vdbs.navigation.dropdown-item>

@@ -67,9 +67,9 @@ final class TaskOverview
         // Schulen
         if ($can('school.area')) {
             $partnerId = PartnerUser::query()->where('user_id', $user->id)->value('partner_id');
-            $waiting = $partnerId === null ? 0 : Seminar::query()->where('partner_id', $partnerId)->where('status', SeminarStatus::Scheduled->value)->whereHas('quotes')
+            $waiting = $partnerId === null ? 0 : Seminar::query()->where('partner_id', $partnerId)->where('status', SeminarStatus::Scheduled->value)
                 ->whereDoesntHave('events', fn ($query) => $query->where('type', SeminarEventType::SchoolConfirmed->value))->count();
-            $add('Seminare warten auf Ihre Bestätigung von Termin und Kostenvoranschlag', $waiting, route('school.home'));
+            $add('Seminare warten auf Ihre Bestätigung des Termins', $waiting, route('school.home'));
         }
 
         // Koordination

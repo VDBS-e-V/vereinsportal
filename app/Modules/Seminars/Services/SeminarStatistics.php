@@ -36,7 +36,7 @@ final class SeminarStatistics
             'hours' => round((float) $rows->sum('hours'), 1),
             'team_size' => (int) $rows->sum('team_size'),
             'participants' => (int) $rows->sum('participants'),
-            'quote_cents' => (int) $rows->sum('quote_cents'),
+            'honorarium_cents' => (int) $rows->sum('honorarium_cents'),
         ]];
     }
 
@@ -78,7 +78,7 @@ final class SeminarStatistics
             'hours' => (float) ($s['hours'] ?? 0),
             'team_size' => (int) ($s['team_size'] ?? 0),
             'participants' => (int) ($s['expected_participants'] ?? 0),
-            'quote_cents' => (int) ($s['quote_total_cents'] ?? 0),
+            'honorarium_cents' => (int) ($s['honorarium_total_cents'] ?? 0),
             'closed_at' => $closure->closed_at,
             'sort' => $this->year($closure).'-'.str_pad((string) $seminar->id, 8, '0', STR_PAD_LEFT),
         ];

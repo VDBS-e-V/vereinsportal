@@ -77,7 +77,7 @@ final class LetterVariables
                 'seminar_team' => self::v('Namen der bestätigten Teamenden, durch Komma getrennt', 'Anna Alt, Ben Bunt', 'Bestätigtes Team des Seminars', 'Leer, solange niemand bestätigt ist.'),
                 'seminar_koordination' => self::v('Verantwortliche Koordination', 'Karla Koordina', 'Seminar (Feld „Verantwortliche Koordination“)', 'Leer, wenn nicht festgelegt.'),
                 'seminar_frist' => self::v('Stichtag für Interessenbekundungen', '30.04.2027', 'Seminar', 'Leer, wenn kein Stichtag gesetzt ist.'),
-                'verguetung' => self::v('Honorar je Person laut Kostenvoranschlag', '150,00 €', 'Kostenvoranschlag des Seminars', 'Ohne Zuschlag für die Seminarleitung. Leer, wenn es keinen Kostenvoranschlag gibt.'),
+                'verguetung' => self::v('Honorar je Person laut Seminar', '150,00 €', 'Honorar, das am Seminar eingetragen ist', 'Ohne Zuschlag für die Seminarleitung. Leer, wenn kein Honorar eingetragen ist.'),
             ]],
             'condition' => ['label' => 'Bedingungen (nur für Wenn-Blöcke)', 'intro' => 'Diese beiden Platzhalter sind nur zum Ein- und Ausblenden gedacht, siehe Abschnitt „Wenn-Abfragen“.', 'items' => [
                 'empfaenger_ist_schule' => self::v('Gefüllt, wenn das Schreiben an die Schule geht', '1 (sonst leer)', 'Wahl „Empfänger“ beim Erzeugen'),

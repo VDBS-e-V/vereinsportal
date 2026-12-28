@@ -9,6 +9,7 @@
     'active' => [],
     'resetHref' => null,
     'search' => true,
+    'filtersMenu' => null,
 ])
 
 {{--
@@ -21,6 +22,7 @@
     count              Text zur Trefferzahl, z. B. "42 Nutzer" (wird bei Änderung höflich vorgelesen)
     active             Liste aus ['label' => 'Rolle: Vorstand', 'href' => 'Adresse ohne diesen Filter']
     reset-href         Adresse ohne alle Filter ("Zurücksetzen")
+    filters-menu       Beschriftung eines aufklappbaren Filtermenüs unter der Suche (z. B. "Filter"); ohne Angabe stehen die Filter in der Zeile
     Slots: Standard = Filterfelder (z. B. <x-vdbs.forms.select size="m">), actions = Buttons rechts (z. B. "Nutzer anlegen")
 --}}
 
@@ -41,7 +43,7 @@
         </div>
         @endif
 
-        @if (! $slot->isEmpty())
+        @if (! $slot->isEmpty() && $filtersMenu === null)
             <div class="vdbs-toolbar__filters">{{ $slot }}</div>
         @endif
 
@@ -56,6 +58,13 @@
             <div class="vdbs-toolbar__actions">{{ $actions }}</div>
         @endisset
     </div>
+
+    @if (! $slot->isEmpty() && $filtersMenu !== null)
+        <details class="vdbs-toolbar__menu" @if (count($active) > 0) open @endif>
+            <summary>{{ $filtersMenu }}</summary>
+            <div class="vdbs-toolbar__filters">{{ $slot }}</div>
+        </details>
+    @endif
 
     @if ($count !== null || count($active) > 0)
         <div class="vdbs-toolbar__meta">

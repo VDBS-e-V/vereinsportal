@@ -17,4 +17,7 @@
     .vdbs-split { grid-template-columns: 1fr 2fr; gap: var(--space-8); }
     .vdbs-split--reverse { grid-template-columns: 2fr 1fr; }
     .vdbs-split--reverse .vdbs-split__media { order: -1; }
+    /* Ohne Bild (Slot "media" leer): einspaltig, Text bleibt lesbar statt in einer schmalen Spalte zu stehen */
+    .vdbs-split:not(:has(.vdbs-split__media)) { grid-template-columns: 1fr; }
+    .vdbs-split:not(:has(.vdbs-split__media)) .vdbs-split__text { max-width: var(--container-medium); }
 }

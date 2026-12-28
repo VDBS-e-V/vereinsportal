@@ -16,7 +16,7 @@ return [
             'description' => 'Avatar: Foto oder Initialen in einem runden Kreis.',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/data/avatar.blade.php',
             'css' => [
                 'avatar.css',
@@ -31,7 +31,7 @@ return [
             'description' => '',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/data/badge.blade.php',
             'css' => [
                 'badge.css',
@@ -51,7 +51,7 @@ return [
             'description' => 'Ein Chip als Link. mark = Gruppen-Marke 1–6 (optional), mark-numbered = false zeigt nur Form und Farbe ohne Nummer, icon = Lucide-Name (optional), group = Grupp…',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/data/chip.blade.php',
             'css' => [
                 'chip.css',
@@ -67,7 +67,7 @@ return [
             'description' => 'Liste von Chips, z. B. Bereiche oder "Oft gesucht". Kinder: <x-vdbs.data.chip>.',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/data/chip-list.blade.php',
             'css' => [
                 'chip-list.css',
@@ -83,7 +83,7 @@ return [
             'description' => 'Liste von Einmalcodes, z. B. Wiederherstellungscodes: Festbreitenschrift, zwei Spalten, gut druckbar.',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/data/code-list.blade.php',
             'css' => [
                 'code-list.css',
@@ -98,10 +98,12 @@ return [
             'description' => 'Text, der beim Anklicken in die Zwischenablage kopiert wird, z. B. eine Anschrift.',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/data/copy-text.blade.php',
             'css' => [],
-            'entries' => [],
+            'entries' => [
+                'data-copy-text',
+            ],
         ],
         [
             'name' => 'detail-item',
@@ -109,7 +111,7 @@ return [
             'description' => 'Eintrag der Detailliste. Ohne Inhalt erscheint ein Strich und für Screenreader der Text aus empty.',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/data/detail-item.blade.php',
             'css' => [],
             'entries' => [
@@ -122,7 +124,7 @@ return [
             'description' => 'Detailliste: Beschriftung und Wert für Profile, Details und Zusammenfassungen. Eine <dl>.',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/data/detail-list.blade.php',
             'css' => [
                 'detail-list.css',
@@ -137,7 +139,7 @@ return [
             'description' => 'Ein Termin der Terminliste: Datum und Uhrzeit links, verlinkter Titel rechts.',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/data/event-item.blade.php',
             'css' => [
                 'event-item.css',
@@ -153,7 +155,7 @@ return [
             'description' => 'Terminliste, Vorbild: FU Berlin "Veranstaltungskalender".',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/data/event-list.blade.php',
             'css' => [
                 'event-list.css',
@@ -169,12 +171,14 @@ return [
             'description' => 'Aktiver Filter als Tag: der Link entfernt den Filter. Gehört in eine Liste (<ul>), z. B. in <x-vdbs.data.toolbar>.',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/data/filter-tag.blade.php',
             'css' => [
                 'filter-tag.css',
             ],
-            'entries' => [],
+            'entries' => [
+                'data-filter-tag',
+            ],
         ],
         [
             'name' => 'group-mark',
@@ -182,7 +186,7 @@ return [
             'description' => 'Gruppen-Marke: Form und Farbe einer der sechs Gruppen.',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/data/group-mark.blade.php',
             'css' => [
                 'group-mark.css',
@@ -198,10 +202,12 @@ return [
             'description' => 'Telefonnummer zum Anklicken: öffnet ein kleines Menü mit „Anrufen“ (tel:-Link) und „Nummer kopieren“.',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/data/phone-link.blade.php',
             'css' => [],
-            'entries' => [],
+            'entries' => [
+                'data-phone-link',
+            ],
         ],
         [
             'name' => 'stat',
@@ -209,7 +215,7 @@ return [
             'description' => 'Kennzahl-Kachel: Zahl mit Beschriftung für Übersichten, z. B. "Aktive Nutzer 128".',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/data/stat.blade.php',
             'css' => [
                 'stat.css',
@@ -225,7 +231,7 @@ return [
             'description' => '$columns: list of [\'key\' => string, \'label\' => string, \'sortable\' => bool, \'href\' => ?string]; Zeilen kommen als Slot (<tr>).',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/data/table.blade.php',
             'css' => [
                 'table.css',
@@ -238,6 +244,7 @@ return [
                 'verwaltungsliste',
                 'bilder',
             ],
+            'docs' => true,
         ],
         [
             'name' => 'timeline',
@@ -245,7 +252,7 @@ return [
             'description' => 'Verlauf: Ereignisse in zeitlicher Reihenfolge, z. B. Aktivitäten, Statusänderungen oder ein Compliance-Protokoll.',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/data/timeline.blade.php',
             'css' => [
                 'timeline.css',
@@ -260,7 +267,7 @@ return [
             'description' => 'Ereignis im Verlauf.',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/data/timeline-item.blade.php',
             'css' => [],
             'entries' => [
@@ -273,7 +280,7 @@ return [
             'description' => 'Werkzeugleiste über Tabellen und Listen: Suche, Filter, aktive Filter als entfernbare Tags und',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/data/toolbar.blade.php',
             'css' => [
                 'toolbar.css',
@@ -301,6 +308,28 @@ return [
             'name' => 'kanban-card',
             'title' => 'Kanban Card',
             'description' => 'Karte der Kanban-Tafel mit Titel, Angaben und optional hoher Priorität.',
+            'status' => 'experimental',
+            'width' => 'default',
+        ],
+        [
+            'name' => 'record-item',
+            'title' => 'Record Item',
+            'description' => 'Zeile einer klickbaren Liste: Titel, optionale Beschreibung, Meta und rechtsbündige Aktionen.',
+            'status' => 'experimental',
+            'width' => 'default',
+        ],
+        [
+            'name' => 'record-list',
+            'title' => 'Record List',
+            'description' => 'Liste von Zeilen (x-vdbs.data.record-item) mit Trennlinien.',
+            'status' => 'experimental',
+            'width' => 'default',
+            'docs' => true,
+        ],
+        [
+            'name' => 'related-links',
+            'title' => 'Related Links',
+            'description' => 'Einfache Linkliste mit Pfeil nach rechts, z. B. für weiterführende Materialien.',
             'status' => 'experimental',
             'width' => 'default',
         ],

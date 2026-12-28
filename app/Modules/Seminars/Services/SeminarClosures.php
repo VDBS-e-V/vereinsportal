@@ -34,10 +34,10 @@ final class SeminarClosures
         $contractsSigned = class_exists(Contracts::class) ? app(Contracts::class)->allSigned($seminar) : null;
 
         $items = [
-            'quote' => ['label' => 'Kostenvoranschlag liegt vor', 'auto' => $seminar->quotes()->exists(), 'hint' => 'Wird erkannt, sobald ein Kostenvoranschlag zum Seminar existiert.'],
             'invoice' => ['label' => 'Abrechnung oder Rechnung ist abgelegt', 'auto' => in_array('invoice', $kinds, true), 'hint' => 'Wird erkannt, wenn ein Dokument der Art „Rechnung oder Abrechnung“ abgelegt ist.'],
             'team' => ['label' => 'Das Team ist eingetragen', 'auto' => $seminar->applications()->where('status', ApplicationStatus::Confirmed->value)->exists(), 'hint' => 'Wird erkannt, wenn mindestens eine Person im Team bestätigt ist.'],
             'evaluation' => ['label' => 'Auswertung oder Ergebnis ist abgelegt', 'auto' => count(array_intersect($kinds, ['evaluation', 'result', 'report', 'statistics'])) > 0, 'hint' => 'Wird erkannt, wenn eine Auswertung, ein Ergebnis, ein Bericht oder eine Statistik abgelegt ist.'],
+            'report' => ['label' => 'Seminarbericht ist eingereicht', 'auto' => $seminar->report?->submitted_at !== null, 'hint' => 'Wird erkannt, sobald die Seminarleitung den Bericht einreicht.'],
             'payments' => ['label' => 'Honorare und Erstattungen sind erledigt', 'auto' => false, 'hint' => 'Bitte von Hand bestätigen.'],
         ];
 
@@ -142,8 +142,8 @@ final class SeminarClosures
     public function snapshot(Seminar $seminar): array
     {
         $sessions = $seminar->sessions()->get();
+        $teamSize = $seminar->applications()->where('status', ApplicationStatus::Confirmed->value)->count();
         $hours = $sessions->sum(fn ($session): float => max(0, $session->starts_at->diffInMinutes($session->ends_at)) / 60);
-        $quote = $seminar->quotes()->orderByDesc('id')->first();
 
         return [
             'number' => (string) $seminar->number,
@@ -156,8 +156,9 @@ final class SeminarClosures
             'first_day' => $sessions->first()?->starts_at->format('d.m.Y'),
             'last_day' => $sessions->last()?->ends_at->format('d.m.Y'),
             'expected_participants' => $seminar->expected_participants,
-            'team_size' => $seminar->applications()->where('status', ApplicationStatus::Confirmed->value)->count(),
-            'quote_total_cents' => $quote?->total_cents,
+            'team_size' => $teamSize,
+            // Honorar je Person mal bestätigte Teamende; ohne eingetragenes Honorar 0
+            'honorarium_total_cents' => (int) $seminar->honorarium_cents * $teamSize,
             'documents' => $seminar->documents()->get()->groupBy('kind')->map->count()->all(),
             // Nur anonymisierte Rückmeldungen (Zahlen aus dem Archiv); die Rohantworten sehen nur die Koordination.
             'feedback' => app(FeedbackEvaluation::class)->archivedFigures($seminar),

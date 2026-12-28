@@ -21,8 +21,10 @@
                 <x-vdbs.forms.input name="school_number" label="Schulnummer" :optional="true" :value="$values['school_number'] ?? null" hint="z. B. 08K06. Mit dem Bundesland ergibt sich die interne Kennung, z. B. BE/08K06." />
                 <x-vdbs.forms.select name="school_type" label="Schulart" placeholder="Bitte wählen" :optional="true" :options="$typeOptions" :value="$values['school_type'] ?? null" />
                 <x-vdbs.forms.select name="federal_state" label="Bundesland" placeholder="Bitte wählen" :optional="true" :options="$stateOptions" :value="$values['federal_state'] ?? null" />
+                <x-vdbs.forms.input name="district" label="Bezirk" :optional="true" :value="$values['district'] ?? null" />
                 <x-vdbs.forms.input name="student_count" label="Schülerzahl" type="number" min="0" max="20000" :optional="true" :value="$values['student_count'] ?? null" />
                 <x-vdbs.forms.select name="status" label="Status" :required="true" :options="$statusOptions" :value="$values['status'] ?? 'active'" />
+                <x-vdbs.forms.select name="coordination_id" label="Zuständige Koordination" placeholder="Bitte wählen" :required="true" :options="$coordinationOptions" :value="$values['coordination_id'] ?? null" hint="Eine Schule gehört zu genau einer Koordination. Die Koordination ist für die Seminare dieser Schule zuständig." />
             </x-vdbs.forms.form-grid>
         </x-vdbs.forms.form-section>
 

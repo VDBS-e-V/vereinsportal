@@ -28,19 +28,36 @@
         <x-vdbs.data.detail-item label="Ansprechperson">{{ $setting->contact ?: '–' }}</x-vdbs.data.detail-item>
     </x-vdbs.data.detail-list>
 
-    <h2 style="font-size:var(--font-size-h3);margin-top:var(--space-8)">Anbindung pflegen</h2>
-    @if ($client->confidential())
-        <form method="post" action="{{ route('admin.oauth.secret', $client->getKey()) }}" style="margin-bottom:var(--space-5)">@csrf
-            <x-vdbs.forms.password name="password" label="Ihr Passwort" :required="true" autocomplete="current-password" id="pw-secret" />
-            <x-vdbs.actions.button type="submit" variant="secondary" icon="refresh-cw">Geheimnis erneuern</x-vdbs.actions.button>
-        </form>
-    @endif
-    <form method="post" action="{{ route('admin.oauth.block', $client->getKey()) }}" style="margin-bottom:var(--space-5)">@csrf
-        <input type="hidden" name="action" value="{{ $client->revoked ? 'unblock' : 'block' }}">
-        <x-vdbs.actions.button type="submit" variant="secondary">{{ $client->revoked ? 'Wieder freigeben' : 'Sperren (beendet alle Anmeldungen)' }}</x-vdbs.actions.button>
-    </form>
-    <form method="post" action="{{ route('admin.oauth.destroy', $client->getKey()) }}" onsubmit="return confirm('Anbindung endgültig löschen?')">@csrf @method('DELETE')
-        <x-vdbs.forms.password name="password" label="Ihr Passwort zum Löschen" :required="true" autocomplete="current-password" id="pw-delete" />
-        <x-vdbs.actions.button type="submit" variant="secondary" icon="trash-2">Anbindung löschen</x-vdbs.actions.button>
-    </form>
+    <h2 style="margin-top:var(--space-8)">Anbindung pflegen</h2>
+
+    <x-vdbs.layout.panel>
+        @if ($client->confidential())
+            <x-vdbs.forms.form-section title="Geheimnis erneuern" description="Das bisherige Geheimnis wird danach ungültig.">
+                <form method="post" action="{{ route('admin.oauth.secret', $client->getKey()) }}">
+                    @csrf
+                    <x-vdbs.forms.password name="password" label="Ihr Passwort" :required="true" autocomplete="current-password" id="pw-secret" />
+                    <x-vdbs.actions.button type="submit" variant="secondary" icon="refresh-cw">Geheimnis erneuern</x-vdbs.actions.button>
+                </form>
+            </x-vdbs.forms.form-section>
+        @endif
+
+        <x-vdbs.forms.form-section title="Sperren" description="Beendet alle Anmeldungen über diese Anbindung, ohne sie zu löschen.">
+            <form method="post" action="{{ route('admin.oauth.block', $client->getKey()) }}">
+                @csrf
+                <input type="hidden" name="action" value="{{ $client->revoked ? 'unblock' : 'block' }}">
+                <x-vdbs.actions.button type="submit" variant="secondary">{{ $client->revoked ? 'Wieder freigeben' : 'Sperren (beendet alle Anmeldungen)' }}</x-vdbs.actions.button>
+            </form>
+        </x-vdbs.forms.form-section>
+    </x-vdbs.layout.panel>
+
+    <x-vdbs.feedback.danger-zone title="Anbindung löschen" description="Die Anbindung wird endgültig gelöscht, bestehende Anmeldungen über diesen Dienst enden sofort." style="margin-top:var(--space-6)">
+        <x-vdbs.actions.button variant="danger" icon="trash-2" data-vdbs-dialog-open="delete-oauth-client">Anbindung löschen</x-vdbs.actions.button>
+    </x-vdbs.feedback.danger-zone>
+
+    <x-vdbs.overlays.confirm-dialog id="delete-oauth-client" title="Anbindung endgültig löschen?" variant="danger" :action="route('admin.oauth.destroy', $client->getKey())" method="delete" confirm-label="Löschen">
+        <p>Die Anbindung „{{ $client->name }}“ wird endgültig gelöscht. Diese Aktion kann nicht rückgängig gemacht werden.</p>
+        <x-slot:fields>
+            <x-vdbs.forms.password id="pw-delete" name="password" label="Ihr Passwort zum Löschen" :required="true" autocomplete="current-password" />
+        </x-slot:fields>
+    </x-vdbs.overlays.confirm-dialog>
 </x-layouts.app>

@@ -52,11 +52,14 @@
         @if ($accessRequest->files->isEmpty())
             <p>{{ $open ? 'Es wurden keine Nachweise hochgeladen.' : 'Die Nachweise wurden mit der Entscheidung gelöscht.' }}</p>
         @else
-            <ul>
+            <x-vdbs.data.table caption="Nachweise" :columns="[['key' => 'name', 'label' => 'Dateiname'], ['key' => 'size', 'label' => 'Größe']]">
                 @foreach ($accessRequest->files as $file)
-                    <li><a href="{{ route('access-requests.files.download', [$accessRequest, $file]) }}">{{ $file->original_name }}</a> ({{ number_format($file->size / 1024, 0, ',', '.') }} KB)</li>
+                    <tr>
+                        <td><a href="{{ route('access-requests.files.download', [$accessRequest, $file]) }}">{{ $file->original_name }}</a></td>
+                        <td>{{ number_format($file->size / 1024, 0, ',', '.') }} KB</td>
+                    </tr>
                 @endforeach
-            </ul>
+            </x-vdbs.data.table>
         @endif
     </section>
 

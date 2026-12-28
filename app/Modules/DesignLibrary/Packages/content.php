@@ -12,7 +12,7 @@ return [
             'description' => 'Download-Karte: Datei mit Titel, Typ und Größe. Der Titel ist der einzige Link; die ganze Karte ist klickbar.',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/content/download-card.blade.php',
             'css' => [
                 'download-card.css',
@@ -27,7 +27,7 @@ return [
             'description' => 'Termin-Karte: Datum als Kachel, Titel, Zeit und Ort. Der Titel ist der einzige Link.',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/content/event-card.blade.php',
             'css' => [
                 'event-card.css',
@@ -42,7 +42,7 @@ return [
             'description' => 'Inhaltsblock mit Text, Bild und Aktionen.',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/content/feature.blade.php',
             'css' => [
                 'feature.css',
@@ -57,7 +57,7 @@ return [
             'description' => 'Fließtext-Stil: einheitliche Typografie für redaktionelle Texte wie Impressum, Datenschutz und Artikel.',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/content/prose.blade.php',
             'css' => [
                 'prose.css',
@@ -72,7 +72,7 @@ return [
             'description' => 'Zitat: Hervorgehobene Aussage mit Quelle, z. B. Stimmen von Schulen oder Mitgliedern.',
             'status' => 'beta',
             'adopted' => true,
-            'redesign' => 'open',
+            'redesign' => 'done',
             'blade' => 'resources/views/components/vdbs/content/quote.blade.php',
             'css' => [
                 'quote.css',
@@ -80,6 +80,30 @@ return [
             'entries' => [
                 'textstil',
             ],
+        ],
+        [
+            'name' => 'highlight',
+            'title' => 'Highlight',
+            'description' => 'Highlight (Paket Inhalte).',
+            'status' => 'experimental',
+            'width' => 'default',
+            'docs' => true,
+        ],
+        [
+            'name' => 'knowledge-box',
+            'title' => 'Knowledge Box',
+            'description' => 'Knowledge Box (Paket Inhalte).',
+            'status' => 'experimental',
+            'width' => 'default',
+            'docs' => true,
+        ],
+        [
+            'name' => 'reflection-box',
+            'title' => 'Reflection Box',
+            'description' => 'Reflection Box (Paket Inhalte).',
+            'status' => 'experimental',
+            'width' => 'default',
+            'docs' => true,
         ],
     ],
 ];

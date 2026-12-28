@@ -19,8 +19,8 @@
         <div style="margin-top:var(--space-6)"><x-vdbs.feedback.empty-state title="Keine fehlgeschlagenen Aufträge" icon="clipboard-list"><p>Alles in Ordnung: Es ist nichts liegen geblieben.</p></x-vdbs.feedback.empty-state></div>
     @else
         <section aria-labelledby="failed-title" style="margin-top:var(--space-6)">
-            <div style="display:flex;flex-wrap:wrap;gap:var(--space-3);align-items:center;justify-content:space-between">
-                <h2 id="failed-title" style="font-size:var(--font-size-h3);margin:0">Fehlgeschlagene Aufträge</h2>
+            <div class="vdbs-btn-group vdbs-btn-group--between">
+                <h2 id="failed-title">Fehlgeschlagene Aufträge</h2>
                 <x-vdbs.actions.button variant="danger" size="s" data-vdbs-dialog-open="flush-failed">Alle verwerfen …</x-vdbs.actions.button>
             </div>
 
@@ -37,10 +37,10 @@
                             @endif
                         </td>
                         <td>
-                            <div style="display:flex;gap:var(--space-2);flex-wrap:wrap">
+                            <x-vdbs.actions.button-group label="Aktionen für diesen Auftrag">
                                 <form method="post" action="{{ route('system.queue.retry', $job['uuid']) }}">@csrf<x-vdbs.actions.button type="submit" variant="secondary" size="s">Erneut versuchen</x-vdbs.actions.button></form>
                                 <form method="post" action="{{ route('system.queue.forget', $job['uuid']) }}">@csrf @method('delete')<x-vdbs.actions.button type="submit" variant="danger-text" size="s">Verwerfen</x-vdbs.actions.button></form>
-                            </div>
+                            </x-vdbs.actions.button-group>
                         </td>
                     </tr>
                 @endforeach

@@ -15,7 +15,7 @@
     .vdbs-footer__columns { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
-.vdbs-footer__heading { margin: 0 0 var(--space-4); font-size: var(--font-size-h4); font-weight: var(--font-weight-bold); }
+.vdbs-footer__heading { margin: 0 0 var(--space-4); font-size: var(--font-size-body); font-weight: var(--font-weight-black); }
 
 .vdbs-footer__list { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
 

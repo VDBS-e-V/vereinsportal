@@ -15,29 +15,32 @@
     @include('portal._tasks', ['area' => $area])
 
     <section aria-labelledby="pages-heading">
-        <h2 id="pages-heading" style="font-size:var(--font-size-h3)">Seiten</h2>
+        <h2 id="pages-heading">Seiten</h2>
 
         @if ($pages === [])
             <p>In diesem Bereich gibt es für Sie zurzeit keine weiteren Seiten.</p>
         @else
-            <ul class="vdbs-area-pages">
+            <x-vdbs.data.record-list label="Seiten in diesem Bereich">
                 @foreach ($pages as $page)
-                    <li>
-                        @if ($page['group'])<strong>{{ $page['label'] }}</strong>@else<a href="{{ $page['href'] }}"><strong>{{ $page['label'] }}</strong></a>@endif
-                        @if ($page['description'])<br><span style="color:var(--text-muted)">{{ $page['description'] }}</span>@endif
-                        @if ($page['children'] !== [])
-                            <ul class="vdbs-area-pages__children">
-                                @foreach ($page['children'] as $child)
-                                    <li>
-                                        <a href="{{ $child['href'] }}">{{ $child['label'] }}</a>
-                                        @if ($child['description'])<span style="color:var(--text-muted)"> – {{ $child['description'] }}</span>@endif
-                                    </li>
-                                @endforeach
-                            </ul>
-                        @endif
-                    </li>
+                    @if ($page['group'])
+                        <li class="vdbs-record-item">
+                            <div class="vdbs-record-item__main">
+                                <p class="vdbs-record-item__title">{{ $page['label'] }}</p>
+
+                                @if ($page['children'] !== [])
+                                    <x-vdbs.data.record-list :label="$page['label']">
+                                        @foreach ($page['children'] as $child)
+                                            <x-vdbs.data.record-item :title="$child['label']" :href="$child['href']" :description="$child['description'] ?? null" />
+                                        @endforeach
+                                    </x-vdbs.data.record-list>
+                                @endif
+                            </div>
+                        </li>
+                    @else
+                        <x-vdbs.data.record-item :title="$page['label']" :href="$page['href']" :description="$page['description']" />
+                    @endif
                 @endforeach
-            </ul>
+            </x-vdbs.data.record-list>
         @endif
     </section>
 </x-layouts.app>

@@ -1,10 +1,13 @@
 <p>Paket <strong>Formulare</strong> · <code>form</code>, <code>form-grid</code>, <code>form-section</code>, <code>fieldset</code>, <code>error-summary</code>. Das Formular setzt CSRF und die Methode, schaltet die Browser-Validierung ab (die Meldungen kommen vom Server) und zeigt oben die Fehlerübersicht.</p>
 
 <h2>Fehlerübersicht</h2>
-<x-vdbs.forms.error-summary :focus="false" :errors="['email' => 'Bitte geben Sie eine gültige E-Mail-Adresse ein.', 'role' => 'Bitte wählen Sie eine Rolle.', 'accept' => 'Bitte stimmen Sie den Bedingungen zu.']" />
+<div class="vdbs-library-demo">
+    <x-vdbs.forms.error-summary :focus="false" :errors="['email' => 'Bitte geben Sie eine gültige E-Mail-Adresse ein.', 'role' => 'Bitte wählen Sie eine Rolle.', 'accept' => 'Bitte stimmen Sie den Bedingungen zu.']" />
+</div>
 <p>Die Übersicht erhält beim Laden den Fokus und wird vorgelesen (<code>role="alert"</code>). Jede Meldung springt zum Feld. Sie erscheint automatisch, wenn die Seite Validierungsfehler hat.</p>
 
 <h2>Beispiel: Formular mit Abschnitten</h2>
+<div class="vdbs-library-demo">
 <x-vdbs.forms.form action="#" method="post" :summary="false" class="vdbs-form--demo">
     <x-vdbs.forms.form-section title="Person" description="Angaben zur Person, die im Portal geführt wird.">
         <x-vdbs.forms.form-grid :columns="2">
@@ -36,6 +39,7 @@
         <x-vdbs.actions.button type="reset" variant="text">Zurücksetzen</x-vdbs.actions.button>
     </x-slot:actions>
 </x-vdbs.forms.form>
+</div>
 
 <h2>Regeln</h2>
 <ul>
