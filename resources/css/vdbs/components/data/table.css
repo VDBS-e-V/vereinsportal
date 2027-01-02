@@ -11,11 +11,12 @@
 .vdbs-table th,
 .vdbs-table td { padding: var(--space-3); text-align: left; border-bottom: 1px solid var(--border-default); }
 
-.vdbs-table thead th { background: var(--bg-surface); border-bottom: 2px solid var(--border-input); font-weight: var(--font-weight-bold); }
+/* Zwei-Farben-Design: Kopfzeile in Marken-Lila, Hover in hellem Lila (Grün bleibt für Aktionen und Links) */
+.vdbs-table thead th { background: var(--bg-header-footer); color: var(--text-on-dark); border-bottom: 2px solid var(--bg-header-footer); font-weight: var(--font-weight-bold); }
 
 .vdbs-table--zebra tbody tr:nth-child(even) { background: var(--bg-surface); }
 
-.vdbs-table tbody tr:hover { background: var(--bg-accent-soft); }
+.vdbs-table tbody tr:hover { background: var(--bg-accent-soft-lila); }
 
 .vdbs-table__sort {
     display: inline-flex; align-items: center; gap: var(--space-1);
