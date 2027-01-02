@@ -14,9 +14,9 @@
 /* Zwei-Farben-Design: Kopfzeile in Marken-Lila, Hover in hellem Lila (Grün bleibt für Aktionen und Links) */
 .vdbs-table thead th { background: var(--bg-header-footer); color: var(--text-on-dark); border-bottom: 2px solid var(--bg-header-footer); font-weight: var(--font-weight-bold); }
 
-.vdbs-table--zebra tbody tr:nth-child(even) { background: color-mix(in srgb, var(--bg-header-footer) 12%, var(--bg-page)); }
+.vdbs-table--zebra tbody tr:nth-child(even) { background: #f1edf3; background: color-mix(in srgb, var(--bg-header-footer) 12%, var(--bg-page)); }
 
-.vdbs-table tbody tr:hover { background: color-mix(in srgb, var(--bg-header-footer) 24%, var(--bg-page)); }
+.vdbs-table tbody tr:hover { background: #e2d8e6; background: color-mix(in srgb, var(--bg-header-footer) 24%, var(--bg-page)); }
 
 .vdbs-table__sort {
     display: inline-flex; align-items: center; gap: var(--space-1);
