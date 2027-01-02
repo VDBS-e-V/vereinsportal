@@ -40,7 +40,7 @@ class UnsubscribeController extends Controller
             return response('Abgemeldet', 200, ['Content-Type' => 'text/plain; charset=utf-8']);
         }
 
-        return redirect()->route('mailings.unsubscribe.show', $token)->with('success', 'Sie bekommen diese Mitteilungen nicht mehr.');
+        return redirect()->route('mailings.unsubscribe.show', $token)->with('success', 'du bekommst diese Mitteilungen nicht mehr.');
     }
 
     public function resubscribe(string $token): RedirectResponse
@@ -48,7 +48,7 @@ class UnsubscribeController extends Controller
         $data = $this->resolve($token);
         $this->unsubscribes->resubscribe($data['email'], $data['topic']);
 
-        return redirect()->route('mailings.unsubscribe.show', $token)->with('success', 'Sie bekommen diese Mitteilungen wieder.');
+        return redirect()->route('mailings.unsubscribe.show', $token)->with('success', 'du bekommst diese Mitteilungen wieder.');
     }
 
     /** @return array{email: string, topic: string} */

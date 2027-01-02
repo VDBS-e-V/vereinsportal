@@ -14,7 +14,7 @@ final class EventConfirmMail extends Mailable
 
     public function envelope(): Envelope
     {
-        return new Envelope(subject: 'Bitte bestätigen Sie Ihre Anmeldung: '.$this->event->title);
+        return new Envelope(subject: 'Bitte bestätigen Sie deine Anmeldung: '.$this->event->title);
     }
 
     public function content(): Content

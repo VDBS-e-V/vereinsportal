@@ -3,7 +3,7 @@
 @endphp
 
 <x-layouts.app title="Vertragsdaten" width="wide">
-    <x-vdbs.layout.page-header title="Meine Vertragsdaten" lead="Mit diesen Angaben füllt das Portal Ihre Dienstleistungsverträge vor. Sie sind freiwillig. Steuernummer und IBAN werden verschlüsselt gespeichert und nur für Verträge genutzt; die Koordination sieht sie nur am einzelnen Vertrag. Sie können sie jederzeit löschen." :breadcrumb="$crumbs" />
+    <x-vdbs.layout.page-header title="Meine Vertragsdaten" lead="Mit diesen Angaben füllt das Portal deine Dienstleistungsverträge vor. du bist freiwillig. Steuernummer und IBAN werden verschlüsselt gespeichert und nur für Verträge genutzt; die Koordination sieht sie nur am einzelnen Vertrag. Sie können sie jederzeit löschen." :breadcrumb="$crumbs" />
 
     <x-vdbs.forms.form :action="route('contractor.update')" method="put">
         <x-vdbs.forms.form-section title="Steuer">

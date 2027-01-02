@@ -5,7 +5,7 @@
 @endphp
 
 <x-layouts.app title="Personen" width="wide">
-    <x-vdbs.layout.page-header title="Personen" lead="Stammdaten der Mitglieder und Kontakte, unabhängig davon, ob sie ein Konto haben." :breadcrumb="$crumbs">
+    <x-vdbs.layout.page-header title="Personen" :breadcrumb="$crumbs">
         @if ($canManage)
             <x-slot:actions>
                 <x-vdbs.actions.button :href="route('admin.people.create')" icon="plus">Person anlegen</x-vdbs.actions.button>
@@ -27,7 +27,7 @@
 
     @if ($persons->isEmpty())
         <x-vdbs.feedback.empty-state title="Keine Personen gefunden" icon="search">
-            <p>Zu den gewählten Filtern gibt es keine Personen. Prüfen Sie die Schreibweise oder entfernen Sie Filter.</p>
+            <p>Zu den gewählten Filtern gibt es keine Personen. Prüfen Sie die Schreibweise oder entferne Filter.</p>
             <x-slot:actions><x-vdbs.actions.button variant="secondary" :href="route('admin.people.index')">Filter zurücksetzen</x-vdbs.actions.button></x-slot:actions>
         </x-vdbs.feedback.empty-state>
     @else

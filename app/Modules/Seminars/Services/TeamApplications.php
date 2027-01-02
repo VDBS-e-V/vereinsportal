@@ -14,6 +14,7 @@ use App\Modules\Seminars\Enums\ApplicationStatus;
 use App\Modules\Seminars\Enums\SeminarEventType;
 use App\Modules\Seminars\Enums\SeminarStatus;
 use App\Modules\Seminars\Mail\SeminarDeadlineMail;
+use App\Modules\Seminars\Mail\SeminarPublishedMail;
 use App\Modules\Seminars\Mail\SeminarTeamMail;
 use App\Modules\Seminars\Models\Seminar;
 use App\Modules\Seminars\Models\SeminarApplication;
@@ -64,7 +65,7 @@ final class TeamApplications
         $existing = $seminar->applications()->where('user_id', $user->id)->first();
 
         if ($existing instanceof SeminarApplication && $existing->status !== ApplicationStatus::Withdrawn) {
-            throw new DomainException($existing->status === ApplicationStatus::Declined ? 'Ihre Interessenbekundung wurde bereits entschieden.' : 'Sie haben schon Interesse bekundet.');
+            throw new DomainException($existing->status === ApplicationStatus::Declined ? 'deine Interessenbekundung wurde bereits entschieden.' : 'du hast schon Interesse bekundet.');
         }
 
         $application = $existing ?? new SeminarApplication(['seminar_id' => $seminar->id, 'user_id' => $user->id]);
@@ -143,7 +144,7 @@ final class TeamApplications
         $existing = $seminar->applications()->where('contact_id', $contact->id)->first();
 
         if ($existing instanceof SeminarApplication && $existing->status !== ApplicationStatus::Withdrawn) {
-            throw new DomainException($existing->status === ApplicationStatus::Declined ? 'Ihre Interessenbekundung wurde bereits entschieden.' : 'Sie haben schon Interesse bekundet.');
+            throw new DomainException($existing->status === ApplicationStatus::Declined ? 'deine Interessenbekundung wurde bereits entschieden.' : 'du hast schon Interesse bekundet.');
         }
 
         $application = $existing ?? new SeminarApplication(['seminar_id' => $seminar->id, 'contact_id' => $contact->id]);
@@ -173,7 +174,7 @@ final class TeamApplications
     public function withdrawContact(SeminarApplication $application): void
     {
         if ($application->status !== ApplicationStatus::Applied) {
-            throw new DomainException($application->status === ApplicationStatus::Confirmed ? 'Sie sind bereits im Team. Bitte melden Sie sich bei der Koordination, wenn Sie nicht teilnehmen können.' : 'Diese Interessenbekundung lässt sich nicht zurückziehen.');
+            throw new DomainException($application->status === ApplicationStatus::Confirmed ? 'du bist bereits im Team. Bitte melde dich bei der Koordination, wenn du nicht teilnehmen können.' : 'Diese Interessenbekundung lässt sich nicht zurückziehen.');
         }
 
         $application->forceFill(['status' => ApplicationStatus::Withdrawn])->save();
@@ -185,7 +186,7 @@ final class TeamApplications
     public function withdraw(SeminarApplication $application, User $user): void
     {
         if ($application->status !== ApplicationStatus::Applied) {
-            throw new DomainException($application->status === ApplicationStatus::Confirmed ? 'Sie sind bereits im Team. Bitte melden Sie sich bei der Koordination, wenn Sie nicht teilnehmen können.' : 'Diese Interessenbekundung lässt sich nicht zurückziehen.');
+            throw new DomainException($application->status === ApplicationStatus::Confirmed ? 'du bist bereits im Team. Bitte melde dich bei der Koordination, wenn du nicht teilnehmen können.' : 'Diese Interessenbekundung lässt sich nicht zurückziehen.');
         }
 
         $application->forceFill(['status' => ApplicationStatus::Withdrawn])->save();
@@ -236,7 +237,8 @@ final class TeamApplications
      * @param  list<string>  $competences  Schlüssel aus portal.team.competences
      */
     /** Ausschreibung ans Team: nur, wenn die Bereitschaft geprüft ist (Schulvertrag, Termine, Honorar, Bedarf). */
-    public function publish(Seminar $seminar, User $by): void
+    /** Schreibt das Seminar aus und schickt die Team-Ausschreibung an aktive Teamende. Gibt die Zahl der Mails zurück. */
+    public function publish(Seminar $seminar, User $by): int
     {
         if ($seminar->status !== SeminarStatus::Scheduled) {
             throw new DomainException('Ausgeschrieben werden kann nur ein terminiertes Seminar.');
@@ -250,6 +252,31 @@ final class TeamApplications
 
         $seminar->fill(['published_at' => now(), 'updated_by_user_id' => $by->id])->save();
         $this->record($seminar, SeminarEventType::TeamPublished, $by);
+
+        return $this->announce($seminar);
+    }
+
+    /** Team-Ausschreibung per E-Mail an Teamende mit aktivem Konto und ohne Abbestellung. */
+    private function announce(Seminar $seminar): int
+    {
+        $users = User::query()
+            ->where('status', 'active')
+            ->whereHas('activeRoleAssignments', fn ($assignments) => $assignments->whereHas('role', fn ($role) => $role->where('key', RoleKey::Team->value)))
+            ->get();
+        $users = app(NotificationPreferences::class)->filter($users, 'team_mailings');
+        $url = route('seminar-applications.index');
+        $sent = 0;
+
+        foreach ($users as $user) {
+            try {
+                Mail::to($user->email)->send(new SeminarPublishedMail($seminar->loadMissing(['partner', 'sessions']), $url));
+                $sent++;
+            } catch (Throwable $exception) {
+                report($exception);
+            }
+        }
+
+        return $sent;
     }
 
     /** Ausschreibung zurückziehen, solange noch niemand bestätigt ist. */
@@ -597,7 +624,7 @@ final class TeamApplications
 
         foreach ($seminars as $seminar) {
             foreach ($seminar->sessions as $session) {
-                $place = $session->location ?: trim(($seminar->partner?->name ?? '').', '.trim(($seminar->partner->street ?? '').' '.($seminar->partner->house_number ?? '').', '.($seminar->partner->postal_code ?? '').' '.($seminar->partner->city ?? ''), ' ,'));
+                $place = $session->placeName() ?:trim(($seminar->partner?->name ?? '').', '.trim(($seminar->partner->street ?? '').' '.($seminar->partner->house_number ?? '').', '.($seminar->partner->postal_code ?? '').' '.($seminar->partner->city ?? ''), ' ,'));
 
                 array_push($lines,
                     'BEGIN:VEVENT',

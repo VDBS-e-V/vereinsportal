@@ -81,16 +81,16 @@ php artisan design:check</code></pre>
 
         <h2 id="struktur">4. Ordnerstruktur</h2>
         @verbatim
-<pre><code>resources/views/components/vdbs/&lt;paket&gt;/&lt;komponente&gt;.blade.php          ← Ihr Markup
+<pre><code>resources/views/components/vdbs/&lt;paket&gt;/&lt;komponente&gt;.blade.php          ← dein Markup
 resources/css/vdbs/components/&lt;paket&gt;/index.css                       ← bindet alle CSS-Dateien des Pakets ein
-resources/css/vdbs/components/&lt;paket&gt;/&lt;komponente&gt;.css                ← Ihr CSS
+resources/css/vdbs/components/&lt;paket&gt;/&lt;komponente&gt;.css                ← dein CSS
 resources/css/app.css                                                  ← bindet index.css ein (automatisch)
 resources/views/design-library/entries/&lt;paket&gt;-&lt;komponente&gt;.blade.php   ← Beispielseite
 app/Modules/DesignLibrary/Packages/&lt;paket&gt;.php                         ← Manifest des Pakets
 tests/Feature/DesignLibrary/Packages/&lt;Paket&gt;Test.php                   ← Tests des Pakets
 stubs/design/*.stub                                                    ← Vorlagen der Befehle</code></pre>
         @endverbatim
-        <p>Die Datei <code>resources/css/app.css</code> enthält dafür eine Markierung (<code>design-packages:imports</code>). Der Befehl <code>design:package</code> fügt seine Zeile direkt davor ein. Entfernen Sie die Markierung nicht.</p>
+        <p>Die Datei <code>resources/css/app.css</code> enthält dafür eine Markierung (<code>design-packages:imports</code>). Der Befehl <code>design:package</code> fügt seine Zeile direkt davor ein. Entferne die Markierung nicht.</p>
 
         <h2 id="befehle">5. Die Befehle</h2>
 
@@ -159,7 +159,7 @@ stubs/design/*.stub                                                    ← Vorla
     {{ $slot }}
 &lt;/div&gt;</code></pre>
         @endverbatim
-        <p>Die Komponente hat von Anfang an eine Variante (<code>variant</code>) mit sicherem Rückfall auf <code>default</code>. Neue Varianten tragen Sie in <code>$variants</code> ein und gestalten sie im CSS.</p>
+        <p>Die Komponente hat von Anfang an eine Variante (<code>variant</code>) mit sicherem Rückfall auf <code>default</code>. Neue Varianten trag in <code>$variants</code> ein und gestalten sie im CSS.</p>
 
         <h3>CSS</h3>
         @verbatim
@@ -172,7 +172,7 @@ stubs/design/*.stub                                                    ← Vorla
 
 .vdbs-info-box--default { }</code></pre>
         @endverbatim
-        <p>Das CSS beginnt mit einem lauffähigen Grundstil, der nur semantische Tokens nutzt. Sie ersetzen ihn durch Ihr Design.</p>
+        <p>Das CSS beginnt mit einem lauffähigen Grundstil, der nur semantische Tokens nutzt. Sie ersetzen ihn durch dein Design.</p>
 
         <h3>Beispielseite</h3>
         <p>Die Beispielseite zeigt die Komponente im Standard und in jeder Variante. Ergänzen Sie dort Zustände, lange Texte, Größen und Sonderfälle. Der Dunkelmodus lässt sich in der Bibliothek über den Schalter „Darstellung wechseln“ im Fuß der Seite prüfen.</p>
@@ -244,7 +244,7 @@ php -d display_errors=1 vendor\pestphp\pest\bin\pest</code></pre>
             <thead><tr><th scope="col">Meldung oder Symptom</th><th scope="col">Ursache und Lösung</th></tr></thead>
             <tbody>
                 <tr><td>„Das Paket … gibt es nicht“</td><td>Zuerst <code>design:package &lt;name&gt;</code> ausführen oder den Namen prüfen.</td></tr>
-                <tr><td>„Die Datei gibt es schon“</td><td>Die Komponente existiert. Mit <code>--force</code> überschreiben (Ihre Änderungen gehen verloren) oder einen anderen Namen wählen.</td></tr>
+                <tr><td>„Die Datei gibt es schon“</td><td>Die Komponente existiert. Mit <code>--force</code> überschreiben (deine Änderungen gehen verloren) oder einen anderen Namen wählen.</td></tr>
                 <tr><td>„In resources/css/app.css fehlt der Anker“</td><td>Die Markierung <code>design-packages:imports</code> wurde entfernt. Wieder einfügen oder die <code>@@import</code>-Zeile von Hand ergänzen.</td></tr>
                 <tr><td>Die Beispielseite zeigt keinen Stil</td><td><code>npm run build</code> (oder <code>npm run dev</code>) ausführen und die Seite hart neu laden.</td></tr>
                 <tr><td>Beispielseite fehlt in der Bibliothek</td><td>Prüfen, ob der Eintrag im Manifest steht. Danach <code>php artisan view:clear</code>. Den Zugriff haben nur Konten mit <code>design.view</code>.</td></tr>

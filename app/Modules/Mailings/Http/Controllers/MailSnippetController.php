@@ -46,7 +46,7 @@ class MailSnippetController extends Controller
             'category' => ['nullable', Rule::in(array_keys(MailCategories::SNIPPETS))],
             'sort' => ['nullable', 'integer', 'min:0', 'max:9999'],
             'body' => ['required', 'string', 'max:5000'],
-        ], ['name.required' => 'Bitte geben Sie dem Baustein einen Namen.', 'name.unique' => 'Es gibt schon einen Baustein mit diesem Namen.', 'body.required' => 'Bitte schreiben Sie den Text.', 'body.max' => 'Der Text ist zu lang.']);
+        ], ['name.required' => 'Bitte gib dem Baustein einen Namen.', 'name.unique' => 'Es gibt schon einen Baustein mit diesem Namen.', 'body.required' => 'Bitte schreiben Sie den Text.', 'body.max' => 'Der Text ist zu lang.']);
 
         $unknown = MailPlaceholders::unknown($data['body'], 'general');
 

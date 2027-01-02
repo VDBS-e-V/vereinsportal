@@ -28,9 +28,9 @@ class LoginRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'email.required' => 'Bitte geben Sie Ihre E-Mail-Adresse ein.',
-            'email.email' => 'Bitte geben Sie eine gültige E-Mail-Adresse ein.',
-            'password.required' => 'Bitte geben Sie Ihr Passwort ein.',
+            'email.required' => 'Bitte gib deine E-Mail-Adresse ein.',
+            'email.email' => 'Bitte gib eine gültige E-Mail-Adresse ein.',
+            'password.required' => 'Bitte gib dein Passwort ein.',
         ];
     }
 
@@ -86,7 +86,7 @@ class LoginRequest extends FormRequest
         $seconds = RateLimiter::availableIn($this->throttleKey());
 
         throw ValidationException::withMessages([
-            'email' => 'Zu viele Anmeldeversuche. Bitte versuchen Sie es in '.ceil($seconds / 60).' Minute(n) erneut.',
+            'email' => 'Zu viele Anmeldeversuche. Bitte versuch es in '.ceil($seconds / 60).' Minute(n) erneut.',
         ]);
     }
 

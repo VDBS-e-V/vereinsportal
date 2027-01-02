@@ -3,7 +3,7 @@
 @endphp
 
 <x-layouts.app title="Seminar anfragen" width="medium">
-    <x-vdbs.layout.page-header title="Seminar anfragen" lead="Sagen Sie uns, was Ihre Schule braucht. Die Koordination meldet sich mit einem Vorschlag und einem Kostenvoranschlag." :breadcrumb="$crumbs" />
+    <x-vdbs.layout.page-header title="Seminar anfragen" :breadcrumb="$crumbs" />
 
     <x-vdbs.forms.form :action="route('school.requests.store')">
         <x-vdbs.forms.select name="type" label="Was möchten Sie anfragen?" :required="true" placeholder="Bitte wählen" :options="$types" />

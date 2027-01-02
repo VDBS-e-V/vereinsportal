@@ -69,7 +69,7 @@ class EventAdminController extends Controller
     {
         $event = $this->events->create($this->validated($request), $this->actor($request));
 
-        return redirect()->route('events.admin.show', $event)->with('success', 'Die Veranstaltung wurde angelegt. Tragen Sie jetzt die Termine ein.');
+        return redirect()->route('events.admin.show', $event)->with('success', 'Die Veranstaltung wurde angelegt. Trag jetzt die Termine ein.');
     }
 
     public function edit(Event $event): View
@@ -100,7 +100,7 @@ class EventAdminController extends Controller
         $data = $request->validate([
             'date' => ['required', 'date'], 'start' => ['required', 'date_format:H:i'], 'end' => ['required', 'date_format:H:i', 'after:start'],
             'location' => ['nullable', 'string', 'max:200'], 'notes' => ['nullable', 'string', 'max:300'],
-        ], ['date.required' => 'Bitte geben Sie ein Datum an.', 'start.required' => 'Bitte geben Sie den Beginn an.', 'end.required' => 'Bitte geben Sie das Ende an.', 'end.after' => 'Das Ende muss nach dem Beginn liegen.']);
+        ], ['date.required' => 'Bitte gib ein Datum an.', 'start.required' => 'Bitte gib den Beginn an.', 'end.required' => 'Bitte gib das Ende an.', 'end.after' => 'Das Ende muss nach dem Beginn liegen.']);
 
         $this->events->addSession($event, $data);
 
@@ -162,7 +162,7 @@ class EventAdminController extends Controller
             'body' => ['required', 'string', 'max:20000'],
             'audience' => ['required', Rule::in(array_keys(EventMessage::AUDIENCES))],
         ], [
-            'subject.required' => 'Bitte geben Sie einen Betreff ein.',
+            'subject.required' => 'Bitte gib einen Betreff ein.',
             'body.required' => 'Bitte schreiben Sie die Mitteilung.',
             'body.max' => 'Die Mitteilung ist zu lang.',
             'audience.required' => 'Bitte wählen Sie, wer die Mitteilung bekommt.',
@@ -242,7 +242,7 @@ class EventAdminController extends Controller
     {
         abort_unless($session->event_id === $event->id, 404);
 
-        $data = $request->validate(['ticket' => ['required', 'string', 'max:20']], ['ticket.required' => 'Bitte geben Sie einen Ticketcode ein.']);
+        $data = $request->validate(['ticket' => ['required', 'string', 'max:20']], ['ticket.required' => 'Bitte gib einen Ticketcode ein.']);
         $registration = $this->registrations->markByTicket($event, $session, $data['ticket'], $this->actor($request));
 
         return redirect()->route('events.admin.attendance', ['event' => $event, 'session' => $session])->with($registration ? 'success' : 'ticket_unknown', $registration ? $registration->name.' ist als anwesend eingetragen.' : 'Der Ticketcode ist bei dieser Veranstaltung nicht bekannt.');
@@ -269,10 +269,10 @@ class EventAdminController extends Controller
             'waitlist_enabled' => ['nullable', 'boolean'],
             'registration_deadline' => ['nullable', 'date'],
         ], [
-            'title.required' => 'Bitte geben Sie einen Titel ein.',
-            'capacity.integer' => 'Bitte geben Sie eine ganze Zahl ein.',
+            'title.required' => 'Bitte gib einen Titel ein.',
+            'capacity.integer' => 'Bitte gib eine ganze Zahl ein.',
             'capacity.min' => 'Es muss mindestens ein Platz geben.',
-            'registration_deadline.date' => 'Bitte geben Sie ein gültiges Datum ein.',
+            'registration_deadline.date' => 'Bitte gib ein gültiges Datum ein.',
         ]);
     }
 

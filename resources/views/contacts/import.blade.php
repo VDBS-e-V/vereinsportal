@@ -6,7 +6,7 @@
 @endphp
 
 <x-layouts.app title="Mailingliste importieren" width="medium">
-    <x-vdbs.layout.page-header title="Mailingliste importieren" lead="Es genügen die E-Mail-Adressen. Zuerst sehen Sie eine Vorschau, erst danach wird gespeichert." :breadcrumb="$crumbs" />
+    <x-vdbs.layout.page-header title="Mailingliste importieren" lead="Es genügen die E-Mail-Adressen. Zuerst sieh eine Vorschau, erst danach wird gespeichert." :breadcrumb="$crumbs" />
 
     @if ($importErrors !== [])
         <x-vdbs.feedback.alert variant="error" title="Die Liste wurde nicht importiert ({{ session('import_error_count') }} Fehler)">
@@ -19,11 +19,11 @@
         <x-vdbs.content.prose>
             <h2>So geht es</h2>
             <ol>
-                <li>Laden Sie die <a href="{{ route('contacts.import.template') }}">Vorlage</a> herunter und tragen Sie die Adressen ein, oder fügen Sie sie unten direkt ein (eine Adresse pro Zeile, auch aus Excel).</li>
+                <li>Lade die <a href="{{ route('contacts.import.template') }}">Vorlage</a> herunter und trag die Adressen ein, oder fügen Sie sie unten direkt ein (eine Adresse pro Zeile, auch aus Excel).</li>
                 <li>Prüfen Sie die Vorschau. Nichts wird gespeichert, bis Sie bestätigen.</li>
-                <li>Danach senden Sie die persönlichen Zugänge aus der Liste der Teamkontakte.</li>
+                <li>Danach sende die persönlichen Zugänge aus der Liste der Teamkontakte.</li>
             </ol>
-            <p>Erlaubte Spalten: <strong>E-Mail</strong> (Pflicht), Vorname, Nachname, Telefon. Höchstens {{ \App\Modules\Contacts\Services\ContactImporter::MAX_ROWS }} Adressen, Datei bis 2 MB. Bitte entfernen Sie Abgemeldete vorher aus dem Export des Mailsystems.</p>
+            <p>Erlaubte Spalten: <strong>E-Mail</strong> (Pflicht), Vorname, Nachname, Telefon. Höchstens {{ \App\Modules\Contacts\Services\ContactImporter::MAX_ROWS }} Adressen, Datei bis 2 MB. Bitte entferne Abgemeldete vorher aus dem Export des Mailsystems.</p>
         </x-vdbs.content.prose>
 
         <x-vdbs.forms.form :action="route('contacts.import.preview')" :files="true" style="margin-top:var(--space-6)">

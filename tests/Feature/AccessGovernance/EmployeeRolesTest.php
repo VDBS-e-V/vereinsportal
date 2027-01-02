@@ -132,7 +132,7 @@ it('shows the area Mitarbeitende only to the new roles', function () {
 });
 
 it('opens the employee page for the new roles and keeps others out', function () {
-    config(['portal.systems' => [['label' => 'Nextcloud', 'url' => 'https://cloud.example.org'], ['label' => 'Moodle', 'url' => null], ['label' => 'Umfragen', 'url' => null]]]);
+    \App\Modules\WebControl\Models\HeaderLink::query()->create(['label' => 'Nextcloud', 'url' => 'https://cloud.example.org', 'position' => 1, 'active' => true]);
 
     $this->actingAs(erUser(RoleKey::Employee))->get(route('employee.home'))->assertOk()->assertSee('Bereich Mitarbeitende')->assertSee('https://cloud.example.org')->assertSee('Mitarbeitende');
     $this->actingAs(erUser(RoleKey::Treasury))->get(route('employee.home'))->assertOk();
@@ -159,7 +159,7 @@ it('creates test accounts for every role locally and only there', function () {
     }
 
     $this->artisan('portal:demo-users')->assertSuccessful();
-    expect(User::query()->where('email', 'like', '%@demo.test')->count())->toBe(11);
+    expect(User::query()->where('email', 'like', '%@demo.test')->count())->toBe(14);
 
     $this->app['env'] = 'production';
     $this->artisan('portal:demo-users')->assertFailed();

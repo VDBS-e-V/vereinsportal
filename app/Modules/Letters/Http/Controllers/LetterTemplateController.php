@@ -80,7 +80,7 @@ class LetterTemplateController extends Controller
     /** Die Platzhalterliste als Word-Datei: zum Nachschlagen und zum Kopieren der Platzhalter in die eigene Vorlage. */
     public function variablesFile(): BinaryFileResponse
     {
-        $lines = ['Platzhalter für Briefvorlagen', 'Kopieren Sie einen Platzhalter und fügen Sie ihn in Word mit „Nur Text übernehmen“ ein.', ''];
+        $lines = ['Platzhalter für Briefvorlagen', 'Kopiere einen Platzhalter und fügen Sie ihn in Word mit „Nur Text übernehmen“ ein.', ''];
 
         foreach (LetterVariables::groups() as $group) {
             $lines[] = mb_strtoupper($group['label']);
@@ -128,7 +128,7 @@ class LetterTemplateController extends Controller
         $data = $request->validate([
             'name' => ['required', 'string', 'max:120'], 'description' => ['nullable', 'string', 'max:250'],
             'audience' => ['required', Rule::in(array_keys(LetterTemplate::AUDIENCES))], 'file' => ['required', 'file'],
-        ], ['name.required' => 'Bitte geben Sie der Vorlage einen Namen.', 'file.required' => 'Bitte wählen Sie die Word-Datei.']);
+        ], ['name.required' => 'Bitte gib der Vorlage einen Namen.', 'file.required' => 'Bitte wählen Sie die Word-Datei.']);
 
         try {
             $template = $this->templates->store($request->file('file'), $data['name'], $data['description'] ?? null, $data['audience'], $this->user());

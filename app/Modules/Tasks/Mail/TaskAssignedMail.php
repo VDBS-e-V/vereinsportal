@@ -8,7 +8,7 @@ use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Support\Collection;
 
-/** Hinweis an eine Person: Ihr wurden Aufgaben zugewiesen. Nur auf Wunsch der Person (Benachrichtigung „task_assigned“). */
+/** Hinweis an eine Person: dein wurden Aufgaben zugewiesen. Nur auf Wunsch der Person (Benachrichtigung „task_assigned“). */
 final class TaskAssignedMail extends Mailable
 {
     /** @param  Collection<int, Task>  $tasks */

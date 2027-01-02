@@ -30,7 +30,7 @@
 
     @if ($entries->isEmpty())
         <x-vdbs.feedback.empty-state title="Keine Einträge gefunden" icon="search">
-            <p>Zu den gewählten Filtern gibt es keine Einträge. Prüfen Sie den Zeitraum oder entfernen Sie Filter.</p>
+            <p>Zu den gewählten Filtern gibt es keine Einträge. Prüfen Sie den Zeitraum oder entferne Filter.</p>
             <x-slot:actions><x-vdbs.actions.button variant="secondary" :href="route('admin.audit.index')">Filter zurücksetzen</x-vdbs.actions.button></x-slot:actions>
         </x-vdbs.feedback.empty-state>
     @else

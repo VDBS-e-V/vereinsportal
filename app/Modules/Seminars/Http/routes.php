@@ -4,6 +4,7 @@ use App\Modules\Seminars\Http\Controllers\SeminarClosureController;
 use App\Modules\Seminars\Http\Controllers\SeminarController;
 use App\Modules\Seminars\Http\Controllers\SeminarDocumentController;
 use App\Modules\Seminars\Http\Controllers\SeminarReportController;
+use App\Modules\Seminars\Http\Controllers\SeminarRoomController;
 use App\Modules\Seminars\Http\Controllers\SeminarStatisticsController;
 use App\Modules\Seminars\Http\Controllers\SeminarTeamController;
 use App\Modules\Seminars\Http\Controllers\TeamInfoController;
@@ -18,10 +19,11 @@ use Illuminate\Support\Facades\Route;
 Route::middleware(['web', 'auth'])->group(function (): void {
     Route::prefix('koordination/seminare')->name('seminars.')->group(function (): void {
         Route::middleware('can:seminars.manage')->group(function (): void {
-            Route::get('/neu', [SeminarController::class, 'create'])->name('create');
+            Route::get('/neu/{step?}', [SeminarController::class, 'create'])->where('step', '[1-3]')->name('create');
+            Route::post('/neu/{step}', [SeminarController::class, 'storeStep'])->where('step', '[1-3]')->name('create.step');
             Route::post('/', [SeminarController::class, 'store'])->name('store');
-            Route::get('/{seminar}/bearbeiten', [SeminarController::class, 'edit'])->whereNumber('seminar')->name('edit');
-            Route::put('/{seminar}', [SeminarController::class, 'update'])->whereNumber('seminar')->name('update');
+            Route::get('/{seminar}/bearbeiten/{step?}', [SeminarController::class, 'edit'])->whereNumber('seminar')->where('step', '[1-3]')->name('edit');
+            Route::put('/{seminar}/bearbeiten/{step}', [SeminarController::class, 'updateStep'])->whereNumber('seminar')->where('step', '[1-3]')->name('edit.step');
             Route::delete('/{seminar}', [SeminarController::class, 'destroy'])->whereNumber('seminar')->name('destroy');
             Route::post('/{seminar}/status', [SeminarController::class, 'status'])->whereNumber('seminar')->name('status');
             Route::post('/{seminar}/notiz', [SeminarController::class, 'note'])->whereNumber('seminar')->name('note');
@@ -60,7 +62,21 @@ Route::middleware(['web', 'auth'])->group(function (): void {
 
         Route::middleware('can:seminars.view')->group(function (): void {
             Route::get('/', [SeminarController::class, 'index'])->name('index');
-            Route::get('/{seminar}', [SeminarController::class, 'show'])->whereNumber('seminar')->name('show');
+            Route::get('/uebersicht', [SeminarController::class, 'overview'])->name('overview');
+            Route::get('/termine', [SeminarController::class, 'sessions'])->name('sessions.index');
+            Route::get('/{seminar}/{page?}', [SeminarController::class, 'show'])->whereNumber('seminar')->where('page', 'termine|team|unterlagen|auswertung|verlauf')->name('show');
+        });
+    });
+
+    Route::prefix('koordination/raeume')->name('seminar-rooms.')->middleware('can:seminars.view')->group(function (): void {
+        Route::get('/', [SeminarRoomController::class, 'index'])->name('index');
+        Route::get('/suche', [SeminarRoomController::class, 'search'])->name('search');
+        Route::middleware('can:seminars.manage')->group(function (): void {
+            Route::get('/neu', [SeminarRoomController::class, 'create'])->name('create');
+            Route::post('/', [SeminarRoomController::class, 'store'])->name('store');
+            Route::get('/{room}/bearbeiten', [SeminarRoomController::class, 'edit'])->whereNumber('room')->name('edit');
+            Route::put('/{room}', [SeminarRoomController::class, 'update'])->whereNumber('room')->name('update');
+            Route::delete('/{room}', [SeminarRoomController::class, 'destroy'])->whereNumber('room')->name('destroy');
         });
     });
 

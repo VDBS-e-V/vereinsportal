@@ -57,7 +57,7 @@ final class AccountDeletion
             ->count();
 
         if ($isAdministrator && $otherAdministrators === 0) {
-            $blockers[] = 'Sie sind die letzte aktive Administration. Vergeben Sie die Rolle zuerst an eine andere Person.';
+            $blockers[] = 'du bist die letzte aktive Administration. Vergeben Sie die Rolle zuerst an eine andere Person.';
         }
 
         return $blockers;

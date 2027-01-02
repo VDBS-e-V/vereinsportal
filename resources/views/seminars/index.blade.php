@@ -5,7 +5,7 @@
 @endphp
 
 <x-layouts.app title="Seminare" width="wide">
-    <x-vdbs.layout.page-header title="Seminare" lead="Schulseminare planen: SV-Tage, SV-Coaching und SV-Wahl mit Terminen, Verlauf und Honorar." :breadcrumb="$crumbs">
+    <x-vdbs.layout.page-header title="Seminare" :breadcrumb="$crumbs">
         <x-slot:actions>
             @if ($canManage)
                 <x-vdbs.actions.button :href="route('seminars.create')" icon="plus">Seminar anlegen</x-vdbs.actions.button>
@@ -13,11 +13,7 @@
         </x-slot:actions>
     </x-vdbs.layout.page-header>
 
-    <x-vdbs.layout.grid :columns="3" style="margin-bottom:var(--space-6)">
-        <x-vdbs.data.stat label="Seminare" value="{{ $stats['total'] }}" icon="calendar" />
-        <x-vdbs.data.stat label="Anfrage oder in Planung" value="{{ $stats['open'] }}" icon="clock" :tone="$stats['open'] > 0 ? 'warning' : 'neutral'" />
-        <x-vdbs.data.stat label="Terminiert oder bestätigt" value="{{ $stats['planned'] }}" icon="check" tone="success" />
-    </x-vdbs.layout.grid>
+    @include('seminars._nav', ['current' => 'seminars'])
 
     <x-vdbs.data.toolbar label="Seminare filtern" :count="$count" :active="$active" :reset-href="route('seminars.index')" search-placeholder="Nummer, Titel, Schule oder Ort suchen">
         <x-vdbs.forms.select name="status" label="Status" placeholder="Alle" :options="$statusOptions" :value="$filters['status']" />
@@ -26,7 +22,7 @@
 
     @if ($seminars->isEmpty())
         <x-vdbs.feedback.empty-state title="Keine Seminare gefunden" icon="calendar">
-            <p>@if ($stats['total'] === 0) Es sind noch keine Seminare erfasst. @else Zu den gewählten Filtern gibt es keine Seminare. Prüfen Sie die Schreibweise oder entfernen Sie Filter. @endif</p>
+            <p>@if (count($active) === 0) Es sind noch keine Seminare erfasst. @else Zu den gewählten Filtern gibt es keine Seminare. Prüfen Sie die Schreibweise oder entferne Filter. @endif</p>
             <x-slot:actions><x-vdbs.actions.button variant="secondary" :href="route('seminars.index')">Filter zurücksetzen</x-vdbs.actions.button></x-slot:actions>
         </x-vdbs.feedback.empty-state>
     @else

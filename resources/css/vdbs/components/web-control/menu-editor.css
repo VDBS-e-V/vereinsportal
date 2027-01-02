@@ -1,0 +1,127 @@
+/* Menü-Editor (Web Controll → Headers). Verhalten in resources/js/web-control-menu-editor.js. */
+
+.vdbs-menu-editor__list {
+    list-style: none;
+    margin: var(--space-4) 0 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-2);
+}
+
+.vdbs-menu-editor__row {
+    border: 1px solid var(--color-border, #c9c9c9);
+    border-radius: var(--radius-md, 8px);
+    padding: var(--space-3);
+    background: var(--color-weiss, #fff);
+}
+
+.vdbs-menu-editor__row[data-depth='1'] {
+    margin-inline-start: var(--space-8, 3rem);
+    background: var(--color-hintergrund, #f6f6f6);
+}
+
+.vdbs-menu-editor__row.is-dragging {
+    opacity: 0.5;
+}
+
+.vdbs-menu-editor__row.is-drop-before {
+    box-shadow: inset 0 3px 0 var(--color-gruen, #1f6b4a);
+}
+
+.vdbs-menu-editor__row.is-drop-after {
+    box-shadow: inset 0 -3px 0 var(--color-gruen, #1f6b4a);
+}
+
+.vdbs-menu-editor__head {
+    display: flex;
+    gap: var(--space-3);
+    align-items: flex-start;
+}
+
+.vdbs-menu-editor__handle {
+    cursor: grab;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    line-height: 1;
+    padding: var(--space-2) var(--space-1, 0.25rem);
+    color: inherit;
+}
+
+.vdbs-menu-editor__fields {
+    flex: 1 1 auto;
+    display: grid;
+    grid-template-columns: minmax(12rem, 1fr) minmax(14rem, 1.4fr) minmax(12rem, 1fr) auto;
+    gap: var(--space-3);
+    align-items: end;
+}
+
+.vdbs-menu-editor__field {
+    display: grid;
+    gap: var(--space-1, 0.25rem);
+}
+
+.vdbs-menu-editor__field input,
+.vdbs-menu-editor__field select {
+    font: inherit;
+    padding: var(--space-2);
+    border: 1px solid var(--color-border, #c9c9c9);
+    border-radius: var(--radius-sm, 6px);
+    background: var(--color-weiss, #fff);
+    min-width: 0;
+}
+
+.vdbs-menu-editor__check {
+    display: inline-flex;
+    gap: var(--space-2);
+    align-items: center;
+    padding-bottom: var(--space-2);
+}
+
+.vdbs-menu-editor__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+}
+
+.vdbs-menu-editor__btn {
+    font: inherit;
+    font-size: 0.9rem;
+    padding: var(--space-1, 0.25rem) var(--space-3);
+    border: 1px solid var(--color-border, #c9c9c9);
+    border-radius: var(--radius-sm, 6px);
+    background: var(--color-weiss, #fff);
+    cursor: pointer;
+}
+
+.vdbs-menu-editor__btn:focus-visible,
+.vdbs-menu-editor__handle:focus-visible {
+    outline: 2px solid var(--color-gruen, #1f6b4a);
+    outline-offset: 2px;
+}
+
+.vdbs-menu-editor__btn--danger {
+    color: var(--color-fehler, #a4262c);
+}
+
+.vdbs-menu-editor__footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    align-items: center;
+    margin-top: var(--space-6);
+}
+
+.vdbs-menu-editor__notice {
+    margin-top: var(--space-4);
+    padding: var(--space-3);
+    border-radius: var(--radius-sm, 6px);
+    background: var(--color-hintergrund, #eef5f1);
+}
+
+@media (max-width: 900px) {
+    .vdbs-menu-editor__fields {
+        grid-template-columns: 1fr;
+    }
+}

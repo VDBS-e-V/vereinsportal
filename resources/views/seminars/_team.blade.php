@@ -28,14 +28,19 @@
     @if ($canManage)
         @php
             $readiness = app(\App\Modules\Seminars\Services\SeminarReadiness::class)->checks($seminar);
-            $ready = collect($readiness)->every(fn (array $check): bool => $check['ok']);
+            $statusScheduled = $seminar->status === \App\Modules\Seminars\Enums\SeminarStatus::Scheduled;
+            $ready = collect($readiness)->every(fn (array $check): bool => $check['ok']) && $statusScheduled;
         @endphp
         <h3 style="font-size:var(--font-size-h4)">Bereitschaft für die Ausschreibung</h3>
         <ul style="list-style:none;padding:0;margin:0 0 var(--space-4);">
             @foreach ($readiness as $check)
                 <li>{{ $check['ok'] ? '✓' : '✗' }} {{ $check['label'] }}</li>
             @endforeach
+            <li>{{ $statusScheduled ? '✓' : '✗' }} Status ist „Terminiert“ (jetzt: {{ $statusLabel }})</li>
         </ul>
+        @unless ($statusScheduled)
+            <p>Zum Ausschreiben setzen Sie das Seminar im Kopf der Seite unter „Status ändern“ auf „Terminiert“.</p>
+        @endunless
         @if ($seminar->contract_confirmed_at === null)
             <x-vdbs.forms.form :action="route('seminars.team.contract', $seminar)" :summary="false">
                 <input type="hidden" name="confirmed" value="1">
@@ -178,7 +183,7 @@
                         <li><strong>{{ $pick['name'] }}</strong>: {{ implode('; ', $pick['reasons']) }}</li>
                     @endforeach
                 </ol>
-                <p style="color:var(--text-muted);font-size:var(--font-size-small)">Der Vorschlag wählt nach gesuchten Kompetenzen, Seminarleitung und Erfahrung. Alter und Geschlecht fließen bewusst nicht ein. Personen mit Terminüberschneidung{{ $suggestion['conflicts'] > 0 ? ' ('.$suggestion['conflicts'].')' : '' }} werden nicht vorgeschlagen. Sie entscheiden und können die Auswahl oben auch einzeln ändern.</p>
+                <p style="color:var(--text-muted);font-size:var(--font-size-small)">Der Vorschlag wählt nach gesuchten Kompetenzen, Seminarleitung und Erfahrung. Alter und Geschlecht fließen bewusst nicht ein. Personen mit Terminüberschneidung{{ $suggestion['conflicts'] > 0 ? ' ('.$suggestion['conflicts'].')' : '' }} werden nicht vorgeschlagen. du entscheidest und können die Auswahl oben auch einzeln ändern.</p>
                 <form method="post" action="{{ route('seminars.team.suggestion', $seminar) }}">@csrf<x-vdbs.actions.button type="submit" icon="check">Vorschlag übernehmen und benachrichtigen</x-vdbs.actions.button></form>
             </aside>
         @endif

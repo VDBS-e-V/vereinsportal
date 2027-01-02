@@ -39,7 +39,7 @@ class FeedbackLinkController extends Controller
             return back()->withInput()->withErrors(['feedback' => $exception->getMessage()]);
         }
 
-        return redirect()->to(route('seminars.show', $seminar).'#feedback-heading')->with('status', count($data['audiences']) === 1 ? 'Der Feedbacklink wurde angelegt.' : 'Die Feedbacklinks wurden angelegt.');
+        return redirect()->to(route('seminars.show', [$seminar, 'auswertung']).'#feedback-heading')->with('status', count($data['audiences']) === 1 ? 'Der Feedbacklink wurde angelegt.' : 'Die Feedbacklinks wurden angelegt.');
     }
 
     public function close(Request $request, Seminar $seminar): RedirectResponse
@@ -57,7 +57,7 @@ class FeedbackLinkController extends Controller
             $count++;
         }
 
-        return redirect()->to(route('seminars.show', $seminar).'#feedback-heading')->with('status', $count === 1 ? 'Der Link wurde beendet.' : $count.' Links wurden beendet.');
+        return redirect()->to(route('seminars.show', [$seminar, 'auswertung']).'#feedback-heading')->with('status', $count === 1 ? 'Der Link wurde beendet.' : $count.' Links wurden beendet.');
     }
 
     public function print(Seminar $seminar, FeedbackLink $link): View

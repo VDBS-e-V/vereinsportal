@@ -4,19 +4,19 @@
 @endphp
 
 <x-layouts.app title="Anmeldungen importieren" width="medium">
-    <x-vdbs.layout.page-header title="Anmeldungen importieren" lead="Melden Sie ganze Gruppen im Auftrag von Lehrkräften an." :breadcrumb="$crumbs" />
+    <x-vdbs.layout.page-header title="Anmeldungen importieren" :breadcrumb="$crumbs" />
 
     @if ($importErrors !== [])
         <x-vdbs.feedback.alert variant="error" title="Die Datei wurde nicht importiert ({{ session('import_error_count') }} Fehler)">
-            Bitte korrigieren Sie die Datei und laden Sie sie erneut hoch. Es wurde nichts angelegt.
+            Bitte korrigieren Sie die Datei und lade sie erneut hoch. Es wurde nichts angelegt.
             <ul>@foreach ($importErrors as $error)<li>{{ $error }}</li>@endforeach</ul>
         </x-vdbs.feedback.alert>
     @endif
 
     <x-vdbs.content.prose>
         <ol>
-            <li>Laden Sie die <a href="{{ route('events.admin.import.template', $event) }}">Vorlage</a> herunter und tragen Sie die Anmeldungen ein.</li>
-            <li>Speichern Sie als <strong>CSV</strong> (Semikolon oder Komma).</li>
+            <li>Lade die <a href="{{ route('events.admin.import.template', $event) }}">Vorlage</a> herunter und trag die Anmeldungen ein.</li>
+            <li>Speichere als <strong>CSV</strong> (Semikolon oder Komma).</li>
             <li>Wählen Sie die Datei aus und starten Sie den Import.</li>
         </ol>
         <ul>

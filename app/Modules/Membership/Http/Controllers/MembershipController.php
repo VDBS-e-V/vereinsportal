@@ -8,6 +8,7 @@ use App\Modules\Membership\Enums\MembershipStatus;
 use App\Modules\Membership\Models\Membership;
 use App\Modules\Membership\Models\MembershipDocument;
 use App\Modules\Membership\Services\MembershipDocuments;
+use App\Modules\Membership\Services\MembershipList;
 use App\Modules\Membership\Services\MembershipRegistrations;
 use App\Modules\Membership\Services\Memberships;
 use DomainException;
@@ -39,6 +40,7 @@ class MembershipController extends Controller
         private readonly Memberships $memberships,
         private readonly MembershipDocuments $documents,
         private readonly MembershipRegistrations $registrations,
+        private readonly MembershipList $list,
     ) {}
 
     public function index(Request $request): View
@@ -48,28 +50,7 @@ class MembershipController extends Controller
         $sort = in_array($request->query('sort'), self::SORTS, true) ? (string) $request->query('sort') : 'name';
         $direction = $request->query('direction') === 'desc' ? 'desc' : 'asc';
 
-        $query = Membership::query()
-            ->leftJoin('persons', 'persons.id', '=', 'memberships.person_id')
-            ->select('memberships.*')
-            ->with('person')
-            ->when($search !== '', function (Builder $builder) use ($search): void {
-                $like = '%'.addcslashes($search, '%_\\').'%';
-
-                $builder->where(fn (Builder $inner) => $inner
-                    ->where('persons.first_name', 'like', $like)->orWhere('persons.last_name', 'like', $like)
-                    ->orWhere('memberships.first_name', 'like', $like)->orWhere('memberships.last_name', 'like', $like));
-            });
-
-        $this->applyStatusFilter($query, $status);
-
-        match ($sort) {
-            'requested_on' => $query->orderBy('memberships.requested_on', $direction)->orderByRaw('COALESCE(persons.last_name, memberships.last_name)'),
-            'starts_on' => $query->orderBy('memberships.starts_on', $direction)->orderByRaw('COALESCE(persons.last_name, memberships.last_name)'),
-            'ends_on' => $query->orderByRaw('memberships.ends_on IS NULL')->orderBy('memberships.ends_on', $direction),
-            default => $query->orderByRaw('COALESCE(persons.last_name, memberships.last_name) '.$direction)->orderByRaw('COALESCE(persons.first_name, memberships.first_name) '.$direction)->orderBy('memberships.id'),
-        };
-
-        $paginator = $query->paginate(self::PER_PAGE)->withQueryString();
+        $paginator = $this->list->query($search, $status, $sort, $direction)->paginate(self::PER_PAGE)->withQueryString();
 
         $sortLink = fn (string $key): string => $request->fullUrlWithQuery([
             'sort' => $key,
@@ -90,7 +71,7 @@ class MembershipController extends Controller
             $status !== null ? ['label' => 'Status: '.self::FILTERS[$status], 'href' => $request->fullUrlWithoutQuery(['status', 'page'])] : null,
         ])->filter()->values()->all();
 
-        $count = fn (string $filter): int => $this->applyStatusFilter(Membership::query(), $filter)->count();
+        $count = fn (string $filter): int => $this->list->applyStatusFilter(Membership::query(), $filter)->count();
 
         return view('membership.index', [
             'memberships' => $paginator,
@@ -141,14 +122,14 @@ class MembershipController extends Controller
             'document' => $this->documentRules(true),
             'comment' => ['nullable', 'string', 'max:500'],
         ], [
-            'first_name.required' => 'Bitte geben Sie den Vornamen ein.',
-            'last_name.required' => 'Bitte geben Sie den Nachnamen ein.',
+            'first_name.required' => 'Bitte gib den Vornamen ein.',
+            'last_name.required' => 'Bitte gib den Nachnamen ein.',
             'birth_date.before' => 'Das Geburtsdatum muss in der Vergangenheit liegen.',
-            'email.email' => 'Bitte geben Sie eine gültige E-Mail-Adresse ein.',
+            'email.email' => 'Bitte gib eine gültige E-Mail-Adresse ein.',
             'mode.required' => 'Bitte wählen Sie, wie die Mitgliedschaft angelegt wird.',
-            'starts_on.required_if' => 'Bitte geben Sie das Beitrittsdatum an.',
+            'starts_on.required_if' => 'Bitte gib das Beitrittsdatum an.',
             'starts_on.before_or_equal' => 'Das Beitrittsdatum darf höchstens ein Jahr in der Zukunft liegen.',
-            'document.required' => 'Bitte laden Sie das Dokument hoch.',
+            'document.required' => 'Bitte lade das Dokument hoch.',
             'document.mimes' => 'Erlaubt sind PDF-, JPEG- und PNG-Dateien.',
             'document.max' => 'Die Datei darf höchstens 10 MB groß sein.',
         ]);
@@ -210,8 +191,8 @@ class MembershipController extends Controller
     public function linkAccount(Request $request, Membership $membership): RedirectResponse
     {
         $data = $request->validate(['account_email' => ['required', 'email', 'max:255']], [
-            'account_email.required' => 'Bitte geben Sie die E-Mail-Adresse des Kontos an.',
-            'account_email.email' => 'Bitte geben Sie eine gültige E-Mail-Adresse an.',
+            'account_email.required' => 'Bitte gib die E-Mail-Adresse des Kontos an.',
+            'account_email.email' => 'Bitte gib eine gültige E-Mail-Adresse an.',
         ]);
 
         return $this->perform(fn () => $this->registrations->linkAccount($membership, $data['account_email'], $this->actor($request)), $membership, 'Das Konto wurde mit der Mitgliedschaft verknüpft.');
@@ -222,7 +203,7 @@ class MembershipController extends Controller
         $data = $request->validate([
             'starts_on' => ['required', 'date', 'after_or_equal:1950-01-01', 'before_or_equal:'.now()->addYear()->toDateString()],
             'comment' => ['nullable', 'string', 'max:500'],
-        ], ['starts_on.required' => 'Bitte geben Sie das Beitrittsdatum an.']);
+        ], ['starts_on.required' => 'Bitte gib das Beitrittsdatum an.']);
 
         return $this->perform(fn () => $this->memberships->admit($membership, Carbon::parse($data['starts_on']), $this->actor($request), $data['comment'] ?? null), $membership, 'Die Person wurde aufgenommen.');
     }
@@ -239,7 +220,7 @@ class MembershipController extends Controller
         $data = $request->validate([
             'ends_on' => ['required', 'date', 'after_or_equal:1950-01-01', 'before_or_equal:'.now()->addYears(10)->toDateString()],
             'comment' => ['nullable', 'string', 'max:500'],
-        ], ['ends_on.required' => 'Bitte geben Sie das Austrittsdatum an.']);
+        ], ['ends_on.required' => 'Bitte gib das Austrittsdatum an.']);
 
         return $this->perform(fn () => $this->memberships->terminate($membership, Carbon::parse($data['ends_on']), $this->actor($request), $data['comment'] ?? null), $membership, 'Der Austritt wurde eingetragen.');
     }
@@ -253,7 +234,7 @@ class MembershipController extends Controller
 
     public function note(Request $request, Membership $membership): RedirectResponse
     {
-        $data = $request->validate(['note' => ['required', 'string', 'max:500']], ['note.required' => 'Bitte geben Sie die Notiz ein.']);
+        $data = $request->validate(['note' => ['required', 'string', 'max:500']], ['note.required' => 'Bitte gib die Notiz ein.']);
 
         return $this->perform(fn () => $this->memberships->note($membership, $data['note'], $this->actor($request)), $membership, 'Die Notiz wurde gespeichert.');
     }
@@ -262,23 +243,6 @@ class MembershipController extends Controller
     private function documentRules(bool $required): array
     {
         return [$required ? 'required' : 'nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:'.MembershipDocuments::MAX_KILOBYTES];
-    }
-
-    /** Filtert nach dem wirksamen Status (aktiv gilt nur bis zum Austrittsdatum). */
-    private function applyStatusFilter(Builder $query, ?string $status): Builder
-    {
-        $today = today();
-
-        return match ($status) {
-            'requested' => $query->where('memberships.status', MembershipStatus::Requested->value),
-            'active' => $query->where('memberships.status', MembershipStatus::Active->value)->where(fn (Builder $end) => $end->whereNull('memberships.ends_on')->orWhere('memberships.ends_on', '>=', $today)),
-            'ending' => $query->where('memberships.status', MembershipStatus::Active->value)->where('memberships.ends_on', '>=', $today),
-            'ended' => $query->where(fn (Builder $ended) => $ended
-                ->where('memberships.status', MembershipStatus::Ended->value)
-                ->orWhere(fn (Builder $past) => $past->where('memberships.status', MembershipStatus::Active->value)->where('memberships.ends_on', '<', $today))),
-            'rejected' => $query->where('memberships.status', MembershipStatus::Rejected->value),
-            default => $query,
-        };
     }
 
     private function perform(callable $action, Membership $membership, string $success): RedirectResponse

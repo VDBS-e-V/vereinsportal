@@ -41,7 +41,7 @@ class EnsureSessionVersion
             $request->session()->invalidate();
             $request->session()->regenerateToken();
 
-            return redirect()->route('login')->with('warning', 'Ihre Sitzung wurde beendet, weil sich Ihre Zugangsdaten geändert haben. Bitte melden Sie sich erneut an.');
+            return redirect()->route('login')->with('warning', 'deine Sitzung wurde beendet, weil sich deine Zugangsdaten geändert haben. Bitte melde dich erneut an.');
         }
 
         return $next($request);

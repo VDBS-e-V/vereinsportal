@@ -250,7 +250,7 @@ it('approves a request: account with invitation, team role with onboarding, proo
     $request = AccessRequest::query()->firstOrFail();
     $path = $request->files->first()->path;
 
-    $this->actingAs($staff)->post(route('access-requests.approve', $request), ['role' => 'team', 'note' => 'Bekannt aus dem Workshop'])->assertRedirect(route('access-requests.show', $request))->assertSessionHas('success');
+    $this->actingAs($staff)->post(route('access-requests.approve', $request), ['roles' => ['team'], 'note' => 'Bekannt aus dem Workshop'])->assertRedirect(route('access-requests.show', $request))->assertSessionHas('success');
 
     $request->refresh();
     $user = User::query()->where('email', 'tina@beispiel.example')->firstOrFail();
@@ -270,7 +270,7 @@ it('approves a request: account with invitation, team role with onboarding, proo
     Mail::assertSent(InvitationMail::class, fn (InvitationMail $mail): bool => $mail->hasTo('tina@beispiel.example'));
 
     $entry = AuditEntry::query()->where('event', 'access_request.approved')->firstOrFail();
-    expect($entry->context)->toEqual(['rolle' => 'team']);
+    expect($entry->context)->toEqual(['rollen' => ['team']]);
 
     $this->get(route('access-requests.show', $request))->assertSee('Angenommen')->assertSee('Bekannt aus dem Workshop')->assertSee('Die Nachweise wurden mit der Entscheidung gelöscht');
 });
@@ -294,7 +294,30 @@ it('refuses to approve when the address already has an account or the role is un
     $this->actingAs($staff)->post(route('access-requests.approve', $request), [])->assertSessionHas('warning');
     expect($request->fresh()->status)->toBe(AccessRequestStatus::New);
 
-    $this->post(route('access-requests.approve', arRequest(['email' => 'neu@beispiel.example'])), ['role' => 'administration'])->assertSessionHasErrors('role');
+    $this->post(route('access-requests.approve', arRequest(['email' => 'neu@beispiel.example'])), ['roles' => ['administration']])->assertSessionHasErrors('roles.0');
+});
+
+it('approves with several roles, including the new school roles', function () {
+    $staff = arUser(RoleKey::AdministrationStaff);
+    $request = arRequest(['connection' => 'teacher', 'email' => 'lehrkraft@beispiel.example']);
+
+    $this->actingAs($staff)->post(route('access-requests.approve', $request), ['roles' => ['teacher', 'responsible_teacher']])->assertSessionHas('success');
+
+    $user = User::query()->where('email', 'lehrkraft@beispiel.example')->firstOrFail();
+    $keys = $user->activeRoleAssignments()->with('role')->get()->map(fn ($assignment) => $assignment->role->key)->sort()->values()->all();
+
+    expect($keys)->toBe(['responsible_teacher', 'teacher']);
+});
+
+it('offers every role the approver may assign and no others', function () {
+    $values = fn (array $roles): array => array_map(fn (RoleKey $role): string => $role->value, $roles);
+    $staffOptions = $values(\App\Modules\AccessRequests\Services\AccessRequests::approvalRoles(arUser(RoleKey::AdministrationStaff)));
+    $boardOptions = $values(\App\Modules\AccessRequests\Services\AccessRequests::approvalRoles(arUser(RoleKey::BoardMember)));
+
+    expect($staffOptions)->toContain('teacher', 'responsible_teacher', 'student', 'team')
+        ->and($staffOptions)->not->toContain('guest', 'administration', 'managing_director', 'treasury')
+        ->and($boardOptions)->toContain('managing_director', 'treasury')
+        ->and($boardOptions)->not->toContain('administration');
 });
 
 it('rejects a request with a reason by mail and deletes the proofs', function () {

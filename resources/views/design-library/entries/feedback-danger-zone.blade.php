@@ -6,7 +6,7 @@ auslösende Aktion sichtbar von den übrigen Einstellungen ab. Die eigentliche R
 <code>resources/views/account/deletion.blade.php</code>).</p>
 
 <div class="vdbs-library-demo">
-    <x-vdbs.feedback.danger-zone title="Konto löschen" description="Ihr Konto wird gesperrt und nach 30 Tagen endgültig gelöscht, wenn Sie nicht vorher abbrechen.">
+    <x-vdbs.feedback.danger-zone title="Konto löschen" description="dein Konto wird gesperrt und nach 30 Tagen endgültig gelöscht, wenn du nicht vorher abbrechen.">
         <x-vdbs.actions.button variant="danger" icon="trash-2">Konto löschen</x-vdbs.actions.button>
     </x-vdbs.feedback.danger-zone>
 </div>

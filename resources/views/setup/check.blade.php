@@ -15,7 +15,7 @@
     <form method="post" action="{{ route('setup.handle') }}">
         <input type="hidden" name="token" value="{{ $token }}">
         @if ($blocked)
-            <x-vdbs.feedback.alert variant="error" style="margin-bottom:var(--space-4)">Bitte beheben Sie die Probleme und laden Sie die Seite mit „Erneut prüfen“.</x-vdbs.feedback.alert>
+            <x-vdbs.feedback.alert variant="error" style="margin-bottom:var(--space-4)">Bitte beheben Sie die Probleme und lade die Seite mit „Erneut prüfen“.</x-vdbs.feedback.alert>
             <input type="hidden" name="step" value="check">
             <x-vdbs.actions.button type="submit">Erneut prüfen</x-vdbs.actions.button>
         @else

@@ -1,4 +1,4 @@
-<x-account.shell title="Darstellung" current="appearance" lead="Hell, dunkel oder wie Ihr Gerät. Die Einstellung gilt nur in diesem Browser.">
+<x-account.shell title="Darstellung" current="appearance" lead="Hell, dunkel oder wie dein Gerät. Die Einstellung gilt nur in diesem Browser.">
     <x-vdbs.forms.fieldset legend="Farbschema" data-vdbs-theme-choice>
         <x-vdbs.actions.button-group label="Farbschema">
             <x-vdbs.actions.button variant="secondary" type="button" data-vdbs-theme-set="system" icon="settings">Wie das Gerät</x-vdbs.actions.button>

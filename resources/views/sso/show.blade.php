@@ -35,7 +35,7 @@
             <x-vdbs.forms.form-section title="Geheimnis erneuern" description="Das bisherige Geheimnis wird danach ungültig.">
                 <form method="post" action="{{ route('admin.oauth.secret', $client->getKey()) }}">
                     @csrf
-                    <x-vdbs.forms.password name="password" label="Ihr Passwort" :required="true" autocomplete="current-password" id="pw-secret" />
+                    <x-vdbs.forms.password name="password" label="dein Passwort" :required="true" autocomplete="current-password" id="pw-secret" />
                     <x-vdbs.actions.button type="submit" variant="secondary" icon="refresh-cw">Geheimnis erneuern</x-vdbs.actions.button>
                 </form>
             </x-vdbs.forms.form-section>
@@ -57,7 +57,7 @@
     <x-vdbs.overlays.confirm-dialog id="delete-oauth-client" title="Anbindung endgültig löschen?" variant="danger" :action="route('admin.oauth.destroy', $client->getKey())" method="delete" confirm-label="Löschen">
         <p>Die Anbindung „{{ $client->name }}“ wird endgültig gelöscht. Diese Aktion kann nicht rückgängig gemacht werden.</p>
         <x-slot:fields>
-            <x-vdbs.forms.password id="pw-delete" name="password" label="Ihr Passwort zum Löschen" :required="true" autocomplete="current-password" />
+            <x-vdbs.forms.password id="pw-delete" name="password" label="dein Passwort zum Löschen" :required="true" autocomplete="current-password" />
         </x-slot:fields>
     </x-vdbs.overlays.confirm-dialog>
 </x-layouts.app>

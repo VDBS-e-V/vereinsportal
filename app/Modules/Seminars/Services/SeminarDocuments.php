@@ -201,7 +201,7 @@ final class SeminarDocuments
     {
         $extension = strtolower((string) $file->getClientOriginalExtension());
         $mime = self::mimeOf((string) $file->getRealPath());
-        $photoMessage = 'Fotos und Bilder sind nicht erlaubt, damit keine Fotos von Teilnehmenden im Portal landen. Laden Sie stattdessen ein Dokument hoch (z. B. PDF).';
+        $photoMessage = 'Fotos und Bilder sind nicht erlaubt, damit keine Fotos von Teilnehmenden im Portal landen. Lade stattdessen ein Dokument hoch (z. B. PDF).';
 
         if (in_array($extension, self::IMAGE_EXTENSIONS, true) || str_starts_with($mime, 'image/')) {
             throw new DomainException($photoMessage);

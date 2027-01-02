@@ -18,6 +18,45 @@ const ready = (callback) => {
     }
 };
 
+/*
+ * Autofokus und Tab-Reihenfolge: Das erste bearbeitbare Feld jedes Formulars bekommt den Fokus, wenn es im sichtbaren Bereich liegt
+ * und keine Fehlerübersicht den Fokus schon hat. Die Tab-Reihenfolge folgt der Reihenfolge im Dokument; positive tabindex-Werte
+ * werden nicht verwendet. Felder mit autofocus-Attribut bekommen den Fokus vom Browser.
+ */
+const isEditable = (element) => {
+    if (element.disabled || element.readOnly || element.type === 'hidden' || element.tabIndex < 0) {
+        return false;
+    }
+
+    return element.offsetParent !== null || element.getClientRects().length > 0;
+};
+
+const focusFirstField = (scope) => {
+    if (scope.querySelector('[autofocus]')) {
+        return;
+    }
+
+    const field = [...scope.querySelectorAll('input, select, textarea')].find(isEditable);
+
+    if (!field) {
+        return;
+    }
+
+    const top = field.getBoundingClientRect().top;
+
+    if (top >= 0 && top < window.innerHeight) {
+        field.focus({ preventScroll: true });
+    }
+};
+
+ready(() => {
+    if (document.querySelector('[data-vdbs-error-summary]')) {
+        return;
+    }
+
+    document.querySelectorAll('form.vdbs-form').forEach(focusFirstField);
+});
+
 /* Passwort anzeigen/verbergen */
 document.addEventListener('click', (event) => {
     const toggle = event.target.closest('[data-vdbs-password-toggle]');

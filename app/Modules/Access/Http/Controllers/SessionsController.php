@@ -51,7 +51,7 @@ class SessionsController extends Controller
     public function destroyOthers(Request $request): RedirectResponse
     {
         $request->validate(['password' => ['required', 'current_password']], [
-            'password.required' => 'Bitte geben Sie Ihr Passwort ein.',
+            'password.required' => 'Bitte gib dein Passwort ein.',
             'password.current_password' => 'Das Passwort ist nicht korrekt.',
         ]);
 

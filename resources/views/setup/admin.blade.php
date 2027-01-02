@@ -10,7 +10,7 @@
             <x-vdbs.actions.button type="submit">Weiter zum Abschluss</x-vdbs.actions.button>
         </form>
     @else
-        <p>Dieses Konto verwaltet das Portal (Systemsteuerung, Anbindungen, Rollenvergabe). Weitere Konten legen Sie danach im Portal an.</p>
+        <p>Dieses Konto verwaltet das Portal (Systemsteuerung, Anbindungen, Rollenvergabe). Weitere Konten leg danach im Portal an.</p>
 
         @if ($errors !== [])
             <x-vdbs.feedback.alert variant="error" title="Bitte prüfen Sie die Eingaben" style="margin-bottom:var(--space-4)">

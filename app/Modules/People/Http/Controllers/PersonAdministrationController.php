@@ -188,17 +188,17 @@ class PersonAdministrationController extends Controller
     private function messages(): array
     {
         return [
-            'first_name.required' => 'Bitte geben Sie den Vornamen ein.',
-            'last_name.required' => 'Bitte geben Sie den Nachnamen ein.',
-            'birth_date.required' => 'Bitte geben Sie das Geburtsdatum ein.',
+            'first_name.required' => 'Bitte gib den Vornamen ein.',
+            'last_name.required' => 'Bitte gib den Nachnamen ein.',
+            'birth_date.required' => 'Bitte gib das Geburtsdatum ein.',
             'birth_date.before' => 'Das Geburtsdatum muss in der Vergangenheit liegen.',
             'birth_date.after' => 'Bitte prüfen Sie das Geburtsdatum.',
-            'email.required' => 'Bitte geben Sie die E-Mail-Adresse ein.',
-            'email.email' => 'Bitte geben Sie eine gültige E-Mail-Adresse ein.',
+            'email.required' => 'Bitte gib die E-Mail-Adresse ein.',
+            'email.email' => 'Bitte gib eine gültige E-Mail-Adresse ein.',
             'email.unique' => 'Diese E-Mail-Adresse wird bereits verwendet.',
-            'phone.regex' => 'Bitte geben Sie eine gültige Telefonnummer ein.',
-            'country_code.size' => 'Bitte geben Sie das Land als zweistelligen Code an, z. B. DE.',
-            'country_code.alpha' => 'Bitte geben Sie das Land als zweistelligen Code an, z. B. DE.',
+            'phone.regex' => 'Bitte gib eine gültige Telefonnummer ein.',
+            'country_code.size' => 'Bitte gib das Land als zweistelligen Code an, z. B. DE.',
+            'country_code.alpha' => 'Bitte gib das Land als zweistelligen Code an, z. B. DE.',
         ];
     }
 

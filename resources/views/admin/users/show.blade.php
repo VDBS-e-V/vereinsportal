@@ -149,7 +149,7 @@
 
     @if ($canManage && count($twoFactorMethods) > 0)
         <x-vdbs.overlays.confirm-dialog id="reset-two-factor" title="Zwei-Faktor zurücksetzen?" variant="danger" :action="route('admin.users.two-factor.reset', $user)" confirm-label="Zurücksetzen">
-            <p>Alle Zwei-Faktor-Methoden und Wiederherstellungscodes von <strong>{{ $name }}</strong> werden entfernt. Das Konto ist danach nur noch durch das Passwort geschützt, bis die Person neue Methoden einrichtet. Nutzen Sie das nur, wenn die Identität sicher feststeht.</p>
+            <p>Alle Zwei-Faktor-Methoden und Wiederherstellungscodes von <strong>{{ $name }}</strong> werden entfernt. Das Konto ist danach nur noch durch das Passwort geschützt, bis die Person neue Methoden einrichtet. Nutze das nur, wenn die Identität sicher feststeht.</p>
         </x-vdbs.overlays.confirm-dialog>
     @endif
 

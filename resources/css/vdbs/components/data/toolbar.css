@@ -20,6 +20,20 @@
 .vdbs-toolbar__count { margin: 0; color: var(--text-muted); font-size: var(--font-size-small); }
 .vdbs-toolbar__tags { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
 
+/* Eine Zeile: Suche und Filter nebeneinander, Schaltflächen rechts. Erst auf schmalen Bildschirmen darf die Zeile umbrechen. */
+.vdbs-toolbar--line .vdbs-toolbar__row { flex-wrap: nowrap; }
+.vdbs-toolbar--line .vdbs-toolbar__search { flex: 0 1 13rem; min-width: 9rem; }
+.vdbs-toolbar--line .vdbs-toolbar__filters { flex: 1 1 auto; flex-wrap: nowrap; min-width: 0; }
+.vdbs-toolbar--line .vdbs-toolbar__filters .vdbs-field,
+.vdbs-toolbar--line .vdbs-toolbar__filters .vdbs-fieldset { flex: 1 1 0; min-width: 7rem; }
+.vdbs-toolbar--line .vdbs-toolbar__buttons { flex-wrap: nowrap; }
+@media (max-width: 1023px) {
+    .vdbs-toolbar--line .vdbs-toolbar__row { flex-wrap: wrap; }
+    .vdbs-toolbar--line .vdbs-toolbar__filters { flex-wrap: wrap; }
+    .vdbs-toolbar--line .vdbs-toolbar__filters .vdbs-field,
+    .vdbs-toolbar--line .vdbs-toolbar__filters .vdbs-fieldset { flex: 0 1 11rem; }
+}
+
 @media (max-width: 639px) {
     .vdbs-toolbar__filters,
     .vdbs-toolbar__filters .vdbs-field { width: 100%; }

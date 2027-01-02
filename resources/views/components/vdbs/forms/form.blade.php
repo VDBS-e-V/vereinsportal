@@ -1,4 +1,4 @@
-@props(['action' => null, 'method' => 'post', 'files' => false, 'summary' => true, 'summaryTitle' => 'Bitte prüfen Sie Ihre Eingaben', 'novalidate' => true, 'validate' => true])
+@props(['action' => null, 'method' => 'post', 'files' => false, 'summary' => true, 'summaryTitle' => 'Bitte prüfen Sie deine Eingaben', 'novalidate' => true, 'validate' => true])
 
 {{--
     Formular (Paket "forms"): setzt CSRF und Methoden-Tarnung (put/patch/delete), schaltet die Browser-Validierung

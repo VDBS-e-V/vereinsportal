@@ -29,7 +29,7 @@ final class ProfilePhotos
         $info = @getimagesize($file->getRealPath());
 
         if ($info === false || ! in_array($info[2], [IMAGETYPE_JPEG, IMAGETYPE_PNG, IMAGETYPE_WEBP], true)) {
-            throw new DomainException('Bitte laden Sie ein JPEG-, PNG- oder WebP-Bild hoch.');
+            throw new DomainException('Bitte lade ein JPEG-, PNG- oder WebP-Bild hoch.');
         }
 
         [$width, $height] = $info;

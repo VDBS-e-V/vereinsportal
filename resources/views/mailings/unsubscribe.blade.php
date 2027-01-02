@@ -4,7 +4,7 @@
     <p>Es geht um: <strong>{{ $topicLabel }}</strong>.</p>
 
     @if ($unsubscribed)
-        <x-vdbs.feedback.alert variant="success">Sie bekommen diese Mitteilungen nicht mehr. Andere E-Mails des Portals, etwa zur Anmeldung oder Sicherheit, sind davon nicht betroffen.</x-vdbs.feedback.alert>
+        <x-vdbs.feedback.alert variant="success">du bekommst diese Mitteilungen nicht mehr. Andere E-Mails des Portals, etwa zur Anmeldung oder Sicherheit, sind davon nicht betroffen.</x-vdbs.feedback.alert>
 
         <x-vdbs.forms.form :action="route('mailings.unsubscribe.resubscribe', $token)" :summary="false">
             <x-slot:actions>

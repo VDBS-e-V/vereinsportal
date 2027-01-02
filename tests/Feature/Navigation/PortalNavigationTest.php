@@ -149,7 +149,7 @@ it('lists the pages of an area by capability and marks the current one', functio
 
     expect(array_column(PortalNavigation::pages(PortalAreas::Geschaeftsstelle, $staff), 'label'))->toBe(['Übersicht', 'Personen & Zugang', 'Anträge', 'Inhalte', 'Preise & Angebote'])
         ->and(array_column(PortalNavigation::pages(PortalAreas::Admins, $staff), 'label'))->toBe(['Übersicht'])
-        ->and(array_column(PortalNavigation::pages(PortalAreas::Admins, $admin), 'label'))->toBe(['Übersicht', 'Protokoll', 'System', 'Anbindungen', 'Design-Bibliothek'])
+        ->and(array_column(PortalNavigation::pages(PortalAreas::Admins, $admin), 'label'))->toBe(['Übersicht', 'Protokoll', 'System', 'Web Controll', 'Anbindungen', 'Design-Bibliothek'])
         ->and(PortalNavigation::pages(PortalAreas::Geschaeftsstelle, $staff, 'admin.people.show')[1]['children'][2]['current'])->toBeTrue()
         ->and(PortalNavigation::pages(PortalAreas::Geschaeftsstelle, $staff, 'admin.people.show')[1]['active'])->toBeTrue()
         ->and(PortalNavigation::home(PortalAreas::Geschaeftsstelle, $staff))->toBe(route('office.home'));
@@ -332,10 +332,10 @@ it('limits the start menu to the four public entries (issue 93)', function () {
 it('renders an overflow menu with three dots for every menu row (issue 94)', function () {
     $html = pnHeader($this->actingAs(pnUser(RoleKey::BoardMember))->get(route('board.overview'))->getContent());
 
-    expect(substr_count($html, 'data-vdbs-overflow '))->toBe(2)->and(substr_count($html, 'data-vdbs-more-list'))->toBe(2)
+    expect(substr_count($html, 'data-vdbs-overflow'))->toBe(2)->and(substr_count($html, 'data-vdbs-more-list'))->toBe(2)
         ->and($html)->toContain('aria-label="Weitere Einträge"')->toContain('data-vdbs-more');
     // mehr als acht Einträge: sieben bleiben sichtbar, der Rest steht hinter den drei Punkten
-    expect(substr_count($html, 'data-vdbs-overflow-max="8"'))->toBe(2);
+    expect(substr_count($html, 'data-vdbs-overflow-max="8"'))->toBe(0); // keine Obergrenze mehr: allein die Breite entscheidet
     // ohne JavaScript bleibt das Überlaufmenü verborgen und alle Einträge stehen in der Zeile
     expect($html)->toMatch('/<li class="vdbs-main-nav__more" data-vdbs-more hidden>/');
 });

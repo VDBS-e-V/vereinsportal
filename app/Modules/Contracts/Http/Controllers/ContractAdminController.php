@@ -46,7 +46,7 @@ class ContractAdminController extends Controller
     public function storeVersion(Request $request): RedirectResponse
     {
         $request->merge(['body' => RichText::normalize($request->input('body'))]);
-        $data = $request->validate(['title' => ['required', 'string', 'max:150'], 'body' => ['required', 'string', 'max:60000']], ['title.required' => 'Bitte geben Sie dem Vertrag einen Titel.', 'body.required' => 'Bitte schreiben Sie den Vertragstext.']);
+        $data = $request->validate(['title' => ['required', 'string', 'max:150'], 'body' => ['required', 'string', 'max:60000']], ['title.required' => 'Bitte gib dem Vertrag einen Titel.', 'body.required' => 'Bitte schreiben Sie den Vertragstext.']);
 
         $unknown = $this->texts->unknown($data['body']);
 

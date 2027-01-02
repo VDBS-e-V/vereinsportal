@@ -100,14 +100,14 @@ class QualificationController extends Controller
             'name' => ['required', 'string', 'max:150', Rule::unique('qualifications', 'name')->ignore($qualification)],
             'description' => ['nullable', 'string', 'max:2000'],
         ], [
-            'name.required' => 'Bitte geben Sie einen Namen an.',
+            'name.required' => 'Bitte gib einen Namen an.',
             'name.max' => 'Der Name darf höchstens 150 Zeichen lang sein.',
             'name.unique' => 'Diese Qualifikation gibt es bereits.',
             'description.max' => 'Die Beschreibung darf höchstens 2000 Zeichen lang sein.',
         ]);
 
         if (trim($data['name']) === '') {
-            throw ValidationException::withMessages(['name' => 'Bitte geben Sie einen Namen an.']);
+            throw ValidationException::withMessages(['name' => 'Bitte gib einen Namen an.']);
         }
 
         return $data;

@@ -3,7 +3,7 @@
 @endphp
 
 <x-layouts.app title="Mitteilung senden" width="medium">
-    <x-vdbs.layout.page-header title="Mitteilung an Angemeldete" lead="Eine E-Mail an alle bestätigten Angemeldeten dieser Veranstaltung, zum Beispiel bei einer Raumänderung." :breadcrumb="$crumbs" />
+    <x-vdbs.layout.page-header title="Mitteilung an Angemeldete" :breadcrumb="$crumbs" />
 
     <x-vdbs.forms.form :action="route('events.admin.messages.store', $event)">
         <x-vdbs.forms.radio-group name="audience" legend="Empfänger" :required="true" :options="collect($audiences)->map(fn ($label, $key) => $label.' ('.$counts[$key].' Adressen)')->all()" :value="old('audience', 'confirmed')" hint="Pro E-Mail-Adresse geht nur eine Nachricht raus, auch wenn eine Lehrkraft die ganze Klasse angemeldet hat." />

@@ -63,7 +63,7 @@ class JoinController extends Controller
 
     public function resend(Request $request): RedirectResponse
     {
-        $data = $request->validate(['email' => ['required', 'string', 'email', 'max:254']], ['email.required' => 'Bitte geben Sie Ihre E-Mail-Adresse ein.', 'email.email' => 'Bitte geben Sie eine gültige E-Mail-Adresse ein.']);
+        $data = $request->validate(['email' => ['required', 'string', 'email', 'max:254']], ['email.required' => 'Bitte gib deine E-Mail-Adresse ein.', 'email.email' => 'Bitte gib eine gültige E-Mail-Adresse ein.']);
 
         $this->applications->resend($data['email']);
 
@@ -106,28 +106,28 @@ class JoinController extends Controller
             return back()->withInput($request->except('password', 'password_confirmation'))->withErrors(['password' => $exception->getMessage()]);
         }
 
-        return redirect()->route('login')->with('success', 'Ihr Konto ist angelegt. Sie können sich jetzt anmelden.');
+        return redirect()->route('login')->with('success', 'dein Konto ist angelegt. Sie können sich jetzt anmelden.');
     }
 
     /** @return array<string, string> */
     private function messages(): array
     {
         return [
-            'first_name.required' => 'Bitte geben Sie Ihren Vornamen ein.',
-            'last_name.required' => 'Bitte geben Sie Ihren Nachnamen ein.',
-            'birth_date.required' => 'Bitte geben Sie Ihr Geburtsdatum ein.',
+            'first_name.required' => 'Bitte gib deinen Vornamen ein.',
+            'last_name.required' => 'Bitte gib deinen Nachnamen ein.',
+            'birth_date.required' => 'Bitte gib dein Geburtsdatum ein.',
             'birth_date.before' => 'Das Geburtsdatum muss in der Vergangenheit liegen.',
-            'birth_date.after' => 'Bitte prüfen Sie Ihr Geburtsdatum.',
-            'email.required' => 'Bitte geben Sie Ihre E-Mail-Adresse ein.',
-            'email.email' => 'Bitte geben Sie eine gültige E-Mail-Adresse ein.',
+            'birth_date.after' => 'Bitte prüfen Sie dein Geburtsdatum.',
+            'email.required' => 'Bitte gib deine E-Mail-Adresse ein.',
+            'email.email' => 'Bitte gib eine gültige E-Mail-Adresse ein.',
             'password.required' => 'Bitte wählen Sie ein Passwort.',
             'password.confirmed' => 'Die beiden Passwörter stimmen nicht überein.',
             'password.min' => 'Das Passwort muss mindestens 12 Zeichen lang sein.',
             'password.mixed' => 'Das Passwort braucht Groß- und Kleinbuchstaben.',
             'password.numbers' => 'Das Passwort braucht mindestens eine Ziffer.',
-            'statute.accepted' => 'Bitte bestätigen Sie, dass Sie die Satzung anerkennen.',
+            'statute.accepted' => 'Bitte bestätigen Sie, dass du die Satzung anerkennen.',
             'privacy.accepted' => 'Bitte bestätigen Sie die Kenntnisnahme der Datenschutzhinweise.',
-            'phone.regex' => 'Bitte geben Sie eine gültige Telefonnummer ein.',
+            'phone.regex' => 'Bitte gib eine gültige Telefonnummer ein.',
         ];
     }
 }

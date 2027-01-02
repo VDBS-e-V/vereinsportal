@@ -3,7 +3,7 @@
 @endphp
 
 <x-layouts.app title="Mitteilungen an Teamende" width="wide">
-    <x-vdbs.layout.page-header title="Mitteilungen an Teamende" lead="E-Mails zu anstehenden Seminaren. Die Geschäftsstelle liefert die Vorlage, Sie ergänzen einen eigenen Textabschnitt." :breadcrumb="$crumbs">
+    <x-vdbs.layout.page-header title="Mitteilungen an Teamende" :breadcrumb="$crumbs">
         <x-slot:actions>
             <x-vdbs.actions.button :href="route('mailings.team.create')" icon="mail">Neue Mitteilung</x-vdbs.actions.button>
         </x-slot:actions>

@@ -12,7 +12,7 @@
 
     @if ($importErrors !== [])
         <x-vdbs.feedback.alert variant="error" title="Die Datei wurde nicht übernommen ({{ session('import_error_count') }} Fehler)">
-            Bitte korrigieren Sie die Datei und laden Sie sie erneut hoch. Es wurde niemand angemeldet.
+            Bitte korrigieren Sie die Datei und lade sie erneut hoch. Es wurde niemand angemeldet.
             <ul>@foreach ($importErrors as $error)<li>{{ $error }}</li>@endforeach</ul>
         </x-vdbs.feedback.alert>
     @endif
@@ -23,13 +23,13 @@
         @if ($open)
             <x-vdbs.content.prose>
                 <ol>
-                    <li>Laden Sie die <a href="{{ route('school.events.template', $event) }}">Vorlage</a> herunter und tragen Sie Ihre Schülerinnen und Schüler ein.</li>
-                    <li>Speichern Sie als <strong>CSV</strong> (Semikolon oder Komma) und laden Sie die Datei hier hoch.</li>
+                    <li>Lade die <a href="{{ route('school.events.template', $event) }}">Vorlage</a> herunter und trag deine Schülerinnen und Schüler ein.</li>
+                    <li>Speichere als <strong>CSV</strong> (Semikolon oder Komma) und lade die Datei hier hoch.</li>
                 </ol>
                 <ul>
                     <li>Spalten: <strong>Name, Klasse, Geburtsdatum</strong> (TT.MM.JJJJ) und <strong>E-Mail</strong>. Die Schule tragen wir selbst ein.</li>
                     <li>Bei einem Fehler in der Datei wird <strong>niemand</strong> angemeldet, und jede fehlerhafte Zeile wird genannt.</li>
-                    <li>Mit Ihrer Liste bestätigen Sie, dass die Schülerinnen und Schüler (bzw. ihre Erziehungsberechtigten) der Anmeldung zugestimmt haben. Für die Erlaubnis zur Teilnahme sind die Schülerinnen und Schüler selbst verantwortlich.</li>
+                    <li>Mit deiner Liste bestätigen Sie, dass die Schülerinnen und Schüler (bzw. ihre Erziehungsberechtigten) der Anmeldung zugestimmt haben. Für die Erlaubnis zur Teilnahme sind die Schülerinnen und Schüler selbst verantwortlich.</li>
                     <li>Höchstens {{ $maxRows }} Zeilen und 2 MB.</li>
                 </ul>
             </x-vdbs.content.prose>
@@ -45,7 +45,7 @@
     </section>
 
     <section aria-labelledby="own-heading" style="margin-top:var(--space-8)">
-        <h2 id="own-heading" style="font-size:var(--font-size-h3)">Angemeldet von Ihrer Schule ({{ $registrations->count() }})</h2>
+        <h2 id="own-heading" style="font-size:var(--font-size-h3)">Angemeldet von deiner Schule ({{ $registrations->count() }})</h2>
 
         @if ($registrations->isEmpty())
             <p>Noch niemand angemeldet.</p>

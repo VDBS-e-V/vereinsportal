@@ -3,7 +3,7 @@
 @endphp
 
 <x-layouts.app title="Verträge" width="wide">
-    <x-vdbs.layout.page-header title="Verträge" lead="Vertragstext und Vereinsdaten für die Dienstleistungsverträge der Teamenden. Die Verträge selbst erzeugen Sie auf der Seite des Seminars." :breadcrumb="$crumbs" />
+    <x-vdbs.layout.page-header title="Verträge" :breadcrumb="$crumbs" />
 
     <x-vdbs.layout.section title="Vereinsdaten">
         <x-vdbs.forms.form :action="route('contracts.admin.settings')" method="put">

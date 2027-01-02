@@ -15,5 +15,5 @@
         <p style="margin:0 0 16px;"><strong>Tagesordnung</strong></p>
         <p style="white-space: pre-line;">{{ $agenda }}</p>
     @endif
-    <p style="margin:0 0 16px;">Im Anhang finden Sie den Termin als Kalenderdatei. Alle Unterlagen stehen nach der Anmeldung im Portal: <a href="{{ $url }}" style="color:#087749;text-decoration:underline;">Sitzung ansehen</a></p>
+    <p style="margin:0 0 16px;">Im Anhang finde den Termin als Kalenderdatei. Alle Unterlagen stehen nach der Anmeldung im Portal: <a href="{{ $url }}" style="color:#087749;text-decoration:underline;">Sitzung ansehen</a></p>
 @endsection

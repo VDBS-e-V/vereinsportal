@@ -84,7 +84,7 @@ class BoardResolutionController extends Controller
             'text' => ['nullable', 'string', 'max:10000'],
             'outcome' => ['required', Rule::in(array_keys(BoardResolution::OUTCOMES))],
             'votes_for' => ['nullable', 'integer', 'min:0', 'max:999'], 'votes_against' => ['nullable', 'integer', 'min:0', 'max:999'], 'votes_abstain' => ['nullable', 'integer', 'min:0', 'max:999'],
-        ], ['title.required' => 'Bitte geben Sie dem Beschluss einen Titel.', 'outcome.required' => 'Bitte wählen Sie das Ergebnis.']);
+        ], ['title.required' => 'Bitte gib dem Beschluss einen Titel.', 'outcome.required' => 'Bitte wählen Sie das Ergebnis.']);
 
         foreach (['votes_for', 'votes_against', 'votes_abstain'] as $key) {
             $data[$key] = $data[$key] ?? null;

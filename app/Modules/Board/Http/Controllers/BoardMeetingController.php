@@ -140,7 +140,7 @@ class BoardMeetingController extends Controller
 
     public function updateCalendar(Request $request): RedirectResponse
     {
-        $data = $request->validate(['calendar_url' => ['nullable', 'string', 'max:500', 'url:https']], ['calendar_url.url' => 'Bitte geben Sie eine vollständige Adresse an, die mit https:// beginnt.']);
+        $data = $request->validate(['calendar_url' => ['nullable', 'string', 'max:500', 'url:https']], ['calendar_url.url' => 'Bitte gib eine vollständige Adresse an, die mit https:// beginnt.']);
         $this->calendar->saveExternalUrl($data['calendar_url'] ?? '', $this->user());
 
         return redirect()->route('board.meetings.index')->with('success', 'Der Kalenderlink wurde gespeichert.');
@@ -185,7 +185,7 @@ class BoardMeetingController extends Controller
             'name' => ['required', 'string', 'max:150'],
             'email' => ['required', 'email:rfc', 'max:190', Rule::unique('board_meeting_guests', 'email')->where('board_meeting_id', $meeting->id)],
             'organization' => ['nullable', 'string', 'max:150'],
-        ], ['name.required' => 'Bitte geben Sie den Namen des Gastes an.', 'email.required' => 'Bitte geben Sie die E-Mail-Adresse des Gastes an.', 'email.email' => 'Bitte geben Sie eine gültige E-Mail-Adresse an.', 'email.unique' => 'Dieser Gast ist schon eingetragen.']);
+        ], ['name.required' => 'Bitte gib den Namen des Gastes an.', 'email.required' => 'Bitte gib die E-Mail-Adresse des Gastes an.', 'email.email' => 'Bitte gib eine gültige E-Mail-Adresse an.', 'email.unique' => 'Dieser Gast ist schon eingetragen.']);
 
         if ($meeting->guests()->count() >= 50) {
             return back()->withInput()->withErrors(['email' => 'Eine Sitzung kann höchstens 50 Gäste haben.']);
@@ -231,7 +231,7 @@ class BoardMeetingController extends Controller
     {
         $data = $request->validate([
             'title' => ['nullable', 'string', 'max:200'], 'files' => ['required', 'array', 'min:1', 'max:20'], 'files.*' => ['file'],
-        ], ['files.required' => 'Bitte wählen Sie mindestens eine Datei.', 'files.max' => 'Bitte laden Sie höchstens 20 Dateien auf einmal hoch.', 'files.*.file' => 'Die Datei konnte nicht gelesen werden.']);
+        ], ['files.required' => 'Bitte wählen Sie mindestens eine Datei.', 'files.max' => 'Bitte lade höchstens 20 Dateien auf einmal hoch.', 'files.*.file' => 'Die Datei konnte nicht gelesen werden.']);
 
         $done = 0;
         $problems = [];
@@ -319,9 +319,9 @@ class BoardMeetingController extends Controller
             'present' => ['nullable', 'array'], 'present.*' => ['integer'],
             'excused' => ['nullable', 'array'], 'excused.*' => ['integer'],
         ], [
-            'title.required' => 'Bitte geben Sie der Sitzung einen Titel.', 'date.required' => 'Bitte wählen Sie das Datum.',
-            'start_time.required' => 'Bitte geben Sie den Beginn an.', 'end_time.required' => 'Bitte geben Sie das Ende an.',
-            'end_time.after' => 'Das Ende muss nach dem Beginn liegen.', 'online_link.url' => 'Bitte geben Sie eine Adresse an, die mit https:// beginnt.',
+            'title.required' => 'Bitte gib der Sitzung einen Titel.', 'date.required' => 'Bitte wählen Sie das Datum.',
+            'start_time.required' => 'Bitte gib den Beginn an.', 'end_time.required' => 'Bitte gib das Ende an.',
+            'end_time.after' => 'Das Ende muss nach dem Beginn liegen.', 'online_link.url' => 'Bitte gib eine Adresse an, die mit https:// beginnt.',
         ]);
 
         return $data;

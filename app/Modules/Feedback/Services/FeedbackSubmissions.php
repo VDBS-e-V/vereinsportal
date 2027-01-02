@@ -74,7 +74,7 @@ final class FeedbackSubmissions
                     break;
                 case 'number':
                     if (filter_var($value, FILTER_VALIDATE_INT) === false) {
-                        $errors[$key] = 'Bitte geben Sie eine ganze Zahl ein.';
+                        $errors[$key] = 'Bitte gib eine ganze Zahl ein.';
                     } else {
                         $answers[$question['id']] = (int) $value;
                     }

@@ -6,7 +6,7 @@
 
 @if ($tasks !== [] || ($showEmpty ?? false))
     <section aria-labelledby="{{ $heading }}" style="margin-bottom:var(--space-8)">
-        <h2 id="{{ $heading }}">Ihre Aufgaben</h2>
+        <h2 id="{{ $heading }}">deine Aufgaben</h2>
         @if ($tasks === [])
             <p>Im Moment gibt es nichts zu erledigen.</p>
         @else

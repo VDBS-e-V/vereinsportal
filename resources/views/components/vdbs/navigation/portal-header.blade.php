@@ -1,7 +1,10 @@
 @props(['title' => null, 'safe' => false])
 
 @php
-    $systems = collect(config('portal.systems'))->filter(fn (array $system): bool => filled($system['url']));
+    // Links aus Web Controll (Datenbank). Fehlerseiten (safe) lesen keine Datenbank und nehmen die Konfiguration als Rückfall.
+    $systems = $safe
+        ? collect(config('portal.systems'))->filter(fn (array $system): bool => filled($system['url']))->map(fn (array $system): array => ['label' => $system['label'], 'url' => $system['url']])
+        : app(\App\Modules\WebControl\Services\WebContent::class)->headerLinks();
     $user = (! $safe && auth()->check()) ? auth()->user() : null;
     $routeName = $safe ? null : request()->route()?->getName();
     $visibleAreas = $user ? \App\Support\PortalNavigation::visibleAreas($user) : [];
@@ -9,7 +12,8 @@
     // Ohne Anmeldung (und auf Fehlerseiten) stehen in Zeile 2 die öffentlichen Seiten des Bereichs Start.
     $navArea = $user === null ? \App\Support\PortalAreas::Start : $currentArea;
     // Die Übersicht (Startseite des Bereichs) ist über den Bereichstitel erreichbar und steht nicht noch einmal im Menü.
-    $areaPages = $navArea ? array_values(array_filter(\App\Support\PortalNavigation::pages($navArea, $user, $routeName), fn (array $page): bool => $page['label'] !== 'Übersicht')) : [];
+    // Menüs aus der Datenbank (Web Controll → Headers); auf Fehlerseiten (safe) aus dem Katalog, ohne Datenbankzugriff.
+    $areaPages = $navArea ? array_values(array_filter(\App\Support\PortalNavigation::pages($navArea, $user, $routeName, $safe), fn (array $page): bool => $page['label'] !== 'Übersicht')) : [];
     $hasAreaMenu = count($visibleAreas) > 0 || $systems->isNotEmpty();
     $headerArea = ($user !== null || $currentArea === \App\Support\PortalAreas::Start) ? $currentArea : null;
     $headerTitle = ($user !== null || $currentArea === \App\Support\PortalAreas::Start ? $currentArea?->label() : null) ?? ($title ?? 'Start');
@@ -17,7 +21,7 @@
 
 {{--
     Kopfbereich (Paket "navigation"). Zeile 1: die Bereiche des Nutzers (App\Support\PortalNavigation) und die Systeme; Zeile 2: Name
-    des aktuellen Bereichs und dessen Seiten. Der Bereich wechselt nur durch Klick in Zeile 1. Ab 1536 px zweizeilig (bewusst erst ab sehr breiten Bildschirmen, damit lange Linktexten nicht in horizontales Scrollen laufen); was nicht in eine Zeile passt oder über acht Einträge hinausgeht, wandert hinter einen Knopf mit drei Punkten (Überlaufmenü, JavaScript); darunter (Handy und Tablet) klappen Bereiche, Systeme und
+    des aktuellen Bereichs und dessen Seiten. Der Bereich wechselt nur durch Klick in Zeile 1. Ab 1201 px zweizeilig (je Zeile Überlaufmenü mit drei Punkten); was nicht in eine Zeile passt oder über acht Einträge hinausgeht, wandert hinter einen Knopf mit drei Punkten (Überlaufmenü, JavaScript); bis 1200 px (Handy und Tablet) klappen Bereiche, Systeme und
     Aktionen hinter dem Bars-Knopf "Menü" (aria-expanded, Esc und Klick daneben schließen). Ohne JavaScript bleibt
     alles sichtbar und untereinander gestapelt.
     safe: true auf Fehlerseiten; liest weder Sitzung noch Datenbank und zeigt die Ansicht für Gäste.
@@ -36,7 +40,7 @@
 
             @if ($hasAreaMenu)
                 <nav id="portal-menu-areas" class="vdbs-header__menu-panel" aria-label="Bereiche und externe Systeme">
-                    <ul class="vdbs-header__links vdbs-header__links--areas" data-vdbs-overflow data-vdbs-overflow-max="8">
+                    <ul class="vdbs-header__links vdbs-header__links--areas" data-vdbs-overflow>
                         @foreach ($visibleAreas as $topArea)
                             <li><a href="{{ \App\Support\PortalNavigation::home($topArea, $user) }}" @if ($topArea === $currentArea) aria-current="true" @endif>{{ $topArea->label() }}</a></li>
                         @endforeach
@@ -69,15 +73,13 @@
         <div class="vdbs-header__actions vdbs-header__menu-panel" id="portal-menu-actions">
             @if (count($areaPages) > 0)
                 <nav class="vdbs-main-nav" aria-label="Seiten im Bereich {{ $navArea->label() }}">
-                    <ul class="vdbs-header__links vdbs-header__links--large" data-vdbs-overflow data-vdbs-overflow-max="8">
+                    <ul class="vdbs-header__links vdbs-header__links--large" data-vdbs-overflow>
                         @foreach ($areaPages as $page)
                             <li @class(['vdbs-main-nav__item', 'vdbs-main-nav__item--has-submenu' => $page['children'] !== [], 'is-active' => $page['active']])>
                                 <a href="{{ $page['href'] }}" @if ($page['children'] !== []) aria-haspopup="true" @endif @if ($page['current']) aria-current="page" @endif>{{ $page['label'] }}@if ($page['children'] !== [])<x-vdbs.icon class="vdbs-main-nav__chevron" name="chevron-down" :size="16" />@endif</a>
                                 @if ($page['children'] !== [])
                                     <ul class="vdbs-main-nav__submenu" aria-label="{{ $page['label'] }}">
-                                        @unless ($page['group'])
-                                            <li class="vdbs-main-nav__overview"><a href="{{ $page['href'] }}">Zur Übersichtsseite {{ $page['label'] }}</a></li>
-                                        @endunless
+                                        {{-- Die Hauptseite ist über den Hauptlink erreichbar; im Untermenü steht kein zweiter Link dorthin. --}}
                                         @foreach ($page['children'] as $child)
                                             <li><a href="{{ $child['href'] }}" @if ($child['current']) aria-current="page" @endif>{{ $child['label'] }}</a></li>
                                         @endforeach

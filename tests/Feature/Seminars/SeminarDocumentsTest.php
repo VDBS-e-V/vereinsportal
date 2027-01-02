@@ -66,7 +66,7 @@ it('stores a pdf privately with kind, title and retention and logs no file name'
     $seminar = sdSeminar();
     $this->actingAs(sdUser());
 
-    sdUpload($this, $seminar, [sdPdf('geheimer-name.pdf')], 'invoice', ['title' => 'Rechnung Mai'])->assertRedirect(route('seminars.show', $seminar))->assertSessionHas('success');
+    sdUpload($this, $seminar, [sdPdf('geheimer-name.pdf')], 'invoice', ['title' => 'Rechnung Mai'])->assertRedirect(route('seminars.show', [$seminar, 'unterlagen']))->assertSessionHas('success');
 
     $document = SeminarDocument::query()->first();
     expect($document->kind)->toBe('invoice')->and($document->title)->toBe('Rechnung Mai')->and($document->path)->toStartWith('seminars/'.$seminar->id.'/')->and($document->path)->not->toContain('geheimer')
@@ -176,10 +176,11 @@ it('deletes several documents at once and removes their files', function () {
 it('shows the documents on the seminar page only to those who may see them', function () {
     $seminar = sdSeminar();
     $this->actingAs(sdUser());
-    $this->get(route('seminars.show', $seminar))->assertOk()->assertSee('Keine Fotos von Teilnehmenden')->assertSee('Noch keine Dokumente abgelegt')->assertDontSee('data-vdbs-select-all="documents-form"', false);
+    $this->get(route('seminars.show', [$seminar, 'unterlagen']))->assertOk()->assertSee('Keine Fotos von Teilnehmenden')->assertSee('Noch keine Dokumente abgelegt')->assertDontSee('data-vdbs-select-all="documents-form"', false);
 
     sdUpload($this, $seminar, [sdPdf()]);
-    $this->get(route('seminars.show', $seminar))->assertOk()->assertSee('data-vdbs-select-all="documents-form"', false);
+    $this->get(route('seminars.show', [$seminar, 'unterlagen']))->assertOk()->assertSee('data-vdbs-select-all="documents-form"', false);
+    $this->actingAs(sdUser(RoleKey::EducationCoordination))->get(route('seminars.show', [$seminar, 'unterlagen']))->assertForbidden();
     $this->actingAs(sdUser(RoleKey::EducationCoordination))->get(route('seminars.show', $seminar))->assertOk()->assertDontSee('Keine Fotos von Teilnehmenden');
 });
 
@@ -204,7 +205,7 @@ it('closes with confirmations and reasons, keeps numbers only in the snapshot an
     $this->actingAs(sdUser());
     sdUpload($this, $seminar, [sdPdf('a.pdf')], 'evaluation');
 
-    $this->post(route('seminars.closure.store', $seminar), ['done' => ['payments' => '1'], 'skip_reason' => ['invoice' => 'Ehrenamtlich']])->assertRedirect(route('seminars.show', $seminar))->assertSessionHas('success');
+    $this->post(route('seminars.closure.store', $seminar), ['done' => ['payments' => '1'], 'skip_reason' => ['invoice' => 'Ehrenamtlich']])->assertRedirect(route('seminars.show', [$seminar, 'unterlagen']))->assertSessionHas('success');
 
     $closure = SeminarClosure::query()->first();
     expect($seminar->fresh()->status)->toBe(SeminarStatus::Completed)
@@ -219,7 +220,7 @@ it('lets only durchgeführte seminars be closed and sends the status change to t
     $this->actingAs(sdUser());
     $planned = sdSeminar(SeminarStatus::Confirmed);
 
-    $this->get(route('seminars.closure', $planned))->assertRedirect(route('seminars.show', $planned));
+    $this->get(route('seminars.closure', $planned))->assertRedirect(route('seminars.show', [$planned, 'unterlagen']));
     $this->post(route('seminars.closure.store', $planned), ['skip_reason' => ['invoice' => 'x', 'team' => 'x', 'evaluation' => 'x', 'payments' => 'x']]);
     expect($planned->fresh()->status)->toBe(SeminarStatus::Confirmed);
 
@@ -306,7 +307,7 @@ it('refuses a folder that is larger than the limit', function () {
     config(['portal.seminars.documents.folder_max_mb' => 0]);
     SeminarDocument::query()->update(['size' => 2 * 1048576]);
 
-    $this->get(route('seminars.folder', $seminar))->assertRedirect(route('seminars.show', $seminar))->assertSessionHasErrors('documents');
+    $this->get(route('seminars.folder', $seminar))->assertRedirect(route('seminars.show', [$seminar, 'unterlagen']))->assertSessionHasErrors('documents');
 });
 
 it('deletes documents only after the retention period and counts in a dry run', function () {

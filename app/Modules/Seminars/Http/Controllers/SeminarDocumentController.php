@@ -35,7 +35,7 @@ class SeminarDocumentController extends Controller
             'kind.required' => 'Bitte wählen Sie die Art des Dokuments.',
             'kind.in' => 'Bitte wählen Sie eine bekannte Art.',
             'files.required' => 'Bitte wählen Sie mindestens eine Datei.',
-            'files.max' => 'Bitte laden Sie höchstens 20 Dateien auf einmal hoch.',
+            'files.max' => 'Bitte lade höchstens 20 Dateien auf einmal hoch.',
             'files.*.file' => 'Die Datei konnte nicht gelesen werden.',
         ]);
 
@@ -51,7 +51,7 @@ class SeminarDocumentController extends Controller
             }
         }
 
-        $redirect = redirect()->route('seminars.show', $seminar);
+        $redirect = redirect()->route('seminars.show', [$seminar, 'unterlagen']);
 
         if ($problems !== []) {
             $redirect = $redirect->withErrors(['documents' => implode(' ', $problems)]);
@@ -68,10 +68,10 @@ class SeminarDocumentController extends Controller
         try {
             app(GeneratedDocuments::class)->generate($seminar, $data['type'], $data['format'], $this->actor($request));
         } catch (DomainException $exception) {
-            return redirect()->route('seminars.show', $seminar)->withErrors(['documents' => $exception->getMessage()]);
+            return redirect()->route('seminars.show', [$seminar, 'unterlagen'])->withErrors(['documents' => $exception->getMessage()]);
         }
 
-        return redirect()->route('seminars.show', $seminar)->with('success', 'Das Dokument wurde erzeugt und abgelegt.');
+        return redirect()->route('seminars.show', [$seminar, 'unterlagen'])->with('success', 'Das Dokument wurde erzeugt und abgelegt.');
     }
 
     /** Gibt ein Dokument für das bestätigte Team frei oder nimmt die Freigabe zurück. Geschützte Arten bleiben intern. */
@@ -82,12 +82,12 @@ class SeminarDocumentController extends Controller
         $data = $request->validate(['visible' => ['required', 'boolean']]);
 
         if ($data['visible'] && $document->isProtected()) {
-            return redirect()->route('seminars.show', $seminar)->with('error', 'Verträge, Kostenvoranschläge, Rechnungen und Abschlussdokumente bleiben intern.');
+            return redirect()->route('seminars.show', [$seminar, 'unterlagen'])->with('error', 'Verträge, Kostenvoranschläge, Rechnungen und Abschlussdokumente bleiben intern.');
         }
 
         $document->forceFill(['visible_to_team' => (bool) $data['visible']])->save();
 
-        return redirect()->route('seminars.show', $seminar)->with('success', $data['visible'] ? 'Das Dokument ist für das bestätigte Team freigegeben.' : 'Die Freigabe wurde zurückgenommen.');
+        return redirect()->route('seminars.show', [$seminar, 'unterlagen'])->with('success', $data['visible'] ? 'Das Dokument ist für das bestätigte Team freigegeben.' : 'Die Freigabe wurde zurückgenommen.');
     }
 
     public function download(Request $request, Seminar $seminar, SeminarDocument $document): StreamedResponse
@@ -115,7 +115,7 @@ class SeminarDocumentController extends Controller
             }
         }
 
-        $redirect = redirect()->route('seminars.show', $seminar);
+        $redirect = redirect()->route('seminars.show', [$seminar, 'unterlagen']);
 
         if ($problems !== []) {
             $redirect = $redirect->withErrors(['documents' => implode(' ', $problems)]);
@@ -129,7 +129,7 @@ class SeminarDocumentController extends Controller
         try {
             $built = $this->folder->build($seminar);
         } catch (DomainException $exception) {
-            return redirect()->route('seminars.show', $seminar)->withErrors(['documents' => $exception->getMessage()]);
+            return redirect()->route('seminars.show', [$seminar, 'unterlagen'])->withErrors(['documents' => $exception->getMessage()]);
         }
 
         AuditLog::record(AuditEvent::SeminarFolderDownloaded, $this->actor($request), $seminar, ['nummer' => (string) $seminar->number]);

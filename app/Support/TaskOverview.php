@@ -25,7 +25,7 @@ use Illuminate\Support\Facades\Gate;
 use Throwable;
 
 /**
- * „Ihre Aufgaben“ im Konto und in den Bereichen (nicht auf der öffentlichen Startseite): Was für die angemeldete Person gerade ansteht, nach Berechtigungen. Jeder Eintrag ist ein Hinweis mit Zahl und Link,
+ * „deine Aufgaben“ im Konto und in den Bereichen (nicht auf der öffentlichen Startseite): Was für die angemeldete Person gerade ansteht, nach Berechtigungen. Jeder Eintrag ist ein Hinweis mit Zahl und Link,
  * es werden nur Zahlen gezeigt, keine Namen oder Inhalte. Einträge ohne etwas zu tun entfallen.
  */
 final class TaskOverview
@@ -47,7 +47,7 @@ final class TaskOverview
 
             if ($onboarding !== null) {
                 [$done, $all] = $onboarding->progress();
-                $add('Schritte Ihrer Einarbeitung sind offen', $all - $done, route('team-self.index'));
+                $add('Schritte deiner Einarbeitung sind offen', $all - $done, route('team-self.index'));
             }
         }
 
@@ -57,7 +57,7 @@ final class TaskOverview
             }
 
             $mine = SeminarApplication::query()->where('user_id', $user->id)->whereIn('status', [ApplicationStatus::Applied->value, ApplicationStatus::Confirmed->value])->pluck('seminar_id');
-            $add('Seminare mit offenem Stichtag, für die Sie Interesse bekunden können', app(TeamApplications::class)->open()->reject(fn (Seminar $seminar): bool => $mine->contains($seminar->id))->count(), route('seminar-applications.index'));
+            $add('Seminare mit offenem Stichtag, für die du Interesse bekunden können', app(TeamApplications::class)->open()->reject(fn (Seminar $seminar): bool => $mine->contains($seminar->id))->count(), route('seminar-applications.index'));
 
             $upcoming = Seminar::query()->whereIn('id', SeminarApplication::query()->where('user_id', $user->id)->where('status', ApplicationStatus::Confirmed->value)->select('seminar_id'))
                 ->whereIn('status', [SeminarStatus::Scheduled->value, SeminarStatus::Confirmed->value])->whereHas('sessions', fn ($query) => $query->where('starts_at', '>', now()))->count();
@@ -69,7 +69,7 @@ final class TaskOverview
             $partnerId = PartnerUser::query()->where('user_id', $user->id)->value('partner_id');
             $waiting = $partnerId === null ? 0 : Seminar::query()->where('partner_id', $partnerId)->where('status', SeminarStatus::Scheduled->value)
                 ->whereDoesntHave('events', fn ($query) => $query->where('type', SeminarEventType::SchoolConfirmed->value))->count();
-            $add('Seminare warten auf Ihre Bestätigung des Termins', $waiting, route('school.home'));
+            $add('Seminare warten auf deine Bestätigung des Termins', $waiting, route('school.home'));
         }
 
         // Koordination

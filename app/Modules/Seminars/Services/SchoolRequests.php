@@ -59,7 +59,7 @@ final class SchoolRequests
         }
 
         if ($seminar->events()->where('type', SeminarEventType::SchoolConfirmed->value)->exists()) {
-            throw new DomainException('Sie haben dieses Seminar schon bestätigt.');
+            throw new DomainException('du hast dieses Seminar schon bestätigt.');
         }
 
         $this->record($seminar, SeminarEventType::SchoolConfirmed, $account->user, 'Bestätigt von '.$account->name);

@@ -48,7 +48,7 @@ final class FeedbackDefaults
             ],
             'teachers' => [
                 'key' => 'teachers', 'audience' => 'teachers', 'title' => 'Rückmeldung der Lehrkräfte zum Seminar',
-                'intro' => 'Ihre Antworten sind anonym und helfen uns, die Seminare zu verbessern. Dauer etwa 5 Minuten.',
+                'intro' => 'deine Antworten sind anonym und helfen uns, die Seminare zu verbessern. Dauer etwa 5 Minuten.',
                 'questions' => [
                     self::scale('q1', 'Wie zufrieden sind Sie insgesamt mit dem Seminar?', true, ['gar nicht zufrieden', 'eher unzufrieden', 'teils, teils', 'eher zufrieden', 'sehr zufrieden']),
                     self::scale('q2', 'Die Ziele des Seminars wurden erreicht.'),
@@ -59,7 +59,7 @@ final class FeedbackDefaults
                     self::scale('q7', 'Der Aufwand für die Schule war angemessen.'),
                     self::choice('q8', 'Wie ist das Verhältnis von Preis und Leistung?', ['zu hoch', 'angemessen', 'günstig']),
                     self::choice('q9', 'Würden Sie ein weiteres Seminar buchen?', ['Ja', 'Vielleicht', 'Nein']),
-                    ['id' => 'q10', 'type' => 'multi', 'text' => 'Welche Themen wünschen Sie sich in Zukunft?', 'hint' => 'Mehrere Antworten sind möglich.', 'required' => false, 'options' => ['Klassenrat', 'SV-Arbeit', 'Schülervertretungswahl', 'Konflikte', 'Beteiligung', 'Medien', 'Sonstiges']],
+                    ['id' => 'q10', 'type' => 'multi', 'text' => 'Welche Themen wünschen dich in Zukunft?', 'hint' => 'Mehrere Antworten sind möglich.', 'required' => false, 'options' => ['Klassenrat', 'SV-Arbeit', 'Schülervertretungswahl', 'Konflikte', 'Beteiligung', 'Medien', 'Sonstiges']],
                     self::text('q11', 'Was hat gut funktioniert?', 'Bitte nennen Sie keine Namen von Schülerinnen und Schülern.'),
                     self::text('q12', 'Was sollten wir ändern?', 'Bitte nennen Sie keine Namen von Schülerinnen und Schülern.'),
                 ],

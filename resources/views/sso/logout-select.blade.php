@@ -1,4 +1,4 @@
-<x-account.shell title="Abmelden" current="apps" lead="Wählen Sie, bei welchen weiteren Anwendungen Sie sich gleich mit abmelden möchten.">
+<x-account.shell title="Abmelden" current="apps">
     <form method="post" action="{{ route('account.apps.logout.store') }}">
         @csrf
         <input type="hidden" name="client_id" value="{{ $initiating['id'] }}">
@@ -7,7 +7,7 @@
         @endif
 
         <x-vdbs.feedback.alert variant="info">
-            <p>Sie melden sich gerade bei <strong>{{ $initiating['name'] }}</strong> ab.</p>
+            <p>du meldest sich gerade bei <strong>{{ $initiating['name'] }}</strong> ab.</p>
         </x-vdbs.feedback.alert>
 
         @if ($others !== [])

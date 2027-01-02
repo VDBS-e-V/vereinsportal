@@ -58,23 +58,23 @@ class EmailChangeController extends Controller
             ],
             'password' => ['required', 'current_password'],
         ], [
-            'new_email.required' => 'Bitte geben Sie die neue E-Mail-Adresse ein.',
-            'new_email.email' => 'Bitte geben Sie eine gültige E-Mail-Adresse ein.',
+            'new_email.required' => 'Bitte gib die neue E-Mail-Adresse ein.',
+            'new_email.email' => 'Bitte gib eine gültige E-Mail-Adresse ein.',
             'new_email.unique' => 'Diese E-Mail-Adresse wird bereits verwendet.',
-            'password.required' => 'Bitte geben Sie Ihr Passwort ein.',
+            'password.required' => 'Bitte gib dein Passwort ein.',
             'password.current_password' => 'Das Passwort ist nicht korrekt.',
         ]);
 
         $newEmail = mb_strtolower(trim($data['new_email']));
 
         if ($newEmail === mb_strtolower($user->email)) {
-            throw ValidationException::withMessages(['new_email' => 'Das ist bereits Ihre aktuelle E-Mail-Adresse.']);
+            throw ValidationException::withMessages(['new_email' => 'Das ist bereits deine aktuelle E-Mail-Adresse.']);
         }
 
         $key = 'email-change|'.$user->id;
 
         if (RateLimiter::tooManyAttempts($key, self::MAX_REQUESTS_PER_HOUR)) {
-            throw ValidationException::withMessages(['new_email' => 'Sie haben in kurzer Zeit zu viele Änderungen beantragt. Bitte versuchen Sie es später erneut.']);
+            throw ValidationException::withMessages(['new_email' => 'du hast in kurzer Zeit zu viele Änderungen beantragt. Bitte versuch es später erneut.']);
         }
 
         RateLimiter::hit($key, 3600);
@@ -142,7 +142,7 @@ class EmailChangeController extends Controller
         $request->session()->put(EnsureSessionVersion::KEY, (int) $user->session_version);
         AuditLog::record(AuditEvent::EmailChanged, $user, $user, ['alte_adresse' => $oldEmail, 'neue_adresse' => $change->new_email]);
 
-        return redirect()->route('account.email')->with('success', 'Ihre E-Mail-Adresse wurde geändert. Alle anderen Sitzungen wurden abgemeldet.');
+        return redirect()->route('account.email')->with('success', 'deine E-Mail-Adresse wurde geändert. Alle anderen Sitzungen wurden abgemeldet.');
     }
 
     private function user(Request $request): User

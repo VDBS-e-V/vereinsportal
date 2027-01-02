@@ -1,4 +1,4 @@
-<x-account.shell title="Sitzungen" current="sessions" lead="Hier sehen Sie, wo Ihr Konto angemeldet ist.">
+<x-account.shell title="Sitzungen" current="sessions">
     @php
         $columns = [['key' => 'device', 'label' => 'Gerät'], ['key' => 'ip', 'label' => 'IP-Adresse'], ['key' => 'last', 'label' => 'Zuletzt aktiv']];
     @endphp
@@ -25,7 +25,7 @@
     </p>
 
     <x-vdbs.overlays.confirm-dialog id="logout-others" title="Alle anderen Sitzungen abmelden?" variant="danger" :action="route('account.sessions.destroy')" method="delete" confirm-label="Abmelden">
-        <p>Alle Geräte außer diesem müssen sich danach neu anmelden. Bestätigen Sie mit Ihrem Passwort.</p>
+        <p>Alle Geräte außer diesem müssen sich danach neu anmelden. Bestätigen Sie mit deinem Passwort.</p>
         <x-slot:fields><x-vdbs.forms.password id="logout-others-password" name="password" label="Passwort" :required="true" /></x-slot:fields>
     </x-vdbs.overlays.confirm-dialog>
 </x-account.shell>

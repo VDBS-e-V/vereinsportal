@@ -2,8 +2,8 @@
     $crumbs = [['label' => 'Start', 'href' => route('home')], ['label' => 'Schulen']];
 @endphp
 
-<x-layouts.app title="Ihre Schule" width="wide">
-    <x-vdbs.layout.page-header :title="$account->partner->name" lead="Ihre Seminare beim VDBS, die Termine und die Verbindung zur Koordination." :breadcrumb="$crumbs">
+<x-layouts.app title="deine Schule" width="wide">
+    <x-vdbs.layout.page-header :title="$account->partner->name" :breadcrumb="$crumbs">
         <x-slot:actions>
             <x-vdbs.actions.button :href="route('school.requests.create')" icon="plus">Seminar anfragen</x-vdbs.actions.button>
         </x-slot:actions>
@@ -16,7 +16,7 @@
 
     @if ($seminars->isEmpty())
         <x-vdbs.feedback.empty-state title="Noch keine Seminare" icon="calendar">
-            <p>Wenn Sie ein Seminar anfragen, erscheint es hier mit Stand und Terminen.</p>
+            <p>Wenn du ein Seminar anfragen, erscheint es hier mit Stand und Terminen.</p>
             <x-slot:actions><x-vdbs.actions.button :href="route('school.requests.create')">Seminar anfragen</x-vdbs.actions.button></x-slot:actions>
         </x-vdbs.feedback.empty-state>
     @endif
@@ -36,7 +36,7 @@
 
             @if ($seminar->status === \App\Modules\Seminars\Enums\SeminarStatus::Scheduled)
                 @if ($confirmed[$seminar->id])
-                    <p><x-vdbs.data.badge tone="success">Von Ihnen bestätigt</x-vdbs.data.badge> Die Koordination bestätigt das Seminar endgültig.</p>
+                    <p><x-vdbs.data.badge tone="success">Von dir bestätigt</x-vdbs.data.badge> Die Koordination bestätigt das Seminar endgültig.</p>
                 @else
                     <p>Bitte prüfen Sie den Termin. Wenn er passt, bestätigen Sie ihn hier.</p>
                     <form method="post" action="{{ route('school.seminars.confirm', $seminar) }}">@csrf<x-vdbs.actions.button type="submit" icon="check">Termin bestätigen</x-vdbs.actions.button></form>
@@ -45,13 +45,13 @@
 
             @php($teacherLink = $seminar->feedbackLinks()->where('audience', 'teachers')->orderByDesc('id')->get()->first(fn ($candidate): bool => app(\App\Modules\Feedback\Services\FeedbackLinks::class)->state($candidate) === 'open'))
             @if ($teacherLink)
-                <p style="margin-top:var(--space-4)"><strong>Wie war das Seminar?</strong> Bitte nehmen Sie sich ein paar Minuten für die anonyme Rückmeldung: <a href="{{ $teacherLink->url() }}">zum Fragebogen für Lehrkräfte</a>.</p>
+                <p style="margin-top:var(--space-4)"><strong>Wie war das Seminar?</strong> Bitte nimm sich ein paar Minuten für die anonyme Rückmeldung: <a href="{{ $teacherLink->url() }}">zum Fragebogen für Lehrkräfte</a>.</p>
             @endif
 
             <details style="margin-top:var(--space-4)">
                 <summary>Nachricht an die Koordination schicken</summary>
                 <x-vdbs.forms.form :action="route('school.seminars.feedback', $seminar)" :summary="false">
-                    <x-vdbs.forms.textarea :id="'note-'.$seminar->id" name="note" label="Ihre Nachricht" :required="true" maxlength="1000" :rows="3" hint="z. B. Terminwunsch, Änderung der Teilnehmerzahl oder eine Frage zum Kostenvoranschlag" />
+                    <x-vdbs.forms.textarea :id="'note-'.$seminar->id" name="note" label="deine Nachricht" :required="true" maxlength="1000" :rows="3" hint="z. B. Terminwunsch, Änderung der Teilnehmerzahl oder eine Frage zum Kostenvoranschlag" />
                     <x-slot:actions><x-vdbs.actions.button type="submit" variant="secondary" icon="send">Senden</x-vdbs.actions.button></x-slot:actions>
                 </x-vdbs.forms.form>
             </details>

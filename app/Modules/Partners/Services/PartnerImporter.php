@@ -207,7 +207,7 @@ final class PartnerImporter
         }
 
         if ($unknown !== []) {
-            return ['error' => 'Unbekannte Spalten: '.implode(', ', array_filter($unknown, fn (string $title): bool => $title !== '')).'. Laden Sie die Vorlage herunter, um die richtigen Überschriften zu sehen.'];
+            return ['error' => 'Unbekannte Spalten: '.implode(', ', array_filter($unknown, fn (string $title): bool => $title !== '')).'. Lade die Vorlage herunter, um die richtigen Überschriften zu sehen.'];
         }
 
         if (! in_array('name', $fields, true)) {
@@ -296,7 +296,7 @@ final class PartnerImporter
             $coordinationId = Coordination::query()->whereRaw('LOWER(name) = ?', [mb_strtolower($coordinationName)])->value('id');
 
             if ($coordinationId === null) {
-                return $row + ['_error' => "Die Koordination „{$coordinationName}“ gibt es nicht. Legen Sie sie unter Geschäftsstelle › Koordinationen an."];
+                return $row + ['_error' => "Die Koordination „{$coordinationName}“ gibt es nicht. Leg sie unter Geschäftsstelle › Koordinationen an."];
             }
 
             $row['coordination_id'] = $coordinationId;

@@ -75,8 +75,8 @@ final class PartnerData
     public static function messages(): array
     {
         return [
-            'name.required' => 'Bitte geben Sie den Namen der Schule ein.',
-            'coordination_id.required' => 'Bitte ordnen Sie die Schule einer Koordination zu.',
+            'name.required' => 'Bitte gib den Namen der Schule ein.',
+            'coordination_id.required' => 'Bitte ordne die Schule einer Koordination zu.',
             'coordination_id.exists' => 'Bitte wählen Sie eine Koordination aus der Liste.',
             'school_type.enum' => 'Bitte wählen Sie eine bekannte Schulart.',
             'federal_state.enum' => 'Bitte wählen Sie ein Bundesland aus der Liste.',
@@ -87,13 +87,13 @@ final class PartnerData
             'student_count.max' => 'Bitte prüfen Sie die Schülerzahl.',
             'status.required' => 'Bitte wählen Sie den Status.',
             'status.enum' => 'Bitte wählen Sie einen gültigen Status.',
-            'email.email' => 'Bitte geben Sie eine gültige E-Mail-Adresse der Schule ein.',
-            'phone.regex' => 'Bitte geben Sie eine gültige Telefonnummer der Schule ein.',
-            'website.url' => 'Bitte geben Sie die Webseite mit https:// an, z. B. https://www.beispiel.example.',
+            'email.email' => 'Bitte gib eine gültige E-Mail-Adresse der Schule ein.',
+            'phone.regex' => 'Bitte gib eine gültige Telefonnummer der Schule ein.',
+            'website.url' => 'Bitte gib die Webseite mit https:// an, z. B. https://www.beispiel.example.',
             'contacts.max' => 'Es sind höchstens '.PartnerContact::MAX_PER_PARTNER.' Ansprechpersonen je Schule möglich.',
-            'contacts.*.name.required_with' => 'Bitte geben Sie den Namen der Ansprechperson ein.',
-            'contacts.*.email.email' => 'Bitte geben Sie eine gültige E-Mail-Adresse ein.',
-            'contacts.*.phone.regex' => 'Bitte geben Sie eine gültige Telefonnummer ein.',
+            'contacts.*.name.required_with' => 'Bitte gib den Namen der Ansprechperson ein.',
+            'contacts.*.email.email' => 'Bitte gib eine gültige E-Mail-Adresse ein.',
+            'contacts.*.phone.regex' => 'Bitte gib eine gültige Telefonnummer ein.',
         ];
     }
 

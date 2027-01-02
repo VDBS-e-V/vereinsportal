@@ -1,6 +1,7 @@
 <?php
 
 use App\Modules\Access\Models\User;
+use App\Modules\WebControl\Models\HeaderLink;
 
 beforeEach(function () {
     $this->withoutVite();
@@ -135,7 +136,7 @@ it('renders the mobile menu toggle with accessible state and controls', function
 });
 
 it('controls the area menu from the toggle as soon as there is one', function () {
-    config(['portal.systems' => [['label' => 'Nextcloud', 'url' => 'https://cloud.example.org']]]);
+    HeaderLink::query()->create(['label' => 'Nextcloud', 'url' => 'https://cloud.example.org', 'position' => 1, 'active' => true]);
 
     $html = $this->get('/login')->getContent();
 

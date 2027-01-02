@@ -5,12 +5,16 @@
 @endphp
 
 <x-layouts.app title="Mitgliedschaften" width="wide">
-    <x-vdbs.layout.page-header title="Mitgliedschaften" lead="Anträge, Aufnahmen und Austritte. Diese Angaben sehen nur Mitglieder des Vorstands." :breadcrumb="$crumbs">
-        @if ($canManage)
-            <x-slot:actions>
+    <x-vdbs.layout.page-header title="Mitgliedschaften" :breadcrumb="$crumbs">
+        <x-slot:actions>
+            @if ($canManage)
+                <x-vdbs.actions.button variant="secondary" :href="route('membership.import')" icon="upload">Liste importieren</x-vdbs.actions.button>
+            @endif
+            <x-vdbs.actions.button variant="secondary" :href="route('membership.export', request()->only(['q', 'status', 'sort', 'direction']))" icon="download">Als CSV exportieren</x-vdbs.actions.button>
+            @if ($canManage)
                 <x-vdbs.actions.button :href="route('membership.create')" icon="plus">Mitgliedschaft anlegen</x-vdbs.actions.button>
-            </x-slot:actions>
-        @endif
+            @endif
+        </x-slot:actions>
     </x-vdbs.layout.page-header>
 
     <x-vdbs.layout.grid :columns="4" style="margin-bottom:var(--space-6)">
@@ -28,7 +32,7 @@
 
     @if ($memberships->isEmpty())
         <x-vdbs.feedback.empty-state title="Keine Mitgliedschaften gefunden" icon="search">
-            <p>Zu den gewählten Filtern gibt es keine Mitgliedschaften. Prüfen Sie die Schreibweise oder entfernen Sie Filter.</p>
+            <p>Zu den gewählten Filtern gibt es keine Mitgliedschaften. Prüfen Sie die Schreibweise oder entferne Filter.</p>
             <x-slot:actions><x-vdbs.actions.button variant="secondary" :href="route('membership.index')">Filter zurücksetzen</x-vdbs.actions.button></x-slot:actions>
         </x-vdbs.feedback.empty-state>
     @else

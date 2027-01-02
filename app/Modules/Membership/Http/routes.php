@@ -2,6 +2,7 @@
 
 use App\Modules\Membership\Http\Controllers\JoinController;
 use App\Modules\Membership\Http\Controllers\MembershipController;
+use App\Modules\Membership\Http\Controllers\MembershipTransferController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -12,6 +13,11 @@ Route::middleware(['web', 'auth'])->prefix('vorstand/mitgliedschaften')->name('m
     Route::middleware('can:memberships.manage')->group(function (): void {
         Route::get('/neu', [MembershipController::class, 'create'])->name('create');
         Route::post('/', [MembershipController::class, 'store'])->name('store');
+
+        Route::get('/import', [MembershipTransferController::class, 'importForm'])->name('import');
+        Route::get('/import/vorlage', [MembershipTransferController::class, 'template'])->name('import.template');
+        Route::post('/import/vorschau', [MembershipTransferController::class, 'preview'])->middleware('throttle:20,10')->name('import.preview');
+        Route::post('/import', [MembershipTransferController::class, 'import'])->middleware('throttle:10,10')->name('import.store');
 
         Route::post('/{membership}/aufnehmen', [MembershipController::class, 'admit'])->whereNumber('membership')->name('admit');
         Route::post('/{membership}/ablehnen', [MembershipController::class, 'reject'])->whereNumber('membership')->name('reject');
@@ -26,6 +32,7 @@ Route::middleware(['web', 'auth'])->prefix('vorstand/mitgliedschaften')->name('m
 
     Route::middleware('can:memberships.view')->group(function (): void {
         Route::get('/', [MembershipController::class, 'index'])->name('index');
+        Route::get('/export', [MembershipTransferController::class, 'export'])->name('export');
         Route::get('/{membership}', [MembershipController::class, 'show'])->whereNumber('membership')->name('show');
         Route::get('/{membership}/dokumente/{document}', [MembershipController::class, 'downloadDocument'])->whereNumber(['membership', 'document'])->name('documents.download');
     });

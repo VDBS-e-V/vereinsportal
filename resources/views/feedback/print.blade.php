@@ -22,8 +22,8 @@
     <div class="toolbar"><button type="button" onclick="window.print()">Drucken</button></div>
     @php
         $aushang = match ($link->audience) {
-            'teachers' => ['Ihre Rückmeldung zum Seminar', 'Wir freuen uns über Ihre Rückmeldung. Sie ist anonym und dauert etwa fünf Minuten.'],
-            'team' => ['Ihre Rückmeldung zum Einsatz', 'Wir freuen uns über Ihre Rückmeldung zum Seminar. Sie ist anonym und dauert etwa drei Minuten.'],
+            'teachers' => ['deine Rückmeldung zum Seminar', 'Wir freuen uns über deine Rückmeldung. Sie ist anonym und dauert etwa fünf Minuten.'],
+            'team' => ['deine Rückmeldung zum Einsatz', 'Wir freuen uns über deine Rückmeldung zum Seminar. Sie ist anonym und dauert etwa drei Minuten.'],
             default => ['Wie war das Seminar?', 'Wir freuen uns über deine Rückmeldung. Sie ist anonym und dauert etwa drei Minuten.'],
         };
     @endphp

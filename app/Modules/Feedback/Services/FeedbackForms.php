@@ -66,7 +66,7 @@ final class FeedbackForms
         $title = trim((string) ($input['title'] ?? $form->title));
 
         if ($title === '') {
-            throw new DomainException('Bitte geben Sie dem Formular einen Titel.');
+            throw new DomainException('Bitte gib dem Formular einen Titel.');
         }
 
         $edited = (array) ($input['q'] ?? []);
@@ -164,7 +164,7 @@ final class FeedbackForms
         $title = trim($title);
 
         if ($title === '') {
-            throw new DomainException('Bitte geben Sie der Variante einen Namen, zum Beispiel „Kurzfassung“.');
+            throw new DomainException('Bitte gib der Variante einen Namen, zum Beispiel „Kurzfassung“.');
         }
 
         return DB::transaction(function () use ($source, $title, $by): FeedbackForm {
@@ -417,7 +417,7 @@ final class FeedbackForms
         $text = trim((string) ($row['text'] ?? $question['text']));
 
         if ($text === '') {
-            throw new DomainException('Eine Frage braucht einen Text. Entfernen Sie die Frage, wenn sie wegfallen soll.');
+            throw new DomainException('Eine Frage braucht einen Text. Entferne die Frage, wenn sie wegfallen soll.');
         }
 
         $question['text'] = Str::limit($text, 300, '');

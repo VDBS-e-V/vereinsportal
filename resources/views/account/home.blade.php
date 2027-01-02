@@ -1,4 +1,4 @@
-<x-account.shell title="Konto" current="home" lead="Ihr Profil, Ihre Stammdaten und Ihre Einstellungen an einem Ort.">
+<x-account.shell title="Konto" current="home">
     @include('portal._tasks', ['showEmpty' => true])
 
     <x-vdbs.layout.grid :columns="2">
@@ -19,7 +19,7 @@
             <p>Das speichert das Portal über Sie: Stammdaten, Anmeldung, Sicherheit und Mitgliedschaft. Das sehen nur Sie.</p>
 
             @if ($hints === [])
-                <p>Zu Ihrem Konto gibt es keine offenen Hinweise.</p>
+                <p>Zu deinem Konto gibt es keine offenen Hinweise.</p>
             @else
                 <ul>
                     @foreach ($hints as $hint)

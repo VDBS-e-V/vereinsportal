@@ -8,7 +8,7 @@
     $wants = collect($scopes)->map(fn ($scope) => $labels[$scope->id] ?? $scope->description ?? $scope->id)->values();
 @endphp
 <x-layouts.app title="Anmeldung bei {{ $client->name }}" width="narrow">
-    <x-vdbs.layout.page-header title="{{ $client->name }} möchte sich über das Portal anmelden" lead="Angemeldet als {{ $person ?: $user->email }}. Prüfen Sie unten, was angefragt wird, und entscheiden Sie dann.">
+    <x-vdbs.layout.page-header title="{{ $client->name }} möchte sich über das Portal anmelden" lead="Angemeldet als {{ $person ?: $user->email }}. Prüfen Sie unten, was angefragt wird, und entscheide dann.">
         <x-slot:meta><x-vdbs.data.avatar :name="$person ?: $user->email" size="s" /></x-slot:meta>
     </x-vdbs.layout.page-header>
 
@@ -51,7 +51,7 @@
     </x-vdbs.cards.card>
 
     <x-vdbs.cards.card title="Beabsichtigte Datenübertragung" style="margin-top:var(--space-5)">
-        <p>Die Vorschau zeigt die aktuell verfügbaren Angaben. Bei späteren Abrufen können sich diese entsprechend Ihrem Konto und Ihren Freigaben ändern.</p>
+        <p>Die Vorschau zeigt die aktuell verfügbaren Angaben. Bei späteren Abrufen können sich diese entsprechend deinem Konto und deinen Freigaben ändern.</p>
         <x-vdbs.data.detail-list layout="inline">
             @foreach ($rows as $row)
                 <x-vdbs.data.detail-item :label="$row['label']">
@@ -80,13 +80,13 @@
             <p>Informationen zur Verarbeitung durch das angebundene System erhalten Sie beim jeweiligen Dienst.</p>
         </x-vdbs.disclosure.accordion-item>
         <x-vdbs.disclosure.accordion-item title="Speicherdauer und Widerruf">
-            <p>Das Portal speichert Ihre ausdrücklich erteilte Freigabe mit Dienst, Berechtigungsbereichen und Zeitpunkt bis zum Widerruf oder zur Löschung Ihres Kontos beziehungsweise der Anbindung. Zugriffstokens gelten regulär eine Stunde, Erneuerungstokens bis zu 30 Tage.</p>
+            <p>Das Portal speichert deine ausdrücklich erteilte Freigabe mit Dienst, Berechtigungsbereichen und Zeitpunkt bis zum Widerruf oder zur Löschung deines Kontos beziehungsweise der Anbindung. Zugriffstokens gelten regulär eine Stunde, Erneuerungstokens bis zu 30 Tage.</p>
             <p>Unter „Verbundene Anwendungen“ können Sie die Freigabe widerrufen. Der Widerruf entzieht dem Dienst den weiteren Zugriff über diese Freigabe; bereits beim Dienst gespeicherte Daten werden dadurch nicht automatisch gelöscht.</p>
         </x-vdbs.disclosure.accordion-item>
     </x-vdbs.disclosure.accordion>
 
     <x-vdbs.feedback.alert variant="info" style="margin-top:var(--space-5)">
-        Ihr Passwort sieht {{ $client->name }} nie. Sie können die Freigabe jederzeit in Ihrem Konto unter „Verbundene Anwendungen“ widerrufen.
+        dein Passwort sieht {{ $client->name }} nie. Sie können die Freigabe jederzeit in deinem Konto unter „Verbundene Anwendungen“ widerrufen.
     </x-vdbs.feedback.alert>
 
     <x-vdbs.actions.button-group style="margin-top:var(--space-5)">

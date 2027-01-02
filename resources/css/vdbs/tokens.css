@@ -405,9 +405,8 @@
     /* Breakpoints (Mobile-First, min-width) */
     --bp-sm: 480px; /* große Mobilgeräte */
     --bp-md: 768px; /* Tablet */
-    --bp-menu: 1536px; /* ab hier steht die volle Navigation im Kopfbereich - bewusst erst ab sehr breiten
-        Bildschirmen (wie --bp-2xl), damit Bereiche mit vielen/langen Linktexten (z. B. Konto) nicht in eine
-        Zeile mit Überlauf/horizontalem Scrollen geraten, sondern früher hinter das Hamburger-Menü wechseln */
+    --bp-menu: 1201px; /* ab hier steht die volle Navigation im Kopfbereich (zeilenweise, Überlaufmenü mit drei Punkten);
+        darunter (bis 1200px) das Hamburger-Menü. In Media Queries steht der Wert direkt: min-width 1201px / max-width 1200px */
     --bp-lg: 1024px; /* kleiner Desktop */
     --bp-xl: 1280px; /* Desktop */
     --bp-2xl: 1536px; /* großer Desktop */

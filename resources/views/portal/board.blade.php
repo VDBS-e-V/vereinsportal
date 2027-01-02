@@ -3,7 +3,7 @@
 @endphp
 
 <x-layouts.app title="Vorstand" width="wide">
-    <x-vdbs.layout.page-header title="Übersicht für den Vorstand" lead="Kennzahlen zum Verein. Es werden nur Zahlen gezeigt, keine Personendaten." :breadcrumb="$crumbs" />
+    <x-vdbs.layout.page-header title="Übersicht für den Vorstand" :breadcrumb="$crumbs" />
 
     @include('portal._tasks', ['area' => \App\Support\PortalAreas::Vorstand])
 

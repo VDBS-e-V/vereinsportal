@@ -2,7 +2,7 @@
     <x-vdbs.layout.page-header title="Kontolöschung abbrechen" />
 
     @if (($done ?? false) === true)
-        <x-vdbs.feedback.alert variant="success" title="Die Löschung wurde abgebrochen">Ihr Konto ist wieder aktiv. Sie können sich jetzt anmelden.</x-vdbs.feedback.alert>
+        <x-vdbs.feedback.alert variant="success" title="Die Löschung wurde abgebrochen">dein Konto ist wieder aktiv. Sie können sich jetzt anmelden.</x-vdbs.feedback.alert>
         <p style="margin-top:var(--space-6)"><x-vdbs.actions.button :href="route('login')" icon="log-in">Zur Anmeldung</x-vdbs.actions.button></p>
     @elseif ($pending)
         <p>Für dieses Konto ist die Löschung beantragt. Möchten Sie sie abbrechen und das Konto behalten?</p>

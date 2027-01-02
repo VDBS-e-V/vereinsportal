@@ -8,16 +8,16 @@
 
     <x-vdbs.forms.form :action="route('portal.contact.send')">
         <x-vdbs.forms.bot-guard />
-        <x-vdbs.forms.form-section title="Ihre Nachricht">
+        <x-vdbs.forms.form-section title="deine Nachricht">
             <x-vdbs.forms.form-grid :columns="2">
                 <x-vdbs.forms.input name="first_name" label="Vorname" :required="true" placeholder="Max" autocomplete="given-name" />
                 <x-vdbs.forms.input name="last_name" label="Nachname" :required="true" placeholder="Mustermann" autocomplete="family-name" />
             </x-vdbs.forms.form-grid>
             <x-vdbs.forms.input name="email" label="E-Mail-Adresse" type="email" :required="true" placeholder="max.mustermann@beispiel.example" autocomplete="email" hint="Dorthin senden wir die Antwort." />
             <x-vdbs.forms.select name="recipient" label="Empfänger" placeholder="-- Bitte eine Option wählen --" :required="true" :options="$recipients" />
-            <x-vdbs.forms.input name="subject" label="Betreff" :required="true" maxlength="150" placeholder="Geben Sie Ihrem Anliegen einen Betreff" />
-            <x-vdbs.forms.textarea name="message" label="Inhalt" :required="true" maxlength="5000" :counter="true" :rows="6" placeholder="Ihre Nachricht …" />
-            <x-vdbs.forms.checkbox name="consent" :required="true" label="Ich willige ein, dass meine Daten zum Zweck der Kontaktaufnahme gespeichert und verarbeitet werden. Ich kann diese Einwilligung jederzeit widerrufen. Weitere Informationen finden Sie in unserer Datenschutzerklärung (siehe Fußzeile)." />
+            <x-vdbs.forms.input name="subject" label="Betreff" :required="true" maxlength="150" placeholder="Gib deinem Anliegen einen Betreff" />
+            <x-vdbs.forms.textarea name="message" label="Inhalt" :required="true" maxlength="5000" :counter="true" :rows="6" placeholder="deine Nachricht …" />
+            <x-vdbs.forms.checkbox name="consent" :required="true" label="Ich willige ein, dass meine Daten zum Zweck der Kontaktaufnahme gespeichert und verarbeitet werden. Ich kann diese Einwilligung jederzeit widerrufen. Weitere Informationen finde in unserer Datenschutzerklärung (siehe Fußzeile)." />
         </x-vdbs.forms.form-section>
 
         {{-- Köder für Programme: Menschen sehen und füllen das Feld nicht aus. --}}

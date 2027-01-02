@@ -27,9 +27,9 @@ class PasswordController extends Controller
             'current_password' => ['required', 'current_password'],
             'password' => ['required', 'confirmed', 'different:current_password', Password::defaults()],
         ], [
-            'current_password.required' => 'Bitte geben Sie Ihr aktuelles Passwort ein.',
+            'current_password.required' => 'Bitte gib dein aktuelles Passwort ein.',
             'current_password.current_password' => 'Das aktuelle Passwort ist nicht korrekt.',
-            'password.required' => 'Bitte geben Sie ein neues Passwort ein.',
+            'password.required' => 'Bitte gib ein neues Passwort ein.',
             'password.confirmed' => 'Die beiden Passwörter stimmen nicht überein.',
             'password.different' => 'Das neue Passwort muss sich vom aktuellen unterscheiden.',
             'password.min' => 'Das Passwort muss mindestens 12 Zeichen lang sein.',
@@ -53,6 +53,6 @@ class PasswordController extends Controller
         $request->session()->regenerate();
         AuditLog::record(AuditEvent::PasswordChanged, $user, $user);
 
-        return redirect()->route('account.password')->with('success', 'Ihr Passwort wurde geändert. Alle anderen Sitzungen wurden abgemeldet.');
+        return redirect()->route('account.password')->with('success', 'dein Passwort wurde geändert. Alle anderen Sitzungen wurden abgemeldet.');
     }
 }

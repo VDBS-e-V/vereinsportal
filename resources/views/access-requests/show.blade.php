@@ -81,7 +81,7 @@
         <x-vdbs.overlays.confirm-dialog id="approve" title="Antrag annehmen?" :action="route('access-requests.approve', $accessRequest)" confirm-label="Annehmen">
             <p>Für <strong>{{ $name }}</strong> wird ein Konto angelegt und eine Einladung an {{ $accessRequest->email }} gesendet. Bei der Rolle Teamende beginnt zugleich die Einarbeitung.</p>
             <x-slot:fields>
-                <x-vdbs.forms.select id="approve-role" name="role" label="Rolle" placeholder="Keine Rolle" :optional="true" :options="$roleOptions" :value="$accessRequest->connection->suggestedRole()?->value" />
+                <x-vdbs.forms.multi-select name="roles" label="Rollen" :optional="true" :searchable="true" :options="$roleOptions" :value="array_filter([$accessRequest->connection->suggestedRole()?->value])" placeholder="Keine Rolle" hint="Keine Auswahl: das Konto erhält keine Rolle. Mehrere Rollen sind möglich." />
                 <x-vdbs.forms.textarea id="approve-note" name="note" label="Notiz" :optional="true" maxlength="500" :rows="2" />
             </x-slot:fields>
         </x-vdbs.overlays.confirm-dialog>

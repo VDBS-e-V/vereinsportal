@@ -30,7 +30,7 @@ class AccountSettingsController extends Controller
 
         AuditLog::record(AuditEvent::NotificationsChanged, $user, $user);
 
-        return redirect()->route('account.notifications')->with('success', 'Ihre Einstellungen wurden gespeichert.');
+        return redirect()->route('account.notifications')->with('success', 'deine Einstellungen wurden gespeichert.');
     }
 
     public function appearance(): View

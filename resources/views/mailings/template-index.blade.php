@@ -3,7 +3,7 @@
 @endphp
 
 <x-layouts.app title="Mailvorlagen" width="wide">
-    <x-vdbs.layout.page-header title="Mailvorlagen" lead="Vorlagen für Rundschreiben an Gruppen und der feste Rahmen für Mitteilungen an Teamende zu Seminaren. Alle Vorlagen arbeiten mit Platzhaltern." :breadcrumb="$crumbs">
+    <x-vdbs.layout.page-header title="Mailvorlagen" :breadcrumb="$crumbs">
         <x-slot:actions>
             <x-vdbs.actions.button variant="secondary" :href="route('mailings.templates.snippets')" icon="clipboard-list">Textbausteine</x-vdbs.actions.button>
             <x-vdbs.actions.button :href="route('mailings.templates.create')" icon="plus">Neue Vorlage</x-vdbs.actions.button>
@@ -21,7 +21,7 @@
 
         @if ($templates->isEmpty())
             <x-vdbs.feedback.empty-state title="Noch keine Vorlagen" icon="clipboard-list">
-                <p>Legen Sie Vorlagen an, zum Beispiel für die Einladung zur Mitgliederversammlung. Beim Schreiben lassen sie sich übernehmen und anpassen.</p>
+                <p>Leg Vorlagen an, zum Beispiel für die Einladung zur Mitgliederversammlung. Beim Schreiben lassen sie sich übernehmen und anpassen.</p>
                 <x-slot:actions><x-vdbs.actions.button :href="route('mailings.templates.create')">Neue Vorlage</x-vdbs.actions.button></x-slot:actions>
             </x-vdbs.feedback.empty-state>
         @else

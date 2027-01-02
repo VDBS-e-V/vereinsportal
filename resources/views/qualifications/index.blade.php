@@ -3,13 +3,13 @@
 @endphp
 
 <x-layouts.app title="Qualifikationen" width="medium">
-    <x-vdbs.layout.page-header title="Qualifikationen" lead="Zentrale Qualifikationsliste der Teamenden. Qualifikationen sind weder Rollen noch Inhaltsrechte; zugewiesen werden sie im Profil der jeweiligen Person unter Teamende." :breadcrumb="$crumbs" />
+    <x-vdbs.layout.page-header title="Qualifikationen" :breadcrumb="$crumbs" />
 
     <x-vdbs.forms.error-summary />
 
     @if ($qualifications->isEmpty())
         <x-vdbs.feedback.empty-state title="Noch keine Qualifikation" icon="star">
-            <p>Legen Sie unten die erste Qualifikation an.</p>
+            <p>Leg unten die erste Qualifikation an.</p>
         </x-vdbs.feedback.empty-state>
     @else
         <x-vdbs.data.table caption="Qualifikationen" :columns="[['key' => 'name', 'label' => 'Name'], ['key' => 'description', 'label' => 'Beschreibung'], ['key' => 'count', 'label' => 'Zugewiesen'], ['key' => 'status', 'label' => 'Status'], ['key' => 'action', 'label' => 'Aktion']]">

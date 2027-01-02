@@ -3,7 +3,7 @@
 @endphp
 
 <x-layouts.app title="Konto registrieren" width="medium">
-    <x-vdbs.layout.page-header title="Konto registrieren" lead="Legen Sie Ihr Konto im Portal an. Ihre Mitgliedschaft ist dem Verein bereits bekannt." :breadcrumb="$crumbs" />
+    <x-vdbs.layout.page-header title="Konto registrieren" :breadcrumb="$crumbs" />
 
     <x-vdbs.data.detail-list layout="inline">
         <x-vdbs.data.detail-item label="Name">{{ $membership->displayName() }}</x-vdbs.data.detail-item>

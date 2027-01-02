@@ -14,7 +14,7 @@
 
 <x-layouts.app :title="$heading" width="medium">
     <x-vdbs.layout.page-header :title="$heading" :breadcrumb="$crumbs"
-        :lead="$editing ? null : 'Eine Person kann ohne Konto existieren. Ein Konto mit Einladung legen Sie danach auf der Detailseite an.'" />
+        :lead="$editing ? null : 'Eine Person kann ohne Konto existieren. Ein Konto mit Einladung leg danach auf der Detailseite an.'" />
 
     <x-vdbs.forms.form :action="$editing ? route('admin.people.update', $person) : route('admin.people.store')" :method="$editing ? 'put' : 'post'">
         <x-vdbs.forms.form-section title="Name und Geburtsdatum">

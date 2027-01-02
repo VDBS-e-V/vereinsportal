@@ -4,7 +4,7 @@
 @endphp
 
 <x-layouts.app title="Projekt bearbeiten" width="wide">
-    <x-vdbs.layout.page-header :title="$project->name" lead="Einstellungen, Mitglieder und Spalten des Projekts." :breadcrumb="$crumbs" />
+    <x-vdbs.layout.page-header :title="$project->name" :breadcrumb="$crumbs" />
 
     <x-vdbs.forms.form :action="route('tasks.projects.update', $project)" method="put">
         @include('tasks.projects._fields', ['project' => $project, 'roleEditable' => $roleEditable])

@@ -7,7 +7,7 @@
 @endphp
 
 <x-layouts.app :title="$pageTitle" width="wide">
-    <x-vdbs.layout.page-header :title="$pageTitle" lead="Ein Verteiler speichert die Regel, nicht die Adressen: Beim Versand wird er neu berechnet, Neuzugänge sind also dabei. Filter sind UND-verknüpft, mehrere Werte innerhalb eines Filters ODER-verknüpft." :breadcrumb="$crumbs" />
+    <x-vdbs.layout.page-header :title="$pageTitle" :breadcrumb="$crumbs" />
 
     @if ($preview)
         <x-vdbs.feedback.alert :variant="$preview['count'] === 0 ? 'warning' : 'info'">

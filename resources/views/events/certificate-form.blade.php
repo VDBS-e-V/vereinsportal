@@ -3,7 +3,7 @@
 @endphp
 
 <x-layouts.app title="Teilnahmebestätigung" width="narrow">
-    <x-vdbs.layout.page-header title="Teilnahmebestätigung" lead="Gib deinen Ticketcode und die E-Mail-Adresse deiner Anmeldung ein. Die Bestätigung gibt es, nachdem deine Anwesenheit eingetragen wurde." :breadcrumb="$crumbs" />
+    <x-vdbs.layout.page-header title="Teilnahmebestätigung" :breadcrumb="$crumbs" />
 
     <x-vdbs.forms.form :action="route('events.public.certificate.show')">
         <x-vdbs.forms.bot-guard />

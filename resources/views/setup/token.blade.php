@@ -1,7 +1,7 @@
 @extends('setup.layout')
 @section('title', 'Token')
 @section('content')
-    <p>Diese Seite richtet das Portal ein. Geben Sie den Einmal-Token ein, den Sie in der <code>.env</code> als <code>SETUP_TOKEN</code> eingetragen haben.</p>
+    <p>Diese Seite richtet das Portal ein. Gib den Einmal-Token ein, den Sie in der <code>.env</code> als <code>SETUP_TOKEN</code> eingetragen haben.</p>
 
     @if ($error)
         <x-vdbs.feedback.alert variant="error" style="margin-bottom:var(--space-4)">{{ $error }}</x-vdbs.feedback.alert>

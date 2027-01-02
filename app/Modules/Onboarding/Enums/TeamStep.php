@@ -28,9 +28,9 @@ enum TeamStep: string
     {
         return match ($this) {
             self::Measles => 'Bringen Sie den Nachweis zu einem Termin mit. Die Koordination prüft ihn und trägt es hier ein; der Nachweis selbst wird nicht im Portal gespeichert.',
-            self::Certificate => 'Bringen Sie Ihr erweitertes Führungszeugnis zu einem Termin mit. Die Koordination nimmt Einsicht und trägt es hier ein; das Zeugnis wird nicht im Portal gespeichert.',
-            self::Commitment => 'Lesen Sie die Erklärung und bestätigen Sie sie hier.',
-            self::CodeOfConduct => 'Lesen Sie den Datenschutz- und Verhaltenskodex und bestätigen Sie ihn hier.',
+            self::Certificate => 'Bringen Sie dein erweitertes Führungszeugnis zu einem Termin mit. Die Koordination nimmt Einsicht und trägt es hier ein; das Zeugnis wird nicht im Portal gespeichert.',
+            self::Commitment => 'Lies die Erklärung und bestätigen Sie sie hier.',
+            self::CodeOfConduct => 'Lies den Datenschutz- und Verhaltenskodex und bestätigen Sie ihn hier.',
         };
     }
 

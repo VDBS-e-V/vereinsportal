@@ -6,7 +6,7 @@
 @endphp
 
 <x-layouts.app title="Schulen" width="wide">
-    <x-vdbs.layout.page-header title="Schulen" lead="Schulen aus der Schuldatenbank und Partnerschulen des Vereins." :breadcrumb="$crumbs">
+    <x-vdbs.layout.page-header title="Schulen" :breadcrumb="$crumbs">
         <x-slot:actions>
             <x-vdbs.actions.button variant="secondary" :href="$exportUrl" icon="download">Als CSV exportieren</x-vdbs.actions.button>
             @if ($canManage)
@@ -24,22 +24,24 @@
 
     <x-vdbs.navigation.tab-nav label="Ansicht" :items="$tabs" style="margin-bottom:var(--space-4)" />
 
-    <x-vdbs.data.toolbar label="Schulen filtern" :count="$count" :active="$active" :reset-href="route('partners.index')" filters-menu="Filter" search-placeholder="Name, Kennung (z. B. BE/08K06), Ort oder Ansprechperson suchen">
-        <x-vdbs.forms.select name="status" label="Status" placeholder="Alle" :options="$statusOptions" :value="$filters['status']" />
-        <x-vdbs.forms.select name="school_type" label="Schulart" placeholder="Alle" :options="$typeOptions" :value="$filters['school_type']" />
+    <x-vdbs.data.toolbar class="vdbs-toolbar--line" label="Schulen filtern" :count="$count" :active="$active" :reset-href="route('partners.index')" search-placeholder="Name, Kennung, Ort">
+        <x-vdbs.forms.multi-select name="status" label="Status" :optional="true" placeholder="Alle" :options="$statusOptions" :value="$filters['status']" />
+        <x-vdbs.forms.multi-select name="school_type" label="Schulart" :optional="true" placeholder="Alle" :options="$typeOptions" :value="$filters['school_type']" />
         @if ($showState)
             <x-vdbs.forms.select name="federal_state" label="Bundesland" placeholder="Alle" :options="$stateOptions" :value="$filters['federal_state']" />
         @endif
         @if ($districtOptions !== [])
-            <x-vdbs.forms.select name="district" label="Bezirk" placeholder="Alle" :options="$districtOptions" :value="$filters['district']" />
+            <x-vdbs.forms.multi-select name="district" label="Bezirk" :optional="true" :searchable="true" placeholder="Alle" :options="$districtOptions" :value="$filters['district']" />
         @endif
+        {{-- Die Ansicht gehört zur Suche: ohne dieses Feld springt die Liste beim Filtern zurück auf die Partnerschulen. --}}
+        <input type="hidden" name="ansicht" value="{{ $view }}">
         <input type="hidden" name="sort" value="{{ $sort }}">
         <input type="hidden" name="direction" value="{{ $direction }}">
     </x-vdbs.data.toolbar>
 
     @if ($partners->isEmpty())
         <x-vdbs.feedback.empty-state title="Keine Schulen gefunden" icon="school">
-            <p>@if ($stats['total'] === 0) Es sind noch keine Schulen erfasst. Legen Sie eine Schule an oder importieren Sie eine CSV-Datei. @else Zu den gewählten Filtern gibt es keine Schulen. Prüfen Sie die Schreibweise oder entfernen Sie Filter. @endif</p>
+            <p>@if ($stats['total'] === 0) Es sind noch keine Schulen erfasst. Leg eine Schule an oder importieren Sie eine CSV-Datei. @else Zu den gewählten Filtern gibt es keine Schulen. Prüfen Sie die Schreibweise oder entferne Filter. @endif</p>
             <x-slot:actions><x-vdbs.actions.button variant="secondary" :href="route('partners.index')">Filter zurücksetzen</x-vdbs.actions.button></x-slot:actions>
         </x-vdbs.feedback.empty-state>
     @else

@@ -157,7 +157,7 @@ final class Contracts
         $amount = filled($input['amount'] ?? null) ? Money::parseEuro((string) $input['amount']) : 0;
 
         if ($amount === null) {
-            throw new DomainException('Bitte geben Sie die Vergütung als Betrag in Euro an, zum Beispiel 75,00.');
+            throw new DomainException('Bitte gib die Vergütung als Betrag in Euro an, zum Beispiel 75,00.');
         }
 
         $note = trim((string) ($input['amount_note'] ?? ''));

@@ -138,7 +138,7 @@ return [
         'lead' => 'Die zentrale Anlaufstelle für Mitglieder, Teamende und Schulen des VDBS.',
         'areas' => [
             'title' => 'Das VDBS Serviceportal',
-            'lead' => 'Das VDBS Serviceportal ist Ihre zentrale Anlaufstelle für alle Informationen und Dienstleistungen rund um den VDBS. Hier finden Sie alle Bereiche des Portals. Welche Bereiche Sie sehen, richtet sich nach Ihrer Rolle.',
+            'lead' => 'Das VDBS Serviceportal ist deine zentrale Anlaufstelle für alle Informationen und Dienstleistungen rund um den VDBS. Hier finde alle Bereiche des Portals. Welche Bereiche du siehst, richtet sich nach deiner Rolle.',
         ],
         // Bild im Kopf der Startseite (Titel liegt mittig darüber). Die Quelle ist Pflicht; bitte durch das Originalbild samt Urheberangabe ersetzen.
         'hero_image' => [
@@ -155,12 +155,12 @@ return [
         ],
         'access' => [
             'title' => 'Zugang zum Portal',
-            'guest' => 'Hier finden Sie alle Informationen, die Sie benötigen, um auf das VDBS Serviceportal zuzugreifen. Wenn Sie bereits ein Konto haben, können Sie sich hier anmelden. Wenn Sie noch kein Konto haben, können Sie hier den Zugang beantragen.',
-            'member' => 'Sie sind angemeldet. Ihr Konto, Ihre Sicherheitseinstellungen und Ihre Bereiche finden Sie hier.',
+            'guest' => 'Hier finde alle Informationen, die du benötigen, um auf das VDBS Serviceportal zuzugreifen. Wenn du bereits ein Konto haben, können dich hier anmelden. Wenn du noch kein Konto haben, können Sie hier den Zugang beantragen.',
+            'member' => 'du bist angemeldet. dein Konto, deine Sicherheitseinstellungen und deine Bereiche finde hier.',
         ],
         'contact' => [
             'title' => 'Kontakt',
-            'text' => 'Sollten Sie Fragen oder Probleme haben, können Sie uns jederzeit kontaktieren. Wir helfen Ihnen gerne weiter. Sie erreichen uns unter den E-Mail-Adressen:',
+            'text' => 'Sollten Sie Fragen oder Probleme haben, können Sie uns jederzeit kontaktieren. Wir helfen dir gerne weiter. du erreichst uns unter den E-Mail-Adressen:',
             'image' => [
                 'src' => 'images/portal/kontakt.jpg',
                 'alt' => 'Leuchtendes Umschlag-Symbol auf dunklem Grund',

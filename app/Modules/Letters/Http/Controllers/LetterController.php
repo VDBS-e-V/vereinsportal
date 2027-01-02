@@ -31,7 +31,7 @@ class LetterController extends Controller
         try {
             $result = $this->generator->generate(LetterTemplate::query()->findOrFail($data['template_id']), $seminar, $data['to'], array_map('intval', $data['applications'] ?? []), $data['subject'] ?? null, $data['freitext'] ?? null, $this->user());
         } catch (DomainException $exception) {
-            return redirect()->to(route('seminars.show', $seminar).'#letters-heading')->withInput()->with('error', $exception->getMessage());
+            return redirect()->to(route('seminars.show', [$seminar, 'unterlagen']).'#letters-heading')->withInput()->with('error', $exception->getMessage());
         }
 
         return response()->download($result['path'], $result['name'])->deleteFileAfterSend();

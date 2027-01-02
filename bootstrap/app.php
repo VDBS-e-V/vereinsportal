@@ -4,6 +4,7 @@ use App\Http\Middleware\CleanRichTextInput;
 use App\Http\Middleware\VerifyBotGuard;
 use App\Modules\Access\Http\Middleware\EnforceTwoFactorSetup;
 use App\Modules\Access\Http\Middleware\EnsureSessionVersion;
+use App\Modules\WebControl\Http\Middleware\EnforceWebLocks;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -33,6 +34,9 @@ return Application::configure(basePath: dirname(__DIR__))
 
         // Zwei-Faktor-Pflicht für Rollen mit Verwaltungsrechten (siehe TwoFactorPolicy); danach die Sitzungsprüfung
         $middleware->web(append: [EnforceTwoFactorSetup::class]);
+
+        // Wartungsmodus, Anmeldesperren für Rollen, Bereichs- und Seitensperren (Web Controll), zuletzt
+        $middleware->web(append: [EnforceWebLocks::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

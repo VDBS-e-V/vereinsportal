@@ -6,7 +6,7 @@
     <x-vdbs.layout.page-header title="Team informieren" lead="Eine gemeinsame Nachricht an alle im Team von {{ $seminar->title }}: Termine, Ort und Team-Übersicht." :breadcrumb="$crumbs" />
 
     @if ($changed)
-        <x-vdbs.feedback.alert variant="info">Das Team hat sich seit der letzten Information geändert (zuletzt am {{ $seminar->team_informed_at->format('d.m.Y') }}). Senden Sie die Nachricht erneut, damit alle den Stand kennen.</x-vdbs.feedback.alert>
+        <x-vdbs.feedback.alert variant="info">Das Team hat sich seit der letzten Information geändert (zuletzt am {{ $seminar->team_informed_at->format('d.m.Y') }}). Sende die Nachricht erneut, damit alle den Stand kennen.</x-vdbs.feedback.alert>
     @endif
 
     <x-vdbs.forms.form :action="route('seminars.team.info.send', $seminar)" id="team-info-form">
@@ -25,7 +25,7 @@
         </x-vdbs.forms.form-section>
 
         <x-vdbs.forms.form-section title="Nachricht">
-            <x-vdbs.forms.textarea name="extra_text" label="Ihr Zusatztext" :optional="true" :rows="5" maxlength="2000" :counter="true" hint="Treffpunkt, Anreise, Vorbereitung. Er steht über der Team-Übersicht." />
+            <x-vdbs.forms.textarea name="extra_text" label="dein Zusatztext" :optional="true" :rows="5" maxlength="2000" :counter="true" hint="Treffpunkt, Anreise, Vorbereitung. Er steht über der Team-Übersicht." />
             <h3 style="font-size:var(--font-size-h4)">Team-Übersicht in der Nachricht</h3>
             <ul>
                 @foreach ($overview as $member)

@@ -7,7 +7,7 @@
 @endphp
 
 <x-layouts.app title="Aufgaben" width="wide">
-    <x-vdbs.layout.page-header title="Aufgaben" lead="Feste Liste von Wartungsaufgaben. Jede Ausführung wird mit Ihrem Namen protokolliert. Ein freies Befehlsfeld gibt es bewusst nicht." :breadcrumb="$crumbs" />
+    <x-vdbs.layout.page-header title="Aufgaben" :breadcrumb="$crumbs" />
 
     <x-vdbs.forms.error-summary />
 
@@ -15,7 +15,7 @@
         <x-vdbs.feedback.alert variant="warning">
             Der Wartungsmodus ist <strong>eingeschaltet</strong>: Besucher sehen eine Wartungsseite.
             @if ($accessLink)
-                Zugang für die Administration (öffnen setzt das Zugangs-Cookie in Ihrem Browser): <a href="{{ $accessLink }}">{{ $accessLink }}</a>
+                Zugang für die Administration (öffnen setzt das Zugangs-Cookie in deinem Browser): <a href="{{ $accessLink }}">{{ $accessLink }}</a>
             @endif
             Beenden Sie ihn unten unter „Wartungsmodus“ oder in der Konsole mit <code>php artisan up</code>.
         </x-vdbs.feedback.alert>
@@ -61,7 +61,7 @@
                     <p>{{ $task['description'] }}</p>
                     @if ($task['risk'] === 'high')
                         <x-slot:fields>
-                            <x-vdbs.forms.password :id="'password-'.$key" name="password" label="Zur Bestätigung Ihr Passwort" :required="true" />
+                            <x-vdbs.forms.password :id="'password-'.$key" name="password" label="Zur Bestätigung dein Passwort" :required="true" />
                         </x-slot:fields>
                     @endif
                 </x-vdbs.overlays.confirm-dialog>
@@ -73,7 +73,7 @@
         <h2 id="runs-title" style="font-size:var(--font-size-h3)">Letzte Läufe</h2>
 
         @if ($runs->isEmpty())
-            <x-vdbs.feedback.empty-state title="Noch keine Läufe" icon="clipboard-list"><p>Sobald Sie eine Aufgabe ausführen, erscheint sie hier mit ihrer Ausgabe.</p></x-vdbs.feedback.empty-state>
+            <x-vdbs.feedback.empty-state title="Noch keine Läufe" icon="clipboard-list"><p>Sobald du eine Aufgabe ausführen, erscheint sie hier mit ihrer Ausgabe.</p></x-vdbs.feedback.empty-state>
         @else
             <x-vdbs.data.table caption="Letzte Läufe" :columns="[['key' => 'time', 'label' => 'Zeit'], ['key' => 'task', 'label' => 'Aufgabe'], ['key' => 'user', 'label' => 'Von'], ['key' => 'status', 'label' => 'Ergebnis'], ['key' => 'output', 'label' => 'Ausgabe']]">
                 @foreach ($runs as $run)

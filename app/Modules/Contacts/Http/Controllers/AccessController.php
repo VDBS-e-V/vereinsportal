@@ -44,7 +44,7 @@ class AccessController extends Controller
         $data = $request->validate([
             'email' => ['required', 'string', 'email', 'max:190'],
             'code' => ['required', 'string', 'max:30'],
-        ], ['email.required' => 'Bitte geben Sie Ihre E-Mail-Adresse ein.', 'email.email' => 'Bitte geben Sie eine gültige E-Mail-Adresse ein.', 'code.required' => 'Bitte geben Sie Ihren Code ein.']);
+        ], ['email.required' => 'Bitte gib deine E-Mail-Adresse ein.', 'email.email' => 'Bitte gib eine gültige E-Mail-Adresse ein.', 'code.required' => 'Bitte gib deinen Code ein.']);
 
         if ($this->credentials->isBlocked($data['email'])) {
             return back()->withInput(['email' => $data['email']])->withErrors(['code' => 'Zu viele Fehlversuche. Bitte warten Sie eine Stunde oder fordern Sie einen neuen Zugang an.']);
@@ -62,7 +62,7 @@ class AccessController extends Controller
     /** Schickt einen neuen Zugang an die Adresse, falls sie auf der Liste steht. Die Antwort ist immer dieselbe. */
     public function resend(Request $request): RedirectResponse
     {
-        $data = $request->validate(['email' => ['required', 'string', 'email', 'max:190']], ['email.required' => 'Bitte geben Sie Ihre E-Mail-Adresse ein.', 'email.email' => 'Bitte geben Sie eine gültige E-Mail-Adresse ein.']);
+        $data = $request->validate(['email' => ['required', 'string', 'email', 'max:190']], ['email.required' => 'Bitte gib deine E-Mail-Adresse ein.', 'email.email' => 'Bitte gib eine gültige E-Mail-Adresse ein.']);
 
         $contact = TeamContact::query()->where('email', mb_strtolower(trim($data['email'])))->first();
 
@@ -70,7 +70,7 @@ class AccessController extends Controller
             $this->sender->queue($contact);
         }
 
-        return redirect()->route('access.code')->with('success', 'Wenn die Adresse auf unserer Liste steht, haben wir Ihnen einen neuen Zugang geschickt.');
+        return redirect()->route('access.code')->with('success', 'Wenn die Adresse auf unserer Liste steht, haben wir dir einen neuen Zugang geschickt.');
     }
 
     public function home(Request $request): View
@@ -100,7 +100,7 @@ class AccessController extends Controller
         $last = trim((string) ($draft['last_name'] ?? $contact->last_name));
 
         if ($first === '' || $last === '') {
-            return back()->withErrors(['name' => 'Bitte tragen Sie zuerst unter „Ihre Angaben“ Ihren Vor- und Nachnamen ein.']);
+            return back()->withErrors(['name' => 'Bitte trag zuerst unter „deine Angaben“ deinen Vor- und Nachnamen ein.']);
         }
 
         $data = $request->validate([
@@ -121,7 +121,7 @@ class AccessController extends Controller
             'seminar_ids.min' => 'Bitte haken Sie mindestens ein Seminar an.',
             'birth_year.min' => 'Bitte prüfen Sie das Geburtsjahr.',
             'birth_year.max' => 'Bitte prüfen Sie das Geburtsjahr.',
-            'consent_data.accepted' => 'Bitte stimmen Sie der Verarbeitung Ihrer Angaben zur Teambildung zu.',
+            'consent_data.accepted' => 'Bitte stimmen Sie der Verarbeitung deiner Angaben zur Teambildung zu.',
         ]);
 
         $details = [
@@ -158,7 +158,7 @@ class AccessController extends Controller
             $redirect = $redirect->withErrors(['apply' => implode(' ', $problems)]);
         }
 
-        return $done > 0 ? $redirect->with('success', $done === 1 ? 'Ihr Interesse wurde eingetragen.' : "Ihr Interesse an {$done} Seminaren wurde eingetragen.") : $redirect;
+        return $done > 0 ? $redirect->with('success', $done === 1 ? 'dein Interesse wurde eingetragen.' : "dein Interesse an {$done} Seminaren wurde eingetragen.") : $redirect;
     }
 
     /** Eine oder mehrere Bewerbungen zurückziehen (Mehrfachauswahl). */
@@ -205,7 +205,7 @@ class AccessController extends Controller
             'postal_code' => ['nullable', 'string', 'max:10'],
             'city' => ['nullable', 'string', 'max:100'],
             'save' => ['nullable', 'boolean'],
-        ], ['first_name.required' => 'Bitte geben Sie Ihren Vornamen ein.', 'last_name.required' => 'Bitte geben Sie Ihren Nachnamen ein.']);
+        ], ['first_name.required' => 'Bitte gib deinen Vornamen ein.', 'last_name.required' => 'Bitte gib deinen Nachnamen ein.']);
 
         $values = array_map(fn ($value) => is_string($value) && trim($value) === '' ? null : (is_string($value) ? trim($value) : $value), collect($data)->except('save')->all());
 
@@ -213,20 +213,20 @@ class AccessController extends Controller
             $contact->forceFill($values + ['profile_saved' => true])->save();
             $request->session()->forget('contact_access.draft');
 
-            return back()->with('success', 'Ihre Angaben wurden für die Zukunft gespeichert.');
+            return back()->with('success', 'deine Angaben wurden für die Zukunft gespeichert.');
         }
 
         // Ohne Häkchen gelten die Angaben nur für diese Sitzung (und später für die Bewerbung).
         $request->session()->put('contact_access.draft', $values);
 
-        return back()->with('success', 'Ihre Angaben gelten für diesen Besuch. Sie werden nicht gespeichert.');
+        return back()->with('success', 'deine Angaben gelten für diesen Besuch. du wirst nicht gespeichert.');
     }
 
     public function logout(Request $request): RedirectResponse
     {
         $request->session()->forget('contact_access');
 
-        return redirect()->route('home')->with('success', 'Sie sind abgemeldet.');
+        return redirect()->route('home')->with('success', 'du bist abgemeldet.');
     }
 
     private function enter(Request $request, AccessCredential $credential): RedirectResponse

@@ -5,6 +5,8 @@ namespace App\Support;
 use App\Modules\Access\Models\User;
 use App\Modules\AccessGovernance\Enums\RoleKey;
 use App\Modules\AccessGovernance\Support\Capabilities;
+use App\Modules\WebControl\Services\WebLocks;
+use App\Modules\WebControl\Services\WebMenu;
 use Illuminate\Support\Str;
 
 /**
@@ -18,7 +20,9 @@ use Illuminate\Support\Str;
  * eine Seite des Bereichs sehen darf. Ein Bereich ohne Seiten erscheint nicht. Jede Seite bleibt zusätzlich durch ihre
  * Berechtigung (can) und serverseitig geschützt; der Katalog entscheidet nur, was dargestellt wird.
  *
- * Neue Seite: unter "pages" des richtigen Bereichs eintragen (label, route, match, can). Neuer Bereich: nur über PortalAreas.
+ * Die Menüs der Zeile 2 kommen aus der Datenbank (WebMenu, Web Controll → Headers); der Katalog liefert dafür Seiten, Berechtigungen
+ * und Routenmuster und den Startinhalt. Neue Seite: unter "pages" des richtigen Bereichs eintragen (label, route, match, can);
+ * sie erscheint im Menü, sobald sie im Editor gewählt wird. Neuer Bereich: nur über PortalAreas.
  */
 final class PortalNavigation
 {
@@ -51,7 +55,7 @@ final class PortalNavigation
                 'pages' => [
                     ['label' => 'Übersicht', 'route' => 'account.home', 'match' => 'account.home'],
                     ['label' => 'Profil', 'group' => true, 'unless' => 'school.area', 'route' => 'account.profile', 'children' => [
-                        ['description' => 'So sehen andere Ihr Profil.', 'label' => 'Mein Profil', 'route' => 'account.profile', 'match' => 'account.profile'],
+                        ['description' => 'So sehen andere dein Profil.', 'label' => 'Mein Profil', 'route' => 'account.profile', 'match' => 'account.profile'],
                         ['description' => 'Anzeigename, Foto und Kurzvorstellung.', 'label' => 'Profil bearbeiten', 'route' => 'account.profile.edit', 'match' => 'account.profile.edit'],
                         ['description' => 'Wer welche Angabe sehen darf.', 'label' => 'Sichtbarkeit', 'route' => 'account.profile.visibility', 'match' => 'account.profile.visibility*'],
                     ]],
@@ -60,10 +64,10 @@ final class PortalNavigation
                         ['description' => 'Adresse für Anmeldung und Mitteilungen.', 'label' => 'E-Mail', 'route' => 'account.email', 'match' => 'account.email*'],
                         ['description' => 'Passwort ändern.', 'label' => 'Passwort', 'route' => 'account.password', 'match' => 'account.password*'],
                         ['description' => 'Authentifizierungs-App, E-Mail-Code und Wiederherstellungscodes.', 'label' => 'Zwei-Faktor', 'route' => 'account.security.index', 'match' => 'account.security.*'],
-                        ['description' => 'Wo Ihr Konto angemeldet ist.', 'label' => 'Sitzungen', 'route' => 'account.sessions', 'match' => 'account.sessions*'],
+                        ['description' => 'Wo dein Konto angemeldet ist.', 'label' => 'Sitzungen', 'route' => 'account.sessions', 'match' => 'account.sessions*'],
                     ]],
-                    ['description' => 'Systeme, bei denen Sie sich über das Portal angemeldet haben.', 'label' => 'Verbundene Anwendungen', 'route' => 'account.apps', 'match' => 'account.apps*'],
-                    ['description' => 'Ihre Rollen und die Bereiche, die Ihnen offenstehen.', 'label' => 'Rollen & Bereiche', 'route' => 'account.roles', 'match' => 'account.roles'],
+                    ['description' => 'Systeme, bei denen dich über das Portal angemeldet haben.', 'label' => 'Verbundene Anwendungen', 'route' => 'account.apps', 'match' => 'account.apps*'],
+                    ['description' => 'deine Rollen und die Bereiche, die dir offenstehen.', 'label' => 'Rollen & Bereiche', 'route' => 'account.roles', 'match' => 'account.roles'],
                     ['label' => 'Einstellungen', 'group' => true, 'route' => 'account.notifications', 'children' => [
                         ['description' => 'Welche E-Mails Sie vom Portal bekommen.', 'label' => 'Benachrichtigungen', 'route' => 'account.notifications', 'match' => 'account.notifications*'],
                         ['description' => 'Hell, dunkel oder wie das Gerät.', 'label' => 'Darstellung', 'route' => 'account.appearance', 'match' => 'account.appearance'],
@@ -91,8 +95,8 @@ final class PortalNavigation
                 'routes' => ['member.documents.*'],
                 'pages' => [
                     ['label' => 'Übersicht', 'route' => 'member.home', 'match' => 'member.home', 'can' => 'member.area'],
-                    ['description' => 'Status, Beitritt und Austritt Ihrer Mitgliedschaft.', 'label' => 'Mitgliedschaft', 'route' => 'member.membership', 'match' => 'member.membership', 'can' => 'member.area'],
-                    ['description' => 'Auslagen und Fahrtkosten für Ihr Engagement erstatten lassen.', 'label' => 'Anträge', 'route' => 'member-forms.index', 'match' => 'member-forms.*', 'can' => 'forms.submit_member'],
+                    ['description' => 'Status, Beitritt und Austritt deiner Mitgliedschaft.', 'label' => 'Mitgliedschaft', 'route' => 'member.membership', 'match' => 'member.membership', 'can' => 'member.area'],
+                    ['description' => 'Auslagen und Fahrtkosten für dein Engagement erstatten lassen.', 'label' => 'Anträge', 'route' => 'member-forms.index', 'match' => 'member-forms.*', 'can' => 'forms.submit_member'],
                 ],
             ],
             PortalAreas::Teamende->value => [
@@ -101,11 +105,11 @@ final class PortalNavigation
                 'routes' => ['onboarding.documents.*'],
                 'pages' => [
                     ['label' => 'Übersicht', 'route' => 'team.home', 'match' => 'team.home', 'can' => 'seminars.apply'],
-                    ['description' => 'Seminare mit Stichtag, Ihr Interesse und Ihr Team.', 'label' => 'Seminare', 'route' => 'seminar-applications.index', 'match' => 'seminar-applications.*', 'can' => 'seminars.apply'],
-                    ['description' => 'Ihre Angaben für die Teamzusammenstellung.', 'label' => 'Profil', 'route' => 'team-profile.edit', 'match' => 'team-profile.*', 'can' => 'seminars.apply'],
-                    ['description' => 'Ihre Schritte der Einarbeitung.', 'label' => 'Einarbeitung', 'route' => 'team-self.index', 'match' => 'team-self.*', 'can' => 'team.onboarding'],
-                    ['description' => 'Auslagen und Fahrtkosten zu Ihren Seminaren erstatten lassen.', 'label' => 'Anträge', 'route' => 'team-forms.index', 'match' => 'team-forms.*', 'can' => 'forms.submit_team'],
-                    ['description' => 'Steuernummer, Umsatzsteuer und Bankverbindung für Ihre Verträge.', 'label' => 'Vertragsdaten', 'route' => 'contractor.edit', 'match' => 'contractor.*', 'can' => 'seminars.apply'],
+                    ['description' => 'Seminare mit Stichtag, dein Interesse und dein Team.', 'label' => 'Seminare', 'route' => 'seminar-applications.index', 'match' => 'seminar-applications.*', 'can' => 'seminars.apply'],
+                    ['description' => 'deine Angaben für die Teamzusammenstellung.', 'label' => 'Profil', 'route' => 'team-profile.edit', 'match' => 'team-profile.*', 'can' => 'seminars.apply'],
+                    ['description' => 'deine Schritte der Einarbeitung.', 'label' => 'Einarbeitung', 'route' => 'team-self.index', 'match' => 'team-self.*', 'can' => 'team.onboarding'],
+                    ['description' => 'Auslagen und Fahrtkosten zu deinen Seminaren erstatten lassen.', 'label' => 'Anträge', 'route' => 'team-forms.index', 'match' => 'team-forms.*', 'can' => 'forms.submit_team'],
+                    ['description' => 'Steuernummer, Umsatzsteuer und Bankverbindung für deine Verträge.', 'label' => 'Vertragsdaten', 'route' => 'contractor.edit', 'match' => 'contractor.*', 'can' => 'seminars.apply'],
                 ],
             ],
             PortalAreas::Mitarbeitende->value => [
@@ -188,7 +192,12 @@ final class PortalNavigation
                         ['description' => 'Aufgaben ausführen: Cache leeren, Migrationen, geplante Aufgaben.', 'label' => 'Aufgaben', 'route' => 'system.tasks', 'match' => 'system.tasks*', 'can' => 'system.manage'],
                         ['description' => 'Fehler und Warnungen der Anwendung aus der Protokolldatei.', 'label' => 'Fehlerprotokoll', 'route' => 'system.logs', 'match' => 'system.logs', 'can' => 'system.manage'],
                         ['description' => 'Fehlgeschlagene Aufträge erneut versuchen oder verwerfen.', 'label' => 'Warteschlange', 'route' => 'system.queue', 'match' => 'system.queue*', 'can' => 'system.manage'],
-                        ['description' => 'Fristen, E-Mail und Betrieb zum Nachlesen, Testmail senden.', 'label' => 'Einstellungen', 'route' => 'system.settings', 'match' => 'system.settings*', 'can' => 'system.manage'],
+                    ]],
+                    ['label' => 'Web Controll', 'group' => true, 'route' => 'web-control.headers.index', 'children' => [
+                        ['description' => 'Die Menüs im Kopfbereich je Bereich: Einträge, Reihenfolge, Ebenen und Ziele.', 'label' => 'Headers', 'route' => 'web-control.headers.index', 'match' => 'web-control.headers.*', 'can' => 'web.manage'],
+                        ['description' => 'Bereiche sperren und externe Anbindungen pflegen.', 'label' => 'Bereiche', 'route' => 'web-control.areas.index', 'match' => 'web-control.areas.*', 'can' => 'web.manage'],
+                        ['description' => 'Die Spalten und Links im Fußbereich.', 'label' => 'Footer', 'route' => 'web-control.footer.edit', 'match' => 'web-control.footer.*', 'can' => 'web.manage'],
+                        ['description' => 'Wartungsmodus, Anmeldesperren für Rollen, Betriebswerte und Testmail.', 'label' => 'Einstellungen', 'route' => 'web-control.settings', 'match' => 'web-control.settings*', 'can' => 'web.manage'],
                     ]],
                     ['description' => 'Nextcloud, Moodle und andere Systeme, die sich über das Portal anmelden.', 'label' => 'Anbindungen', 'route' => 'admin.oauth.index', 'match' => 'admin.oauth.*', 'can' => 'oauth.manage'],
                     ['description' => 'Komponenten und Muster des Designsystems.', 'label' => 'Design-Bibliothek', 'route' => 'design-library.index', 'match' => 'design-library.*', 'can' => 'design.view'],
@@ -200,7 +209,7 @@ final class PortalNavigation
                 'roles' => [RoleKey::BoardMember, RoleKey::Administration, RoleKey::AdministrationStaff, RoleKey::Coordination, RoleKey::EducationCoordination, RoleKey::ManagingDirector, RoleKey::Treasury, RoleKey::Employee],
                 'pages' => [
                     ['description' => 'Projekte mit Kanban-Tafel und Liste.', 'label' => 'Projekte', 'route' => 'tasks.index', 'match' => 'tasks.index', 'can' => 'tasks.use'],
-                    ['description' => 'Alle Aufgaben, die Ihnen zugewiesen sind.', 'label' => 'Meine Aufgaben', 'route' => 'tasks.mine', 'match' => 'tasks.mine', 'can' => 'tasks.use'],
+                    ['description' => 'Alle Aufgaben, die dir zugewiesen sind.', 'label' => 'Meine Aufgaben', 'route' => 'tasks.mine', 'match' => 'tasks.mine', 'can' => 'tasks.use'],
                 ],
             ],
         ];
@@ -215,33 +224,118 @@ final class PortalNavigation
     {
         $held = Capabilities::activeRoleKeys($user);
 
+        $locks = app(WebLocks::class);
+
         return array_values(array_filter(
             PortalAreas::withGroupMark(),
-            fn (PortalAreas $area): bool => self::roleAllows($area, $held) && self::pages($area, $user) !== [],
+            fn (PortalAreas $area): bool => self::roleAllows($area, $held) && ! $locks->hidesArea($area, $user) && self::pages($area, $user) !== [],
         ));
     }
 
     /**
-     * Seiten eines Bereichs, die der Nutzer sehen darf (ohne Nutzer: nur Seiten ohne Berechtigung, also die öffentlichen).
+     * Menüpunkte eines Bereichs, die der Nutzer sehen darf (ohne Nutzer: nur Seiten ohne Berechtigung, also die öffentlichen).
+     * Die Menüs kommen aus der Datenbank (Web Controll → Headers). safe = true (Fehlerseiten) liest weder Datenbank noch Sperren
+     * und nimmt den Katalog als Menü.
      *
      * @return list<array{label: string, href: string, current: bool, children: list<array<string, mixed>>}>
      */
-    public static function pages(PortalAreas $area, ?User $user, ?string $routeName = null): array
+    public static function pages(PortalAreas $area, ?User $user, ?string $routeName = null, bool $safe = false): array
     {
-        return self::visiblePages(self::catalog()[$area->value]['pages'], $user, $routeName);
+        $tree = $safe ? self::catalog()[$area->value]['pages'] : app(WebMenu::class)->tree($area->value);
+
+        return self::visiblePages($tree, $user, $routeName, $safe);
+    }
+
+    /**
+     * Die Berechtigung und das Routenmuster einer Seite aus dem Katalog (erster Eintrag mit Routenmuster); null, wenn die Seite
+     * nicht (mehr) im Katalog steht.
+     *
+     * @return array{match: string, can: ?string, unless: ?string}|null
+     */
+    public static function routeDefinition(string $route): ?array
+    {
+        $fallback = null;
+
+        foreach (self::pagesFlat() as $page) {
+            if ($page['route'] !== $route) {
+                continue;
+            }
+
+            $entry = ['match' => $page['match'] ?? $route, 'can' => $page['can'], 'unless' => $page['unless']];
+
+            if ($page['match'] !== null) {
+                return $entry;
+            }
+
+            $fallback ??= $entry;
+        }
+
+        return $fallback;
+    }
+
+    /**
+     * Alle Seiten des Katalogs als Liste (ohne Sammelpunkte), je mit Bereichsbezeichnung. Die Liste wird je Anfrage einmal gebildet.
+     *
+     * @return list<array{label: string, route: string, fragment: ?string, match: ?string, can: ?string, unless: ?string, area: string}>
+     */
+    public static function pagesFlat(): array
+    {
+        if (self::$flat === null) {
+            self::$flat = [];
+
+            foreach (self::catalog() as $area => $definition) {
+                self::flatten($definition['pages'], PortalAreas::from($area)->label(), self::$flat);
+            }
+        }
+
+        return self::$flat;
+    }
+
+    /** @var list<array<string, mixed>>|null */
+    private static ?array $flat = null;
+
+    /**
+     * @param  list<array<string, mixed>>  $pages
+     * @param  list<array<string, mixed>>  $list
+     */
+    private static function flatten(array $pages, string $area, array &$list): void
+    {
+        foreach ($pages as $page) {
+            if (empty($page['group']) && isset($page['route'])) {
+                $list[] = [
+                    'label' => $page['label'],
+                    'route' => $page['route'],
+                    'fragment' => $page['fragment'] ?? null,
+                    'match' => $page['match'] ?? null,
+                    'can' => $page['can'] ?? null,
+                    'unless' => $page['unless'] ?? null,
+                    'area' => $area,
+                ];
+            }
+
+            if (! empty($page['children'])) {
+                self::flatten($page['children'], $area, $list);
+            }
+        }
     }
 
     /**
      * @param  list<array<string, mixed>>  $pages
      * @return list<array{label: string, href: string, current: bool, children: list<array<string, mixed>>}>
      */
-    private static function visiblePages(array $pages, ?User $user, ?string $routeName): array
+    private static function visiblePages(array $pages, ?User $user, ?string $routeName, bool $safe = false): array
     {
         $visible = [];
+        $locks = $safe ? null : app(WebLocks::class);
 
         foreach ($pages as $page) {
-            $children = self::visiblePages($page['children'] ?? [], $user, $routeName);
+            $children = self::visiblePages($page['children'] ?? [], $user, $routeName, $safe);
             $group = (bool) ($page['group'] ?? false);
+
+            // Gesperrte Seiten (Web Controll) erscheinen für alle außer der Administration nicht
+            if (! $group && isset($page['match']) && $locks?->hidesPage($page['match'], $user)) {
+                continue;
+            }
 
             // Eine Gruppe ist nur ein Sammelpunkt im Menü: sie erscheint, wenn der Nutzer mindestens eine Seite darin sehen darf, und führt zur ersten davon.
             if ($group) {
@@ -262,7 +356,11 @@ final class PortalNavigation
             $visible[] = [
                 'label' => $page['label'],
                 'description' => $page['description'] ?? null,
-                'href' => $group ? $children[0]['href'] : route($page['route']).(isset($page['fragment']) ? '#'.$page['fragment'] : ''),
+                'href' => match (true) {
+                    $group => $children[0]['href'],
+                    isset($page['url']) => $page['url'],
+                    default => route($page['route']).(isset($page['fragment']) ? '#'.$page['fragment'] : ''),
+                },
                 'current' => $current,
                 'active' => $current || array_filter($children, fn (array $child): bool => $child['active']) !== [],
                 'group' => $group,

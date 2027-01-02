@@ -13,7 +13,7 @@ final class TeamOnboardingStartedMail extends Mailable
 
     public function envelope(): Envelope
     {
-        return new Envelope(subject: 'Ihre Einarbeitung als Teamende im VDBS');
+        return new Envelope(subject: 'deine Einarbeitung als Teamende im VDBS');
     }
 
     public function content(): Content

@@ -26,7 +26,7 @@ class Seminar extends Model
 
     protected $attributes = ['status' => 'request'];
 
-    protected $fillable = ['title', 'large_event', 'classes_count', 'location_notes', 'cost_center', 'coordinator_user_id', 'type', 'partner_id', 'status', 'grade_level', 'expected_participants', 'team_needed', 'coordination_id', 'honorarium_cents', 'leader_rate_cents', 'published_at', 'contract_confirmed_at', 'application_deadline', 'team_competences', 'deadline_notified_at', 'team_informed_at', 'team_informed_key', 'notes', 'created_by_user_id', 'updated_by_user_id'];
+    protected $fillable = ['title', 'large_event', 'location_notes', 'coordinator_user_id', 'type', 'partner_id', 'status', 'grade_level', 'expected_participants', 'team_needed', 'coordination_id', 'honorarium_cents', 'leader_rate_cents', 'published_at', 'contract_confirmed_at', 'application_deadline', 'team_competences', 'deadline_notified_at', 'team_informed_at', 'team_informed_key', 'notes', 'created_by_user_id', 'updated_by_user_id'];
 
     /** Jedes Seminar bekommt beim Anlegen eine Nummer; eine vergebene Nummer lässt sich nicht mehr ändern. */
     protected static function booted(): void

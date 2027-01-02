@@ -170,7 +170,7 @@ class GroupMailingController extends Controller
         $data = $this->validated($request);
         $this->mailings->sendGroupsTest($data['subject'], $data['body'], $this->meeting($data), $this->user());
 
-        return redirect()->route($this->base($request).'.create')->withInput($request->all())->with('success', 'Die Testmail wurde an Ihre Adresse gesendet.');
+        return redirect()->route($this->base($request).'.create')->withInput($request->all())->with('success', 'Die Testmail wurde an deine Adresse gesendet.');
     }
 
     /** Speichert das Formular als Entwurf (ohne zu senden) und öffnet ihn wieder. */
@@ -223,17 +223,17 @@ class GroupMailingController extends Controller
             'draft_id' => ['nullable', 'integer'],
         ], [
             'send_at.after' => 'Der Versandzeitpunkt muss in der Zukunft liegen.',
-            'send_at.date' => 'Bitte geben Sie einen gültigen Zeitpunkt an.',
+            'send_at.date' => 'Bitte gib einen gültigen Zeitpunkt an.',
             'groups.required' => 'Bitte wählen Sie mindestens eine Gruppe.',
             'groups.min' => 'Bitte wählen Sie mindestens eine Gruppe.',
             'groups.*.in' => 'Diese Gruppe dürfen Sie nicht anschreiben.',
-            'subject.required' => 'Bitte geben Sie einen Betreff ein.',
+            'subject.required' => 'Bitte gib einen Betreff ein.',
             'body.required' => 'Bitte schreiben Sie den Text.',
             'body.max' => 'Der Text ist zu lang.',
-            'meeting_date.date' => 'Bitte geben Sie ein gültiges Datum ein.',
-            'meeting_time.date_format' => 'Bitte geben Sie die Uhrzeit als HH:MM an.',
-            'meeting_link.url' => 'Bitte geben Sie eine vollständige Adresse mit https:// an.',
-            'meeting_deadline.date' => 'Bitte geben Sie ein gültiges Datum ein.',
+            'meeting_date.date' => 'Bitte gib ein gültiges Datum ein.',
+            'meeting_time.date_format' => 'Bitte gib die Uhrzeit als HH:MM an.',
+            'meeting_link.url' => 'Bitte gib eine vollständige Adresse mit https:// an.',
+            'meeting_deadline.date' => 'Bitte gib ein gültiges Datum ein.',
         ]);
 
         $data['groups'] = array_values($data['groups'] ?? []);

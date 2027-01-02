@@ -1,9 +1,14 @@
 @props(['safe' => false])
 
+@php
+    // Spalten aus Web Controll (Datenbank). Fehlerseiten (safe) lesen keine Datenbank und nehmen die Konfiguration als Rückfall.
+    $columns = $safe ? config('portal.footer') : app(\App\Modules\WebControl\Services\WebContent::class)->footerColumns();
+@endphp
+
 <footer class="vdbs-footer">
     <div class="vdbs-container">
         <div class="vdbs-footer__columns">
-            @foreach (config('portal.footer') as $column)
+            @foreach ($columns as $column)
                 <nav aria-labelledby="footer-col-{{ $loop->index }}">
                     <h2 id="footer-col-{{ $loop->index }}" class="vdbs-footer__heading">{{ $column['heading'] }}</h2>
                     <ul class="vdbs-footer__list">

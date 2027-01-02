@@ -1,11 +1,11 @@
-<x-account.shell title="Rollen & Bereiche" current="roles" lead="Ihre Rollen im Portal und die Bereiche, die Ihnen offenstehen. Änderungen laufen über den Vorstand oder die Geschäftsstelle. Die Mitgliedschaft im Verein finden Sie im Bereich Mitglieder.">
+<x-account.shell title="Rollen & Bereiche" current="roles">
     <section aria-labelledby="roles-heading">
         <h2 id="roles-heading" style="font-size:var(--font-size-h3)">Rollen</h2>
 
         @php $current = $assignments->filter(fn ($assignment) => $assignment->starts_at <= now() && ($assignment->ends_at === null || $assignment->ends_at > now())); @endphp
 
         @if ($current->isEmpty())
-            <x-vdbs.feedback.empty-state size="s" title="Keine Rolle" icon="users"><p>Sie haben zurzeit keine Rolle.</p></x-vdbs.feedback.empty-state>
+            <x-vdbs.feedback.empty-state size="s" title="Keine Rolle" icon="users"><p>du hast zurzeit keine Rolle.</p></x-vdbs.feedback.empty-state>
         @else
             <x-vdbs.data.table caption="Rollen" :columns="[['key' => 'role', 'label' => 'Rolle'], ['key' => 'since', 'label' => 'Seit'], ['key' => 'until', 'label' => 'Bis']]">
                 @foreach ($current as $assignment)
@@ -24,7 +24,7 @@
         @php $areas = \App\Support\PortalNavigation::visibleAreas($user); @endphp
 
         @if ($areas === [])
-            <x-vdbs.feedback.empty-state size="s" title="Keine Bereiche" icon="lock"><p>Für Sie sind keine Bereiche freigeschaltet.</p></x-vdbs.feedback.empty-state>
+            <x-vdbs.feedback.empty-state size="s" title="Keine Bereiche" icon="lock"><p>Für du bist keine Bereiche freigeschaltet.</p></x-vdbs.feedback.empty-state>
         @else
             <x-vdbs.data.chip-list label="Bereiche">
                 @foreach ($areas as $area)

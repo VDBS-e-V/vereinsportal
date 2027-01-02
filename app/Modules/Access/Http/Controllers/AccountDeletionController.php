@@ -38,7 +38,7 @@ class AccountDeletionController extends Controller
             'password' => ['required', 'current_password'],
             'confirmation' => ['required', 'in:'.self::PHRASE],
         ], [
-            'password.required' => 'Bitte geben Sie Ihr Passwort ein.',
+            'password.required' => 'Bitte gib dein Passwort ein.',
             'password.current_password' => 'Das Passwort ist nicht korrekt.',
             'confirmation.required' => 'Bitte tippen Sie „'.self::PHRASE.'“ zur Bestätigung.',
             'confirmation.in' => 'Bitte tippen Sie „'.self::PHRASE.'“ zur Bestätigung.',
@@ -54,7 +54,7 @@ class AccountDeletionController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('login')->with('success', 'Die Löschung Ihres Kontos wurde beantragt. Sie erhalten eine E-Mail, mit der Sie sie innerhalb von '.AccountDeletion::graceDays().' Tagen abbrechen können.');
+        return redirect()->route('login')->with('success', 'Die Löschung deines Kontos wurde beantragt. du erhÃ¤ltst eine E-Mail, mit der Sie sie innerhalb von '.AccountDeletion::graceDays().' Tagen abbrechen können.');
     }
 
     /** Öffentlich über den signierten Link aus der E-Mail: zeigt die Bestätigung zum Abbrechen. */

@@ -3,7 +3,7 @@
     $avgText = fn ($v) => number_format((float) $v, 2, ',', '');
 @endphp
 <x-layouts.app title="Feedback-Auswertung" width="wide">
-    <x-vdbs.layout.page-header title="Feedback-Auswertung" lead="Vergleich über mehrere Seminare. Gezeigt werden nur Links mit genug Antworten; Einzelantworten und Texte sehen Sie je Seminar." :breadcrumb="$crumbs">
+    <x-vdbs.layout.page-header title="Feedback-Auswertung" :breadcrumb="$crumbs">
         <x-slot:actions>
             <x-vdbs.actions.button variant="secondary" :href="route('feedback-eval.export', request()->query())" icon="download">CSV herunterladen</x-vdbs.actions.button>
         </x-slot:actions>

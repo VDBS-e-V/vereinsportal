@@ -42,7 +42,7 @@ final class SenderCheck
             $record === null => ['label' => 'SPF', 'status' => 'error', 'detail' => 'Kein SPF-Eintrag gefunden. Ohne ihn landen Mails eher im Spam.'],
             str_contains($record, '-all') => ['label' => 'SPF', 'status' => 'ok', 'detail' => 'Vorhanden und streng (-all).'],
             str_contains($record, '~all') => ['label' => 'SPF', 'status' => 'ok', 'detail' => 'Vorhanden (~all, weiche Ablehnung).'],
-            default => ['label' => 'SPF', 'status' => 'warning', 'detail' => 'Vorhanden, endet aber nicht mit -all oder ~all. Ein Fremder könnte in Ihrem Namen senden.'],
+            default => ['label' => 'SPF', 'status' => 'warning', 'detail' => 'Vorhanden, endet aber nicht mit -all oder ~all. Ein Fremder könnte in deinem Namen senden.'],
         };
     }
 

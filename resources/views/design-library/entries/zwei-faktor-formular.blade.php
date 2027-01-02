@@ -4,7 +4,7 @@
 <div class="vdbs-library-demo">
     <x-vdbs.layout.container width="narrow">
         <x-vdbs.forms.form action="#" :summary="false">
-            <x-vdbs.forms.code name="code_2fa" label="Sicherheitscode" hint="Den 6-stelligen Code aus Ihrer Authenticator-App eingeben." />
+            <x-vdbs.forms.code name="code_2fa" label="Sicherheitscode" hint="Den 6-stelligen Code aus deiner Authenticator-App eingeben." />
             <x-vdbs.forms.checkbox name="trust_2fa" label="Diesem Gerät 30 Tage vertrauen" />
             <x-slot:actions>
                 <x-vdbs.actions.button type="submit">Bestätigen</x-vdbs.actions.button>

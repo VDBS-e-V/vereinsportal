@@ -10,7 +10,7 @@ im Hintergrund. Die Akzentfarbe (<code>variant</code>) richtet sich nach der Sch
         code="404"
         title="Seite nicht gefunden"
         description="Die aufgerufene Seite existiert nicht oder wurde verschoben."
-        support="Prüfen Sie die Adresse oder nutzen Sie die Suche."
+        support="Prüfen Sie die Adresse oder nutze die Suche."
         primary-label="Zur Startseite"
         primary-url="#"
         secondary-label="Hilfe kontaktieren"

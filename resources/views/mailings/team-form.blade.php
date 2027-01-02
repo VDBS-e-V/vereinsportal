@@ -2,7 +2,7 @@
     $crumbs = [['label' => 'Start', 'href' => route('home')], ['label' => 'Koordination'], ['label' => 'Mitteilungen an Teamende', 'href' => route('mailings.team.index')], ['label' => 'Neue Mitteilung']];
     $preview = session('preview');
     $fields = ['seminar_id', 'audience', 'own_text'];
-    $slotMarker = '<p><em>[Hier steht Ihr eigener Textabschnitt]</em></p>';
+    $slotMarker = '<p><em>[Hier steht dein eigener Textabschnitt]</em></p>';
     $templateBody = str_replace('{eigener_text}', $slotMarker, $template['body']);
     $audienceOptions = [];
     foreach ($audiences as $key => $label) {
@@ -11,7 +11,7 @@
 @endphp
 
 <x-layouts.app title="Neue Mitteilung" width="wide">
-    <x-vdbs.layout.page-header title="Neue Mitteilung an Teamende" lead="Wählen Sie das Seminar und die Empfänger, schreiben Sie Ihren Abschnitt und prüfen Sie die Vorschau." :breadcrumb="$crumbs" />
+    <x-vdbs.layout.page-header title="Neue Mitteilung an Teamende" lead="Wählen Sie das Seminar und die Empfänger, schreiben Sie deinen Abschnitt und prüfen Sie die Vorschau." :breadcrumb="$crumbs" />
 
     <x-vdbs.feedback.alert variant="info">Teamende, die diese Mitteilungen unter Konto › Benachrichtigungen abbestellt haben, bekommen sie nicht. Die Zahlen in Klammern berücksichtigen das. Zur Auswahl „Interesse“ und „im Team“ gehören die Zahlen des gewählten Seminars.</x-vdbs.feedback.alert>
 
@@ -21,7 +21,7 @@
             <x-vdbs.forms.select name="audience" label="Empfänger" :required="true" :options="$audienceOptions" value="all" />
         </x-vdbs.forms.form-section>
 
-        <x-vdbs.forms.form-section title="Ihr Textabschnitt">
+        <x-vdbs.forms.form-section title="dein Textabschnitt">
             <x-vdbs.forms.textarea name="own_text" label="Eigener Text" :optional="true" maxlength="10000" :rows="8" :rich="true" :value="null" hint="Erscheint an der markierten Stelle der Vorlage. Platzhalter wie {seminar} oder {erster_termin} sind erlaubt." />
         </x-vdbs.forms.form-section>
 

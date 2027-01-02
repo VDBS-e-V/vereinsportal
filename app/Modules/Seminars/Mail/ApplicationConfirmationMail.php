@@ -14,7 +14,7 @@ final class ApplicationConfirmationMail extends Mailable
 
     public function envelope(): Envelope
     {
-        return new Envelope(subject: 'Bitte bestätigen Sie Ihre Bewerbung: '.$this->seminar->title);
+        return new Envelope(subject: 'Bitte bestätigen Sie deine Bewerbung: '.$this->seminar->title);
     }
 
     public function content(): Content

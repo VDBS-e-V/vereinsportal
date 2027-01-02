@@ -5,7 +5,7 @@
 @endphp
 
 <x-layouts.app title="Nutzer" width="wide">
-    <x-vdbs.layout.page-header title="Nutzer" lead="Konten, Rollen und Zugänge der Mitglieder." :breadcrumb="$crumbs">
+    <x-vdbs.layout.page-header title="Nutzer" :breadcrumb="$crumbs">
         @if ($canManage)
             <x-slot:actions>
                 <x-vdbs.actions.button :href="route('admin.users.create')" icon="plus">Nutzer anlegen</x-vdbs.actions.button>
@@ -29,7 +29,7 @@
 
     @if ($users->isEmpty())
         <x-vdbs.feedback.empty-state title="Keine Nutzer gefunden" icon="search">
-            <p>Zu den gewählten Filtern gibt es keine Konten. Prüfen Sie die Schreibweise oder entfernen Sie Filter.</p>
+            <p>Zu den gewählten Filtern gibt es keine Konten. Prüfen Sie die Schreibweise oder entferne Filter.</p>
             <x-slot:actions><x-vdbs.actions.button variant="secondary" :href="route('admin.users.index')">Filter zurücksetzen</x-vdbs.actions.button></x-slot:actions>
         </x-vdbs.feedback.empty-state>
     @else

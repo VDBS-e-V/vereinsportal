@@ -159,7 +159,7 @@ it('lets the coordination decide only after the deadline, with notifications and
 
     expect($first->fresh()->status)->toBe(ApplicationStatus::Confirmed)->and($second->fresh()->status)->toBe(ApplicationStatus::Declined);
 
-    $this->actingAs($coordination)->get(route('seminars.show', $seminar))->assertOk()->assertSee('Interessenbekundungen')->assertSee($a->person->fullName());
+    $this->actingAs($coordination)->get(route('seminars.show', [$seminar, 'team']))->assertOk()->assertSee('Interessenbekundungen')->assertSee($a->person->fullName());
 
     foreach (AuditEntry::query()->where('event', 'seminar.team_decided')->get() as $entry) {
         expect(json_encode($entry->context, JSON_UNESCAPED_UNICODE))->not->toContain($a->person->fullName())->not->toContain($a->email);
@@ -185,7 +185,7 @@ it('shows age, gender, competences, experience and the team composition to the c
     SeminarApplication::query()->create(['seminar_id' => $seminar->id, 'user_id' => $a->id, 'status' => ApplicationStatus::Confirmed, 'wants_lead' => true]);
     SeminarApplication::query()->create(['seminar_id' => $seminar->id, 'user_id' => $b->id, 'status' => ApplicationStatus::Confirmed]);
 
-    $this->actingAs($coordination)->get(route('seminars.show', $seminar))->assertOk()
+    $this->actingAs($coordination)->get(route('seminars.show', [$seminar, 'team']))->assertOk()
         ->assertSee('30 Jahre')->assertSee('22 Jahre')->assertSee('weiblich')->assertSee('männlich')
         ->assertSee('Drei Jahre SV-Beratung')->assertSee('1 Seminar(e) im Portal')->assertSee('möchte leiten')
         ->assertSee('Zusammensetzung des Teams')->assertSee('Durchschnittsalter')->assertSee('26 Jahre')
@@ -198,7 +198,7 @@ it('shows missing competences in the team composition', function () {
     TeamProfile::query()->create(['user_id' => $a->id, 'competences' => ['moderation']]);
     SeminarApplication::query()->create(['seminar_id' => $seminar->id, 'user_id' => $a->id, 'status' => ApplicationStatus::Confirmed]);
 
-    $this->actingAs(taUser(RoleKey::Coordination))->get(route('seminars.show', $seminar))->assertSee('Medien und digitale Beteiligung: fehlt');
+    $this->actingAs(taUser(RoleKey::Coordination))->get(route('seminars.show', [$seminar, 'team']))->assertSee('Medien und digitale Beteiligung: fehlt');
 });
 
 it('keeps internal notes on interest declarations with the coordination', function () {
@@ -264,7 +264,7 @@ it('warns about overlaps with confirmed seminars of the applicant', function () 
     $this->actingAs($team)->get(route('seminar-applications.index'))->assertOk()->assertSee('überschneidet sich mit Ihrem bestätigten Seminar „Schon zugesagt“', false);
 
     SeminarApplication::query()->create(['seminar_id' => $other->id, 'user_id' => $team->id, 'status' => ApplicationStatus::Applied]);
-    $this->actingAs(taUser(RoleKey::Coordination))->get(route('seminars.show', $other))->assertSee('Überschneidung: Schon zugesagt');
+    $this->actingAs(taUser(RoleKey::Coordination))->get(route('seminars.show', [$other, 'team']))->assertSee('Überschneidung: Schon zugesagt');
 });
 
 it('offers a calendar file with the confirmed seminars only', function () {
@@ -351,7 +351,7 @@ it('suggests a team by competences, leadership and experience, skips overlaps an
     expect(collect($suggestion['picks'])->pluck('application.user_id')->all())->toBe([$a->id, $b->id])->and($suggestion['slots'])->toBe(2)->and($suggestion['conflicts'])->toBe(1);
     expect($suggestion['picks'][0]['reasons'])->toContain('deckt gesuchte Kompetenz ab: Moderation und Gesprächsführung');
 
-    $this->actingAs($coordination)->get(route('seminars.show', $seminar))->assertOk()->assertSee('Teamvorschlag für 2 offene')->assertSee('Vorschlag übernehmen');
+    $this->actingAs($coordination)->get(route('seminars.show', [$seminar, 'team']))->assertOk()->assertSee('Teamvorschlag für 2 offene')->assertSee('Vorschlag übernehmen');
 
     $this->actingAs(taUser(RoleKey::Team))->post(route('seminars.team.suggestion', $seminar))->assertForbidden();
 

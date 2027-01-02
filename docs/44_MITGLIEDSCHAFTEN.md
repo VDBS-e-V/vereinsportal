@@ -42,6 +42,24 @@ Verwaltung und **nicht** im allgemeinen Protokoll (`docs/42_PROTOKOLL.md`); jede
   E-Mail mit Link zum Antrag, **ohne personenbezogene Daten**. Unbestätigte Fremdanträge, Dubletten und manuell erfasste Mitgliedschaften lösen
   nichts aus. Abschaltbar mit `MEMBERSHIP_NOTIFY_BOARD=false`.
 
+## Import und Export (CSV)
+
+Beide Wege liegen im Bereich Vorstand, Seite **Mitgliedschaften**; Berechtigung wie oben (nur Vorstand).
+
+- **Import** (`/vorstand/mitgliedschaften/import`, Recht `memberships.manage`): Bestehende Mitgliedschaften aus einer Liste übernehmen,
+  als Datei (CSV, Trennzeichen `;` oder `,`, UTF-8 oder Windows-1252) oder eingefügt. Die Vorlage hat die Spalten
+  **Vorname** und **Nachname** (Pflicht), Geburtsdatum, E-Mail, Beitritt, Austritt, Notiz. Datumsangaben als TT.MM.JJJJ.
+  Ohne Beitritt entsteht ein **Antrag**, mit Beitritt eine **aufgenommene** Mitgliedschaft, mit Austritt zusätzlich der eingetragene Austritt
+  (wie bei der manuellen Erfassung). Höchstens 2.000 Einträge, Datei bis 2 MB. Erst die **Vorschau**, dann der Import; alles oder nichts.
+  Eine Dublette (gleicher Name mit Geburtsdatum oder gleiche E-Mail innerhalb der Liste oder zu einer beantragten bzw. laufenden Mitgliedschaft)
+  ist ein Fehler und stoppt den Import, sie wird nicht still übersprungen.
+  Importierte Mitgliedschaften haben **kein Dokument**; Dokumente werden je Mitgliedschaft nachträglich hochgeladen.
+- **Export** (`/vorstand/mitgliedschaften/export`, Recht `memberships.view`): Die Liste mit den gerade gewählten Filtern und der Sortierung
+  als CSV (Vorname, Nachname, Geburtsdatum, E-Mail, Status, Antrag am, Mitglied seit, Austritt zum, Quelle). Zellen mit Formelzeichen
+  (`= + - @`) werden entschärft. Das Protokoll vermerkt nur die Anzahl („Mitgliedschaften exportiert“ bzw. „importiert“), keine Namen.
+
+Die Dateien enthalten personenbezogene Daten: nur herunterladen, wenn es nötig ist, und nicht in Mails oder Chats weitergeben.
+
 ## Ablauf und Status
 
 | Status | Bedeutung | Übergänge |

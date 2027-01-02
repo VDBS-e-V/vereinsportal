@@ -57,7 +57,7 @@ it('creates a link that is shown once, stores only the hash and shuts down the o
     $seminar = tiSeminar();
     $coordination = tiUser();
 
-    $response = $this->actingAs($coordination)->post(route('seminars.team.invite.create', $seminar))->assertRedirect(route('seminars.show', $seminar))->assertSessionHas('invite_link');
+    $response = $this->actingAs($coordination)->post(route('seminars.team.invite.create', $seminar))->assertRedirect(route('seminars.show', [$seminar, 'team']))->assertSessionHas('invite_link');
     $link = session('invite_link');
     $token = basename(parse_url($link, PHP_URL_PATH));
 
@@ -66,7 +66,7 @@ it('creates a link that is shown once, stores only the hash and shuts down the o
 
     $this->post(route('seminars.team.invite.create', $seminar));
     expect(SeminarTeamInvite::query()->valid()->count())->toBe(1)->and(app(TeamInvites::class)->seminarFor($token))->toBeNull();
-    $this->get(route('seminars.show', $seminar))->assertOk()->assertSee('Bewerbungslink');
+    $this->get(route('seminars.show', [$seminar, 'team']))->assertOk()->assertSee('Bewerbungslink');
 });
 
 it('keeps the link management for people who manage seminars', function () {
@@ -186,7 +186,7 @@ it('informs the whole team with an overview and shows contact data only with con
     $this->actingAs($coordination)->get(route('seminars.team.info', $seminar))->assertOk()->assertSee('Mia Mit')->assertSee('Otto Ohne')->assertSee('data-vdbs-select-all="team-info-form"', false);
 
     $ids = SeminarApplication::query()->pluck('id')->all();
-    $this->post(route('seminars.team.info.send', $seminar), ['application_ids' => $ids, 'extra_text' => 'Treffpunkt: Haupteingang'])->assertRedirect(route('seminars.show', $seminar))->assertSessionHas('success');
+    $this->post(route('seminars.team.info.send', $seminar), ['application_ids' => $ids, 'extra_text' => 'Treffpunkt: Haupteingang'])->assertRedirect(route('seminars.show', [$seminar, 'team']))->assertSessionHas('success');
 
     Mail::assertSent(SeminarTeamInfoMail::class, 3);
     Mail::assertSent(SeminarTeamInfoMail::class, function (SeminarTeamInfoMail $mail): bool {
@@ -240,7 +240,7 @@ it('keeps the team information for people who manage seminars and needs a team',
     $seminar = tiSeminar();
 
     $this->actingAs(tiUser(RoleKey::Team))->get(route('seminars.team.info', $seminar))->assertForbidden();
-    $this->actingAs(tiUser())->get(route('seminars.team.info', $seminar))->assertRedirect(route('seminars.show', $seminar));
+    $this->actingAs(tiUser())->get(route('seminars.team.info', $seminar))->assertRedirect(route('seminars.show', [$seminar, 'team']));
 });
 
 it('prunes unconfirmed, withdrawn and finished applications and keeps the rest', function () {

@@ -82,7 +82,7 @@ it('puts the editor on the content fields and nowhere on plain fields', function
     $this->actingAs($staff)->get(route('articles.admin.create'))->assertOk()->assertSee('data-vdbs-richtext=', false);
     $this->actingAs($staff)->get(route('pages.admin.edit', 'datenschutz'))->assertOk()->assertSee('data-vdbs-richtext=', false)->assertSee(url('vendor/tinymce'), false);
     $this->actingAs($coordination)->get(route('events.admin.create'))->assertOk()->assertSee('data-vdbs-richtext=', false);
-    $this->actingAs($coordination)->get(route('seminars.create'))->assertOk()->assertSee('data-vdbs-richtext=', false);
+    $this->actingAs($coordination)->get(route('seminars.create', 3))->assertOk()->assertSee('data-vdbs-richtext=', false);
     $this->actingAs($coordination)->get(route('partners.edit', $partner))->assertOk()->assertSee('data-vdbs-richtext=', false);
 
     $this->get(route('portal.contact'))->assertOk()->assertDontSee('data-vdbs-richtext', false);
@@ -157,7 +157,9 @@ it('sends event messages as formatted and sanitized mail', function () {
 
 it('shows seminar and school notes formatted and exports plain text', function () {
     $coordination = rtUser(RoleKey::Coordination);
-    $partner = Partner::factory()->create(['name' => 'Rosa-Luxemburg-Schule']);
+    $ownCoordination = \App\Modules\Partners\Models\Coordination::factory()->create();
+    $ownCoordination->members()->attach($coordination);
+    $partner = Partner::factory()->create(['name' => 'Rosa-Luxemburg-Schule', 'status' => 'active', 'coordination_id' => $ownCoordination->id]);
 
     $this->actingAs($coordination)->post(route('seminars.store'), ['title' => 'SV-Tage Herbst', 'type' => 'sv_days', 'partner_id' => $partner->id, 'notes' => '<p>Erstes Gespräch <em>im Mai</em></p><script>x</script>'])->assertSessionHasNoErrors();
     $seminar = Seminar::query()->firstOrFail();
@@ -165,7 +167,7 @@ it('shows seminar and school notes formatted and exports plain text', function (
     expect($seminar->notes)->toBe('<p>Erstes Gespräch <em>im Mai</em></p>');
     $this->actingAs($coordination)->get(route('seminars.show', $seminar))->assertOk()->assertSee('<em>im Mai</em>', false);
 
-    $this->actingAs($coordination)->put(route('partners.update', $partner), ['name' => 'Rosa-Luxemburg-Schule', 'status' => 'active', 'notes' => '<p>Gute <strong>Zusammenarbeit</strong></p>'])->assertSessionHasNoErrors();
+    $this->actingAs($coordination)->put(route('partners.update', $partner), ['name' => 'Rosa-Luxemburg-Schule', 'status' => 'active', 'coordination_id' => $ownCoordination->id, 'notes' => '<p>Gute <strong>Zusammenarbeit</strong></p>'])->assertSessionHasNoErrors();
     $this->actingAs($coordination)->get(route('partners.show', $partner))->assertSee('<strong>Zusammenarbeit</strong>', false);
 
     $csv = $this->actingAs($coordination)->get(route('partners.export'))->assertOk()->streamedContent();

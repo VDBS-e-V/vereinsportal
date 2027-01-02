@@ -46,8 +46,8 @@ it('shows the sums of forms on the seminar page only to those who may see forms 
     $seminar = Seminar::factory()->create(['status' => SeminarStatus::Scheduled]);
     FormApplication::query()->create(['number' => 'E-2026-0001', 'type' => 'expense', 'applicant_name' => 'Geheime Person', 'seminar_id' => $seminar->id, 'status' => 'submitted', 'total_cents' => 4500, 'purpose' => 'x']);
 
-    $this->actingAs(ovUser(RoleKey::AdministrationStaff))->get(route('seminars.show', $seminar))->assertOk()->assertSee('Kostenerstattungen zu diesem Seminar')->assertSee('45,00')->assertDontSee('Geheime Person');
-    $this->actingAs(ovUser(RoleKey::Coordination))->get(route('seminars.show', $seminar))->assertOk()->assertDontSee('Kostenerstattungen zu diesem Seminar');
+    $this->actingAs(ovUser(RoleKey::AdministrationStaff))->get(route('seminars.show', [$seminar, 'auswertung']))->assertOk()->assertSee('Kostenerstattungen zu diesem Seminar')->assertSee('45,00')->assertDontSee('Geheime Person');
+    $this->actingAs(ovUser(RoleKey::Coordination))->get(route('seminars.show', [$seminar, 'auswertung']))->assertOk()->assertDontSee('Kostenerstattungen zu diesem Seminar');
 });
 
 it('mentions reimbursements and contracts in the default privacy text', function () {

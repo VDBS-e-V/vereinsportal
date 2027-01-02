@@ -6,7 +6,7 @@
     <x-vdbs.layout.page-header title="Vorlagen" :lead="'Wiederkehrende Aufgaben im Projekt „'.$project->name.'“: Eine Vorlage legt Titel, Beschreibung, Priorität, Fälligkeit, Labels und Unteraufgaben mit einem Klick an.'" :breadcrumb="$crumbs" />
 
     @if ($templates->isEmpty())
-        <x-vdbs.feedback.empty-state title="Noch keine Vorlagen" icon="clipboard-list"><p>@if ($canManage)Legen Sie unten die erste Vorlage an oder speichern Sie eine bestehende Aufgabe als Vorlage.@else Die Verwaltenden des Projekts legen Vorlagen an.@endif</p></x-vdbs.feedback.empty-state>
+        <x-vdbs.feedback.empty-state title="Noch keine Vorlagen" icon="clipboard-list"><p>@if ($canManage)Leg unten die erste Vorlage an oder speichere eine bestehende Aufgabe als Vorlage.@else Die Verwaltenden des Projekts legen Vorlagen an.@endif</p></x-vdbs.feedback.empty-state>
     @else
         <form id="templates-form" method="post" action="{{ route('tasks.templates.destroy-many', $project) }}">
             @csrf

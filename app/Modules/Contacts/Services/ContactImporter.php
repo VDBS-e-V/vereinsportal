@@ -210,7 +210,7 @@ final class ContactImporter
                         } elseif ($title !== '') {
                             fclose($handle);
 
-                            return ['error' => 'Unbekannte Spalte „'.trim((string) $record[$index]).'“. Erlaubt sind E-Mail, Vorname, Nachname und Telefon. Laden Sie die Vorlage herunter.'];
+                            return ['error' => 'Unbekannte Spalte „'.trim((string) $record[$index]).'“. Erlaubt sind E-Mail, Vorname, Nachname und Telefon. Lade die Vorlage herunter.'];
                         }
                     }
 

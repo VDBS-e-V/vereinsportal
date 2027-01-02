@@ -34,14 +34,14 @@ class ContractorProfileController extends Controller
             return back()->withInput()->with('error', $exception->getMessage());
         }
 
-        return redirect()->route('contractor.edit')->with('success', 'Ihre Vertragsdaten wurden gespeichert.');
+        return redirect()->route('contractor.edit')->with('success', 'deine Vertragsdaten wurden gespeichert.');
     }
 
     public function destroy(): RedirectResponse
     {
         $this->profiles->delete($this->user());
 
-        return redirect()->route('contractor.edit')->with('success', 'Ihre Vertragsdaten wurden gelöscht.');
+        return redirect()->route('contractor.edit')->with('success', 'deine Vertragsdaten wurden gelöscht.');
     }
 
     private function user(): User

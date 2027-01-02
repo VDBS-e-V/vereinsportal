@@ -4,21 +4,21 @@
 @endphp
 
 <x-layouts.app title="Mitglieder" width="medium">
-    <x-vdbs.layout.page-header title="Mitgliederbereich" lead="Ihre Mitgliedschaft, die Satzung und alles, was Sie als Mitglied brauchen." :breadcrumb="$crumbs" />
+    <x-vdbs.layout.page-header title="Mitgliederbereich" :breadcrumb="$crumbs" />
 
     @include('portal._tasks', ['area' => \App\Support\PortalAreas::Mitglieder])
 
 
     <section aria-labelledby="membership-heading">
-        <h2 id="membership-heading" style="font-size:var(--font-size-h3)">Ihre Mitgliedschaft</h2>
+        <h2 id="membership-heading" style="font-size:var(--font-size-h3)">deine Mitgliedschaft</h2>
 
         @if ($membership)
             <p>Status: <strong>{{ $state->label() }}</strong>@if ($membership->starts_on), Mitglied seit {{ $membership->starts_on->format('d.m.Y') }}@endif. <a href="{{ route('member.membership') }}">Alle Angaben zur Mitgliedschaft</a></p>
         @else
-            <p>Zu Ihrem Konto ist keine Mitgliedschaft hinterlegt.</p>
+            <p>Zu deinem Konto ist keine Mitgliedschaft hinterlegt.</p>
         @endif
 
-        <p>Ihre Kontaktdaten ändern Sie unter <a href="{{ route('account.data') }}">Konto › Stammdaten</a>.</p>
+        <p>deine Kontaktdaten ändern Sie unter <a href="{{ route('account.data') }}">Konto › Stammdaten</a>.</p>
     </section>
 
     <section aria-labelledby="documents-heading" style="margin-top:var(--space-8)">
@@ -50,7 +50,7 @@
 
     <section aria-labelledby="contact-heading" style="margin-top:var(--space-8)">
         <h2 id="contact-heading" style="font-size:var(--font-size-h3)">Fragen und Austritt</h2>
-        <p>Bei Fragen zur Mitgliedschaft, zu Ihren Daten oder zu einem Austritt wenden Sie sich bitte an den Vorstand. Einen Austritt teilen Sie dem Vorstand mit, wie es die Satzung vorsieht.</p>
+        <p>Bei Fragen zur Mitgliedschaft, zu deinen Daten oder zu einem Austritt wenden dich bitte an den Vorstand. Einen Austritt teilen Sie dem Vorstand mit, wie es die Satzung vorsieht.</p>
         <p><x-vdbs.actions.button :href="route('portal.contact')" icon="mail">Vorstand kontaktieren</x-vdbs.actions.button></p>
     </section>
 </x-layouts.app>

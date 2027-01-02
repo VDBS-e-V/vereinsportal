@@ -13,7 +13,7 @@ final class TeamOnboardingReminderMail extends Mailable
 
     public function envelope(): Envelope
     {
-        return new Envelope(subject: 'Erinnerung: Ihre Einarbeitung als Teamende im VDBS');
+        return new Envelope(subject: 'Erinnerung: deine Einarbeitung als Teamende im VDBS');
     }
 
     public function content(): Content

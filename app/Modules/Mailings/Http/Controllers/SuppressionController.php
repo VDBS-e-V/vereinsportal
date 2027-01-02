@@ -36,7 +36,7 @@ class SuppressionController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
-        $data = $request->validate(['email' => ['required', 'email', 'max:190'], 'note' => ['nullable', 'string', 'max:250']], ['email.required' => 'Bitte geben Sie eine E-Mail-Adresse ein.', 'email.email' => 'Bitte geben Sie eine gültige E-Mail-Adresse ein.']);
+        $data = $request->validate(['email' => ['required', 'email', 'max:190'], 'note' => ['nullable', 'string', 'max:250']], ['email.required' => 'Bitte gib eine E-Mail-Adresse ein.', 'email.email' => 'Bitte gib eine gültige E-Mail-Adresse ein.']);
 
         $this->suppressions->suppress($data['email'], MailSuppression::MANUAL, $data['note'] ?? null, $this->user());
 

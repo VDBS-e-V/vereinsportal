@@ -1,9 +1,9 @@
-<x-account.shell title="Mein Profil" current="profile" lead="So erscheint Ihr Profil für andere. Bearbeiten und Sichtbarkeit finden Sie im Menü Profil.">
+<x-account.shell title="Mein Profil" current="profile" lead="So erscheint dein Profil für andere. Bearbeiten und Sichtbarkeit finde im Menü Profil.">
     <x-slot:meta><x-vdbs.data.badge tone="neutral">{{ $completeness }} % vollständig</x-vdbs.data.badge></x-slot:meta>
 
     @php
         $views = [
-            ['title' => 'Für Sie selbst', 'hint' => 'Ihre vollständige Ansicht.', 'shown' => $mine],
+            ['title' => 'Für Sie selbst', 'hint' => 'deine vollständige Ansicht.', 'shown' => $mine],
             ['title' => 'Für angemeldete Portalnutzer', 'hint' => 'So sehen es Personen mit einem Konto im Portal.', 'shown' => $asPortal],
             ['title' => 'Für die Öffentlichkeit', 'hint' => 'So sieht es jeder ohne Anmeldung.', 'shown' => $asPublic],
         ];

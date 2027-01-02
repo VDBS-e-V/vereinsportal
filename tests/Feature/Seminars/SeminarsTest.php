@@ -6,6 +6,8 @@ use App\Modules\AccessGovernance\Enums\RoleKey;
 use App\Modules\AccessGovernance\Models\Role;
 use App\Modules\AccessGovernance\Models\RoleAssignment;
 use App\Modules\Audit\Models\AuditEntry;
+use App\Modules\Partners\Enums\PartnerStatus;
+use App\Modules\Partners\Models\Coordination;
 use App\Modules\Partners\Models\Partner;
 use App\Modules\People\Models\Person;
 use App\Modules\Seminars\Enums\SeminarEventType;
@@ -42,6 +44,23 @@ function smForm(Partner $partner, array $overrides = []): array
     return $overrides + ['title' => 'SV-Tage Herbst', 'type' => 'sv_days', 'partner_id' => $partner->id, 'grade_level' => 'Klasse 7 bis 10', 'expected_participants' => '45', 'notes' => 'Erstes Gespräch im Mai'];
 }
 
+/** Koordinationsnutzer, der einer Koordination angehört (nur deren Schulen sind wählbar). */
+function smCoordinator(): User
+{
+    $user = smUser(RoleKey::Coordination);
+    Coordination::factory()->create()->members()->attach($user);
+
+    return $user;
+}
+
+/** Partnerschule der Koordination des Nutzers, aktiv. */
+function smSchool(User $coordinator, array $attributes = []): Partner
+{
+    $coordination = Coordination::query()->whereHas('members', fn ($members) => $members->whereKey($coordinator->id))->firstOrFail();
+
+    return Partner::factory()->create($attributes + ['coordination_id' => $coordination->id, 'status' => PartnerStatus::Active]);
+}
+
 function smSession(Seminar $seminar): void
 {
     app(SeminarAdministration::class)->addSession($seminar, ['date' => now()->addMonth()->toDateString(), 'start' => '09:00', 'end' => '15:00'], smUser(RoleKey::Coordination));
@@ -75,8 +94,8 @@ it('shows the seminar pages in the area Koordination', function () {
 // ---------- Anlegen und Bearbeiten ----------
 
 it('creates a seminar for a school with the creator and a history entry', function () {
-    $coordinator = smUser(RoleKey::Coordination);
-    $partner = Partner::factory()->create(['name' => 'Anne-Frank-Schule']);
+    $coordinator = smCoordinator();
+    $partner = smSchool($coordinator, ['name' => 'Anne-Frank-Schule']);
 
     $this->actingAs($coordinator)->post(route('seminars.store'), smForm($partner))->assertSessionHasNoErrors();
 
@@ -95,9 +114,10 @@ it('creates a seminar for a school with the creator and a history entry', functi
 });
 
 it('preselects the school from the school page link', function () {
-    $partner = Partner::factory()->create(['name' => 'Vorauswahlschule']);
+    $coordinator = smCoordinator();
+    $partner = smSchool($coordinator, ['name' => 'Vorauswahlschule']);
 
-    $this->actingAs(smUser(RoleKey::Coordination))->get(route('seminars.create', ['schule' => $partner->id]))
+    $this->actingAs($coordinator)->get(route('seminars.create', ['schule' => $partner->id]))
         ->assertOk()->assertSee('<option value="'.$partner->id.'" selected>', false);
 
     $this->get(route('partners.show', $partner))->assertSee(route('seminars.create', ['schule' => $partner->id]), false);
@@ -117,12 +137,12 @@ it('validates the seminar form', function () {
 });
 
 it('edits a seminar and records only the changed field names', function () {
-    $coordinator = smUser(RoleKey::Coordination);
-    $partner = Partner::factory()->create();
+    $coordinator = smCoordinator();
+    $partner = smSchool($coordinator);
     $seminar = Seminar::factory()->create(['partner_id' => $partner->id, 'title' => 'Alt', 'type' => 'sv_days']);
 
     $this->actingAs($coordinator)->get(route('seminars.edit', $seminar))->assertOk()->assertSee('Alt');
-    $this->put(route('seminars.update', $seminar), smForm($partner, ['title' => 'Neu', 'type' => 'coaching']))->assertSessionHasNoErrors();
+    $this->put(route('seminars.edit.step', [$seminar, 1]), smForm($partner, ['title' => 'Neu', 'type' => 'coaching']))->assertSessionHasNoErrors();
 
     $fresh = $seminar->fresh();
     expect($fresh->title)->toBe('Neu')->and($fresh->type->value)->toBe('coaching');
@@ -131,7 +151,7 @@ it('edits a seminar and records only the changed field names', function () {
     expect($entry->context['felder'])->toContain('title')->toContain('type')->not->toContain('notes_text');
 
     $count = AuditEntry::query()->where('event', 'seminar.updated')->count();
-    $this->put(route('seminars.update', $seminar), smForm($partner, ['title' => 'Neu', 'type' => 'coaching']));
+    $this->put(route('seminars.edit.step', [$seminar, 1]), smForm($partner, ['title' => 'Neu', 'type' => 'coaching']));
     expect(AuditEntry::query()->where('event', 'seminar.updated')->count())->toBe($count);
 });
 
@@ -186,9 +206,10 @@ it('adds and removes sessions with the history', function () {
     $session = $seminar->sessions()->firstOrFail();
     expect($session->starts_at->format('H:i'))->toBe('09:00')->and($session->ends_at->format('H:i'))->toBe('15:30')->and($session->location)->toBe('Aula');
 
-    $this->get(route('seminars.show', $seminar))->assertSee('15:30')->assertSee('Aula')->assertSee('Termin hinzugefügt');
+    $this->get(route('seminars.show', [$seminar, 'termine']))->assertSee('15:30')->assertSee('Aula');
+    $this->get(route('seminars.show', [$seminar, 'verlauf']))->assertSee('Termin hinzugefügt');
 
-    $this->delete(route('seminars.sessions.destroy', [$seminar, $session]))->assertRedirect(route('seminars.show', $seminar));
+    $this->delete(route('seminars.sessions.destroy', [$seminar, $session]))->assertRedirect(route('seminars.show', [$seminar, 'termine']));
     expect($seminar->sessions()->count())->toBe(0)
         ->and($seminar->events()->where('type', 'session_removed')->exists())->toBeTrue();
 });
@@ -273,20 +294,42 @@ it('adds notes to the history', function () {
     $this->post(route('seminars.note', $seminar), ['note' => 'Rückruf am Montag'])->assertSessionHasNoErrors();
     $this->post(route('seminars.note', $seminar), ['note' => ''])->assertSessionHasErrors('note');
 
-    $this->get(route('seminars.show', $seminar))->assertSee('Rückruf am Montag');
+    $this->get(route('seminars.show', [$seminar, 'verlauf']))->assertSee('Rückruf am Montag');
 });
 
 it('saves the honorarium as an amount on the seminar and refuses unclear amounts', function () {
-    $this->actingAs(smUser(RoleKey::Coordination));
-    $partner = Partner::factory()->create();
+    $coordinator = smCoordinator();
+    $this->actingAs($coordinator);
+    $partner = smSchool($coordinator);
     $seminar = Seminar::factory()->create(['partner_id' => $partner->id]);
 
-    $this->put(route('seminars.update', $seminar), smForm($partner, ['honorarium' => '150,00', 'leader_rate' => '25']))->assertSessionHasNoErrors();
+    $this->put(route('seminars.edit.step', [$seminar, 2]), smForm($partner, ['honorarium' => '150,00', 'leader_rate' => '25']))->assertSessionHasNoErrors();
     expect($seminar->fresh()->honorarium_cents)->toBe(15000)->and($seminar->fresh()->leader_rate_cents)->toBe(2500);
 
-    $this->put(route('seminars.update', $seminar), smForm($partner, ['honorarium' => 'viel']))->assertSessionHasErrors('honorarium');
+    $this->put(route('seminars.edit.step', [$seminar, 2]), smForm($partner, ['honorarium' => 'viel']))->assertSessionHasErrors('honorarium');
     expect($seminar->fresh()->honorarium_cents)->toBe(15000);
 
-    $this->put(route('seminars.update', $seminar), smForm($partner, ['honorarium' => '']))->assertSessionHasNoErrors();
+    $this->put(route('seminars.edit.step', [$seminar, 2]), smForm($partner, ['honorarium' => '']))->assertSessionHasNoErrors();
     expect($seminar->fresh()->honorarium_cents)->toBeNull();
+});
+
+it('edits a seminar on three subpages and keeps the other pages values', function () {
+    $coordinator = smCoordinator();
+    $partner = smSchool($coordinator);
+    $seminar = Seminar::factory()->create(['partner_id' => $partner->id, 'title' => 'Bleibt', 'type' => 'sv_days', 'honorarium_cents' => 15000]);
+
+    foreach ([1, 2, 3] as $step) {
+        $this->actingAs($coordinator)->get(route('seminars.edit', [$seminar, $step]))->assertOk()
+            ->assertSee('Schule und Leistung')->assertSee('Details und Honorar');
+    }
+
+    $this->actingAs($coordinator)->put(route('seminars.edit.step', [$seminar, 3]), ['notes' => 'Nur die Notiz'])->assertSessionHasNoErrors();
+
+    $fresh = $seminar->fresh();
+    expect($fresh->notes)->toBe('Nur die Notiz')
+        ->and($fresh->title)->toBe('Bleibt')
+        ->and($fresh->honorarium_cents)->toBe(15000);
+
+    $this->actingAs($coordinator)->put(route('seminars.edit.step', [$seminar, 1]), ['title' => '', 'type' => 'coaching'])->assertSessionHasErrors('title');
+    expect($seminar->fresh()->title)->toBe('Bleibt');
 });

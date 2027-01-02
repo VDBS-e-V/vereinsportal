@@ -156,7 +156,7 @@ class ProjectController extends Controller
             'role_key' => ['nullable', Rule::in(self::ROLES)],
             'managers' => ['nullable', 'array'], 'managers.*' => ['integer'],
             'members' => ['nullable', 'array'], 'members.*' => ['integer'],
-        ], ['name.required' => 'Bitte geben Sie dem Projekt einen Namen.']);
+        ], ['name.required' => 'Bitte gib dem Projekt einen Namen.']);
     }
 
     /**

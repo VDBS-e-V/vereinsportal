@@ -3,10 +3,10 @@
 @endphp
 
 <x-layouts.app title="Antrag eingegangen" width="medium">
-    <x-vdbs.layout.page-header title="Vielen Dank für Ihren Antrag" :breadcrumb="$crumbs" />
+    <x-vdbs.layout.page-header title="Vielen Dank für deinen Antrag" :breadcrumb="$crumbs" />
 
     <x-vdbs.feedback.alert variant="success">
-        Wir haben Ihren Antrag auf Zugang zum Portal erhalten. Die Geschäftsstelle prüft ihn. Wenn er angenommen wird, bekommen Sie eine E-Mail mit einem Link, über den Sie Ihr Passwort festlegen. Eine Eingangsbestätigung geht an die angegebene Adresse.
+        Wir haben deinen Antrag auf Zugang zum Portal erhalten. Die Geschäftsstelle prüft ihn. Wenn er angenommen wird, bekommen Sie eine E-Mail mit einem Link, über den Sie dein Passwort festlegen. Eine Eingangsbestätigung geht an die angegebene Adresse.
     </x-vdbs.feedback.alert>
 
     <p style="margin-top:var(--space-6)">

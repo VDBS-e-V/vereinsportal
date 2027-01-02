@@ -56,13 +56,15 @@ class AccessRequestAdminController extends Controller
         ]);
     }
 
-    public function show(AccessRequest $accessRequest): View
+    public function show(Request $request, AccessRequest $accessRequest): View
     {
         $accessRequest->load(['files', 'decidedBy.person', 'user']);
 
         return view('access-requests.show', [
             'accessRequest' => $accessRequest,
-            'roleOptions' => [RoleKey::Team->value => RoleKey::Team->label()],
+            'roleOptions' => collect(AccessRequests::approvalRoles($this->actor($request)))
+                ->mapWithKeys(fn (RoleKey $role): array => [$role->value => $role->label()])
+                ->all(),
             'canManage' => Gate::allows('access_requests.manage'),
         ]);
     }
@@ -76,13 +78,19 @@ class AccessRequestAdminController extends Controller
 
     public function approve(Request $request, AccessRequest $accessRequest): RedirectResponse
     {
+        $actor = $this->actor($request);
+        $allowed = array_map(fn (RoleKey $role): string => $role->value, AccessRequests::approvalRoles($actor));
+
         $data = $request->validate([
-            'role' => ['nullable', Rule::in([RoleKey::Team->value])],
+            'roles' => ['nullable', 'array'],
+            'roles.*' => ['string', Rule::in($allowed)],
             'note' => ['nullable', 'string', 'max:500'],
-        ], ['role.in' => 'Bitte wählen Sie eine Rolle aus der Liste.']);
+        ], ['roles.*.in' => 'Bitte wählen Sie Rollen aus der Liste.']);
+
+        $roles = array_map(fn (string $role): RoleKey => RoleKey::from($role), array_values(array_unique($data['roles'] ?? [])));
 
         try {
-            $this->requests->approve($accessRequest, $this->actor($request), filled($data['role'] ?? null) ? RoleKey::from($data['role']) : null, $data['note'] ?? null);
+            $this->requests->approve($accessRequest, $actor, $roles, $data['note'] ?? null);
         } catch (DomainException $exception) {
             return redirect()->route('access-requests.show', $accessRequest)->with('warning', $exception->getMessage());
         }

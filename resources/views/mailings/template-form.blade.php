@@ -5,7 +5,7 @@
 @endphp
 
 <x-layouts.app :title="$pageTitle" width="wide">
-    <x-vdbs.layout.page-header :title="$editing ? 'Vorlage bearbeiten' : 'Neue Vorlage'" lead="Betreff und Text mit Platzhaltern. Beim Schreiben eines Rundschreibens lässt sich die Vorlage übernehmen und frei ändern." :breadcrumb="$crumbs">
+    <x-vdbs.layout.page-header :title="$editing ? 'Vorlage bearbeiten' : 'Neue Vorlage'" :breadcrumb="$crumbs">
         @if ($editing)
             <x-slot:actions>
                 <x-vdbs.actions.button variant="danger" icon="trash-2" data-vdbs-dialog-open="delete-template">Löschen</x-vdbs.actions.button>

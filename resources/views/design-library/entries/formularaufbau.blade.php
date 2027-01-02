@@ -2,7 +2,7 @@
 
 <h2>Fehlerübersicht</h2>
 <div class="vdbs-library-demo">
-    <x-vdbs.forms.error-summary :focus="false" :errors="['email' => 'Bitte geben Sie eine gültige E-Mail-Adresse ein.', 'role' => 'Bitte wählen Sie eine Rolle.', 'accept' => 'Bitte stimmen Sie den Bedingungen zu.']" />
+    <x-vdbs.forms.error-summary :focus="false" :errors="['email' => 'Bitte gib eine gültige E-Mail-Adresse ein.', 'role' => 'Bitte wählen Sie eine Rolle.', 'accept' => 'Bitte stimmen Sie den Bedingungen zu.']" />
 </div>
 <p>Die Übersicht erhält beim Laden den Fokus und wird vorgelesen (<code>role="alert"</code>). Jede Meldung springt zum Feld. Sie erscheint automatisch, wenn die Seite Validierungsfehler hat.</p>
 

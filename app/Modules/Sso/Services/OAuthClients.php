@@ -299,13 +299,13 @@ final class OAuthClients
         $name = trim((string) ($input['name'] ?? ''));
 
         if ($name === '') {
-            throw new DomainException('Bitte geben Sie der Anbindung einen Namen.');
+            throw new DomainException('Bitte gib der Anbindung einen Namen.');
         }
 
         $uris = collect(preg_split('/\R/', (string) ($input['redirect_uris'] ?? '')) ?: [])->map(fn ($line) => trim((string) $line))->filter()->unique()->values()->all();
 
         if ($uris === []) {
-            throw new DomainException('Bitte geben Sie mindestens eine Umleitungsadresse an.');
+            throw new DomainException('Bitte gib mindestens eine Umleitungsadresse an.');
         }
 
         if (count($uris) > self::MAX_REDIRECTS) {

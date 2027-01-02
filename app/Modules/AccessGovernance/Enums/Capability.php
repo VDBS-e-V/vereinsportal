@@ -146,6 +146,9 @@ enum Capability: string
     /** Systemsteuerung: Zustand ansehen und Aufgaben ausführen (nur Administration). */
     case SystemManage = 'system.manage';
 
+    /** Web Controll: Headers (Menüs), Footer, Sperren von Bereichen und Seiten, Wartungsmodus und Anmeldesperren (nur Administration). */
+    case WebManage = 'web.manage';
+
     /** Protokoll ansehen und exportieren. */
     case AuditView = 'audit.view';
 

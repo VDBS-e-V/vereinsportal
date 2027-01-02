@@ -30,7 +30,7 @@
 
     @if ($rows->isEmpty())
         <x-vdbs.feedback.empty-state title="Keine Fragen" icon="message-square">
-            <p>Dieses Formular hat noch keine Fragen. Legen Sie unten die erste an.</p>
+            <p>Dieses Formular hat noch keine Fragen. Leg unten die erste an.</p>
         </x-vdbs.feedback.empty-state>
     @else
         <x-vdbs.data.table caption="Fragen" :columns="[['key' => 'position', 'label' => 'Platz'], ['key' => 'group', 'label' => 'Gruppe'], ['key' => 'text', 'label' => 'Frage'], ['key' => 'type', 'label' => 'Typ'], ['key' => 'required', 'label' => 'Pflicht'], ['key' => 'answers', 'label' => 'Angaben'], ['key' => 'actions', 'label' => 'Aktion']]">

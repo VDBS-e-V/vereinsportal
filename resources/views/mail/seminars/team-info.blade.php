@@ -6,7 +6,7 @@
     <p style="margin:0 0 16px;"><strong>Schule:</strong> {{ $seminar->partner->name }}@if ($seminar->partner->city), {{ $seminar->partner->city }}@endif</p>
     @if ($seminar->sessions->isNotEmpty())
         <p style="margin:0 0 16px;"><strong>Termine:</strong></p>
-        <ul>@foreach ($seminar->sessions as $session)<li>{{ $session->period() }}@if ($session->location), {{ $session->location }}@endif</li>@endforeach</ul>
+        <ul>@foreach ($seminar->sessions as $session)<li>{{ $session->period() }}@if ($session->placeName()), {{ $session->placeName() }}@endif</li>@endforeach</ul>
     @endif
     @if ($seminar->location_notes)
         <p style="margin:0 0 16px;"><strong>Ort und Hinweise:</strong> {{ $seminar->location_notes }}</p>
@@ -14,7 +14,7 @@
     @if ($extraText)
         <div style="border-left:3px solid #94a3b8;padding-left:12px;margin:12px 0">{!! nl2br(e($extraText)) !!}</div>
     @endif
-    <p style="margin:0 0 16px;"><strong>Ihr Team:</strong></p>
+    <p style="margin:0 0 16px;"><strong>dein Team:</strong></p>
     <ul>
         @foreach ($team as $member)
             <li>{{ $member['name'] }}@if ($member['email']) – {{ $member['email'] }}@endif @if ($member['phone']), {{ $member['phone'] }}@endif</li>

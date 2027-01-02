@@ -6,7 +6,7 @@
 @if ($rows !== [])
 <section aria-labelledby="contracts-heading" style="margin-top:var(--space-8)">
     <h2 id="contracts-heading" style="font-size:var(--font-size-h3)">Verträge</h2>
-    <p>Dienstleistungsverträge für das bestätigte Team. Das Portal erzeugt sie nur zum Ausdrucken; unterschrieben wird auf Papier an den Seminartagen. Danach legen Sie den Scan hier ab. Fehlende Angaben bleiben als Linie zum Ausfüllen von Hand.</p>
+    <p>Dienstleistungsverträge für das bestätigte Team. Das Portal erzeugt sie nur zum Ausdrucken; unterschrieben wird auf Papier an den Seminartagen. Danach leg den Scan hier ab. Fehlende Angaben bleiben als Linie zum Ausfüllen von Hand.</p>
 
     <x-vdbs.data.table caption="Verträge des Seminars" :columns="[['key' => 'select', 'label' => 'Auswahl', 'selectAll' => 'contracts-form'], ['key' => 'name', 'label' => 'Person'], ['key' => 'number', 'label' => 'Vertrag'], ['key' => 'status', 'label' => 'Status'], ['key' => 'amount', 'label' => 'Vergütung'], ['key' => 'actions', 'label' => 'Aktionen']]">
         @foreach ($rows as $row)

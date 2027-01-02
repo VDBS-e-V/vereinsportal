@@ -201,7 +201,7 @@ it('shows the letters section on the seminar page and in the navigation to those
     [$seminar] = ltSeminar();
     ltTemplate(['${datum}'], 'Vorlage');
 
-    $this->actingAs(ltUser(RoleKey::Coordination))->get(route('seminars.show', $seminar))->assertOk()->assertSee('Schreiben erzeugen');
+    $this->actingAs(ltUser(RoleKey::Coordination))->get(route('seminars.show', [$seminar, 'unterlagen']))->assertOk()->assertSee('Schreiben erzeugen');
     $this->get(route('coordination.home'))->assertOk()->assertSee('Briefvorlagen');
     $this->post(route('letters.generate', $seminar), ['template_id' => 999, 'to' => 'school'])->assertSessionHasErrors('template_id');
 });

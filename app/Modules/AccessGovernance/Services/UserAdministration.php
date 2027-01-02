@@ -35,9 +35,10 @@ final class UserAdministration
      *
      * @param  array{title?: ?string, first_name: string, last_name: string, birth_date: string, email: string}  $data
      */
-    public function create(array $data, User $by, ?RoleKey $role = null): User
+    /** @param  list<RoleKey>  $roles  Rollen, die bei der Anlage vergeben werden (die Berechtigung dafür prüft der Aufrufer). */
+    public function create(array $data, User $by, array $roles = []): User
     {
-        $user = DB::transaction(function () use ($data, $by, $role): User {
+        $user = DB::transaction(function () use ($data, $by, $roles): User {
             $person = Person::query()->create([
                 'title' => $data['title'] ?? null,
                 'first_name' => $data['first_name'],
@@ -53,7 +54,7 @@ final class UserAdministration
                 'status' => UserStatus::PendingVerification,
             ]);
 
-            if ($role !== null) {
+            foreach ($roles as $role) {
                 $roleModel = Role::query()->where('key', $role->value)->first();
 
                 if ($roleModel instanceof Role) {
@@ -65,7 +66,7 @@ final class UserAdministration
         });
 
         $this->invite($user);
-        AuditLog::record(AuditEvent::UserCreated, $by, $user, ['rolle' => $role?->value]);
+        AuditLog::record(AuditEvent::UserCreated, $by, $user, ['rollen' => array_map(fn (RoleKey $role): string => $role->value, $roles)]);
 
         return $user;
     }
@@ -117,7 +118,7 @@ final class UserAdministration
     public function disable(User $user, User $by): void
     {
         if ($user->is($by)) {
-            throw new DomainException('Sie können Ihr eigenes Konto nicht sperren.');
+            throw new DomainException('Sie können dein eigenes Konto nicht sperren.');
         }
 
         if ($user->status !== UserStatus::Active) {

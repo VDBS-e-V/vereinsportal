@@ -3,7 +3,7 @@
 @endphp
 
 <x-layouts.app title="Bildungsreferenten" width="wide">
-    <x-vdbs.layout.page-header title="Übersicht für Bildungsreferenten" lead="Seminare und Veranstaltungen im Überblick. Sie können alles ansehen, ändern kann die Koordination." :breadcrumb="$crumbs">
+    <x-vdbs.layout.page-header title="Übersicht für Bildungsreferenten" :breadcrumb="$crumbs">
         <x-slot:actions>
             <x-vdbs.actions.button variant="secondary" :href="route('seminars.index')" icon="list">Alle Seminare</x-vdbs.actions.button>
             <x-vdbs.actions.button variant="secondary" :href="route('events.admin.index')" icon="calendar">Alle Veranstaltungen</x-vdbs.actions.button>

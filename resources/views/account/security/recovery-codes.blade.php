@@ -7,13 +7,13 @@
 
     <x-vdbs.navigation.stepper label="Einrichtung" :current="2" :steps="['App verbinden und Code bestätigen', 'Wiederherstellungscodes sichern']" />
 
-    <x-vdbs.feedback.alert variant="warning" title="Diese Codes sehen Sie nur jetzt">
+    <x-vdbs.feedback.alert variant="warning" title="Diese Codes sieh nur jetzt">
         Speichern oder drucken Sie sie an einem sicheren Ort, zum Beispiel in einem Passwortmanager. Nach dem Verlassen dieser Seite sind sie nicht mehr abrufbar.
     </x-vdbs.feedback.alert>
 
-    <x-vdbs.data.code-list :codes="$codes" label="Ihre Wiederherstellungscodes" />
+    <x-vdbs.data.code-list :codes="$codes" label="deine Wiederherstellungscodes" />
 
-    <p>Jeder Code funktioniert genau einmal, wenn Ihre App oder Ihr Postfach nicht erreichbar ist.</p>
+    <p>Jeder Code funktioniert genau einmal, wenn deine App oder dein Postfach nicht erreichbar ist.</p>
 
     <x-vdbs.actions.button-group>
         <x-vdbs.actions.button type="button" variant="secondary" icon="printer" onclick="window.print()">Drucken</x-vdbs.actions.button>

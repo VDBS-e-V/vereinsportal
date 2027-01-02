@@ -93,7 +93,7 @@ class TemplateController extends Controller
     public function fromTask(Request $request, Task $task): RedirectResponse
     {
         $this->authorizeManage($task->project);
-        $data = $request->validate(['name' => ['required', 'string', 'max:120', Rule::unique('task_templates', 'name')->where('task_project_id', $task->task_project_id)]], ['name.required' => 'Bitte geben Sie der Vorlage einen Namen.', 'name.unique' => 'Es gibt schon eine Vorlage mit diesem Namen.']);
+        $data = $request->validate(['name' => ['required', 'string', 'max:120', Rule::unique('task_templates', 'name')->where('task_project_id', $task->task_project_id)]], ['name.required' => 'Bitte gib der Vorlage einen Namen.', 'name.unique' => 'Es gibt schon eine Vorlage mit diesem Namen.']);
         $this->templates->fromTask($task, $data['name']);
 
         return redirect()->route('tasks.templates.index', $task->project)->with('success', 'Die Vorlage wurde aus der Aufgabe erstellt.');
@@ -107,7 +107,7 @@ class TemplateController extends Controller
             'title' => ['required', 'string', 'max:200'], 'description' => ['nullable', 'string', 'max:5000'],
             'priority' => ['required', Rule::in(array_keys(Task::PRIORITIES))], 'due_in_days' => ['nullable', 'integer', 'min:0', 'max:3650'],
             'subtasks' => ['nullable', 'string', 'max:5000'], 'labels' => ['nullable', 'array'], 'labels.*' => ['integer'],
-        ], ['name.required' => 'Bitte geben Sie der Vorlage einen Namen.', 'name.unique' => 'Es gibt schon eine Vorlage mit diesem Namen.', 'title.required' => 'Bitte geben Sie den Titel der Aufgabe an.']);
+        ], ['name.required' => 'Bitte gib der Vorlage einen Namen.', 'name.unique' => 'Es gibt schon eine Vorlage mit diesem Namen.', 'title.required' => 'Bitte gib den Titel der Aufgabe an.']);
     }
 
     /**

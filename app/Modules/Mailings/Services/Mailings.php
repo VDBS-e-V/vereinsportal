@@ -414,7 +414,7 @@ final class Mailings
         $sessions = $seminar->sessions->sortBy('starts_at')->values();
         $first = $sessions->first();
 
-        $lines = $sessions->map(fn ($session): string => e($session->period()).($session->location ? ' – '.e($session->location) : ''))->all();
+        $lines = $sessions->map(fn ($session): string => e($session->period()).($session->placeName() ? ' – '.e($session->placeName()) : ''))->all();
 
         return [
             'seminar' => (string) $seminar->title,
@@ -423,7 +423,7 @@ final class Mailings
             'schule' => (string) ($seminar->partner?->name ?? ''),
             'termine' => $lines !== [] ? implode('<br>', $lines) : 'Die Termine folgen.',
             'erster_termin' => $first?->period() ?? '',
-            'ort' => (string) ($first?->location ?? ''),
+            'ort' => (string) ($first?->placeName() ?? ''),
             'stichtag' => $seminar->application_deadline?->format('d.m.Y') ?? '',
             'link' => route('seminar-applications.index'),
             'bewerbungslink' => route('seminar-applications.index'),
@@ -625,7 +625,7 @@ final class Mailings
         }
 
         if ($mailing->status === Mailing::STATUS_PENDING) {
-            return 'Das Schreiben liegt dem Vorstand zur Freigabe vor ('.$mailing->recipients_count.' Empfänger). Sie bekommen den Stand hier angezeigt.';
+            return 'Das Schreiben liegt dem Vorstand zur Freigabe vor ('.$mailing->recipients_count.' Empfänger). du bekommst den Stand hier angezeigt.';
         }
 
         if ($mailing->status === Mailing::STATUS_SCHEDULED) {
@@ -633,7 +633,7 @@ final class Mailings
         }
 
         if ($mailing->isActive()) {
-            return 'Das Schreiben ist in der Warteschlange ('.$mailing->recipients_count.' Empfänger). Den Fortschritt sehen Sie hier.';
+            return 'Das Schreiben ist in der Warteschlange ('.$mailing->recipients_count.' Empfänger). Den Fortschritt sieh hier.';
         }
 
         $note = $mailing->failed_count > 0 ? ' '.$mailing->failed_count.' Zustellungen sind fehlgeschlagen.' : '';

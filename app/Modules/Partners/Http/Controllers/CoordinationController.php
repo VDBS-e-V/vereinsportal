@@ -62,10 +62,10 @@ class CoordinationController extends Controller
             'members' => ['nullable', 'array'],
             'members.*' => ['integer', Rule::in($memberIds)],
         ], [
-            'name.required' => 'Bitte geben Sie einen Namen für die Koordination ein.',
+            'name.required' => 'Bitte gib einen Namen für die Koordination ein.',
             'name.unique' => 'Es gibt schon eine Koordination mit diesem Namen.',
-            'email.required' => 'Bitte geben Sie die E-Mail-Adresse der Koordination ein.',
-            'email.email' => 'Bitte geben Sie eine gültige E-Mail-Adresse ein.',
+            'email.required' => 'Bitte gib die E-Mail-Adresse der Koordination ein.',
+            'email.email' => 'Bitte gib eine gültige E-Mail-Adresse ein.',
             'members.*.in' => 'Bitte wählen Sie nur Personen mit der Rolle Koordination.',
         ]);
 

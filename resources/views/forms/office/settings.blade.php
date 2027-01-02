@@ -1,6 +1,6 @@
 @php($crumbs = [['label' => 'Start', 'href' => route('home')], ['label' => 'Geschäftsstelle'], ['label' => 'Anträge', 'href' => route('forms-office.index')], ['label' => 'Einstellungen']])
 <x-layouts.app title="Einstellungen der Anträge" width="medium">
-    <x-vdbs.layout.page-header title="Einstellungen der Anträge" lead="Grenzen und Sätze. Änderungen gelten für neu eingereichte Anträge." :breadcrumb="$crumbs" />
+    <x-vdbs.layout.page-header title="Einstellungen der Anträge" :breadcrumb="$crumbs" />
 
     <x-vdbs.forms.form :action="route('forms-office.settings.update')" method="put">
         <x-vdbs.forms.form-section title="Freigabe">

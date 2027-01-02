@@ -74,7 +74,7 @@
 .vdbs-header .vdbs-dropdown__item:hover { background: var(--bg-accent-soft); }
 
 /* Menü im aufgeklappten Kopfbereich (Handy/Tablet): Liste in der Seite statt schwebend */
-@media (max-width: 1535px) {
+@media (max-width: 1200px) {
     .vdbs-header .vdbs-dropdown { display: block; width: 100%; }
     .vdbs-header .vdbs-dropdown__trigger { width: 100%; justify-content: space-between; }
     .vdbs-header .vdbs-dropdown__menu { position: static; box-shadow: none; }

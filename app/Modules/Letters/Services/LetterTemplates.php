@@ -41,7 +41,7 @@ final class LetterTemplates
         $zip = new ZipArchive;
 
         if ($zip->open($path) !== true || $zip->locateName('word/document.xml') === false) {
-            throw new DomainException('Das ist keine gültige Word-Datei (.docx). Speichern Sie die Vorlage in Word als „Word-Dokument (*.docx)“.');
+            throw new DomainException('Das ist keine gültige Word-Datei (.docx). Speichere die Vorlage in Word als „Word-Dokument (*.docx)“.');
         }
 
         $unpacked = 0;
@@ -55,7 +55,7 @@ final class LetterTemplates
         $zip->close();
 
         if ($macro) {
-            throw new DomainException('Die Datei enthält Makros. Bitte speichern Sie die Vorlage als normales Word-Dokument (.docx) ohne Makros.');
+            throw new DomainException('Die Datei enthält Makros. Bitte speichere die Vorlage als normales Word-Dokument (.docx) ohne Makros.');
         }
 
         if ($entries > self::MAX_ENTRIES || $unpacked > self::MAX_UNPACKED_BYTES) {
@@ -71,7 +71,7 @@ final class LetterTemplates
         } catch (Throwable $exception) {
             report($exception);
 
-            throw new DomainException('Die Word-Datei lässt sich nicht lesen. Öffnen Sie sie in Word und speichern Sie sie neu als .docx.', 0, $exception);
+            throw new DomainException('Die Word-Datei lässt sich nicht lesen. Öffnen Sie sie in Word und speichere sie neu als .docx.', 0, $exception);
         }
 
         return array_values(array_unique(array_map('strval', $variables)));
@@ -142,7 +142,7 @@ final class LetterTemplates
     private function keep(UploadedFile $file): array
     {
         if (strtolower((string) $file->getClientOriginalExtension()) !== 'docx') {
-            throw new DomainException('Bitte laden Sie eine Word-Datei mit der Endung .docx hoch.');
+            throw new DomainException('Bitte lade eine Word-Datei mit der Endung .docx hoch.');
         }
 
         if ((int) $file->getSize() > self::MAX_BYTES) {

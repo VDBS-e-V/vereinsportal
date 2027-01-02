@@ -4,11 +4,11 @@
 @endphp
 
 <x-layouts.app title="Schulen importieren" width="medium">
-    <x-vdbs.layout.page-header title="Schulen importieren" lead="Laden Sie eine CSV-Datei mit Schulen hoch, zum Beispiel aus einer Tabelle." :breadcrumb="$crumbs" />
+    <x-vdbs.layout.page-header title="Schulen importieren" :breadcrumb="$crumbs" />
 
     @if ($importErrors !== [])
         <x-vdbs.feedback.alert variant="error" title="Die Datei wurde nicht importiert ({{ session('import_error_count') }} Fehler)">
-            Bitte korrigieren Sie die Datei und laden Sie sie erneut hoch. Es wurde nichts angelegt.
+            Bitte korrigieren Sie die Datei und lade sie erneut hoch. Es wurde nichts angelegt.
             <ul>
                 @foreach ($importErrors as $error)
                     <li>{{ $error }}</li>
@@ -23,8 +23,8 @@
     <x-vdbs.content.prose>
         <h2>So geht es</h2>
         <ol>
-            <li>Laden Sie die <a href="{{ route('partners.import.template') }}">Vorlage</a> herunter und tragen Sie Ihre Schulen ein (Excel oder ein Texteditor).</li>
-            <li>Speichern Sie als <strong>CSV</strong> (Trennzeichen Semikolon oder Komma).</li>
+            <li>Lade die <a href="{{ route('partners.import.template') }}">Vorlage</a> herunter und trag deine Schulen ein (Excel oder ein Texteditor).</li>
+            <li>Speichere als <strong>CSV</strong> (Trennzeichen Semikolon oder Komma).</li>
             <li>Wählen Sie die Datei aus und starten Sie den Import.</li>
         </ol>
         <ul>

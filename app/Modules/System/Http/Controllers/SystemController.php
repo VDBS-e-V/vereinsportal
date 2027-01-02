@@ -73,7 +73,7 @@ class SystemController extends Controller
         RateLimiter::hit($key, 60);
 
         if ($this->tasks->needsPassword($task)) {
-            $request->validate(['password' => ['required', 'current_password']], ['password.required' => 'Bitte geben Sie Ihr Passwort ein.', 'password.current_password' => 'Das Passwort ist nicht korrekt.']);
+            $request->validate(['password' => ['required', 'current_password']], ['password.required' => 'Bitte gib dein Passwort ein.', 'password.current_password' => 'Das Passwort ist nicht korrekt.']);
         }
 
         set_time_limit(180);

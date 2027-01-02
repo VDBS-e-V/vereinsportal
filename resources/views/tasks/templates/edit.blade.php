@@ -3,7 +3,7 @@
 @endphp
 
 <x-layouts.app title="Vorlage bearbeiten" width="wide">
-    <x-vdbs.layout.page-header :title="$template->name" lead="Vorlage bearbeiten. Schon angelegte Aufgaben ändern sich dadurch nicht." :breadcrumb="$crumbs" />
+    <x-vdbs.layout.page-header :title="$template->name" :breadcrumb="$crumbs" />
 
     <x-vdbs.forms.form :action="route('tasks.templates.update', [$project, $template])" method="put">
         @include('tasks.templates._fields', ['template' => $template])

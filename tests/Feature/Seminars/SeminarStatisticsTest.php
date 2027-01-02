@@ -179,7 +179,7 @@ it('creates the schedule and the team overview automatically at the closure and 
 it('offers the pdf buttons only when the package exists and always the html buttons', function () {
     $seminar = Seminar::factory()->create(['status' => SeminarStatus::Done]);
 
-    $response = $this->actingAs(ssUser())->get(route('seminars.show', $seminar))->assertOk()->assertSee('Terminübersicht (HTML)')->assertSee('Teamübersicht (HTML)');
+    $response = $this->actingAs(ssUser())->get(route('seminars.show', [$seminar, 'unterlagen']))->assertOk()->assertSee('Terminübersicht (HTML)')->assertSee('Teamübersicht (HTML)');
     GeneratedDocuments::pdfAvailable() ? $response->assertSee('Terminübersicht (PDF)') : $response->assertDontSee('(PDF)');
 });
 

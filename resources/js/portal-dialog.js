@@ -23,6 +23,13 @@ document.addEventListener('click', (event) => {
         dialogReturnFocus.set(dialog, openTrigger);
         dialog.showModal();
 
+        // Autofokus im Dialog: das erste bearbeitbare Feld, sofern kein Element autofocus trägt.
+        if (!dialog.querySelector('[autofocus]')) {
+            const field = [...dialog.querySelectorAll('input:not([type="hidden"]), select, textarea')].find((element) => !element.disabled && !element.readOnly && element.tabIndex >= 0);
+
+            field?.focus();
+        }
+
         return;
     }
 

@@ -21,7 +21,7 @@ final class ApplicationNoticeMail extends Mailable
 
     public function envelope(): Envelope
     {
-        return new Envelope(subject: 'Ihr Antrag auf Mitgliedschaft im VDBS');
+        return new Envelope(subject: 'dein Antrag auf Mitgliedschaft im VDBS');
     }
 
     public function content(): Content

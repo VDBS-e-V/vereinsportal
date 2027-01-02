@@ -32,7 +32,7 @@
 <div class="vdbs-library-demo">
     <x-vdbs.forms.radio-group name="plan" legend="Zugangsart" layout="cards" value="mail" hint="Wie möchten Sie den zweiten Faktor erhalten?" :options="[
         'totp' => ['label' => 'Authenticator-App', 'hint' => 'Empfohlen: Code aus einer App'],
-        'mail' => ['label' => 'E-Mail-Code', 'hint' => 'Code per E-Mail an Ihre Adresse'],
+        'mail' => ['label' => 'E-Mail-Code', 'hint' => 'Code per E-Mail an deine Adresse'],
         'recovery' => ['label' => 'Wiederherstellungscodes', 'hint' => 'Einmalcodes zum Ausdrucken'],
     ]" />
 </div>

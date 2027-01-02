@@ -3,7 +3,7 @@
 @endphp
 
 <x-layouts.app title="Willkommenspaket" width="wide">
-    <x-vdbs.layout.page-header title="Willkommenspaket für neue Mitglieder" lead="Beim Aufnehmen eines Online-Antrags geht eine Willkommensmail mit Satzung und Willkommensbrief an die Person." :breadcrumb="$crumbs" />
+    <x-vdbs.layout.page-header title="Willkommenspaket für neue Mitglieder" :breadcrumb="$crumbs" />
 
     <x-vdbs.forms.error-summary />
 

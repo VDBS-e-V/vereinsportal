@@ -3,7 +3,7 @@
 @endphp
 
 <x-layouts.app title="Meine Aufgaben" width="wide">
-    <x-vdbs.layout.page-header title="Meine Aufgaben" lead="Alle Aufgaben, die Ihnen zugewiesen sind, aus allen Projekten, die Sie sehen dürfen." :breadcrumb="$crumbs" />
+    <x-vdbs.layout.page-header title="Meine Aufgaben" :breadcrumb="$crumbs" />
 
     <form method="get" action="{{ route('tasks.mine') }}" class="vdbs-form">
         <x-vdbs.forms.select name="status" label="Anzeigen" :options="['open' => 'Offene', 'done' => 'Erledigte', 'all' => 'Alle']" :value="$status" />
@@ -12,7 +12,7 @@
     </form>
 
     @if ($tasks->isEmpty())
-        <x-vdbs.feedback.empty-state title="Keine Aufgaben" icon="clipboard-list"><p>Zu diesem Filter sind Ihnen keine Aufgaben zugewiesen.</p></x-vdbs.feedback.empty-state>
+        <x-vdbs.feedback.empty-state title="Keine Aufgaben" icon="clipboard-list"><p>Zu diesem Filter sind dir keine Aufgaben zugewiesen.</p></x-vdbs.feedback.empty-state>
     @else
         <x-vdbs.data.table caption="Meine Aufgaben" :columns="[['key' => 'title', 'label' => 'Aufgabe'], ['key' => 'project', 'label' => 'Projekt'], ['key' => 'due', 'label' => 'Fällig'], ['key' => 'prio', 'label' => 'Priorität'], ['key' => 'state', 'label' => 'Stand']]">
             @foreach ($tasks as $task)

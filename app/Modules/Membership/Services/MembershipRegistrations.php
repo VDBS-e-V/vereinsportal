@@ -122,13 +122,13 @@ final class MembershipRegistrations
         $email = mb_strtolower((string) $membership->email);
 
         if (User::query()->where('email', $email)->exists() || Person::query()->where('email', $email)->exists()) {
-            throw new DomainException('Für diese E-Mail-Adresse besteht schon ein Konto. Bitte wenden Sie sich an den Vorstand.');
+            throw new DomainException('Für diese E-Mail-Adresse besteht schon ein Konto. Bitte wenden dich an den Vorstand.');
         }
 
         $birth = $membership->birth_date?->toDateString() ?? ($data['birth_date'] ?? null);
 
         if ($birth === null) {
-            throw new DomainException('Bitte geben Sie Ihr Geburtsdatum an.');
+            throw new DomainException('Bitte gib dein Geburtsdatum an.');
         }
 
         $user = DB::transaction(function () use ($membership, $data, $email, $birth): User {

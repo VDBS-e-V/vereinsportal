@@ -62,13 +62,13 @@ class SecurityController extends Controller
     public function totpStore(Request $request): RedirectResponse
     {
         $data = $request->validate(['code' => ['required', 'string', 'max:16']], [
-            'code.required' => 'Bitte geben Sie den Code aus Ihrer App ein.',
+            'code.required' => 'Bitte gib den Code aus deiner App ein.',
         ]);
 
         $codes = $this->twoFactor->confirmTotp($this->user($request), $data['code']);
 
         if ($codes === null) {
-            return back()->withErrors(['code' => 'Der Code ist nicht gültig. Prüfen Sie die Uhrzeit Ihres Geräts und versuchen Sie es mit dem aktuellen Code erneut.']);
+            return back()->withErrors(['code' => 'Der Code ist nicht gültig. Prüfen Sie die Uhrzeit deines Geräts und versuch es mit dem aktuellen Code erneut.']);
         }
 
         AuditLog::record(AuditEvent::TwoFactorEnabled, $this->user($request), $this->user($request), ['methode' => 'totp']);
@@ -99,13 +99,13 @@ class SecurityController extends Controller
 
         return redirect()
             ->route('account.security.email')
-            ->with($sent ? 'success' : 'warning', $sent ? 'Wir haben Ihnen einen neuen Code gesendet.' : 'Bitte warten Sie kurz, bevor Sie einen weiteren Code anfordern.');
+            ->with($sent ? 'success' : 'warning', $sent ? 'Wir haben dir einen neuen Code gesendet.' : 'Bitte warten Sie kurz, bevor Sie einen weiteren Code anfordern.');
     }
 
     public function emailStore(Request $request): RedirectResponse
     {
         $data = $request->validate(['code' => ['required', 'string', 'max:16']], [
-            'code.required' => 'Bitte geben Sie den Code aus der E-Mail ein.',
+            'code.required' => 'Bitte gib den Code aus der E-Mail ein.',
         ]);
 
         $codes = $this->twoFactor->confirmEmail($this->user($request), $data['code']);
@@ -125,14 +125,14 @@ class SecurityController extends Controller
         $method = TwoFactorMethodType::tryFrom($type) ?? abort(404);
 
         $request->validate(['password' => ['required', 'current_password']], [
-            'password.required' => 'Bitte geben Sie Ihr Passwort ein.',
+            'password.required' => 'Bitte gib dein Passwort ein.',
             'password.current_password' => 'Das Passwort ist nicht korrekt.',
         ]);
 
         $others = $this->twoFactor->activeMethods($this->user($request))->filter(fn ($active): bool => $active->type !== $method);
 
         if ($this->policy->isRequired($this->user($request)) && $others->isEmpty()) {
-            return redirect()->route('account.security.index')->with('warning', 'Für Ihre Rolle ist die Zwei-Faktor-Anmeldung Pflicht. Richten Sie zuerst eine andere Methode ein, bevor Sie diese entfernen.');
+            return redirect()->route('account.security.index')->with('warning', 'Für deine Rolle ist die Zwei-Faktor-Anmeldung Pflicht. Richten Sie zuerst eine andere Methode ein, bevor Sie diese entfernen.');
         }
 
         $this->twoFactor->disable($this->user($request), $method);
@@ -157,7 +157,7 @@ class SecurityController extends Controller
     public function recoveryStore(Request $request): RedirectResponse
     {
         $request->validate(['password' => ['required', 'current_password']], [
-            'password.required' => 'Bitte geben Sie Ihr Passwort ein.',
+            'password.required' => 'Bitte gib dein Passwort ein.',
             'password.current_password' => 'Das Passwort ist nicht korrekt.',
         ]);
 

@@ -1,5 +1,5 @@
 <h1>Passwort vergessen</h1>
-<p>Geben Sie die E-Mail-Adresse Ihres Kontos ein. Wir senden Ihnen einen Link, über den Sie ein neues Passwort festlegen.</p>
+<p>Gib die E-Mail-Adresse deines Kontos ein. Wir senden dir einen Link, über den Sie ein neues Passwort festlegen.</p>
 
 <x-vdbs.forms.form :action="route('password.email')">
     <x-vdbs.forms.bot-guard />

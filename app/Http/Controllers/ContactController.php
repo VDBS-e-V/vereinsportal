@@ -30,21 +30,21 @@ class ContactController extends Controller
             'consent' => ['accepted'],
             'website' => ['nullable'],
         ], [
-            'first_name.required' => 'Bitte geben Sie Ihren Vornamen ein.',
-            'last_name.required' => 'Bitte geben Sie Ihren Nachnamen ein.',
-            'email.required' => 'Bitte geben Sie Ihre E-Mail-Adresse ein.',
-            'email.email' => 'Bitte geben Sie eine gültige E-Mail-Adresse ein.',
+            'first_name.required' => 'Bitte gib deinen Vornamen ein.',
+            'last_name.required' => 'Bitte gib deinen Nachnamen ein.',
+            'email.required' => 'Bitte gib deine E-Mail-Adresse ein.',
+            'email.email' => 'Bitte gib eine gültige E-Mail-Adresse ein.',
             'recipient.required' => 'Bitte wählen Sie einen Empfänger.',
             'recipient.in' => 'Bitte wählen Sie einen Empfänger aus der Liste.',
-            'subject.required' => 'Bitte geben Sie einen Betreff ein.',
-            'message.required' => 'Bitte schreiben Sie Ihre Nachricht.',
+            'subject.required' => 'Bitte gib einen Betreff ein.',
+            'message.required' => 'Bitte schreiben Sie deine Nachricht.',
             'message.max' => 'Die Nachricht darf höchstens 5.000 Zeichen lang sein.',
-            'consent.accepted' => 'Bitte stimmen Sie der Verarbeitung Ihrer Daten zu.',
+            'consent.accepted' => 'Bitte stimmen Sie der Verarbeitung deiner Daten zu.',
         ]);
 
         // Das versteckte Feld füllen nur Programme aus: neutral antworten, nichts senden.
         if (filled($request->input('website'))) {
-            return redirect()->route('portal.contact')->with('success', 'Danke, Ihre Nachricht wurde gesendet.');
+            return redirect()->route('portal.contact')->with('success', 'Danke, deine Nachricht wurde gesendet.');
         }
 
         $recipient = config('portal.contact_form.recipients.'.$data['recipient']);
@@ -60,10 +60,10 @@ class ContactController extends Controller
         } catch (Throwable $exception) {
             report($exception);
 
-            return back()->withInput()->with('error', 'Ihre Nachricht konnte gerade nicht gesendet werden. Bitte versuchen Sie es später erneut.');
+            return back()->withInput()->with('error', 'deine Nachricht konnte gerade nicht gesendet werden. Bitte versuch es später erneut.');
         }
 
-        return redirect()->route('portal.contact')->with('success', 'Danke, Ihre Nachricht wurde gesendet.');
+        return redirect()->route('portal.contact')->with('success', 'Danke, deine Nachricht wurde gesendet.');
     }
 
     /** @return array<string, string> */

@@ -3,7 +3,7 @@
 @endphp
 
 <x-layouts.app title="Veranstaltungen" width="wide">
-    <x-vdbs.layout.page-header title="Veranstaltungen" lead="Großveranstaltungen für Schülerinnen und Schüler mehrerer Schulen mit Anmeldung, Anwesenheit und Teilnahmebestätigung." :breadcrumb="$crumbs">
+    <x-vdbs.layout.page-header title="Veranstaltungen" :breadcrumb="$crumbs">
         @if ($canManage)
             <x-slot:actions><x-vdbs.actions.button :href="route('events.admin.create')" icon="plus">Veranstaltung anlegen</x-vdbs.actions.button></x-slot:actions>
         @endif

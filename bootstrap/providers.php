@@ -24,6 +24,7 @@ use App\Modules\Seminars\SeminarsServiceProvider;
 use App\Modules\Setup\SetupServiceProvider;
 use App\Modules\Sso\SsoServiceProvider;
 use App\Modules\System\SystemServiceProvider;
+use App\Modules\WebControl\WebControlServiceProvider;
 use App\Modules\Tasks\TasksServiceProvider;
 use App\Providers\AppServiceProvider;
 use App\Providers\VoltServiceProvider;
@@ -55,6 +56,7 @@ return [
     AccessRequestsServiceProvider::class,
     ArticlesServiceProvider::class,
     SystemServiceProvider::class,
+    WebControlServiceProvider::class,
     SetupServiceProvider::class,
     MailingsServiceProvider::class,
     ContactsServiceProvider::class,

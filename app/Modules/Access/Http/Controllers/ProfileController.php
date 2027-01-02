@@ -40,9 +40,9 @@ class ProfileController extends Controller
             'city' => ['nullable', 'string', 'max:120'],
             'country_code' => ['required', 'string', 'size:2', 'alpha'],
         ], [
-            'country_code.size' => 'Bitte geben Sie den Länderkürzel mit zwei Buchstaben an, z. B. DE.',
-            'country_code.alpha' => 'Bitte geben Sie den Länderkürzel mit zwei Buchstaben an, z. B. DE.',
-            'country_code.required' => 'Bitte geben Sie den Länderkürzel mit zwei Buchstaben an, z. B. DE.',
+            'country_code.size' => 'Bitte gib den Länderkürzel mit zwei Buchstaben an, z. B. DE.',
+            'country_code.alpha' => 'Bitte gib den Länderkürzel mit zwei Buchstaben an, z. B. DE.',
+            'country_code.required' => 'Bitte gib den Länderkürzel mit zwei Buchstaben an, z. B. DE.',
         ]);
 
         $data['country_code'] = strtoupper($data['country_code']);
@@ -55,7 +55,7 @@ class ProfileController extends Controller
             AuditLog::record(AuditEvent::ProfileUpdated, $this->user($request), $person, ['felder' => $changed]);
         }
 
-        return redirect()->route('account.data')->with('success', 'Ihre Angaben wurden gespeichert.');
+        return redirect()->route('account.data')->with('success', 'deine Angaben wurden gespeichert.');
     }
 
     private function user(Request $request): User

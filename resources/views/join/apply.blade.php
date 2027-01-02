@@ -3,11 +3,11 @@
 @endphp
 
 <x-layouts.app title="Mitglied werden" width="medium">
-    <x-vdbs.layout.page-header title="Mitglied werden" lead="Beantragen Sie die Mitgliedschaft im VDBS e. V. Wir legen dafür Ihr Konto im Portal an. Über Ihren Antrag entscheidet der Vorstand." :breadcrumb="$crumbs" />
+    <x-vdbs.layout.page-header title="Mitglied werden" :breadcrumb="$crumbs" />
 
     <x-vdbs.forms.form :action="route('join.apply.store')">
         <x-vdbs.forms.bot-guard />
-        <x-vdbs.forms.form-section title="Ihre Angaben">
+        <x-vdbs.forms.form-section title="deine Angaben">
             <x-vdbs.forms.form-grid :columns="2">
                 <x-vdbs.forms.input name="first_name" label="Vorname" :required="true" autocomplete="given-name" />
                 <x-vdbs.forms.input name="last_name" label="Nachname" :required="true" autocomplete="family-name" />
@@ -16,7 +16,7 @@
             </x-vdbs.forms.form-grid>
         </x-vdbs.forms.form-section>
 
-        <x-vdbs.forms.form-section title="Passwort für Ihr Konto">
+        <x-vdbs.forms.form-section title="Passwort für dein Konto">
             <x-vdbs.forms.password name="password" label="Passwort" :new="true" :required="true" :rules="['Mindestens 12 Zeichen', 'Groß- und Kleinbuchstaben', 'Mindestens eine Ziffer']" />
             <x-vdbs.forms.password name="password_confirmation" label="Passwort wiederholen" :new="true" :required="true" />
         </x-vdbs.forms.form-section>

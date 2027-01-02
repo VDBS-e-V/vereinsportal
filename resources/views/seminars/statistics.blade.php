@@ -6,7 +6,7 @@
 @endphp
 
 <x-layouts.app title="Seminarstatistik" width="wide">
-    <x-vdbs.layout.page-header title="Seminarstatistik" lead="Alle abgeschlossenen Seminare mit den Kennzahlen aus dem Abschluss. Nur Zahlen, keine Personen." :breadcrumb="$crumbs">
+    <x-vdbs.layout.page-header title="Seminarstatistik" :breadcrumb="$crumbs">
         <x-slot:actions>
             <x-vdbs.actions.button variant="secondary" :href="route('seminar-stats.export', request()->query())" icon="download">CSV herunterladen</x-vdbs.actions.button>
         </x-slot:actions>
@@ -58,7 +58,7 @@
     @if ($expiring->isNotEmpty())
         <section aria-labelledby="expiring-heading" style="margin-top:var(--space-8)">
             <h2 id="expiring-heading" style="font-size:var(--font-size-h3)">Dokumente, deren Aufbewahrungsfrist bald abläuft</h2>
-            <p>Diese Dokumente werden in den nächsten 90 Tagen automatisch gelöscht. Laden Sie sie vorher herunter, wenn Sie sie noch brauchen.</p>
+            <p>Diese Dokumente werden in den nächsten 90 Tagen automatisch gelöscht. Lade sie vorher herunter, wenn du sie noch brauchen.</p>
             <x-vdbs.data.table caption="Bald ablaufende Dokumente" :columns="[['key' => 'until', 'label' => 'Gelöscht am'], ['key' => 'seminar', 'label' => 'Seminar'], ['key' => 'doc', 'label' => 'Dokument']]">
                 @foreach ($expiring as $document)
                     <tr>

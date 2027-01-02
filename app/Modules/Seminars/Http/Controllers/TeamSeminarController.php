@@ -64,7 +64,7 @@ class TeamSeminarController extends Controller
             return redirect()->route('seminar-applications.index')->withErrors(['apply' => $exception->getMessage()]);
         }
 
-        return redirect()->route('seminar-applications.index')->with('success', 'Ihr Interesse ist eingetragen. Nach dem Stichtag sichtet die Koordination die Rückmeldungen und stellt das Team zusammen.');
+        return redirect()->route('seminar-applications.index')->with('success', 'dein Interesse ist eingetragen. Nach dem Stichtag sichtet die Koordination die Rückmeldungen und stellt das Team zusammen.');
     }
 
     public function withdraw(Request $request, Seminar $seminar): RedirectResponse
@@ -77,7 +77,7 @@ class TeamSeminarController extends Controller
             return redirect()->route('seminar-applications.index')->withErrors(['apply' => $exception->getMessage()]);
         }
 
-        return redirect()->route('seminar-applications.index')->with('success', 'Ihr Interesse wurde zurückgezogen.');
+        return redirect()->route('seminar-applications.index')->with('success', 'dein Interesse wurde zurückgezogen.');
     }
 
     /** Seminaransicht für bestätigte Teamende: Termine, freigegebene Unterlagen, Hinweis zur Seminarleitung. */

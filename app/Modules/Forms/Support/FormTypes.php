@@ -6,7 +6,7 @@ namespace App\Modules\Forms\Support;
 final class FormTypes
 {
     public const TYPES = [
-        'expense' => ['label' => 'Kostenrückerstattung', 'prefix' => 'E', 'hint' => 'Sie haben etwas ausgelegt und möchten das Geld zurück.'],
+        'expense' => ['label' => 'Kostenrückerstattung', 'prefix' => 'E', 'hint' => 'du hast etwas ausgelegt und möchten das Geld zurück.'],
         'travel' => ['label' => 'Fahrtkostenabrechnung', 'prefix' => 'F', 'hint' => 'Fahrten mit dem eigenen Auto, der Bahn oder dem Nahverkehr.'],
         'purchase' => ['label' => 'Materialbestellung', 'prefix' => 'M', 'hint' => 'Etwas soll vor dem Kauf freigegeben werden.'],
     ];
@@ -17,9 +17,9 @@ final class FormTypes
      * Mitglieder stellen einfache Anträge ohne Seminar und Kostenstelle.
      */
     public const AUDIENCES = [
-        'team' => ['label' => 'Teamende', 'roles' => ['team'], 'types' => ['expense', 'travel'], 'seminar' => true, 'cost_center' => false, 'lead' => 'Auslagen und Fahrtkosten zu Ihren Seminaren erstatten lassen.'],
+        'team' => ['label' => 'Teamende', 'roles' => ['team'], 'types' => ['expense', 'travel'], 'seminar' => true, 'cost_center' => false, 'lead' => 'Auslagen und Fahrtkosten zu deinen Seminaren erstatten lassen.'],
         'employee' => ['label' => 'Mitarbeitende', 'roles' => ['employee', 'managing_director', 'treasury'], 'types' => ['expense', 'travel', 'purchase'], 'seminar' => true, 'cost_center' => true, 'lead' => 'Auslagen, Fahrtkosten und Bestellungen für den Verein.'],
-        'member' => ['label' => 'Mitglieder', 'roles' => ['member'], 'types' => ['expense', 'travel'], 'seminar' => false, 'cost_center' => false, 'lead' => 'Auslagen und Fahrtkosten für Ihr Engagement im Verein erstatten lassen.'],
+        'member' => ['label' => 'Mitglieder', 'roles' => ['member'], 'types' => ['expense', 'travel'], 'seminar' => false, 'cost_center' => false, 'lead' => 'Auslagen und Fahrtkosten für dein Engagement im Verein erstatten lassen.'],
     ];
 
     /** @return array{label: string, roles: list<string>, types: list<string>, seminar: bool, cost_center: bool, lead: string} */

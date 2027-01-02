@@ -192,8 +192,8 @@ final class LetterGenerator
 
         return [
             'seminar_titel' => (string) $seminar->title, 'seminar_nr' => (string) ($seminar->number ?? ''), 'seminar_art' => (string) $seminar->type->label(),
-            'seminar_termine' => $sessions->map(fn ($session): string => $session->period().($session->location ? ' – '.$session->location : ''))->implode("\n"),
-            'seminar_erster_termin' => (string) ($first?->period() ?? ''), 'seminar_ort' => (string) ($first?->location ?? ''),
+            'seminar_termine' => $sessions->map(fn ($session): string => $session->period().($session->placeName() ? ' – '.$session->placeName() : ''))->implode("\n"),
+            'seminar_erster_termin' => (string) ($first?->period() ?? ''), 'seminar_ort' => (string) ($first?->placeName() ?? ''),
             'seminar_teilnehmende' => (string) ($seminar->expected_participants ?? ''),
             'seminar_beginn' => $first ? $first->starts_at->format('d.m.Y') : '',
             'seminar_ende' => $sessions->isNotEmpty() ? $sessions->last()->ends_at->format('d.m.Y') : '',

@@ -4,7 +4,7 @@
 @endphp
 
 <x-layouts.app title="Einarbeitung" width="medium">
-    <x-vdbs.layout.page-header title="Ihre Einarbeitung" :lead="$onboarding->isComplete() ? 'Sie haben alle Schritte erledigt. Danke!' : $done.' von '.$all.' Schritten erledigt.'" :breadcrumb="$crumbs" />
+    <x-vdbs.layout.page-header title="deine Einarbeitung" :lead="$onboarding->isComplete() ? 'du hast alle Schritte erledigt. Danke!' : $done.' von '.$all.' Schritten erledigt.'" :breadcrumb="$crumbs" />
 
     <x-vdbs.forms.error-summary />
 

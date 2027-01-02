@@ -7,7 +7,7 @@
         <x-vdbs.forms.input name="s_required" label="Pflichtfeld" :required="true" />
         <x-vdbs.forms.input name="s_optional" label="Optionales Feld (ohne Markierung)" />
         <x-vdbs.forms.input name="s_filled" label="Mit Wert" value="Erika Musterfrau" />
-        <x-vdbs.forms.input name="s_error" label="Fehler" value="falsch" error="Bitte geben Sie eine gültige E-Mail-Adresse ein." type="email" />
+        <x-vdbs.forms.input name="s_error" label="Fehler" value="falsch" error="Bitte gib eine gültige E-Mail-Adresse ein." type="email" />
         <x-vdbs.forms.input name="s_success" label="Erfolgreich geprüft" value="vdbs" success="Benutzername ist frei." />
         <x-vdbs.forms.input name="s_disabled" label="Deaktiviert" value="Nicht änderbar" disabled />
         <x-vdbs.forms.input name="s_readonly" label="Nur lesen" value="Mitgliedsnummer 12345" readonly />
@@ -84,7 +84,7 @@
 
 <h2>Code</h2>
 <div class="vdbs-library-demo">
-    <x-vdbs.forms.code name="code_demo" label="Sicherheitscode" hint="Den 6-stelligen Code aus Ihrer Authenticator-App eingeben." />
+    <x-vdbs.forms.code name="code_demo" label="Sicherheitscode" hint="Den 6-stelligen Code aus deiner Authenticator-App eingeben." />
     <x-vdbs.forms.code name="code_demo8" label="Code mit 8 Zeichen" :length="8" kind="alphanumeric" size="m" />
 </div>
 

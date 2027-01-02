@@ -74,8 +74,8 @@ class TeamOnboardingAdminController extends Controller
             'date' => [$needsDate ? 'required' : 'nullable', 'date_format:Y-m-d', 'after_or_equal:1950-01-01', 'before_or_equal:today'],
             'note' => ['nullable', 'string', 'max:500'],
         ], [
-            'date.required' => 'Bitte geben Sie das Datum an.',
-            'date.date_format' => 'Bitte geben Sie ein gültiges Datum an.',
+            'date.required' => 'Bitte gib das Datum an.',
+            'date.date_format' => 'Bitte gib ein gültiges Datum an.',
             'date.after_or_equal' => 'Bitte prüfen Sie das Datum.',
             'date.before_or_equal' => 'Das Datum darf nicht in der Zukunft liegen.',
             'note.max' => 'Die Notiz darf höchstens 500 Zeichen lang sein.',

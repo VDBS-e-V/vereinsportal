@@ -37,7 +37,7 @@
     </x-vdbs.layout.section>
 
     @if ($articles->isNotEmpty())
-        <x-vdbs.layout.section title="Empfohlene Artikel" lead="Lesen Sie unsere aktuellen Themenartikel." align="center" id="artikel">
+        <x-vdbs.layout.section title="Empfohlene Artikel" align="center" id="artikel">
             <x-vdbs.layout.grid :columns="3" align="start">
                 @foreach ($articles as $article)
                     <x-vdbs.cards.teaser

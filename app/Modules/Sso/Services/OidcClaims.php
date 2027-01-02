@@ -17,13 +17,13 @@ use Illuminate\Support\Facades\URL;
 final class OidcClaims
 {
     public const SCOPES = [
-        'openid' => 'Sie anmelden',
-        'profile' => 'Ihren Namen sehen',
-        'email' => 'Ihre E-Mail-Adresse sehen',
-        'roles' => 'Ihre Rolle im Verein sehen',
-        'groups' => 'Ihre Gruppen im Verein sehen',
-        'portal_profile' => 'Ihre freigegebenen Profilangaben sehen',
-        'qualifications' => 'Ihre Qualifikationen sehen',
+        'openid' => 'du meldest dich an',
+        'profile' => 'deinen Namen sehen',
+        'email' => 'deine E-Mail-Adresse sehen',
+        'roles' => 'deine Rolle im Verein sehen',
+        'groups' => 'deine Gruppen im Verein sehen',
+        'portal_profile' => 'deine freigegebenen Profilangaben sehen',
+        'qualifications' => 'deine Qualifikationen sehen',
 
         // Kein Nutzer-Claim: erlaubt den aufrufenden Client stattdessen den Zugriff auf den
         // Qualifikationskatalog-Endpunkt (VP-02), unabhängig von den übrigen Benutzer-Claims.

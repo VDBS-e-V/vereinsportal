@@ -5,7 +5,7 @@
 @endphp
 
 <x-layouts.app title="Artikel" width="wide">
-    <x-vdbs.layout.page-header title="Artikel" lead="Artikel für die Startseite und die öffentliche Artikelliste. Markierte Artikel erscheinen zuerst auf der Startseite." :breadcrumb="$crumbs">
+    <x-vdbs.layout.page-header title="Artikel" :breadcrumb="$crumbs">
         <x-slot:actions>
             <x-vdbs.actions.button variant="secondary" :href="route('articles.public.index')" icon="eye">Öffentliche Liste</x-vdbs.actions.button>
             <x-vdbs.actions.button :href="route('articles.admin.create')" icon="plus">Artikel schreiben</x-vdbs.actions.button>
@@ -21,7 +21,7 @@
 
     @if ($articles->isEmpty())
         <x-vdbs.feedback.empty-state :title="count($active) > 0 ? 'Keine passenden Artikel' : 'Keine Artikel'" icon="clipboard-list">
-            <p>{{ count($active) > 0 ? 'Zu Ihrer Auswahl gibt es keine Artikel. Ändern Sie die Suche oder setzen Sie die Filter zurück.' : 'Es sind noch keine Artikel geschrieben.' }}</p>
+            <p>{{ count($active) > 0 ? 'Zu deiner Auswahl gibt es keine Artikel. Ändern Sie die Suche oder setzen Sie die Filter zurück.' : 'Es sind noch keine Artikel geschrieben.' }}</p>
             <x-slot:actions><x-vdbs.actions.button :href="route('articles.admin.create')">Artikel schreiben</x-vdbs.actions.button></x-slot:actions>
         </x-vdbs.feedback.empty-state>
     @else

@@ -1,6 +1,6 @@
 @php($crumbs = [['label' => 'Start', 'href' => route('home')], ['label' => $config['label']], ['label' => 'Anträge']])
 <x-layouts.app title="Meine Anträge" width="wide">
-    <x-vdbs.layout.page-header title="Meine Anträge" :lead="$config['lead'].' Hier sehen Sie auch, wie weit Ihre Anträge sind.'" :breadcrumb="$crumbs" />
+    <x-vdbs.layout.page-header title="Meine Anträge" :lead="$config['lead'].' Hier sieh auch, wie weit deine Anträge sind.'" :breadcrumb="$crumbs" />
 
     @error('form') <x-vdbs.feedback.alert variant="error">{{ $message }}</x-vdbs.feedback.alert> @enderror
 

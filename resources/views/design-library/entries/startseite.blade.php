@@ -22,7 +22,7 @@
     <x-vdbs.cards.quick-link label="Hilfe" href="#" icon="info" />
 </x-vdbs.cards.quick-links>
 
-<x-vdbs.layout.section title="Das VDBS Serviceportal" lead="Hier finden Sie alle Bereiche des Portals." align="center">
+<x-vdbs.layout.section title="Das VDBS Serviceportal" lead="Hier finde alle Bereiche des Portals." align="center">
     <x-vdbs.data.chip-list label="Bereiche">
         @foreach (\App\Support\PortalAreas::withGroupMark() as $area)
             <x-vdbs.data.chip :label="$area->label()" href="#" :group="$area->groupMark()" />
@@ -41,7 +41,7 @@
 
 <x-vdbs.layout.section>
     <x-vdbs.layout.split title="Zugang zum Portal">
-        <p>Hier finden Sie alle Informationen, die Sie benötigen, um auf das Portal zuzugreifen. Mit Konto können Sie sich anmelden, sonst können Sie sich registrieren.</p>
+        <p>Hier finde alle Informationen, die du benötigen, um auf das Portal zuzugreifen. Mit Konto können dich anmelden, sonst können dich registrieren.</p>
         <x-slot:actions>
             <x-vdbs.actions.button href="#" variant="primary" icon="arrow-right" icon-position="end">Zugang zum Portal</x-vdbs.actions.button>
             <x-vdbs.actions.button href="#" variant="text" icon="arrow-right" icon-position="end">Hilfe kontaktieren</x-vdbs.actions.button>

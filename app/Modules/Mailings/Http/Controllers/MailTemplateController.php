@@ -119,11 +119,11 @@ class MailTemplateController extends Controller
         $request->merge(['body' => RichText::normalize($request->input('body'))]);
 
         $rules = ['subject' => ['required', 'string', 'max:200'], 'body' => ['required', 'string', 'max:20000']];
-        $messages = ['subject.required' => 'Bitte geben Sie einen Betreff ein.', 'body.required' => 'Bitte schreiben Sie den Text.', 'body.max' => 'Der Text ist zu lang.'];
+        $messages = ['subject.required' => 'Bitte gib einen Betreff ein.', 'body.required' => 'Bitte schreiben Sie den Text.', 'body.max' => 'Der Text ist zu lang.'];
 
         if ($withName) {
             $rules += ['name' => ['required', 'string', 'max:120'], 'description' => ['nullable', 'string', 'max:250'], 'category' => ['nullable', Rule::in(array_keys(MailCategories::TEMPLATES))], 'audience' => ['nullable', Rule::in(array_keys(MailCategories::AUDIENCES))]];
-            $messages += ['name.required' => 'Bitte geben Sie der Vorlage einen Namen.'];
+            $messages += ['name.required' => 'Bitte gib der Vorlage einen Namen.'];
         }
 
         $data = $request->validate($rules, $messages);

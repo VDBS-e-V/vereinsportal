@@ -16,10 +16,16 @@ enum RoleKey: string
     case Employee = 'employee';
     case ManagingDirector = 'managing_director';
     case Treasury = 'treasury';
+    case Teacher = 'teacher';
+    case ResponsibleTeacher = 'responsible_teacher';
+    case Student = 'student';
 
     public function label(): string
     {
         return match ($this) {
+            self::Teacher => 'Lehrkraft',
+            self::ResponsibleTeacher => 'Verantwortliche Lehrkraft',
+            self::Student => 'Schüler:innen',
             self::Guest => 'Gast',
             self::Member => 'Vereinsmitglied',
             self::BoardMember => 'Vorstandsmitglied',

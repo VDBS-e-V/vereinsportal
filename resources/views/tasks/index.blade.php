@@ -3,7 +3,7 @@
 @endphp
 
 <x-layouts.app title="Aufgaben" width="wide">
-    <x-vdbs.layout.page-header title="Aufgaben" lead="Projekte mit Kanban-Tafel und Liste. Sie sehen die Projekte, in denen Sie Mitglied sind." :breadcrumb="$crumbs">
+    <x-vdbs.layout.page-header title="Aufgaben" :breadcrumb="$crumbs">
         <x-slot:actions>
             <x-vdbs.actions.button variant="secondary" :href="route('tasks.mine')" icon="check">Meine Aufgaben</x-vdbs.actions.button>
             @if ($isAdmin)
@@ -17,7 +17,7 @@
 
     @if ($projects->isEmpty())
         <x-vdbs.feedback.empty-state title="{{ $showArchived ? 'Keine archivierten Projekte' : 'Noch keine Projekte' }}" icon="clipboard-list">
-            <p>{{ $showArchived ? 'Es gibt keine archivierten Projekte.' : 'Sie sind noch in keinem Projekt Mitglied. Neue Projekte legt die Administration oder der Vorstand an.' }}</p>
+            <p>{{ $showArchived ? 'Es gibt keine archivierten Projekte.' : 'du bist noch in keinem Projekt Mitglied. Neue Projekte legt die Administration oder der Vorstand an.' }}</p>
         </x-vdbs.feedback.empty-state>
     @else
         <x-vdbs.data.table caption="Projekte" :columns="[['key' => 'name', 'label' => 'Projekt'], ['key' => 'open', 'label' => 'Offen'], ['key' => 'overdue', 'label' => 'Überfällig'], ['key' => 'mine', 'label' => 'Meine']]">

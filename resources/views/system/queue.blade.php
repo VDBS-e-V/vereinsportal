@@ -3,7 +3,7 @@
 @endphp
 
 <x-layouts.app title="Warteschlange" width="wide">
-    <x-vdbs.layout.page-header title="Warteschlange" lead="Aufträge, die im Hintergrund laufen sollten und fehlgeschlagen sind. Sie können jeden Auftrag erneut versuchen oder verwerfen." :breadcrumb="$crumbs" />
+    <x-vdbs.layout.page-header title="Warteschlange" :breadcrumb="$crumbs" />
 
     <x-vdbs.forms.error-summary />
 
@@ -50,7 +50,7 @@
         <x-vdbs.overlays.confirm-dialog id="flush-failed" title="Alle fehlgeschlagenen Aufträge verwerfen?" :action="route('system.queue.flush')" method="delete" variant="danger" confirm-label="Alle verwerfen">
             <p>Die Aufträge werden endgültig aus der Liste gelöscht und nicht mehr ausgeführt.</p>
             <x-slot:fields>
-                <x-vdbs.forms.password id="password-flush" name="password" label="Zur Bestätigung Ihr Passwort" :required="true" />
+                <x-vdbs.forms.password id="password-flush" name="password" label="Zur Bestätigung dein Passwort" :required="true" />
             </x-slot:fields>
         </x-vdbs.overlays.confirm-dialog>
     @endif

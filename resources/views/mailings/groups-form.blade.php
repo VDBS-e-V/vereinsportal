@@ -29,7 +29,7 @@
         <x-vdbs.forms.form-section title="Empfänger">
             <x-vdbs.forms.multi-select name="groups" label="Gruppen" :searchable="true" placeholder="Gruppen wählen oder suchen" search-label="Gruppen filtern" :options="$groupOptions" :value="$selected" hint="Mehrere Gruppen sind möglich. Die Zahl in Klammern nennt die erreichbaren Personen (ohne Abbestellte und Gesperrte). Wählen Sie mindestens eine Gruppe oder eine einzelne Person." />
             @if ($segmentOptions !== [])
-                <x-vdbs.forms.multi-select name="segments" label="Verteiler" :optional="true" :searchable="true" placeholder="Verteiler wählen oder suchen" search-label="Verteiler filtern" :options="$segmentOptions" :value="$selectedSegments" hint="Gespeicherte Empfängerkreise. Sie werden erst beim Versand neu berechnet, Neuzugänge sind also dabei." />
+                <x-vdbs.forms.multi-select name="segments" label="Verteiler" :optional="true" :searchable="true" placeholder="Verteiler wählen oder suchen" search-label="Verteiler filtern" :options="$segmentOptions" :value="$selectedSegments" hint="Gespeicherte Empfängerkreise. du wirst erst beim Versand neu berechnet, Neuzugänge sind also dabei." />
             @endif
             <x-vdbs.forms.multi-select name="exclude" label="Außer" :optional="true" :searchable="true" placeholder="Gruppen ausnehmen" search-label="Gruppen filtern" :options="$excludeOptions" :value="$excludedGroups" hint="Wer in einer dieser Gruppen ist, wird nicht angeschrieben, auch wenn die Person zu einer gewählten Gruppe gehört." />
             <div data-people-url="{{ route($base.'.people') }}">

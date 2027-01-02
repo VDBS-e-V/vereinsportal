@@ -5,18 +5,18 @@
 @endphp
 
 <x-layouts.app title="Zugang zum Portal" width="medium">
-    <x-vdbs.layout.page-header title="Zugang zum Portal" lead="So melden Sie sich an oder beantragen Ihren Zugang." :breadcrumb="$crumbs" />
+    <x-vdbs.layout.page-header title="Zugang zum Portal" :breadcrumb="$crumbs" />
 
     <x-vdbs.forms.error-summary />
 
     <x-vdbs.content.prose>
-        <h2>Sie haben bereits ein Konto</h2>
-        <p>Melden Sie sich mit Ihrer E-Mail-Adresse und Ihrem Passwort an. Haben Sie eine Zwei-Faktor-Anmeldung eingerichtet, geben Sie danach den Code ein.</p>
+        <h2>du hast bereits ein Konto</h2>
+        <p>Melde dich mit deiner E-Mail-Adresse und deinem Passwort an. Haben Sie eine Zwei-Faktor-Anmeldung eingerichtet, gib danach den Code ein.</p>
     </x-vdbs.content.prose>
 
     <p style="margin-top:var(--space-4)">
         @auth
-            <x-vdbs.actions.button :href="route('account.home')" icon="user">Zu Ihrem Konto</x-vdbs.actions.button>
+            <x-vdbs.actions.button :href="route('account.home')" icon="user">Zu deinem Konto</x-vdbs.actions.button>
         @else
             <x-vdbs.actions.button :href="route('login')" icon="log-in">Zur Anmeldung</x-vdbs.actions.button>
             <x-vdbs.actions.button variant="secondary" :href="route('password.request')">Passwort vergessen</x-vdbs.actions.button>
@@ -24,8 +24,8 @@
     </p>
 
     <x-vdbs.content.prose style="margin-top:var(--space-8)">
-        <h2>Sie haben noch kein Konto</h2>
-        <p>Teamer:innen, Schüler:innen, Lehrkräfte und Partner:innen beantragen den Zugang hier. Die Geschäftsstelle prüft Ihren Antrag und legt bei Zustimmung Ihr Konto an; Sie erhalten dann eine E-Mail mit einem Link, über den Sie Ihr Passwort festlegen.</p>
+        <h2>du hast noch kein Konto</h2>
+        <p>Teamer:innen, Schüler:innen, Lehrkräfte und Partner:innen beantragen den Zugang hier. Die Geschäftsstelle prüft deinen Antrag und legt bei Zustimmung dein Konto an; du erhÃ¤ltst dann eine E-Mail mit einem Link, über den Sie dein Passwort festlegen.</p>
         <p><strong>Vereinsmitglieder</strong> wenden sich bitte an den Vorstand, um Zugang zu erhalten (<a href="{{ route('portal.contact') }}">Kontaktformular</a>, Empfänger „Vorstand“). Wer Mitglied werden möchte, kann die <a href="{{ route('join.apply') }}">Mitgliedschaft online beantragen</a>.</p>
     </x-vdbs.content.prose>
 
@@ -66,7 +66,7 @@
                         <x-vdbs.forms.form-grid :columns="2">
                             <x-vdbs.forms.input name="first_name" label="Vorname" :required="true" placeholder="Max" autocomplete="given-name" data-vdbs-review-label="Vorname" />
                             <x-vdbs.forms.input name="last_name" label="Nachname" :required="true" placeholder="Mustermann" autocomplete="family-name" data-vdbs-review-label="Nachname" />
-                            <x-vdbs.forms.input name="email" label="E-Mail-Adresse" type="email" :required="true" placeholder="max.mustermann@beispiel.example" autocomplete="email" hint="Dorthin senden wir Ihre Einladung." data-vdbs-review-label="E-Mail-Adresse" />
+                            <x-vdbs.forms.input name="email" label="E-Mail-Adresse" type="email" :required="true" placeholder="max.mustermann@beispiel.example" autocomplete="email" hint="Dorthin senden wir deine Einladung." data-vdbs-review-label="E-Mail-Adresse" />
                             <x-vdbs.forms.input name="birth_date" label="Geburtsdatum" type="date" :required="true" autocomplete="bday" data-vdbs-review-label="Geburtsdatum" />
                             <x-vdbs.forms.input name="phone" label="Telefon" type="tel" :optional="true" maxlength="50" placeholder="Telefonnummer" autocomplete="tel" data-vdbs-review-label="Telefon" />
                         </x-vdbs.forms.form-grid>
@@ -82,10 +82,10 @@
                     <x-vdbs.navigation.stepper class="vdbs-js-block" :steps="$steps" :current="4" label="Schritte des Antrags" />
                     <x-vdbs.forms.form-section title="3. Nutzungsbedingungen und Prüfen">
                         <x-vdbs.forms.checkbox name="terms" :required="true" label="Ich akzeptiere die Nutzungsbedingungen und die Datenschutzerklärung." />
-                        <p>Die Texte finden Sie hier: <a href="{{ $legal['terms_url'] }}">Nutzungsbedingungen</a>, <a href="{{ $legal['privacy_url'] }}">Datenschutzerklärung</a>.</p>
+                        <p>Die Texte finde hier: <a href="{{ $legal['terms_url'] }}">Nutzungsbedingungen</a>, <a href="{{ $legal['privacy_url'] }}">Datenschutzerklärung</a>.</p>
 
                         <div class="vdbs-js-block" data-vdbs-review>
-                            <h3 style="font-size:var(--font-size-h4)">Prüfen Sie Ihre Angaben</h3>
+                            <h3 style="font-size:var(--font-size-h4)">Prüfen Sie deine Angaben</h3>
                             <dl data-vdbs-review-list></dl>
                         </div>
                     </x-vdbs.forms.form-section>
@@ -96,7 +96,7 @@
                     </div>
 
                     <x-vdbs.feedback.alert variant="info">
-                        Ihr Antrag wird von der Geschäftsstelle geprüft, bevor ein Konto entsteht. Eingereichte Nachweise werden mit der Entscheidung gelöscht.
+                        dein Antrag wird von der Geschäftsstelle geprüft, bevor ein Konto entsteht. Eingereichte Nachweise werden mit der Entscheidung gelöscht.
                     </x-vdbs.feedback.alert>
 
                     <div class="vdbs-btn-group">

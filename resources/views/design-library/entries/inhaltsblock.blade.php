@@ -30,8 +30,8 @@
 
 <h2>offset · dunkle Fläche, Bild ragt heraus</h2>
 <div class="vdbs-library-demo">
-    <x-vdbs.content.feature variant="offset" tone="dark" eyebrow="Die digitalen Angebote" title="Wir bringen das Portal zu Ihnen nach Hause!" image="{{ placeholder('split', 4) }}" image-alt="" :reverse="false">
-        <p>Mit Ihrem Zugang haben Sie Zugriff auf alle Bereiche, Dokumente und Neuigkeiten.</p>
+    <x-vdbs.content.feature variant="offset" tone="dark" eyebrow="Die digitalen Angebote" title="Wir bringen das Portal zu dir nach Hause!" image="{{ placeholder('split', 4) }}" image-alt="" :reverse="false">
+        <p>Mit deinem Zugang haben Sie Zugriff auf alle Bereiche, Dokumente und Neuigkeiten.</p>
         <x-slot:actions><x-vdbs.actions.button>Zu den Angeboten</x-vdbs.actions.button></x-slot:actions>
     </x-vdbs.content.feature>
 </div>

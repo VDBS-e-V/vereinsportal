@@ -8,7 +8,7 @@
 @endphp
 
 <x-layouts.app title="Teamkontakte" width="wide">
-    <x-vdbs.layout.page-header title="Teamkontakte" lead="Die importierte Mailingliste. Jede Adresse bekommt einen persönlichen Zugang, mit dem sie sich auf Seminare bewerben kann." :breadcrumb="$crumbs">
+    <x-vdbs.layout.page-header title="Teamkontakte" :breadcrumb="$crumbs">
         <x-slot:actions>
             <x-vdbs.actions.button variant="secondary" :href="route('contacts.create')" icon="plus">Adresse hinzufügen</x-vdbs.actions.button>
             <x-vdbs.actions.button variant="secondary" :href="route('contacts.import')" icon="upload">Liste importieren</x-vdbs.actions.button>

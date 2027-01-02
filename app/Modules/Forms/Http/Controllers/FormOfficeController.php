@@ -235,7 +235,7 @@ class FormOfficeController extends Controller
 
     public function storeCostCenter(Request $request): RedirectResponse
     {
-        $data = $request->validate(['code' => ['required', 'string', 'max:40', 'regex:/^[A-Za-z0-9._\-]+$/', 'unique:cost_centers,code'], 'name' => ['required', 'string', 'max:150']], ['code.required' => 'Bitte geben Sie eine Kennung an.', 'code.unique' => 'Diese Kennung gibt es schon.', 'code.regex' => 'Die Kennung darf nur Buchstaben, Ziffern, Punkt, Bindestrich und Unterstrich enthalten.', 'name.required' => 'Bitte geben Sie einen Namen an.']);
+        $data = $request->validate(['code' => ['required', 'string', 'max:40', 'regex:/^[A-Za-z0-9._\-]+$/', 'unique:cost_centers,code'], 'name' => ['required', 'string', 'max:150']], ['code.required' => 'Bitte gib eine Kennung an.', 'code.unique' => 'Diese Kennung gibt es schon.', 'code.regex' => 'Die Kennung darf nur Buchstaben, Ziffern, Punkt, Bindestrich und Unterstrich enthalten.', 'name.required' => 'Bitte gib einen Namen an.']);
         CostCenter::query()->create($data + ['active' => true]);
 
         return redirect()->route('forms-office.cost-centers')->with('status', 'Die Kostenstelle wurde angelegt.');
@@ -255,18 +255,18 @@ class FormOfficeController extends Controller
 
     public function updateSettings(Request $request): RedirectResponse
     {
-        $data = $request->validate(['approval_limit' => ['required', 'string'], 'km_rate' => ['required', 'string'], 'max_km_per_trip' => ['required', 'integer', 'min:1', 'max:100000'], 'car_max' => ['nullable', 'string']], ['approval_limit.required' => 'Bitte geben Sie die Grenze an.', 'km_rate.required' => 'Bitte geben Sie den Kilometersatz an.']);
+        $data = $request->validate(['approval_limit' => ['required', 'string'], 'km_rate' => ['required', 'string'], 'max_km_per_trip' => ['required', 'integer', 'min:1', 'max:100000'], 'car_max' => ['nullable', 'string']], ['approval_limit.required' => 'Bitte gib die Grenze an.', 'km_rate.required' => 'Bitte gib den Kilometersatz an.']);
         $limit = Money::parseEuro($data['approval_limit']);
         $rate = Money::parseEuro($data['km_rate']);
 
         if ($limit === null || $rate === null) {
-            return back()->withInput()->withErrors(['approval_limit' => 'Bitte geben Sie Beträge in Euro an, zum Beispiel 50,00 und 0,20.']);
+            return back()->withInput()->withErrors(['approval_limit' => 'Bitte gib Beträge in Euro an, zum Beispiel 50,00 und 0,20.']);
         }
 
         $cap = filled($data['car_max'] ?? null) ? Money::parseEuro($data['car_max']) : $this->settings->int('car_max_cents');
 
         if ($cap === null) {
-            return back()->withInput()->withErrors(['car_max' => 'Bitte geben Sie den Höchstbetrag in Euro an, zum Beispiel 130,00 (0 = ohne Grenze).']);
+            return back()->withInput()->withErrors(['car_max' => 'Bitte gib den Höchstbetrag in Euro an, zum Beispiel 130,00 (0 = ohne Grenze).']);
         }
 
         $this->settings->save(['approval_limit_cents' => $limit, 'km_rate_cents' => $rate, 'car_max_cents' => $cap, 'max_km_per_trip' => (int) $data['max_km_per_trip']], $request->user());

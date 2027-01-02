@@ -31,7 +31,7 @@ final class SeminarFolder
         $limit = max(1, (int) config('portal.seminars.documents.folder_max_mb', 100)) * 1048576;
 
         if ($documents->sum('size') > $limit) {
-            throw new DomainException('Die Dokumente sind zusammen größer als '.round($limit / 1048576).' MB. Laden Sie sie einzeln herunter.');
+            throw new DomainException('Die Dokumente sind zusammen größer als '.round($limit / 1048576).' MB. Lade sie einzeln herunter.');
         }
 
         $directory = storage_path('app/private/tmp');

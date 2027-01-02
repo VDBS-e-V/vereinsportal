@@ -3,7 +3,7 @@
 @section('step', 'database')
 @section('content')
     @if ($result === null)
-        <p>Dieser Schritt legt alle Tabellen an und trägt die Rollen ein. Er löscht nichts und lässt sich wiederholen. Legen Sie vorher eine Sicherung an, wenn die Datenbank schon Daten enthält.</p>
+        <p>Dieser Schritt legt alle Tabellen an und trägt die Rollen ein. Er löscht nichts und lässt sich wiederholen. Leg vorher eine Sicherung an, wenn die Datenbank schon Daten enthält.</p>
         <form method="post" action="{{ route('setup.handle') }}">
             <input type="hidden" name="token" value="{{ $token }}">
             <input type="hidden" name="step" value="database">

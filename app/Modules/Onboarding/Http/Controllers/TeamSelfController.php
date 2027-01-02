@@ -43,7 +43,7 @@ class TeamSelfController extends Controller
 
         abort_if($stepEnum === null, 404);
 
-        $request->validate(['confirm' => ['accepted']], ['confirm.accepted' => 'Bitte bestätigen Sie, dass Sie das Dokument gelesen haben.']);
+        $request->validate(['confirm' => ['accepted']], ['confirm.accepted' => 'Bitte bestätigen Sie, dass du das Dokument gelesen haben.']);
 
         try {
             $this->onboardings->confirmOwn($this->actor($request), $stepEnum);

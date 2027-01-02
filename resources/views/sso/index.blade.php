@@ -1,6 +1,6 @@
 @php($crumbs = [['label' => 'Start', 'href' => route('home')], ['label' => 'Admins'], ['label' => 'Anbindungen']])
 <x-layouts.app title="Anbindungen" width="wide">
-    <x-vdbs.layout.page-header title="Anbindungen" lead="Systeme wie Nextcloud und Moodle, bei denen sich Nutzende über das Portal anmelden. Das Portal bleibt die einzige Anmeldung." :breadcrumb="$crumbs">
+    <x-vdbs.layout.page-header title="Anbindungen" :breadcrumb="$crumbs">
         <x-slot:actions>
             <x-vdbs.actions.button :href="route('admin.oauth.create')" icon="plus">Neue Anbindung</x-vdbs.actions.button>
         </x-slot:actions>
@@ -17,7 +17,7 @@
             </x-vdbs.data.detail-list>
             <form method="post" action="{{ route('admin.oauth.keys.renew') }}" style="margin-top:var(--space-3)" onsubmit="return confirm('Schlüssel wirklich erneuern? Alle Anmeldungen über das Portal laufen ab.')">@csrf
                 <x-vdbs.feedback.alert variant="warning">Beim Erneuern laufen alle Anmeldungen bei Nextcloud, Moodle und anderen Systemen ab. Die Nutzenden melden sich danach einmal neu an. Die Schlüssel gehören in die Sicherung.</x-vdbs.feedback.alert>
-                <x-vdbs.forms.password name="password" label="Ihr Passwort zur Bestätigung" :required="true" autocomplete="current-password" />
+                <x-vdbs.forms.password name="password" label="dein Passwort zur Bestätigung" :required="true" autocomplete="current-password" />
                 <x-vdbs.actions.button type="submit" variant="secondary" icon="refresh-cw">Schlüssel erneuern</x-vdbs.actions.button>
             </form>
         @else
@@ -31,7 +31,7 @@
     <section aria-labelledby="clients-heading" style="margin-top:var(--space-8)">
         <h2 id="clients-heading" style="font-size:var(--font-size-h3)">Angebundene Systeme</h2>
         @if ($clients->isEmpty())
-            <x-vdbs.feedback.empty-state title="Noch keine Anbindung" icon="info"><p>Legen Sie für jedes System, das sich über das Portal anmelden soll, eine Anbindung an.</p></x-vdbs.feedback.empty-state>
+            <x-vdbs.feedback.empty-state title="Noch keine Anbindung" icon="info"><p>Leg für jedes System, das sich über das Portal anmelden soll, eine Anbindung an.</p></x-vdbs.feedback.empty-state>
         @else
             <x-vdbs.data.table caption="Anbindungen" :columns="[['key' => 'name', 'label' => 'Name'], ['key' => 'id', 'label' => 'Client-ID'], ['key' => 'kind', 'label' => 'Art'], ['key' => 'roles', 'label' => 'Erlaubte Rollen'], ['key' => 'state', 'label' => 'Stand']]">
                 @foreach ($clients as $client)

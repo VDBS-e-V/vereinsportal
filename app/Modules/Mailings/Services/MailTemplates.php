@@ -26,7 +26,7 @@ final class MailTemplates
                     .'<p>wir melden uns zum Seminar <strong>{seminar}</strong> an der Schule {schule}.</p>'
                     .'<p><strong>Termine</strong><br>{termine}</p>'
                     .'{eigener_text}'
-                    .'<p>Alle Einzelheiten finden Sie im Portal unter „Seminare“: <a href="{link}">{link}</a></p>'
+                    .'<p>Alle Einzelheiten finde im Portal unter „Seminare“: <a href="{link}">{link}</a></p>'
                     .'<p>Herzliche Grüße<br>{absender}<br>{verein}</p>',
             ],
             default => ['subject' => '', 'body' => ''],

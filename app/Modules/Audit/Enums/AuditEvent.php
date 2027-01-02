@@ -72,12 +72,16 @@ enum AuditEvent: string
     case AuditExported = 'audit.exported';
 
     case SystemTaskRun = 'system.task_run';
+    case WebContentChanged = 'web.content_changed';
 
     case MailingSent = 'mailing.sent';
     case MailSuppressionChanged = 'mailing.suppression_changed';
     case MailingWorkflow = 'mailing.workflow';
 
     case ContactsImported = 'contacts.imported';
+
+    case MembershipsImported = 'memberships.imported';
+    case MembershipsExported = 'memberships.exported';
 
     case SeminarDocumentAdded = 'seminar.document_added';
     case SeminarDocumentRemoved = 'seminar.document_removed';
@@ -186,10 +190,13 @@ enum AuditEvent: string
             self::TeamOnboardingCompleted => 'Einarbeitung der Teamenden abgeschlossen',
             self::AuditExported => 'Protokoll exportiert',
             self::SystemTaskRun => 'Systemaufgabe ausgeführt',
+            self::WebContentChanged => 'Web Controll geändert',
             self::MailingSent => 'Schreiben versendet',
             self::MailSuppressionChanged => 'Adresssperre geändert',
             self::MailingWorkflow => 'Schreiben: Freigabe und Planung',
             self::ContactsImported => 'Mailingliste importiert',
+            self::MembershipsImported => 'Mitgliedschaften importiert',
+            self::MembershipsExported => 'Mitgliedschaften exportiert',
             self::SeminarDocumentAdded => 'Seminardokument hinzugefügt',
             self::SeminarDocumentRemoved => 'Seminardokument entfernt',
             self::SeminarClosed => 'Seminar abgeschlossen',
@@ -255,8 +262,10 @@ enum AuditEvent: string
             self::OnboardingDocumentUploaded, self::TeamOnboardingStarted, self::TeamOnboardingCompleted => 'onboarding',
             self::AuditExported => 'audit',
             self::SystemTaskRun => 'system',
+            self::WebContentChanged => 'web',
             self::MailingSent, self::MailSuppressionChanged, self::MailingWorkflow, self::MailSegmentSaved => 'mailings',
             self::ContactsImported => 'contacts',
+            self::MembershipsImported, self::MembershipsExported => 'memberships',
             self::FeedbackFormSaved, self::FeedbackLinkCreated, self::FeedbackLinkClosed, self::FeedbackLinkAnonymized => 'feedback',
             self::OauthClientCreated, self::OauthClientChanged, self::OauthClientDeleted, self::OauthKeysRenewed, self::OauthAppRevoked => 'sso',
             self::FormStatusChanged, self::FormExported, self::FormSettingsChanged => 'forms',
@@ -287,8 +296,10 @@ enum AuditEvent: string
             'events' => 'Veranstaltungen',
             'audit' => 'Protokoll',
             'system' => 'System',
+            'web' => 'Web Controll',
             'mailings' => 'Schreiben',
             'contacts' => 'Teamkontakte',
+            'memberships' => 'Mitgliedschaften',
             'feedback' => 'Feedback',
             'sso' => 'Anbindungen',
             'forms' => 'Anträge',

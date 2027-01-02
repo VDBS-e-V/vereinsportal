@@ -6,8 +6,8 @@
     <x-vdbs.feedback.error-page
         code="403"
         title="Zugriff nicht erlaubt"
-        description="Sie haben derzeit keine Berechtigung, diese Seite aufzurufen."
-        support="Wechseln Sie zurück zur Übersicht oder melden Sie sich mit einem anderen Konto an, falls Sie diesen Bereich benötigen."
+        description="du hast derzeit keine Berechtigung, diese Seite aufzurufen."
+        support="Wechseln Sie zurück zur Übersicht oder melde dich mit einem anderen Konto an, falls Sie diesen Bereich benötigen."
         variant="warning"
         primary-label="Zur Startseite"
         :primary-url="url('/')"

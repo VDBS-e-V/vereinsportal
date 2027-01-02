@@ -1,11 +1,11 @@
-<x-account.shell title="E-Mail-Adresse" current="email" lead="Mit dieser Adresse melden Sie sich an und erhalten Nachrichten vom Portal.">
+<x-account.shell title="E-Mail-Adresse" current="email">
     <x-vdbs.data.detail-list layout="inline">
         <x-vdbs.data.detail-item label="Aktuelle Adresse">{{ $email }}</x-vdbs.data.detail-item>
     </x-vdbs.data.detail-list>
 
     @if ($pending)
         <x-vdbs.feedback.alert variant="info" title="Änderung noch nicht bestätigt" style="margin-top:var(--space-5)">
-            Wir haben einen Link an <strong>{{ $pending->new_email }}</strong> gesendet. Die Adresse ändert sich erst, wenn Sie ihn öffnen (gültig bis {{ $pending->expires_at->format('d.m.Y, H:i') }} Uhr). Ein neuer Antrag ersetzt diesen.
+            Wir haben einen Link an <strong>{{ $pending->new_email }}</strong> gesendet. Die Adresse ändert sich erst, wenn du ihn öffnen (gültig bis {{ $pending->expires_at->format('d.m.Y, H:i') }} Uhr). Ein neuer Antrag ersetzt diesen.
         </x-vdbs.feedback.alert>
     @endif
 

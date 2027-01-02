@@ -4,7 +4,7 @@
 @endphp
 
 <x-layouts.app title="Seminare" width="wide">
-    <x-vdbs.layout.page-header title="Seminare" lead="Seminare, für die Sie Interesse bekunden können, und Ihre Rückmeldungen. Bis zum Stichtag können Sie sich eintragen. Danach sichtet die Koordination die Rückmeldungen und stellt das Team zusammen." :breadcrumb="$crumbs">
+    <x-vdbs.layout.page-header title="Seminare" lead="Seminare, für die du Interesse bekunden können, und deine Rückmeldungen. Bis zum Stichtag können dich eintragen. Danach sichtet die Koordination die Rückmeldungen und stellt das Team zusammen." :breadcrumb="$crumbs">
         @if ($hasConfirmed)
             <x-slot:actions>
                 <x-vdbs.actions.button variant="secondary" :href="route('seminar-applications.calendar')" icon="calendar">Meine Termine (Kalenderdatei)</x-vdbs.actions.button>
@@ -15,7 +15,7 @@
     <x-vdbs.forms.error-summary />
 
     @if ($profileEmpty)
-        <x-vdbs.feedback.alert variant="info">Die Koordination stellt Teams unter anderem nach Kompetenzen und Erfahrung zusammen. Ergänzen Sie dafür bitte Ihr <a href="{{ route('team-profile.edit') }}">Profil</a>.</x-vdbs.feedback.alert>
+        <x-vdbs.feedback.alert variant="info">Die Koordination stellt Teams unter anderem nach Kompetenzen und Erfahrung zusammen. Ergänzen Sie dafür bitte dein <a href="{{ route('team-profile.edit') }}">Profil</a>.</x-vdbs.feedback.alert>
     @endif
 
     <section aria-labelledby="open-heading">
@@ -52,7 +52,7 @@
                 </ul>
 
                 @if ($row['conflicts']->isNotEmpty())
-                    <x-vdbs.feedback.alert variant="warning">Achtung: Dieser Termin überschneidet sich mit Ihrem bestätigten Seminar „{{ $row['conflicts']->pluck('title')->implode('“, „') }}“.</x-vdbs.feedback.alert>
+                    <x-vdbs.feedback.alert variant="warning">Achtung: Dieser Termin überschneidet sich mit deinem bestätigten Seminar „{{ $row['conflicts']->pluck('title')->implode('“, „') }}“.</x-vdbs.feedback.alert>
                 @endif
 
                 @if ($row['canApply'])
@@ -61,7 +61,7 @@
                         @if ($seminar->sessions->isNotEmpty())
                             <fieldset class="vdbs-fieldset" style="margin-bottom:var(--space-4);">
                                 <legend>An welchen Tagen können Sie?</legend>
-                                <p style="margin:0 0 var(--space-2);color:var(--text-muted);">Wir wünschen uns, dass Sie an allen Tagen können. Wenn Sie an einzelnen Tagen nicht können, wählen Sie nur die Tage ab, an denen Sie können.</p>
+                                <p style="margin:0 0 var(--space-2);color:var(--text-muted);">Wir wünschen uns, dass du an allen Tagen können. Wenn du an einzelnen Tagen nicht können, wählen Sie nur die Tage ab, an denen Sie können.</p>
                                 @foreach ($seminar->sessions as $session)
                                     <label class="vdbs-choice vdbs-choice--checkbox"><input class="vdbs-choice__input" type="checkbox" name="days[]" value="{{ $session->id }}" checked> {{ $session->starts_at->format('d.m.Y H:i') }}</label><br>
                                 @endforeach
@@ -81,7 +81,7 @@
         <h2 id="mine-heading" style="font-size:var(--font-size-h3)">Meine Rückmeldungen und Seminare</h2>
 
         @if ($mine->isEmpty())
-            <p>Sie haben noch für kein Seminar Interesse bekundet.</p>
+            <p>du hast noch für kein Seminar Interesse bekundet.</p>
         @else
             <x-vdbs.data.table caption="Meine Rückmeldungen" :columns="[['key' => 'title', 'label' => 'Seminar'], ['key' => 'dates', 'label' => 'Termine'], ['key' => 'status', 'label' => 'Stand'], ['key' => 'action', 'label' => 'Aktion']]">
                 @foreach ($mine as $application)

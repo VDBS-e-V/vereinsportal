@@ -63,7 +63,7 @@ class TeamMailingController extends Controller
         [$data, $seminar] = $this->validated($request);
         $this->mailings->sendTeamTest($seminar, $data['own_text'] ?? '', $this->user());
 
-        return redirect()->route('mailings.team.create')->withInput($request->all())->with('success', 'Die Testmail wurde an Ihre Adresse gesendet.');
+        return redirect()->route('mailings.team.create')->withInput($request->all())->with('success', 'Die Testmail wurde an deine Adresse gesendet.');
     }
 
     public function store(Request $request): RedirectResponse

@@ -749,3 +749,22 @@ it('shows phone numbers with a call and copy menu and the address as a copy butt
         ->toContain('Anrufen')
         ->toContain('data-vdbs-copy="Schulstraße 1, 04109 Leipzig"');
 });
+
+it('keeps the list view while filtering and filters status, school type and district by several values', function () {
+    $user = ptUser(RoleKey::Coordination);
+    Partner::factory()->create(['name' => 'Alpha Schule', 'status' => 'active', 'attributes' => ['school_type' => 'gymnasium', 'federal_state' => 'BE', 'district' => 'Mitte']]);
+    Partner::factory()->create(['name' => 'Beta Schule', 'status' => 'planned', 'attributes' => ['school_type' => 'grundschule', 'federal_state' => 'BE', 'district' => 'Pankow']]);
+    Partner::factory()->create(['name' => 'Gamma Schule', 'status' => 'active', 'attributes' => ['school_type' => 'grundschule', 'federal_state' => 'BE', 'district' => 'Spandau']]);
+
+    $this->actingAs($user)->get(route('partners.index', ['ansicht' => 'alle']))->assertOk()
+        ->assertSee('name="ansicht" value="alle"', false);
+
+    $this->actingAs($user)->get(route('partners.index', ['ansicht' => 'alle', 'status' => ['active', 'planned'], 'district' => ['Mitte', 'Pankow']]))->assertOk()
+        ->assertSee('Alpha Schule')->assertSee('Beta Schule')->assertDontSee('Gamma Schule');
+
+    $this->actingAs($user)->get(route('partners.index', ['ansicht' => 'alle', 'school_type' => ['grundschule', 'gymnasium']]))->assertOk()
+        ->assertSee('Alpha Schule')->assertSee('Gamma Schule')->assertSee('Beta Schule');
+
+    $this->actingAs($user)->get(route('partners.index', ['ansicht' => 'alle', 'status' => ['planned']]))->assertOk()
+        ->assertSee('Beta Schule')->assertDontSee('Alpha Schule');
+});

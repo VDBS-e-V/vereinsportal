@@ -3,7 +3,7 @@
 @endphp
 
 <x-layouts.app title="Neues Projekt" width="wide">
-    <x-vdbs.layout.page-header title="Neues Projekt" lead="Das Projekt beginnt mit den Spalten Offen, In Arbeit, Wartet und Erledigt. Die Spalten können Sie danach ändern." :breadcrumb="$crumbs" />
+    <x-vdbs.layout.page-header title="Neues Projekt" :breadcrumb="$crumbs" />
 
     <x-vdbs.forms.form :action="route('tasks.projects.store')" method="post">
         @include('tasks.projects._fields', ['project' => null, 'roleEditable' => true, 'managers' => [], 'members' => []])

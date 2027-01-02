@@ -16,3 +16,5 @@ import './mailings';
 import './select-all';
 import './feedback-controls';
 import './kanban';
+import './web-control-menu-editor';
+import './seminar-rooms';

@@ -28,14 +28,14 @@ const messageFor = (control) => {
 
     if (state.typeMismatch) {
         if (control.type === 'email') {
-            return 'Bitte geben Sie eine gültige E-Mail-Adresse ein.';
+            return 'Bitte gib eine gültige E-Mail-Adresse ein.';
         }
 
-        return control.type === 'url' ? 'Bitte geben Sie eine gültige Internetadresse ein (mit https://).' : 'Bitte prüfen Sie Ihre Eingabe.';
+        return control.type === 'url' ? 'Bitte gib eine gültige Internetadresse ein (mit https://).' : 'Bitte prüfen Sie deine Eingabe.';
     }
 
     if (state.tooShort) {
-        return `Bitte geben Sie mindestens ${control.minLength} Zeichen ein.`;
+        return `Bitte gib mindestens ${control.minLength} Zeichen ein.`;
     }
 
     if (state.patternMismatch) {
@@ -51,10 +51,10 @@ const messageFor = (control) => {
     }
 
     if (state.stepMismatch || state.badInput) {
-        return 'Bitte geben Sie einen gültigen Wert ein.';
+        return 'Bitte gib einen gültigen Wert ein.';
     }
 
-    return control.validationMessage || 'Bitte prüfen Sie Ihre Eingabe.';
+    return control.validationMessage || 'Bitte prüfen Sie deine Eingabe.';
 };
 
 const clientErrorId = (control) => `${control.id}-client-error`;

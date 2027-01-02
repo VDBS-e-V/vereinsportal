@@ -21,7 +21,7 @@ final class ConsentData
         };
 
         if (isset($claims['sub'])) {
-            $add('Kennung (Pseudonym)', (string) $claims['sub'], 'Eine zufällige Kennung Ihres Kontos, nur für Anmeldungen über das Portal. Sie enthält weder Ihren Namen noch Ihre E-Mail-Adresse. Sie dient dem Dienst als Benutzername.');
+            $add('Kennung (Pseudonym)', (string) $claims['sub'], 'Eine zufällige Kennung deines Kontos, nur für Anmeldungen über das Portal. Sie enthält weder deinen Namen noch deine E-Mail-Adresse. Sie dient dem Dienst als Benutzername.');
         }
 
         foreach (['name' => 'Name', 'given_name' => 'Vorname', 'family_name' => 'Nachname'] as $key => $label) {
@@ -41,7 +41,7 @@ final class ConsentData
         }
 
         if (isset($claims['groups'])) {
-            $add('Gruppen im Verein', empty($claims['groups']) ? 'keine' : implode(', ', (array) $claims['groups']), 'Gruppen wie „vdbs-teamende“ ordnet der Dienst Ihrem Konto zu, zum Beispiel für gemeinsame Ordner oder Kurse.');
+            $add('Gruppen im Verein', empty($claims['groups']) ? 'keine' : implode(', ', (array) $claims['groups']), 'Gruppen wie „vdbs-teamende“ ordnet der Dienst deinem Konto zu, zum Beispiel für gemeinsame Ordner oder Kurse.');
         }
 
         if (isset($claims['headline'])) {
@@ -49,11 +49,11 @@ final class ConsentData
         }
 
         if (isset($claims['bio'])) {
-            $add('Kurzvorstellung', Str::limit(trim(strip_tags((string) $claims['bio'])), 160), 'Aus Ihrem Profil, soweit Sie sie für angemeldete Personen freigegeben haben.');
+            $add('Kurzvorstellung', Str::limit(trim(strip_tags((string) $claims['bio'])), 160), 'Aus deinem Profil, soweit du sie für angemeldete Personen freigegeben haben.');
         }
 
         if (isset($claims['picture'])) {
-            $add('Profilbild', 'über eine kurzzeitig gültige Adresse abrufbar', 'Nur, wenn Sie das Foto in Ihrem Profil für angemeldete Personen freigegeben haben.');
+            $add('Profilbild', 'über eine kurzzeitig gültige Adresse abrufbar', 'Nur, wenn du das Foto in deinem Profil für angemeldete Personen freigegeben haben.');
         }
 
         if (isset($claims['preferred_username'])) {
@@ -62,7 +62,7 @@ final class ConsentData
 
         if (isset($claims['qualifications'])) {
             $names = collect((array) $claims['qualifications'])->map(fn ($qualification): string => (string) data_get($qualification, 'name'))->filter()->implode(', ');
-            $add('Qualifikationen', $names !== '' ? $names : 'keine', 'Die Namen und stabilen Kennungen Ihrer aktiven Qualifikationen.');
+            $add('Qualifikationen', $names !== '' ? $names : 'keine', 'Die Namen und stabilen Kennungen deiner aktiven Qualifikationen.');
         }
 
         return $rows;

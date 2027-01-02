@@ -40,7 +40,7 @@ document.addEventListener('keydown', (event) => {
     });
 });
 
-window.matchMedia('(min-width: 1536px)').addEventListener('change', (event) => {
+window.matchMedia('(min-width: 1201px)').addEventListener('change', (event) => {
     if (event.matches) {
         document.querySelectorAll('[data-vdbs-header]').forEach((header) => setMenu(header, false));
     }
@@ -48,16 +48,15 @@ window.matchMedia('(min-width: 1536px)').addEventListener('change', (event) => {
 
 
 /*
- * Überlaufmenü (Issue #94): Passen die Einträge einer Menüzeile (ul[data-vdbs-overflow]) ab 1536 px nicht nebeneinander, wandern die letzten
- * hinter einen Knopf mit drei Punkten. Mit data-vdbs-overflow-max="8" gilt zusätzlich: Gibt es mehr als 8 Einträge, bleiben 7 sichtbar und der Rest steht
- * hinter dem Knopf (der Knopf zählt als achter Platz), auch wenn die Zeile noch Platz hätte. Darunter gilt das Menü hinter dem Bars-Knopf, dort bleiben alle Einträge an ihrem Platz.
+ * Überlaufmenü (Issue #94): Passen die Einträge einer Menüzeile (ul[data-vdbs-overflow]) ab 1201 px nicht nebeneinander, wandern die letzten
+ * hinter einen Knopf mit drei Punkten. Eine Obergrenze (data-vdbs-overflow-max) wird nicht mehr verwendet: Allein die Breite entscheidet. Darunter gilt das Menü hinter dem Bars-Knopf, dort bleiben alle Einträge an ihrem Platz.
  * Ohne JavaScript bleibt alles sichtbar und umbricht in die nächste Zeile.
- * Bewusst erst ab 1536 px (--bp-2xl) statt der früheren 1100 px: Bereiche mit langen Linktexten
+ * Schwelle 1201 px (--bp-menu). Früher lag sie bei 1100 px: Bereiche mit langen Linktexten
  * (z. B. Konto: "Verbundene Anwendungen", "Rollen & Bereiche") liefen sonst trotz Überlaufmenü in ein
  * horizontales Scrollen, weil das Überlaufmenü den gleichzeitig wachsenden Platzbedarf des Nutzermenüs
- * daneben nicht mitrechnet - lieber früher das vollständige Hamburger-Menü als eine überladene Zeile.
+ * daneben nicht mitrechnet. Darunter wechselt die Navigation ins Hamburger-Menü.
  */
-const wide = window.matchMedia('(min-width: 1536px)');
+const wide = window.matchMedia('(min-width: 1201px)');
 const overflowLists = [];
 
 const initOverflow = (list) => {

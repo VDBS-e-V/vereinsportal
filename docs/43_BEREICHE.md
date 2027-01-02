@@ -12,7 +12,7 @@ Stelle: `app/Support/PortalNavigation.php` (`catalog()`).
 - **Start** ist **öffentlich**: Seiten Über das Portal (`/ueber-das-portal`), Zugang zum Portal (`/zugang-zum-portal`), FAQ
   (`/ueber-das-portal#portal-faq`, Anker, nie „aktuell“) und Kontakt (`/kontakt`). Mehr steht im Menü nicht: Veranstaltungen und „Mitglied werden“ gehören auf die normale Vereinswebsite (die Seiten bleiben erreichbar, haben aber keinen Menüpunkt mehr). Sie stehen in Zeile 2 für Gäste und Angemeldete,
   auch auf der Anmeldeseite und auf Fehlerseiten (dort ohne Sitzung). Die Struktur entspricht der bisherigen Hauptnavigation
-  (`ul` > `li` > `a`, optional ein verschachteltes Untermenü): Einträge im Katalog können `children` haben, das Untermenü erscheint ab 1536 px
+  (`ul` > `li` > `a`, optional ein verschachteltes Untermenü): Einträge im Katalog können `children` haben, das Untermenü erscheint ab 1201 px
   beim Überfahren oder Fokussieren, auf kleineren Bildschirmen eingerückt unter dem Eintrag. Erreichbar über das Logo. **Konto:** über das Avatar-Menü (Mein Konto, Sicherheit); es ist ein eigener Bereich, dessen Seiten
   Profil, E-Mail, Passwort, Sicherheit und Sitzungen in Zeile 2 stehen. Beide stehen nicht in Zeile 1.
 - Gäste sehen die öffentliche Navigation; auf Fehlerseiten (`safe`) liest der Kopf weder Sitzung noch Datenbank.
@@ -53,6 +53,10 @@ bestimmt nur die Darstellung, er ersetzt keine Berechtigungsprüfung. Ein Bereic
 3. Neue Rollen für einen Bereich: im Katalog bei `roles` eintragen.
 
 Tests: `tests/Feature/Navigation/PortalNavigationTest.php`.
+
+## Sperren (Web Controll)
+
+Bereiche, einzelne Seiten und Rollen lassen sich in Web Controll sperren (`docs/83_WEB_CONTROLL.md`). Gesperrte Bereiche und Seiten fehlen im Kopfbereich und sind auch über die Adresse gesperrt; die Administration umgeht das. Die Sperre einer Seite greift über das Routenmuster aus dem Katalog (`match`), darum gilt sie auch für Seiten mit gleichem Muster in anderen Bereichen.
 
 ## Bereich Aufgaben
 

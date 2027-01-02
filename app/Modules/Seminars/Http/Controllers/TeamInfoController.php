@@ -20,7 +20,7 @@ class TeamInfoController extends Controller
         $members = $this->info->members($seminar);
 
         if ($members->isEmpty()) {
-            return redirect()->route('seminars.show', $seminar)->withErrors(['team' => 'Es ist noch niemand im Team. Nehmen Sie zuerst Personen auf.']);
+            return redirect()->route('seminars.show', [$seminar, 'team'])->withErrors(['team' => 'Es ist noch niemand im Team. Nimm zuerst Personen auf.']);
         }
 
         return view('seminars.team-info', [
@@ -46,6 +46,6 @@ class TeamInfoController extends Controller
             return redirect()->route('seminars.team.info', $seminar)->withErrors(['team' => 'Es wurde nichts gesendet. Die gewählten Personen sind nicht im Team oder haben keine erreichbare Adresse.']);
         }
 
-        return redirect()->route('seminars.show', $seminar)->with('success', $sent === 1 ? 'Die Nachricht wurde an 1 Person gesendet.' : "Die Nachricht wurde an {$sent} Personen gesendet.");
+        return redirect()->route('seminars.show', [$seminar, 'team'])->with('success', $sent === 1 ? 'Die Nachricht wurde an 1 Person gesendet.' : "Die Nachricht wurde an {$sent} Personen gesendet.");
     }
 }

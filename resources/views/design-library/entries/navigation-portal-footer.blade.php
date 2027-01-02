@@ -1,6 +1,6 @@
 <p>Paket <strong>Navigation</strong> · <code>&lt;x-vdbs.navigation.portal-footer /&gt;</code></p>
 
-<p>Der Fußbereich des Portals - Sie sehen ihn gerade live unten auf dieser Seite. Spalten aus
+<p>Der Fußbereich des Portals - du siehst ihn gerade live unten auf dieser Seite. Spalten aus
 <code>config('portal.footer')</code> (Links, optional mit Icon), dazu eine feste Spalte „Diese Seite“
 (Drucken, Darstellung wechseln, Zum Seitenanfang) und darunter Logo, Vereinsname und Claim.</p>
 

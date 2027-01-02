@@ -4,7 +4,7 @@
 @endphp
 
 <x-layouts.app title="Koordinationen" width="wide">
-    <x-vdbs.layout.page-header title="Koordinationen" lead="Jede Schule gehört zu genau einer Koordination. Eine Koordination betreut mehrere Schulen und ist für deren Seminare zuständig." :breadcrumb="$crumbs">
+    <x-vdbs.layout.page-header title="Koordinationen" :breadcrumb="$crumbs">
         @if ($canManage)
             <x-slot:actions>
                 <x-vdbs.actions.button :href="route('coordinations.create')" icon="plus">Koordination anlegen</x-vdbs.actions.button>
@@ -14,7 +14,7 @@
 
     @if ($coordinations->isEmpty())
         <x-vdbs.feedback.empty-state title="Noch keine Koordination" icon="users">
-            <p>Legen Sie die Koordinationen an, bevor Sie Schulen zuordnen.</p>
+            <p>Leg die Koordinationen an, bevor Sie Schulen zuordnen.</p>
             @if ($canManage)
                 <x-slot:actions><x-vdbs.actions.button :href="route('coordinations.create')">Koordination anlegen</x-vdbs.actions.button></x-slot:actions>
             @endif

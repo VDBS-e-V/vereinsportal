@@ -3,7 +3,7 @@
 @endphp
 
 <x-layouts.app title="Jahresbericht" width="medium">
-    <x-vdbs.layout.page-header title="Jahresbericht {{ $year }}" lead="Kennzahlen des Vereins für ein Kalenderjahr. Nur Zahlen, keine Personendaten." :breadcrumb="$crumbs">
+    <x-vdbs.layout.page-header title="Jahresbericht {{ $year }}" :breadcrumb="$crumbs">
         <x-slot:actions>
             <x-vdbs.actions.button variant="secondary" :href="route('board.reports.export', ['jahr' => $year])" icon="download">Als CSV herunterladen</x-vdbs.actions.button>
         </x-slot:actions>

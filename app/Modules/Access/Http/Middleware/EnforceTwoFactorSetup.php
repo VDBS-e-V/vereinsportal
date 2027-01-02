@@ -34,10 +34,10 @@ class EnforceTwoFactorSetup
         }
 
         if ($request->expectsJson()) {
-            abort(403, 'Für Ihre Rolle ist die Zwei-Faktor-Anmeldung Pflicht.');
+            abort(403, 'Für deine Rolle ist die Zwei-Faktor-Anmeldung Pflicht.');
         }
 
         return redirect()->route('account.security.index')
-            ->with('warning', 'Für Ihre Rolle ist die Zwei-Faktor-Anmeldung Pflicht. Bitte richten Sie zuerst eine Methode ein.');
+            ->with('warning', 'Für deine Rolle ist die Zwei-Faktor-Anmeldung Pflicht. Bitte richten Sie zuerst eine Methode ein.');
     }
 }

@@ -5,7 +5,7 @@
 @endphp
 
 <x-layouts.app title="Vorstandssitzungen" width="wide">
-    <x-vdbs.layout.page-header title="Vorstandssitzungen" lead="Sitzungen planen, Tagesordnung und Anwesenheit festhalten und das Protokoll schreiben. Alle Termine erscheinen im Kalender-Abo des Vorstands." :breadcrumb="$crumbs">
+    <x-vdbs.layout.page-header title="Vorstandssitzungen" :breadcrumb="$crumbs">
         <x-slot:actions><x-vdbs.actions.button :href="route('board.meetings.create')" icon="plus">Neue Sitzung</x-vdbs.actions.button></x-slot:actions>
     </x-vdbs.layout.page-header>
 
@@ -36,10 +36,10 @@
     </form>
 
     <x-vdbs.layout.section title="Kalender abonnieren">
-        <p>Mit dieser Adresse erscheinen alle Vorstandssitzungen in Ihrem Kalenderprogramm (Outlook, Apple Kalender, Thunderbird, Google Kalender, Nextcloud) und aktualisieren sich von selbst. Tagesordnung und Protokoll stehen nicht darin.</p>
+        <p>Mit dieser Adresse erscheinen alle Vorstandssitzungen in deinem Kalenderprogramm (Outlook, Apple Kalender, Thunderbird, Google Kalender, Nextcloud) und aktualisieren sich von selbst. Tagesordnung und Protokoll stehen nicht darin.</p>
         <p><x-vdbs.actions.button variant="secondary" :href="$webcal" icon="calendar">Abonnieren</x-vdbs.actions.button></p>
         <x-vdbs.forms.input name="feed_copy" label="Abo-Adresse zum Kopieren" :value="$feed" readonly />
-        <p class="vdbs-hint">Die Adresse ist geheim: Wer sie kennt, sieht die Termine. Geben Sie sie nur an den Vorstand weiter.</p>
+        <p class="vdbs-hint">Die Adresse ist geheim: Wer sie kennt, sieht die Termine. Gib sie nur an den Vorstand weiter.</p>
         <form method="post" action="{{ route('board.meetings.feed.renew') }}">
             @csrf
             <x-vdbs.actions.button type="submit" variant="secondary" size="s" onclick="return confirm('Die Abo-Adresse erneuern? Die bisherige Adresse funktioniert danach nicht mehr.')">Adresse erneuern</x-vdbs.actions.button>

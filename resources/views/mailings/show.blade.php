@@ -83,7 +83,7 @@
             @if ($unreachable === [])
                 <p>Alle laufenden Mitgliedschaften hatten eine zustellbare Adresse.</p>
             @else
-                <x-vdbs.feedback.alert variant="info">{{ count($unreachable) }} Mitglieder haben dieses Schreiben nicht per E-Mail bekommen. Bitte laden Sie sie, wenn es nötig ist, postalisch ein. Die Liste zeigt den heutigen Stand der Mitgliedschaften.</x-vdbs.feedback.alert>
+                <x-vdbs.feedback.alert variant="info">{{ count($unreachable) }} Mitglieder haben dieses Schreiben nicht per E-Mail bekommen. Bitte lade sie, wenn es nötig ist, postalisch ein. Die Liste zeigt den heutigen Stand der Mitgliedschaften.</x-vdbs.feedback.alert>
                 <x-vdbs.data.table caption="Nicht erreichte Mitglieder" :columns="[['key' => 'name', 'label' => 'Name'], ['key' => 'reason', 'label' => 'Grund']]">
                     @foreach ($unreachable as $row)
                         <tr>

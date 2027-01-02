@@ -132,7 +132,7 @@ it('creates links for several groups at once from the seminar page', function ()
     $this->actingAs(fbUser())->post(route('seminars.feedback.store', $seminar), ['audiences' => ['students', 'teachers', 'team']])->assertRedirect();
 
     expect(FeedbackLink::query()->where('seminar_id', $seminar->id)->count())->toBe(3);
-    $this->actingAs(fbUser())->get(route('seminars.show', $seminar))->assertOk()->assertSee('Feedbacklinks des Seminars');
+    $this->actingAs(fbUser())->get(route('seminars.show', [$seminar, 'auswertung']))->assertOk()->assertSee('Feedbacklinks des Seminars');
 });
 
 it('requires at least one group and a valid period', function () {

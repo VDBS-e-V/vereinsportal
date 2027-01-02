@@ -3,7 +3,7 @@
 @endphp
 
 <x-layouts.app title="Mitgliedschaft erfassen" width="medium">
-    <x-vdbs.layout.page-header title="Mitgliedschaft erfassen" lead="Erfassen Sie einen Antrag oder eine bestehende Mitgliedschaft mit dem Dokument. Dafür wird keine digitale Person angelegt. Online-Anträge erscheinen automatisch in der Liste." :breadcrumb="$crumbs" />
+    <x-vdbs.layout.page-header title="Mitgliedschaft erfassen" :breadcrumb="$crumbs" />
 
     <x-vdbs.forms.form :action="route('membership.store')" :files="true">
         <x-vdbs.forms.form-section title="Angaben zur Person">

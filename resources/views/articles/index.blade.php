@@ -5,7 +5,7 @@
 @endphp
 
 <x-layouts.app title="Artikel" width="wide">
-    <x-vdbs.layout.page-header title="Artikel" lead="Aktuelle Themenartikel aus dem Verein." :breadcrumb="$crumbs" />
+    <x-vdbs.layout.page-header title="Artikel" :breadcrumb="$crumbs" />
 
     <x-vdbs.data.toolbar label="Artikel suchen und filtern" :count="$count" :active="$active" :reset-href="route('articles.public.index')" search-placeholder="Titel, Untertitel oder Schlagwort suchen">
         <x-vdbs.forms.select name="kategorie" label="Kategorie" placeholder="Alle" :options="$categoryOptions" :value="$filters['category']" />
@@ -16,7 +16,7 @@
 
     @if ($articles->isEmpty())
         <x-vdbs.feedback.empty-state :title="count($active) > 0 ? 'Keine passenden Artikel' : 'Noch keine Artikel'" icon="clipboard-list">
-            <p>{{ count($active) > 0 ? 'Zu Ihrer Auswahl gibt es keine Artikel. Ändern Sie die Suche oder setzen Sie die Filter zurück.' : 'Sobald Artikel veröffentlicht sind, erscheinen sie hier.' }}</p>
+            <p>{{ count($active) > 0 ? 'Zu deiner Auswahl gibt es keine Artikel. Ändern Sie die Suche oder setzen Sie die Filter zurück.' : 'Sobald Artikel veröffentlicht sind, erscheinen sie hier.' }}</p>
         </x-vdbs.feedback.empty-state>
     @else
         <x-vdbs.layout.grid :columns="3" align="start">

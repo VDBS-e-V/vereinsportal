@@ -20,7 +20,7 @@ class SeminarClosureController extends Controller
     public function show(Seminar $seminar): View|RedirectResponse
     {
         if ($seminar->status !== SeminarStatus::Done) {
-            return redirect()->route('seminars.show', $seminar)->withErrors(['team' => 'Nur ein durchgeführtes Seminar lässt sich abschließen.']);
+            return redirect()->route('seminars.show', [$seminar, 'unterlagen'])->withErrors(['team' => 'Nur ein durchgeführtes Seminar lässt sich abschließen.']);
         }
 
         return view('seminars.closure', ['seminar' => $seminar->load('partner'), 'checklist' => $this->closures->checklist($seminar), 'snapshot' => $this->closures->snapshot($seminar)]);
@@ -36,7 +36,7 @@ class SeminarClosureController extends Controller
             return redirect()->route('seminars.closure', $seminar)->withInput()->withErrors(['closure' => $exception->getMessage()]);
         }
 
-        return redirect()->route('seminars.show', $seminar)->with('success', 'Das Seminar ist abgeschlossen. Die Kennzahlen sind festgehalten.');
+        return redirect()->route('seminars.show', [$seminar, 'unterlagen'])->with('success', 'Das Seminar ist abgeschlossen. Die Kennzahlen sind festgehalten.');
     }
 
     public function reopen(Request $request, Seminar $seminar): RedirectResponse
@@ -46,10 +46,10 @@ class SeminarClosureController extends Controller
         try {
             $this->closures->reopen($seminar, $data['reason'], $this->actor($request));
         } catch (DomainException $exception) {
-            return redirect()->route('seminars.show', $seminar)->withErrors(['closure' => $exception->getMessage()]);
+            return redirect()->route('seminars.show', [$seminar, 'unterlagen'])->withErrors(['closure' => $exception->getMessage()]);
         }
 
-        return redirect()->route('seminars.show', $seminar)->with('success', 'Der Abschluss wurde wieder geöffnet.');
+        return redirect()->route('seminars.show', [$seminar, 'unterlagen'])->with('success', 'Der Abschluss wurde wieder geöffnet.');
     }
 
     private function actor(Request $request): User

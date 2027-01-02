@@ -16,10 +16,10 @@ final class SeminarTeamMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(subject: match ($this->kind) {
-            'confirmed' => 'Sie sind im Team: '.$this->seminar->title,
+            'confirmed' => 'du bist im Team: '.$this->seminar->title,
             'cancelled' => 'Seminar abgesagt: '.$this->seminar->title,
-            'days' => 'Ihre Termine im Team: '.$this->seminar->title,
-            default => 'Ihr Interesse an '.$this->seminar->title,
+            'days' => 'deine Termine im Team: '.$this->seminar->title,
+            default => 'dein Interesse an '.$this->seminar->title,
         });
     }
 

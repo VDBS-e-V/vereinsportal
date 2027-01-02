@@ -13,8 +13,18 @@ für Großveranstaltungen folgen später.
 
 ## Seminar
 
-Felder: Titel, Leistung, Schule (Pflicht, aus `partners`), Klassenstufe, erwartete Teilnehmende, Notiz. Auf der Seite einer Schule führt
+Felder: Titel, Leistung, Schule (Pflicht, Auswahl nur aus Partnerschulen, siehe unten), Klassenstufe, erwartete Teilnehmende, Notiz. Auf der Seite einer Schule führt
 „Seminar anlegen“ mit vorgewählter Schule hierher. Eine Schule mit Seminaren lässt sich nicht löschen (Status stattdessen).
+
+**Kostenstelle und Klassen/Gruppen:** Am Seminar gibt es keine Kostenstelle und keine Anzahl Klassen oder Gruppen mehr (Spalten `seminars.cost_center` und `seminars.classes_count` entfernt, Migration `2027_01_05_000001`). Anträge behalten ihre eigene Kostenstelle, die beim Antrag gewählt wird; sie wird nicht mehr aus dem Seminar übernommen.
+
+**Räume:** Tabelle `seminar_rooms`. Räume liegen außerhalb von Schulen und haben keinen Schulbezug. Felder: Name des Ortes, Anschrift (Straße, PLZ, Ort), Kontakt (Ansprechperson, Telefon, E-Mail), Webseite (ohne Protokoll wird https:// ergänzt), Beschreibung, Eigenschaften und Ausstattung (je Zeile eine Angabe), Plätze, aktiv. Ein Termin verweist optional über `seminar_sessions.room_id` auf einen Raum; das Formular sucht den Raum per Suchfeld (`/koordination/raeume/suche`, nur aktive Räume). Ohne Raum bleibt die freie Ortsangabe. Ein Raum mit Terminen wird nur deaktiviert, sonst gelöscht. Pflege unter `/koordination/raeume` (Menüpunkt „Räume“ auf der Seminarseite).
+
+**Termine:** Die Seite eines Seminars hat den Knopf „Termin hinzufügen“, der ein Dialogfenster öffnet. Alle kommenden oder vergangenen Termine stehen gesammelt unter „Termine“ (`/koordination/seminare/termine`, Suche und Zeitraum).
+
+**Bereiche:** Die Übersicht ist eine eigene Seite (`/koordination/seminare/uebersicht`) mit Unterseiten Seminare, Termine und Räume.
+
+**Seite eines Seminars** (`/koordination/seminare/{id}`) mit Tabs: Übersicht (Angaben, Honorar, Notiz), Termine, Team, Unterlagen (Dokumente, Verträge, Schreiben), Auswertung (Formular-Summen, Feedbacklinks) und Verlauf. Die Unterseiten sind `/{id}/termine`, `/{id}/team`, `/{id}/unterlagen`, `/{id}/auswertung` und `/{id}/verlauf`. Unterlagen und Auswertung erscheinen nur mit der jeweiligen Berechtigung; eine direkte Adresse ohne Berechtigung liefert 403. Aktionen kehren auf die Seite zurück, auf der sie ausgelöst wurden (z. B. Termin → Termine, Notiz → Verlauf, Dokument → Unterlagen).
 
 **Status:** Anfrage → In Planung → Terminiert → Bestätigt → Durchgeführt → Abgeschlossen, jederzeit Abgesagt (danach wieder Anfrage). Regeln:
 „Terminiert“ und „Bestätigt“ brauchen mindestens einen Termin, „Bestätigt“ zusätzlich das Honorar. Löschen nur bei Anfrage oder Abgesagt.
@@ -72,7 +82,7 @@ Jedes Seminar bekommt beim Anlegen eine unveränderliche Nummer im Format `S-JJJ
 1. **Anfrage:** Die Schule stellt über ihren Zugang eine Anfrage, oder die Koordination legt das Seminar an (Status „Anfrage“).
 2. **Schulvertrag:** Der Vertrag mit der Schule wird separat ausgehandelt. Er wird nicht im Portal hinterlegt; für das Seminar wird nur bestätigt, dass er vorliegt. Ohne Bestätigung kann das Seminar nicht ausgeschrieben werden.
 3. **Details:** Termine mit Ort, erwartete Teilnehmende, Klassenstufe, Honorar je Person (vorher eingetragen). Status „In Planung“, dann „Terminiert“.
-4. **Ausschreiben:** Die Koordination trägt Bedarf und Stichtag ein und schreibt das Seminar aus, sobald die Prüfliste grün ist (`SeminarReadiness`). Zurückziehen ist möglich, solange niemand bestätigt ist.
+4. **Ausschreiben:** Die Koordination trägt Bedarf und Stichtag ein und schreibt das Seminar aus, sobald die Prüfliste grün ist (`SeminarReadiness`). Das Seminar muss dafür im Status „Terminiert“ stehen. Beim Ausschreiben erhalten alle aktiven Teamenden mit Konto, die Team-Mitteilungen nicht abbestellt haben, die Team-Ausschreibung per E-Mail (`SeminarPublishedMail`, direkter Versand); die Meldung nennt die Zahl der Empfänger. Zurückziehen ist möglich, solange niemand bestätigt ist.
 5. **Teamende melden sich:** Sie bekunden Interesse und geben an, an welchen Tagen sie können. Standard ist jeder Tag. Mindestens ein Tag muss gewählt sein.
 6. **Auswahl:** Nach dem Stichtag stellt die Koordination das Team zusammen (Vorschlag bevorzugt Teamende, die an allen Tagen können). Eine Person wird als Seminarleitung bestätigt.
 7. **Information:** Bestätigte und abgelehnte Teamende werden per Mail informiert. Der Einsatzplan mit den Tagen geht erst an das Team, wenn jeder Termin besetzt ist, und nur auf Anstoß der Koordination.
@@ -89,6 +99,7 @@ Erinnerung an die Seminarleitung einen Tag nach dem letzten Termin, solange der 
 - **Eine Schule gehört zu genau einer Koordination** (`partners.coordination_id`, Pflichtfeld im Schulformular). Eine Koordination betreut mehrere Schulen.
 - **Seminar:** `seminars.coordination_id` wird beim Speichern aus der Schule übernommen. Bei einer Großveranstaltung wählt man die Koordination im Formular. Ohne Koordination der Schule wird das Seminar nicht angelegt; die Schulanfrage im Portal übernimmt die Koordination der Schule.
 - Das frühere Feld „Verantwortliche Koordination“ (Einzelperson, `seminars.coordinator_user_id`) ist aus dem Formular entfernt. Alte Werte bleiben in der Datenbank, werden aber nicht mehr gesetzt.
-- **Anlegen in vier Schritten** (Assistent mit `data-vdbs-wizard`): 1. Schule und Leistung, 2. Zuständigkeit, 3. Details und Honorar, 4. Notizen und Prüfen. Ohne JavaScript stehen alle Schritte untereinander. Beim Bearbeiten bleibt das Formular in einem Stück.
+- **Schulauswahl:** Zur Auswahl stehen nur Partnerschulen (Status aktiv, pausiert oder vergangen). Wer nur über die Koordination angemeldet ist, sieht nur die Schulen der eigenen Koordination (`SeminarScope`). Die Geschäftsstelle und der Vorstand sehen alle.
+- **Anlegen in drei Schritten** (Serverseite, ohne JavaScript): 1. Schule und Leistung, 2. Details und Honorar, 3. Notiz und Prüfen. Die Eingaben werden je Schritt in der Sitzung zwischengespeichert (Schlüssel `seminar_draft`); beim Absenden wird das Seminar aus dem gesamten Entwurf angelegt. Fehlt ein Pflichtfeld, springt die Anlage zum betreffenden Schritt zurück. Beim Bearbeiten gibt es dieselben drei Seiten als Unterseiten (`/koordination/seminare/{id}/bearbeiten/{1|2|3}`, Tabs oben): Schule und Leistung, Details und Honorar, Notiz. Jede Seite speichert nur ihre eigenen Felder; die übrigen Angaben bleiben unverändert.
 - **Pflege durch die Geschäftsstelle:** Die Seite „Koordinationen“ steht im Bereich Geschäftsstelle (Menüpunkt unter Geschäftsstelle). Ansehen, Anlegen und Bearbeiten (Name, E-Mail-Adresse, Mitglieder) braucht `coordinations.manage` (Geschäftsstelle, Vorstand). Die Rolle Koordination hat keinen Zugriff auf die Seite.
 - **E-Mail der Koordination:** Pflichtfeld, gemeinsames Postfach des Teams. Die Nachrichten der Schulen zu den Seminaren dieser Koordination (Anfrage, Bestätigung, Rückmeldung) gehen an diese Adresse. Ohne Adresse gehen sie an alle Konten der Rolle Koordination.

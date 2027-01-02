@@ -23,6 +23,9 @@ class RoleSeeder extends Seeder
             RoleKey::Employee->value => 'Mitarbeitende',
             RoleKey::ManagingDirector->value => 'Geschaeftsfuehrung',
             RoleKey::Treasury->value => 'Kassenfuehrung',
+            RoleKey::Teacher->value => 'Lehrkraft',
+            RoleKey::ResponsibleTeacher->value => 'Verantwortliche Lehrkraft',
+            RoleKey::Student->value => 'Schüler:innen',
         ];
 
         foreach ($roles as $key => $name) {

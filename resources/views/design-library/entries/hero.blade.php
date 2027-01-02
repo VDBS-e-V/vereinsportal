@@ -56,7 +56,7 @@
 
 <h2>Variante „compact“ (Seitenkopf ohne Bild)</h2>
 <div class="vdbs-library-demo">
-    <x-vdbs.media.hero variant="compact" eyebrow="Konto" title="Mein Profil" lead="Ihre Daten und Sicherheitseinstellungen.">
+    <x-vdbs.media.hero variant="compact" eyebrow="Konto" title="Mein Profil" lead="deine Daten und Sicherheitseinstellungen.">
         <x-slot:actions><x-vdbs.actions.button variant="secondary">Bearbeiten</x-vdbs.actions.button></x-slot:actions>
     </x-vdbs.media.hero>
 </div>

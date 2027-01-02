@@ -1,5 +1,5 @@
 <h1>{{ $invitation ? 'Willkommen im Portal' : 'Neues Passwort festlegen' }}</h1>
-<p>{{ $invitation ? 'Legen Sie Ihr Passwort fest, um Ihr Konto zu aktivieren. Danach melden Sie sich an.' : 'Wählen Sie ein neues Passwort für Ihr Konto.' }}</p>
+<p>{{ $invitation ? 'Leg dein Passwort fest, um dein Konto zu aktivieren. Danach melde dich an.' : 'Wählen Sie ein neues Passwort für dein Konto.' }}</p>
 
 <x-vdbs.forms.form :action="route('password.update')">
     <x-vdbs.forms.bot-guard />

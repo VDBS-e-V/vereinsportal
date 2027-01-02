@@ -34,7 +34,7 @@ class ContractController extends Controller
 
         $count = $this->contracts->createMany($seminar, $ids, $this->user());
 
-        return redirect()->to(route('seminars.show', $seminar).'#contracts-heading')->with($count > 0 ? 'success' : 'error', $count > 0 ? $count.' Vertrag/Verträge erzeugt.' : 'Es gab keine Person ohne Vertrag.');
+        return redirect()->to(route('seminars.show', [$seminar, 'unterlagen']).'#contracts-heading')->with($count > 0 ? 'success' : 'error', $count > 0 ? $count.' Vertrag/Verträge erzeugt.' : 'Es gab keine Person ohne Vertrag.');
     }
 
     public function edit(Seminar $seminar, SeminarContract $contract): View
@@ -94,7 +94,7 @@ class ContractController extends Controller
             return back()->with('error', $exception->getMessage());
         }
 
-        return redirect()->to(route('seminars.show', $seminar).'#contracts-heading')->with('success', 'Der unterschriebene Vertrag wurde abgelegt.');
+        return redirect()->to(route('seminars.show', [$seminar, 'unterlagen']).'#contracts-heading')->with('success', 'Der unterschriebene Vertrag wurde abgelegt.');
     }
 
     public function cancel(Seminar $seminar, SeminarContract $contract): RedirectResponse
@@ -107,7 +107,7 @@ class ContractController extends Controller
             return back()->with('error', $exception->getMessage());
         }
 
-        return redirect()->to(route('seminars.show', $seminar).'#contracts-heading')->with('success', 'Der Vertrag wurde storniert.');
+        return redirect()->to(route('seminars.show', [$seminar, 'unterlagen']).'#contracts-heading')->with('success', 'Der Vertrag wurde storniert.');
     }
 
     /** @param  Collection<int, SeminarContract>  $contracts */
@@ -124,7 +124,7 @@ class ContractController extends Controller
 
         if (request()->query('format') === 'pdf') {
             if (! $data['pdfAvailable']) {
-                return redirect()->back()->with('error', 'Die PDF-Erzeugung ist auf diesem Server nicht eingerichtet. Nutzen Sie die Druckansicht und speichern Sie sie als PDF.');
+                return redirect()->back()->with('error', 'Die PDF-Erzeugung ist auf diesem Server nicht eingerichtet. Nutze die Druckansicht und speichere sie als PDF.');
             }
 
             try {
@@ -138,7 +138,7 @@ class ContractController extends Controller
             } catch (\Throwable $exception) {
                 report($exception);
 
-                return redirect()->back()->with('error', 'Das PDF konnte nicht erzeugt werden. Nutzen Sie die Druckansicht und speichern Sie sie als PDF.');
+                return redirect()->back()->with('error', 'Das PDF konnte nicht erzeugt werden. Nutze die Druckansicht und speichere sie als PDF.');
             }
 
             return response($output, 200, ['Content-Type' => 'application/pdf', 'Content-Disposition' => 'attachment; filename="Dienstleistungsvertrag_'.Str::slug($name).'.pdf"', 'Cache-Control' => 'private, no-store']);

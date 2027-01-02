@@ -3,7 +3,7 @@
 @endphp
 
 <x-layouts.app title="Gesperrte Adressen" width="wide">
-    <x-vdbs.layout.page-header title="Gesperrte Adressen" lead="An diese Adressen gehen keine Schreiben an Gruppen, auch keine Pflichtmitteilungen. Gesperrt wird manuell oder bei dauerhaften Zustellfehlern und Beschwerden." :breadcrumb="$crumbs" />
+    <x-vdbs.layout.page-header title="Gesperrte Adressen" :breadcrumb="$crumbs" />
 
     <x-vdbs.forms.error-summary />
 

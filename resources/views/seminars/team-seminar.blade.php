@@ -4,10 +4,10 @@
 @endphp
 
 <x-layouts.app title="{{ $seminar->title }}" width="medium">
-    <x-vdbs.layout.page-header :title="$seminar->title" lead="Ihre Termine, Unterlagen und Hinweise zu diesem Seminar." :breadcrumb="$crumbs" />
+    <x-vdbs.layout.page-header :title="$seminar->title" :breadcrumb="$crumbs" />
 
     @if ($isLead)
-        <x-vdbs.feedback.alert variant="info">Sie übernehmen die Seminarleitung vor Ort. Der Bericht zum Seminar wird nach dem letzten Termin von Ihnen eingetragen.</x-vdbs.feedback.alert>
+        <x-vdbs.feedback.alert variant="info">Sie übernehmen die Seminarleitung vor Ort. Der Bericht zum Seminar wird nach dem letzten Termin von dir eingetragen.</x-vdbs.feedback.alert>
     @endif
 
     <section aria-labelledby="sessions-heading" style="margin-top:var(--space-6)">
@@ -17,7 +17,7 @@
         @else
             <ul>
                 @foreach ($seminar->sessions as $session)
-                    <li>{{ $session->period() }}@if ($session->location) · {{ $session->location }}@endif</li>
+                    <li>{{ $session->period() }}@if ($session->placeName()) · {{ $session->placeName() }}@endif</li>
                 @endforeach
             </ul>
         @endif
@@ -44,6 +44,6 @@
 
     <section aria-labelledby="evaluation-heading" style="margin-top:var(--space-6)">
         <h2 id="evaluation-heading" style="font-size:var(--font-size-h3)">Bewertung</h2>
-        <p>Den Bewertungsbogen für dieses Seminar finden Sie hier, sobald die Koordination ihn freigegeben hat.</p>
+        <p>Den Bewertungsbogen für dieses Seminar finde hier, sobald die Koordination ihn freigegeben hat.</p>
     </section>
 </x-layouts.app>

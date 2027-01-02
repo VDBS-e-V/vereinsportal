@@ -21,7 +21,7 @@
                 <tr>
                     <td>{{ $session->starts_at->copy()->locale('de')->translatedFormat('l, d.m.Y') }}</td>
                     <td>{{ $session->starts_at->format('H:i') }}–{{ $session->ends_at->format('H:i') }} Uhr</td>
-                    <td>{{ $session->location ?: ($seminar->partner?->name ?? '') }}</td>
+                    <td>{{ $session->placeName() ?: ($seminar->partner?->name ?? '') }}</td>
                     <td>{{ $session->notes }}</td>
                 </tr>
             @empty

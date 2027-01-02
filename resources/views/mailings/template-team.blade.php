@@ -3,7 +3,7 @@
 @endphp
 
 <x-layouts.app title="Vorlage Seminar-Mitteilungen" width="wide">
-    <x-vdbs.layout.page-header title="Mailvorlage für Teamende" lead="Der Rahmen für Mitteilungen der Koordination an Teamende zu Seminaren. Setzen Sie {eigener_text} an die Stelle, an der die Koordination ihren eigenen Abschnitt ergänzt." :breadcrumb="$crumbs">
+    <x-vdbs.layout.page-header title="Mailvorlage für Teamende" :breadcrumb="$crumbs">
         <x-slot:meta>
             <x-vdbs.data.badge :tone="$customized ? 'success' : 'neutral'">{{ $customized ? 'Angepasst' : 'Eingebaute Vorlage' }}</x-vdbs.data.badge>
         </x-slot:meta>
@@ -26,7 +26,7 @@
 
     @if ($customized)
         <x-vdbs.overlays.confirm-dialog id="reset-template" title="Eingebaute Vorlage wiederherstellen?" :action="route('mailings.templates.team.reset')" method="delete" confirm-label="Wiederherstellen">
-            <p>Ihre angepasste Vorlage wird gelöscht. Danach gilt wieder der eingebaute Text.</p>
+            <p>deine angepasste Vorlage wird gelöscht. Danach gilt wieder der eingebaute Text.</p>
         </x-vdbs.overlays.confirm-dialog>
     @endif
 </x-layouts.app>

@@ -3,7 +3,7 @@
     $groups = collect($audiences)->map(fn (string $label, string $key) => ['key' => $key, 'label' => $label, 'forms' => $forms->where('audience', $key)->values()]);
 @endphp
 <x-layouts.app title="Feedbackformulare" width="wide">
-    <x-vdbs.layout.page-header title="Feedbackformulare" lead="Drei Gruppen: Schüler:innen (SuS), Lehrkräfte (LuL) und Teamende. Jede Gruppe hat mehrere Varianten; je Seminar wählt man die passende aus. Änderungen gelten für Links, die danach angelegt werden." :breadcrumb="$crumbs">
+    <x-vdbs.layout.page-header title="Feedbackformulare" :breadcrumb="$crumbs">
         <x-slot:actions>
             <x-vdbs.actions.button variant="secondary" :href="route('feedback-forms.import')" icon="upload">Variante importieren</x-vdbs.actions.button>
         </x-slot:actions>

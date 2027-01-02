@@ -21,7 +21,7 @@
         <p style="color:var(--text-muted)">{{ $fileInfo }}</p>
 
         @if ($entries->isEmpty())
-            <x-vdbs.feedback.empty-state title="Keine passenden Einträge" icon="clipboard-list"><p>Zu Ihrer Auswahl gibt es keine Einträge.</p></x-vdbs.feedback.empty-state>
+            <x-vdbs.feedback.empty-state title="Keine passenden Einträge" icon="clipboard-list"><p>Zu deiner Auswahl gibt es keine Einträge.</p></x-vdbs.feedback.empty-state>
         @else
             <x-vdbs.data.table caption="Fehlerprotokoll" :columns="[['key' => 'time', 'label' => 'Zeit'], ['key' => 'level', 'label' => 'Stufe'], ['key' => 'message', 'label' => 'Meldung']]">
                 @foreach ($entries as $entry)

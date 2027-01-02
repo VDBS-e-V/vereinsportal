@@ -1,13 +1,13 @@
-<x-account.shell title="Stammdaten" current="data" lead="Ihre Angaben im Verein. Was andere von Ihnen sehen, stellen Sie unter Profil ein.">
+<x-account.shell title="Stammdaten" current="data">
     @if ($person === null)
-        <x-vdbs.feedback.alert variant="info">Ihr Konto ist keiner Person zugeordnet. Wenden Sie sich an die Geschäftsstelle, wenn Ihre Stammdaten angezeigt werden sollen.</x-vdbs.feedback.alert>
+        <x-vdbs.feedback.alert variant="info">dein Konto ist keiner Person zugeordnet. Wenden dich an die Geschäftsstelle, wenn deine Stammdaten angezeigt werden sollen.</x-vdbs.feedback.alert>
 
         <x-vdbs.data.detail-list layout="inline">
             <x-vdbs.data.detail-item label="E-Mail-Adresse">{{ $user->email }}</x-vdbs.data.detail-item>
         </x-vdbs.data.detail-list>
     @else
         <h2>Stammdaten</h2>
-        <p>Name und Geburtsdatum pflegt die Geschäftsstelle. Bei Änderungen wenden Sie sich bitte dorthin.</p>
+        <p>Name und Geburtsdatum pflegt die Geschäftsstelle. Bei Änderungen wenden dich bitte dorthin.</p>
 
         <x-vdbs.data.detail-list layout="inline">
             <x-vdbs.data.detail-item label="Name">{{ $person->fullName() }}</x-vdbs.data.detail-item>

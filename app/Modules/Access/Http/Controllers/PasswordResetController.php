@@ -30,13 +30,13 @@ class PasswordResetController extends Controller
     public function sendLink(Request $request): RedirectResponse
     {
         $data = $request->validate(['email' => ['required', 'string', 'email']], [
-            'email.required' => 'Bitte geben Sie Ihre E-Mail-Adresse ein.',
-            'email.email' => 'Bitte geben Sie eine gültige E-Mail-Adresse ein.',
+            'email.required' => 'Bitte gib deine E-Mail-Adresse ein.',
+            'email.email' => 'Bitte gib eine gültige E-Mail-Adresse ein.',
         ]);
 
         Password::broker()->sendResetLink(['email' => $data['email'], 'status' => UserStatus::Active->value]);
 
-        return back()->with('success', 'Wenn zu dieser Adresse ein aktives Konto besteht, haben wir Ihnen einen Link zum Zurücksetzen gesendet.');
+        return back()->with('success', 'Wenn zu dieser Adresse ein aktives Konto besteht, haben wir dir einen Link zum Zurücksetzen gesendet.');
     }
 
     public function reset(Request $request, string $token): View
@@ -51,7 +51,7 @@ class PasswordResetController extends Controller
             'email' => ['required', 'string', 'email'],
             'password' => ['required', 'confirmed', PasswordRule::defaults()],
         ], [
-            'password.required' => 'Bitte geben Sie ein neues Passwort ein.',
+            'password.required' => 'Bitte gib ein neues Passwort ein.',
             'password.confirmed' => 'Die beiden Passwörter stimmen nicht überein.',
             'password.min' => 'Das Passwort muss mindestens 12 Zeichen lang sein.',
             'password.mixed' => 'Das Passwort braucht Groß- und Kleinbuchstaben.',
@@ -100,6 +100,6 @@ class PasswordResetController extends Controller
             ]);
         }
 
-        return redirect()->route('login')->with('success', 'Ihr Passwort wurde geändert. Sie können sich jetzt anmelden.');
+        return redirect()->route('login')->with('success', 'dein Passwort wurde geändert. Sie können sich jetzt anmelden.');
     }
 }

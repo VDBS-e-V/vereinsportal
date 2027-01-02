@@ -23,11 +23,11 @@
         <h2 id="open-heading">Seminare mit Teambedarf</h2>
         @if ($seminars->isEmpty())
             <x-vdbs.feedback.empty-state title="Zurzeit sucht kein Seminar ein Team" icon="calendar">
-                <p>Sobald ein Seminar Teamende sucht, erscheint es hier und Sie bekommen eine Nachricht.</p>
+                <p>Sobald ein Seminar Teamende sucht, erscheint es hier und du bekommst eine Nachricht.</p>
             </x-vdbs.feedback.empty-state>
         @else
-            <p>Haken Sie ein oder mehrere Seminare an und bewerben Sie sich unten mit einem Klick.</p>
-            <x-vdbs.data.table caption="Offene Seminare" :columns="[['key' => 'select', 'label' => 'Auswahl', 'selectAll' => 'apply-form'], ['key' => 'title', 'label' => 'Seminar'], ['key' => 'where', 'label' => 'Ort'], ['key' => 'date', 'label' => 'Erster Termin'], ['key' => 'deadline', 'label' => 'Bewerbung bis'], ['key' => 'state', 'label' => 'Ihr Stand']]">
+            <p>Haken Sie ein oder mehrere Seminare an und bewerben dich unten mit einem Klick.</p>
+            <x-vdbs.data.table caption="Offene Seminare" :columns="[['key' => 'select', 'label' => 'Auswahl', 'selectAll' => 'apply-form'], ['key' => 'title', 'label' => 'Seminar'], ['key' => 'where', 'label' => 'Ort'], ['key' => 'date', 'label' => 'Erster Termin'], ['key' => 'deadline', 'label' => 'Bewerbung bis'], ['key' => 'state', 'label' => 'dein Stand']]">
                 @foreach ($seminars as $seminar)
                     @php($own = $mineBySeminar->get($seminar->id))
                     <tr>
@@ -48,11 +48,11 @@
 
             @if ($selectable->isNotEmpty())
                 <x-vdbs.forms.form :action="route('access.apply')" id="apply-form" style="margin-top:var(--space-4)" :summary="false">
-                    <x-vdbs.forms.form-section title="Ihre Bewerbung">
+                    <x-vdbs.forms.form-section title="deine Bewerbung">
                         @unless ($hasName)
-                            <x-vdbs.feedback.alert variant="warning">Tragen Sie zuerst unter „Ihre Angaben“ Ihren Vor- und Nachnamen ein.</x-vdbs.feedback.alert>
+                            <x-vdbs.feedback.alert variant="warning">Trag zuerst unter „deine Angaben“ deinen Vor- und Nachnamen ein.</x-vdbs.feedback.alert>
                         @endunless
-                        <x-vdbs.forms.multi-select name="competences" label="Ihre Kompetenzen" :searchable="true" placeholder="Kompetenzen suchen" search-label="Kompetenzen filtern" :optional="true" :options="$competenceOptions" :value="$contact->competences ?? []" hint="Mehrere möglich. Sie helfen der Koordination beim Zusammenstellen des Teams." />
+                        <x-vdbs.forms.multi-select name="competences" label="deine Kompetenzen" :searchable="true" placeholder="Kompetenzen suchen" search-label="Kompetenzen filtern" :optional="true" :options="$competenceOptions" :value="$contact->competences ?? []" hint="Mehrere möglich. Sie helfen der Koordination beim Zusammenstellen des Teams." />
                         <x-vdbs.forms.textarea name="experience" label="Erfahrung" :optional="true" :rows="3" maxlength="800" :counter="true" hint="Kurz: Was haben Sie schon in Schule oder Jugendarbeit gemacht?" />
                         <x-vdbs.forms.form-grid :columns="2">
                             <x-vdbs.forms.input name="birth_year" type="number" label="Geburtsjahr" :optional="true" min="1930" max="{{ (int) now()->format('Y') - 14 }}" hint="Freiwillig, nur für die Teamzusammenstellung der Koordination." />
@@ -60,7 +60,7 @@
                         </x-vdbs.forms.form-grid>
                         <x-vdbs.forms.input name="note" label="Nachricht an die Koordination" :optional="true" maxlength="300" />
                         <x-vdbs.forms.checkbox name="wants_lead" label="Ich möchte gern die Seminarleitung übernehmen." />
-                        <x-vdbs.forms.checkbox name="consent_contact" label="Mein Name und meine Kontaktdaten dürfen an das Team weitergegeben werden." hint="Freiwillig. Ohne Häkchen sehen Teammitglieder nur Ihren Namen." />
+                        <x-vdbs.forms.checkbox name="consent_contact" label="Mein Name und meine Kontaktdaten dürfen an das Team weitergegeben werden." hint="Freiwillig. Ohne Häkchen sehen Teammitglieder nur deinen Namen." />
                         <x-vdbs.forms.checkbox name="consent_data" label="Ich stimme zu, dass meine Angaben zur Zusammenstellung des Teams verarbeitet werden." :required="true" />
                         <x-vdbs.forms.checkbox name="save" label="Kompetenzen und Telefon für die Zukunft speichern" hint="Ohne Häkchen gelten die Angaben nur für diese Bewerbung." />
                     </x-vdbs.forms.form-section>
@@ -74,8 +74,8 @@
 
     @if ($mine->isNotEmpty())
         <section aria-labelledby="mine-heading" style="margin-top:var(--space-8)">
-            <h2 id="mine-heading">Ihre Bewerbungen</h2>
-            <x-vdbs.data.table caption="Ihre Bewerbungen" :columns="[['key' => 'select', 'label' => 'Auswahl', 'selectAll' => 'withdraw-form'], ['key' => 'title', 'label' => 'Seminar'], ['key' => 'state', 'label' => 'Stand']]">
+            <h2 id="mine-heading">deine Bewerbungen</h2>
+            <x-vdbs.data.table caption="deine Bewerbungen" :columns="[['key' => 'select', 'label' => 'Auswahl', 'selectAll' => 'withdraw-form'], ['key' => 'title', 'label' => 'Seminar'], ['key' => 'state', 'label' => 'Stand']]">
                 @foreach ($mine as $application)
                     <tr>
                         <td class="vdbs-table__select">
@@ -98,8 +98,8 @@
     @endif
 
     <section aria-labelledby="profile-heading" style="margin-top:var(--space-8)">
-        <h2 id="profile-heading">Ihre Angaben</h2>
-        <p>Für eine Bewerbung brauchen wir Ihren Namen. Telefon und Anschrift sind freiwillig; die Anschrift brauchen wir erst für einen Vertrag.</p>
+        <h2 id="profile-heading">deine Angaben</h2>
+        <p>Für eine Bewerbung brauchen wir deinen Namen. Telefon und Anschrift sind freiwillig; die Anschrift brauchen wir erst für einen Vertrag.</p>
         <x-vdbs.forms.form :action="route('access.profile')">
             <x-vdbs.forms.form-grid :columns="2">
                 <x-vdbs.forms.input name="first_name" label="Vorname" :required="true" :value="$value('first_name')" autocomplete="given-name" maxlength="100" />

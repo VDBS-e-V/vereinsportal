@@ -74,7 +74,7 @@ class AccountProfileController extends Controller
             'photo' => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
             'remove_photo' => ['nullable', 'boolean'],
         ], [
-            'photo.mimes' => 'Bitte laden Sie ein JPEG-, PNG- oder WebP-Bild hoch.',
+            'photo.mimes' => 'Bitte lade ein JPEG-, PNG- oder WebP-Bild hoch.',
             'photo.max' => 'Das Foto darf höchstens 4 MB groß sein.',
         ]);
 
@@ -100,7 +100,7 @@ class AccountProfileController extends Controller
             AuditLog::record(AuditEvent::ProfilePhotoChanged, $user, $user);
         }
 
-        return redirect()->route('account.profile')->with('success', 'Ihr Profil wurde gespeichert.');
+        return redirect()->route('account.profile')->with('success', 'dein Profil wurde gespeichert.');
     }
 
     public function visibility(Request $request): View

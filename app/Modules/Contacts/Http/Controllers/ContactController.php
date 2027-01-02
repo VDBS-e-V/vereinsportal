@@ -92,8 +92,8 @@ class ContactController extends Controller
             'consent' => ['accepted'],
             'send_access' => ['nullable', 'boolean'],
         ], [
-            'email.required' => 'Bitte geben Sie die E-Mail-Adresse ein.',
-            'email.email' => 'Bitte geben Sie eine gültige E-Mail-Adresse ein.',
+            'email.required' => 'Bitte gib die E-Mail-Adresse ein.',
+            'email.email' => 'Bitte gib eine gültige E-Mail-Adresse ein.',
             'email.unique' => 'Diese Adresse steht schon auf der Liste.',
             'consent.accepted' => 'Bitte bestätigen Sie, dass die Einwilligung zur E-Mail-Kommunikation vorliegt.',
         ]);
@@ -256,7 +256,7 @@ class ContactController extends Controller
         $file = $request->file('file');
         $list = $file !== null ? (string) file_get_contents((string) $file->getRealPath()) : (string) $request->input('list', '');
 
-        return trim($list) === '' ? ['', 'Bitte laden Sie eine Datei hoch oder fügen Sie die Adressen in das Feld ein.'] : [$list, null];
+        return trim($list) === '' ? ['', 'Bitte lade eine Datei hoch oder fügen Sie die Adressen in das Feld ein.'] : [$list, null];
     }
 
     private function actor(Request $request): User

@@ -1,4 +1,4 @@
-@props(['errors' => null, 'title' => 'Bitte prüfen Sie Ihre Eingaben', 'focus' => true])
+@props(['errors' => null, 'title' => 'Bitte prüfen Sie deine Eingaben', 'focus' => true])
 
 {{--
     Fehlerübersicht über dem Formular (Paket "forms"), Styleguide/WCAG: eine Liste aller Fehler mit Sprungmarken

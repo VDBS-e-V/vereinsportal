@@ -16,13 +16,13 @@
         <x-vdbs.forms.form-section title="Koordination">
             <x-vdbs.forms.input name="name" label="Name" :required="true" maxlength="120" :value="$values['name'] ?? null" hint="z. B. Koordination Nord" />
             <x-vdbs.forms.input name="email" type="email" label="E-Mail-Adresse der Koordination" :required="true" maxlength="190" :value="$values['email'] ?? null" hint="Gemeinsames Postfach des Teams. Hierhin gehen die Nachrichten zu den Seminaren der Schulen dieser Koordination." />
-            <x-vdbs.forms.checkbox-group name="members" legend="Mitglieder" :options="$memberOptions" :value="$values['members'] ?? []" :optional="true" hint="Nur Konten mit der Rolle Koordination. Sie sehen die Seminare der Schulen dieser Koordination." />
+            <x-vdbs.forms.checkbox-group name="members" legend="Mitglieder" :options="$memberOptions" :value="$values['members'] ?? []" :optional="true" hint="Nur Konten mit der Rolle Koordination. du siehst die Seminare der Schulen dieser Koordination." />
         </x-vdbs.forms.form-section>
 
         @if ($editing)
             <x-vdbs.forms.form-section title="Zugeordnete Schulen">
                 @if ($schools->isEmpty())
-                    <p>Noch keine Schule zugeordnet. Die Zuordnung nehmen Sie beim Bearbeiten der Schule vor.</p>
+                    <p>Noch keine Schule zugeordnet. Die Zuordnung nimm beim Bearbeiten der Schule vor.</p>
                 @else
                     <ul>
                         @foreach ($schools as $school)

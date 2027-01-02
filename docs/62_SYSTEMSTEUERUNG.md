@@ -10,7 +10,7 @@ Die Systemsteuerung ist der technische Betriebsbereich der Rolle **Administratio
 | Aufgaben | `/admins/system/aufgaben` | Feste Liste von Wartungsaufgaben (Cache leeren, Migrationen, geplante Aufgaben einzeln, Aufbewahrungsfristen, Wartungsmodus). Letzte Läufe mit bereinigter Ausgabe. |
 | Fehlerprotokoll | `/admins/system/fehlerprotokoll` | Ende der Datei `storage/logs/*.log`, neueste Einträge zuerst, Filter nach Stufe und Suchtext. Nur lesen. |
 | Warteschlange | `/admins/system/warteschlange` | Fehlgeschlagene Aufträge erneut versuchen, verwerfen oder alle verwerfen (mit Passwort). |
-| Einstellungen | `/admins/system/einstellungen` | Geltende Werte (Fristen, E-Mail, Betrieb) mit dem `.env`-Schlüssel dazu, außerdem eine Testmail. Das Portal schreibt die `.env` nicht. |
+| Einstellungen | `/admins/web-control/einstellungen` | Seit Web Controll (`docs/83_WEB_CONTROLL.md`): Wartungsmodus, Anmeldesperren für Rollen, geltende Werte (Fristen, E-Mail, Betrieb) mit dem `.env`-Schlüssel dazu, außerdem eine Testmail. Das Portal schreibt die `.env` nicht. |
 
 ## Schutzstufen der Aufgaben
 

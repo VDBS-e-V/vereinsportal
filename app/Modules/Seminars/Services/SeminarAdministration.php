@@ -76,11 +76,11 @@ final class SeminarAdministration
         }
 
         if (in_array($target, [SeminarStatus::Scheduled, SeminarStatus::Confirmed], true) && ! $seminar->sessions()->exists()) {
-            throw new DomainException('Tragen Sie zuerst mindestens einen Termin ein.');
+            throw new DomainException('Trag zuerst mindestens einen Termin ein.');
         }
 
         if ($target === SeminarStatus::Confirmed && $seminar->honorarium_cents === null) {
-            throw new DomainException('Tragen Sie zuerst das Honorar je Person ein.');
+            throw new DomainException('Trag zuerst das Honorar je Person ein.');
         }
 
         $seminar->forceFill(['status' => $target, 'updated_by_user_id' => $by->id])->save();
@@ -93,12 +93,13 @@ final class SeminarAdministration
         }
     }
 
-    /** @param  array{date: string, start: string, end: string, location?: ?string, notes?: ?string}  $data */
+    /** @param  array{date: string, start: string, end: string, room_id?: ?int, location?: ?string, notes?: ?string}  $data */
     public function addSession(Seminar $seminar, array $data, User $by): SeminarSession
     {
         $session = $seminar->sessions()->create([
             'starts_at' => Carbon::parse($data['date'].' '.$data['start']),
             'ends_at' => Carbon::parse($data['date'].' '.$data['end']),
+            'room_id' => filled($data['room_id'] ?? null) ? (int) $data['room_id'] : null,
             'location' => filled($data['location'] ?? null) ? trim($data['location']) : null,
             'notes' => filled($data['notes'] ?? null) ? trim($data['notes']) : null,
         ]);
@@ -137,9 +138,7 @@ final class SeminarAdministration
             'grade_level' => $clean($data['grade_level'] ?? null),
             'expected_participants' => ($data['expected_participants'] ?? null) !== null && $data['expected_participants'] !== '' ? (int) $data['expected_participants'] : null,
             'notes' => $clean($data['notes'] ?? null),
-            'classes_count' => ($data['classes_count'] ?? null) !== null && $data['classes_count'] !== '' ? (int) $data['classes_count'] : null,
             'location_notes' => $clean($data['location_notes'] ?? null),
-            'cost_center' => $clean($data['cost_center'] ?? null),
         ];
     }
 

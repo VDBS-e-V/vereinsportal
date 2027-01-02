@@ -26,7 +26,7 @@ class EnvSyncCommand extends Command
         }
 
         if (! is_file($envPath)) {
-            $this->components->error('Es gibt noch keine .env. Kopieren Sie zuerst die .env.example nach .env.');
+            $this->components->error('Es gibt noch keine .env. Kopiere zuerst die .env.example nach .env.');
 
             return self::FAILURE;
         }
@@ -50,7 +50,7 @@ class EnvSyncCommand extends Command
 
         if ($extra !== []) {
             $this->line('');
-            $this->line('Nur in Ihrer .env (bleiben unverändert): '.implode(', ', $extra));
+            $this->line('Nur in deiner .env (bleiben unverändert): '.implode(', ', $extra));
         }
 
         if ($missing === [] || $this->option('dry-run')) {

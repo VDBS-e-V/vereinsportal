@@ -121,7 +121,7 @@ class FormApplicationController extends Controller
             if ($action === 'submit') {
                 $this->applications->submit($application->refresh(), $request->user());
 
-                return redirect()->route($this->audience($request).'-forms.show', $application)->with('status', 'Ihr Antrag wurde eingereicht. Sie hören von der Geschäftsstelle.');
+                return redirect()->route($this->audience($request).'-forms.show', $application)->with('status', 'dein Antrag wurde eingereicht. Sie hören von der Geschäftsstelle.');
             }
         } catch (DomainException $exception) {
             return redirect()->route($this->audience($request).'-forms.edit', ['application' => $application, 'rows' => $count, 'check' => 1])->withInput($request->except('files'))->withErrors(['form' => $exception->getMessage()]);

@@ -77,7 +77,7 @@ class OAuthClientController extends Controller
     public function renewSecret(Request $request, string $client): RedirectResponse
     {
         $model = $this->find($client);
-        $request->validate(['password' => ['required', 'current_password']], ['password.required' => 'Bitte geben Sie Ihr Passwort ein.', 'password.current_password' => 'Das Passwort ist nicht korrekt.']);
+        $request->validate(['password' => ['required', 'current_password']], ['password.required' => 'Bitte gib dein Passwort ein.', 'password.current_password' => 'Das Passwort ist nicht korrekt.']);
 
         return redirect()->route('admin.oauth.show', $model->getKey())->with('oauth_secret', $this->clients->renewSecret($model, $request->user()))->with('status', 'Das Geheimnis wurde erneuert. Das alte gilt nicht mehr.');
     }
@@ -94,7 +94,7 @@ class OAuthClientController extends Controller
     public function destroy(Request $request, string $client): RedirectResponse
     {
         $model = $this->find($client);
-        $request->validate(['password' => ['required', 'current_password']], ['password.required' => 'Bitte geben Sie Ihr Passwort ein.', 'password.current_password' => 'Das Passwort ist nicht korrekt.']);
+        $request->validate(['password' => ['required', 'current_password']], ['password.required' => 'Bitte gib dein Passwort ein.', 'password.current_password' => 'Das Passwort ist nicht korrekt.']);
         $this->clients->delete($model, $request->user());
 
         return redirect()->route('admin.oauth.index')->with('status', 'Die Anbindung wurde gelöscht.');
@@ -113,7 +113,7 @@ class OAuthClientController extends Controller
 
     public function renewKeys(Request $request): RedirectResponse
     {
-        $request->validate(['password' => ['required', 'current_password']], ['password.required' => 'Bitte geben Sie Ihr Passwort ein.', 'password.current_password' => 'Das Passwort ist nicht korrekt.']);
+        $request->validate(['password' => ['required', 'current_password']], ['password.required' => 'Bitte gib dein Passwort ein.', 'password.current_password' => 'Das Passwort ist nicht korrekt.']);
 
         try {
             $this->keys->renew($request->user());

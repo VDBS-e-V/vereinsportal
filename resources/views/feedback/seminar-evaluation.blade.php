@@ -16,7 +16,7 @@
 
     @if ($results === [])
         <x-vdbs.feedback.empty-state title="Noch kein Feedbacklink" icon="info">
-            <p>Legen Sie auf der Seminarseite Links für Klassen, Lehrkräfte oder Teamende an.</p>
+            <p>Leg auf der Seminarseite Links für Klassen, Lehrkräfte oder Teamende an.</p>
             <x-slot:actions><x-vdbs.actions.button :href="route('seminars.show', $seminar)" variant="secondary">Zur Seminarseite</x-vdbs.actions.button></x-slot:actions>
         </x-vdbs.feedback.empty-state>
     @else

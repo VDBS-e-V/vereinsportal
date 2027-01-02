@@ -38,22 +38,22 @@ class PublicAccessRequestController extends Controller
             'terms' => ['accepted'],
             'website' => ['nullable'],
         ], [
-            'consent.accepted' => 'Bitte stimmen Sie der Verarbeitung Ihrer Daten zu.',
-            'connection.required' => 'Bitte wählen Sie Ihre Verbindung zum Verein.',
+            'consent.accepted' => 'Bitte stimmen Sie der Verarbeitung deiner Daten zu.',
+            'connection.required' => 'Bitte wählen Sie deine Verbindung zum Verein.',
             'connection.enum' => 'Bitte wählen Sie eine Verbindung aus der Liste.',
-            'proofs.max' => 'Bitte laden Sie höchstens fünf Nachweise hoch.',
+            'proofs.max' => 'Bitte lade höchstens fünf Nachweise hoch.',
             'proofs.*.mimes' => 'Nachweise müssen PDF-, JPEG- oder PNG-Dateien sein.',
             'proofs.*.max' => 'Jeder Nachweis darf höchstens 5 MB groß sein.',
             'proofs.*.file' => 'Bitte wählen Sie gültige Dateien als Nachweis aus.',
-            'first_name.required' => 'Bitte geben Sie Ihren Vornamen ein.',
-            'last_name.required' => 'Bitte geben Sie Ihren Nachnamen ein.',
-            'email.required' => 'Bitte geben Sie Ihre E-Mail-Adresse ein.',
-            'email.email' => 'Bitte geben Sie eine gültige E-Mail-Adresse ein.',
-            'birth_date.required' => 'Bitte geben Sie Ihr Geburtsdatum an.',
-            'birth_date.date' => 'Bitte geben Sie ein gültiges Geburtsdatum an.',
+            'first_name.required' => 'Bitte gib deinen Vornamen ein.',
+            'last_name.required' => 'Bitte gib deinen Nachnamen ein.',
+            'email.required' => 'Bitte gib deine E-Mail-Adresse ein.',
+            'email.email' => 'Bitte gib eine gültige E-Mail-Adresse ein.',
+            'birth_date.required' => 'Bitte gib dein Geburtsdatum an.',
+            'birth_date.date' => 'Bitte gib ein gültiges Geburtsdatum an.',
             'birth_date.before' => 'Das Geburtsdatum muss in der Vergangenheit liegen.',
             'birth_date.after' => 'Bitte prüfen Sie das Geburtsdatum.',
-            'phone.regex' => 'Bitte geben Sie eine gültige Telefonnummer ein.',
+            'phone.regex' => 'Bitte gib eine gültige Telefonnummer ein.',
             'terms.accepted' => 'Bitte akzeptieren Sie die Nutzungsbedingungen und die Datenschutzerklärung.',
         ]);
 
@@ -64,7 +64,7 @@ class PublicAccessRequestController extends Controller
             } catch (Throwable $exception) {
                 report($exception);
 
-                return back()->withInput($request->except('proofs'))->with('error', 'Ihr Antrag konnte gerade nicht gesendet werden. Bitte versuchen Sie es später erneut oder schreiben Sie uns über das Kontaktformular.');
+                return back()->withInput($request->except('proofs'))->with('error', 'dein Antrag konnte gerade nicht gesendet werden. Bitte versuch es später erneut oder schreiben Sie uns über das Kontaktformular.');
             }
         }
 

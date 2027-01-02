@@ -3,7 +3,7 @@
 @endphp
 
 <x-layouts.app :title="$meeting ? 'Sitzung bearbeiten' : 'Neue Sitzung'" width="wide">
-    <x-vdbs.layout.page-header :title="$meeting ? 'Sitzung bearbeiten' : 'Neue Sitzung'" lead="Termin, Tagesordnung, Anwesenheit und Protokoll. Tagesordnung und Protokoll können Sie auch später ergänzen." :breadcrumb="$crumbs" />
+    <x-vdbs.layout.page-header :title="$meeting ? 'Sitzung bearbeiten' : 'Neue Sitzung'" :breadcrumb="$crumbs" />
 
     <x-vdbs.forms.form :action="$meeting ? route('board.meetings.update', $meeting) : route('board.meetings.store')" :method="$meeting ? 'put' : 'post'">
         <x-vdbs.forms.input name="title" label="Titel" :required="true" maxlength="150" :value="old('title', $meeting?->title ?? 'Vorstandssitzung')" />

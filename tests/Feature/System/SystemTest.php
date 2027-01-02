@@ -152,7 +152,7 @@ it('gives a board member the system pages only after the console grants the admi
 });
 
 it('keeps the new system pages for the administration only and lists them in the submenu', function () {
-    $routes = ['system.logs', 'system.queue', 'system.settings'];
+    $routes = ['system.logs', 'system.queue'];
 
     foreach ([RoleKey::AdministrationStaff, RoleKey::BoardMember, RoleKey::Member] as $role) {
         $this->actingAs(sysUser($role));
@@ -161,7 +161,7 @@ it('keeps the new system pages for the administration only and lists them in the
             $this->get(route($route))->assertForbidden();
         }
 
-        $this->post(route('system.settings.test-mail'), ['to' => 'a@beispiel.example'])->assertForbidden();
+        $this->post(route('web-control.settings.test-mail'), ['to' => 'a@beispiel.example'])->assertForbidden();
         $this->delete(route('system.queue.flush'))->assertForbidden();
     }
 
@@ -234,15 +234,15 @@ it('lists failed jobs and lets the administration retry, forget and flush them',
     $this->post(route('system.queue.retry', 'gibt-es-nicht'))->assertSessionHas('error');
 });
 
-it('shows the settings and sends a test mail with validation and a log entry', function () {
+it('shows the settings in Web Controll and sends a test mail with validation and a log entry', function () {
     $admin = sysUser(RoleKey::Administration);
 
-    $this->actingAs($admin)->get(route('system.settings'))->assertOk()->assertSee('Aufbewahrungsfristen')->assertSee('AUDIT_RETENTION_DAYS')->assertSee('Testmail senden');
+    $this->actingAs($admin)->get(route('web-control.settings'))->assertOk()->assertSee('Aufbewahrungsfristen')->assertSee('AUDIT_RETENTION_DAYS')->assertSee('Testmail senden');
 
-    $this->post(route('system.settings.test-mail'), ['to' => 'kein-mail'])->assertSessionHasErrors('to');
+    $this->post(route('web-control.settings.test-mail'), ['to' => 'kein-mail'])->assertSessionHasErrors('to');
 
     config(['mail.default' => 'array']);
-    $this->post(route('system.settings.test-mail'), ['to' => 'ziel@beispiel.example'])->assertRedirect(route('system.settings'))->assertSessionHas('success');
+    $this->post(route('web-control.settings.test-mail'), ['to' => 'ziel@beispiel.example'])->assertRedirect(route('web-control.settings'))->assertSessionHas('success');
 
     expect(AuditEntry::query()->where('event', AuditEvent::SystemTaskRun->value)->get()->pluck('context.aufgabe')->all())->toContain('Testmail');
 });

@@ -83,10 +83,10 @@ class PartnerController extends Controller
 
         $active = collect([
             $filters['q'] !== null ? ['label' => 'Suche: '.$filters['q'], 'href' => $request->fullUrlWithoutQuery(['q', 'page'])] : null,
-            $filters['status'] !== null ? ['label' => 'Status: '.PartnerStatus::from($filters['status'])->label(), 'href' => $request->fullUrlWithoutQuery(['status', 'page'])] : null,
-            $filters['school_type'] !== null ? ['label' => 'Schulart: '.SchoolType::from($filters['school_type'])->label(), 'href' => $request->fullUrlWithoutQuery(['school_type', 'page'])] : null,
+            ...collect($filters['status'])->map(fn (string $value): array => ['label' => 'Status: '.PartnerStatus::from($value)->label(), 'href' => $this->withoutValue($request, 'status', $value)]),
+            ...collect($filters['school_type'])->map(fn (string $value): array => ['label' => 'Schulart: '.SchoolType::from($value)->label(), 'href' => $this->withoutValue($request, 'school_type', $value)]),
+            ...collect($filters['district'])->map(fn (string $value): array => ['label' => 'Bezirk: '.$value, 'href' => $this->withoutValue($request, 'district', $value)]),
             $filters['federal_state'] !== null ? ['label' => 'Bundesland: '.FederalState::from($filters['federal_state'])->label(), 'href' => $request->fullUrlWithoutQuery(['federal_state', 'page'])] : null,
-            $filters['district'] !== null ? ['label' => 'Bezirk: '.$filters['district'], 'href' => $request->fullUrlWithoutQuery(['district', 'page'])] : null,
         ])->filter()->values()->all();
 
         $schools = $this->viewScope(Partner::query()->where('type', PartnerType::School->value), $view);
@@ -189,7 +189,7 @@ class PartnerController extends Controller
 
         $data = $request->validate(
             ['topic' => ['required', 'string', 'max:200'], 'body' => ['required', 'string', 'max:5000']],
-            ['topic.required' => 'Bitte geben Sie einen Betreff ein.', 'body.required' => 'Bitte schreiben Sie die Nachricht.'],
+            ['topic.required' => 'Bitte gib einen Betreff ein.', 'body.required' => 'Bitte schreiben Sie die Nachricht.'],
         );
 
         $partner->loadMissing('coordination');
@@ -206,7 +206,7 @@ class PartnerController extends Controller
         } catch (Throwable $exception) {
             report($exception);
 
-            return redirect()->back()->with('warning', 'Die Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es später erneut.');
+            return redirect()->back()->with('warning', 'Die Nachricht konnte nicht gesendet werden. Bitte versuch es später erneut.');
         }
 
         return redirect()->back()->with('success', 'Die Nachricht ging an '.$coordination->name.'.');
@@ -360,15 +360,15 @@ class PartnerController extends Controller
     }
 
     /**
-     * @return array{0: Builder<Partner>, 1: array<string, ?string>, 2: string, 3: string}
+     * @return array{0: Builder<Partner>, 1: array{q: ?string, status: list<string>, school_type: list<string>, federal_state: ?string, district: list<string>}, 2: string, 3: string, 4: string}
      */
     private function filtered(Request $request): array
     {
         $search = trim((string) $request->query('q', ''));
-        $status = PartnerStatus::tryFrom((string) $request->query('status', ''));
-        $type = SchoolType::tryFrom((string) $request->query('school_type', ''));
+        $statuses = $this->enumValues($request, 'status', PartnerStatus::class);
+        $types = $this->enumValues($request, 'school_type', SchoolType::class);
         $state = FederalState::tryFrom((string) $request->query('federal_state', ''));
-        $district = trim((string) $request->query('district', '')) ?: null;
+        $districts = $this->textValues($request, 'district');
         $sort = in_array($request->query('sort'), self::SORTS, true) ? (string) $request->query('sort') : 'status';
         $direction = $request->query('direction') === 'desc' ? 'desc' : 'asc';
 
@@ -387,21 +387,57 @@ class PartnerController extends Controller
                     ->when($kennung !== null, fn (Builder $id) => $id->orWhere(fn (Builder $exact) => $exact
                         ->where('attributes->federal_state', $kennung['state'])->where('attributes->school_number', $kennung['number']))));
             })
-            ->when($status !== null, fn (Builder $builder) => $builder->where('status', $status?->value))
-            ->when($type !== null, fn (Builder $builder) => $builder->where('attributes->school_type', $type?->value))
+            ->when($statuses !== [], fn (Builder $builder) => $builder->whereIn('status', $statuses))
+            ->when($types !== [], fn (Builder $builder) => $builder->whereIn('attributes->school_type', $types))
             ->when($state !== null, fn (Builder $builder) => $builder->where('attributes->federal_state', $state?->value))
-            ->when($district !== null, fn (Builder $builder) => $builder->where('attributes->district', $district));
+            ->when($districts !== [], fn (Builder $builder) => $builder->whereIn('attributes->district', $districts));
 
         match ($sort) {
             'internal_id' => $query->orderByRaw("JSON_EXTRACT(attributes, '$.federal_state') IS NULL")->orderBy('attributes->federal_state', $direction)->orderBy('attributes->school_number', $direction)->orderBy('name'),
             'city' => $query->orderBy('city', $direction)->orderBy('name'),
-            'status' => $query->orderByRaw('FIELD(status, '.implode(', ', array_fill(0, count(PartnerStatus::sortOrder()), '?')).') '.($direction === 'desc' ? 'DESC' : 'ASC'), PartnerStatus::sortOrder())->orderBy('name'),
+            'status' => $query->orderByRaw($this->statusOrderSql().' '.($direction === 'desc' ? 'DESC' : 'ASC'), $this->statusOrderBindings())->orderBy('name'),
             'school_type' => $query->orderBy('attributes->school_type', $direction)->orderBy('name'),
             'federal_state' => $query->orderBy('attributes->federal_state', $direction)->orderBy('name'),
             default => $query->orderBy('name', $direction)->orderBy('id'),
         };
 
-        return [$query, ['q' => $search !== '' ? $search : null, 'status' => $status?->value, 'school_type' => $type?->value, 'federal_state' => $state?->value, 'district' => $district], $sort, $direction, $view];
+        return [$query, ['q' => $search !== '' ? $search : null, 'status' => array_map(fn (PartnerStatus $case): string => $case->value, $statuses), 'school_type' => array_map(fn (SchoolType $case): string => $case->value, $types), 'federal_state' => $state?->value, 'district' => $districts], $sort, $direction, $view];
+    }
+
+    /**
+     * Mehrfachauswahl aus der Anfrage (status[]=a&status[]=b; ein einzelner Wert ist weiterhin erlaubt).
+     *
+     * @template T of \BackedEnum
+     *
+     * @param  class-string<T>  $enum
+     * @return list<T>
+     */
+    private function enumValues(Request $request, string $key, string $enum): array
+    {
+        return collect((array) $request->query($key, []))
+            ->map(fn ($value): ?\BackedEnum => is_string($value) ? $enum::tryFrom($value) : null)
+            ->filter()->unique()->values()->all();
+    }
+
+    /** Adresse der aktuellen Liste ohne einen Wert einer Mehrfachauswahl (Filter-Chip); Ansicht, Suche und Sortierung bleiben. */
+    private function withoutValue(Request $request, string $key, string $value): string
+    {
+        $query = $request->query();
+        $query[$key] = array_values(array_filter((array) ($query[$key] ?? []), fn ($item): bool => $item !== $value));
+        if ($query[$key] === []) {
+            unset($query[$key]);
+        }
+        unset($query['page']);
+
+        return $request->url().($query === [] ? '' : '?'.http_build_query($query));
+    }
+
+    /** @return list<string> */
+    private function textValues(Request $request, string $key): array
+    {
+        return collect((array) $request->query($key, []))
+            ->map(fn ($value): string => is_string($value) ? trim($value) : '')
+            ->filter(fn (string $value): bool => $value !== '')->unique()->values()->all();
     }
 
     private function viewScope(Builder $query, string $view): Builder
@@ -445,6 +481,20 @@ class PartnerController extends Controller
             'statusOptions' => collect(PartnerStatus::cases())->mapWithKeys(fn (PartnerStatus $case): array => [$case->value => $case->label()])->all(),
             'coordinationOptions' => Coordination::query()->orderBy('name')->pluck('name', 'id')->all(),
         ];
+    }
+
+    /** Sortierung nach Status als CASE, damit sie auf MySQL und SQLite gleich läuft (FIELD() gibt es nur bei MySQL). */
+    private function statusOrderSql(): string
+    {
+        $cases = implode(' ', array_map(fn (int $position): string => 'WHEN ? THEN '.$position, array_keys(PartnerStatus::sortOrder())));
+
+        return 'CASE status '.$cases.' ELSE '.count(PartnerStatus::sortOrder()).' END';
+    }
+
+    /** @return list<string> */
+    private function statusOrderBindings(): array
+    {
+        return PartnerStatus::sortOrder();
     }
 
     private function actor(Request $request): User

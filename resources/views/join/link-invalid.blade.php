@@ -2,7 +2,7 @@
     <x-vdbs.layout.page-header title="Link ungültig" />
 
     <x-vdbs.feedback.alert variant="warning" title="{{ $reason }}">
-        Links sind zeitlich begrenzt und nur einmal verwendbar. Wenden Sie sich bitte an den Vorstand, damit er Ihnen einen neuen Link sendet.
+        Links sind zeitlich begrenzt und nur einmal verwendbar. Wenden dich bitte an den Vorstand, damit er dir einen neuen Link sendet.
     </x-vdbs.feedback.alert>
 
     <p style="margin-top:var(--space-6)">

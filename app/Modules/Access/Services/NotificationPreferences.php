@@ -20,17 +20,17 @@ final class NotificationPreferences
     public static function catalog(): array
     {
         return [
-            'seminar_team' => ['label' => 'Entscheidungen zu Seminaren', 'description' => 'Wenn Sie ins Team eines Seminars aufgenommen werden oder ein Seminar abgesagt wird.', 'group' => 'Seminare', 'ability' => 'seminars.apply'],
+            'seminar_team' => ['label' => 'Entscheidungen zu Seminaren', 'description' => 'Wenn du ins Team eines Seminars aufgenommen werden oder ein Seminar abgesagt wird.', 'group' => 'Seminare', 'ability' => 'seminars.apply'],
             'team_mailings' => ['label' => 'Mitteilungen an Teamende', 'description' => 'Mitteilungen der Koordination zu Seminaren sowie Schreiben von Geschäftsstelle und Vorstand an Teamende.', 'group' => 'Seminare', 'ability' => 'seminars.apply'],
             'school_mailings' => ['label' => 'Mitteilungen an Schulen', 'description' => 'Schreiben von Geschäftsstelle und Vorstand an Schulkonten.', 'group' => 'Schulen', 'ability' => 'school.area'],
-            'onboarding_reminders' => ['label' => 'Erinnerungen an Ihre Einarbeitung', 'description' => 'Wenn Schritte der Einarbeitung länger offen sind.', 'group' => 'Teamende', 'ability' => 'team.onboarding'],
-            'seminar_deadline' => ['label' => 'Stichtag für Interessenbekundungen abgelaufen', 'description' => 'Wenn Sie ein Team zusammenstellen können, weil der Stichtag vorbei ist.', 'group' => 'Koordination', 'ability' => 'seminars.manage'],
+            'onboarding_reminders' => ['label' => 'Erinnerungen an deine Einarbeitung', 'description' => 'Wenn Schritte der Einarbeitung länger offen sind.', 'group' => 'Teamende', 'ability' => 'team.onboarding'],
+            'seminar_deadline' => ['label' => 'Stichtag für Interessenbekundungen abgelaufen', 'description' => 'Wenn du ein Team zusammenstellen können, weil der Stichtag vorbei ist.', 'group' => 'Koordination', 'ability' => 'seminars.manage'],
             'school_requests' => ['label' => 'Nachrichten von Schulen', 'description' => 'Anfragen, Bestätigungen und Hinweise von Schulkonten zu Seminaren.', 'group' => 'Koordination', 'ability' => 'seminars.manage'],
             'mailing_approvals' => ['label' => 'Schreiben zur Freigabe', 'description' => 'Wenn die Geschäftsstelle ein Schreiben an viele Personen zur Freigabe vorlegt.', 'group' => 'Vorstand', 'ability' => 'mailings.approve'],
             'new_applications' => ['label' => 'Neue Mitgliedsanträge', 'description' => 'Wenn jemand seine E-Mail-Adresse bestätigt hat und über den Antrag zu entscheiden ist.', 'group' => 'Vorstand', 'ability' => 'memberships.manage'],
             'board_meetings' => ['label' => 'Einladungen zu Vorstandssitzungen', 'description' => 'Wenn der Vorstand eine Einladung zu einer Sitzung per E-Mail verschickt, mit Kalenderdatei im Anhang.', 'group' => 'Vorstand', 'ability' => 'board.meetings'],
-            'task_assigned' => ['label' => 'Neue Aufgaben, die Ihnen zugewiesen werden', 'description' => 'Eine E-Mail, wenn Ihnen jemand im Aufgabensystem eine Aufgabe zuweist. Standardmäßig aus.', 'group' => 'Aufgaben', 'ability' => 'tasks.use', 'default' => false],
-            'task_due' => ['label' => 'Erinnerung an fällige Aufgaben', 'description' => 'Eine E-Mail am Tag vor der Fälligkeit und noch einmal, wenn eine Ihrer Aufgaben überfällig ist (einmal je Aufgabe). Standardmäßig aus.', 'group' => 'Aufgaben', 'ability' => 'tasks.use', 'default' => false],
+            'task_assigned' => ['label' => 'Neue Aufgaben, die dir zugewiesen werden', 'description' => 'Eine E-Mail, wenn dir jemand im Aufgabensystem eine Aufgabe zuweist. Standardmäßig aus.', 'group' => 'Aufgaben', 'ability' => 'tasks.use', 'default' => false],
+            'task_due' => ['label' => 'Erinnerung an fällige Aufgaben', 'description' => 'Eine E-Mail am Tag vor der Fälligkeit und noch einmal, wenn eine deiner Aufgaben überfällig ist (einmal je Aufgabe). Standardmäßig aus.', 'group' => 'Aufgaben', 'ability' => 'tasks.use', 'default' => false],
             'new_access_requests' => ['label' => 'Neue Zugangsanträge', 'description' => 'Wenn ein neuer Antrag auf Zugang zum Portal eingeht.', 'group' => 'Geschäftsstelle', 'ability' => 'access_requests.manage'],
             'school_event_reminders' => ['label' => 'Erinnerung an Anmeldefristen von Veranstaltungen', 'description' => 'Wenn die Anmeldefrist einer Veranstaltung bald endet.', 'group' => 'Schulen', 'ability' => 'school.area'],
         ];

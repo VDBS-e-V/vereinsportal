@@ -15,7 +15,7 @@ final class SeminarTeamInfoMail extends Mailable
 
     public function envelope(): Envelope
     {
-        return new Envelope(subject: 'Ihr Team für '.($this->seminar->number ? $this->seminar->number.' ' : '').$this->seminar->title);
+        return new Envelope(subject: 'dein Team für '.($this->seminar->number ? $this->seminar->number.' ' : '').$this->seminar->title);
     }
 
     public function content(): Content

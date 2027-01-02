@@ -75,7 +75,7 @@ class FeedbackFormController extends Controller
             'steps' => ['nullable', 'integer'],
             'labels' => ['nullable', 'string', 'max:1000'],
             'preselect' => ['nullable', 'boolean'],
-        ], ['text.required' => 'Bitte geben Sie den Fragetext ein.']);
+        ], ['text.required' => 'Bitte gib den Fragetext ein.']);
 
         try {
             $this->forms->saveQuestion($form, $question, $row, $request->user());
@@ -151,7 +151,7 @@ class FeedbackFormController extends Controller
     /** Neue Variante derselben Gruppe anlegen (Kopie der Fragen dieses Formulars). */
     public function createVariant(Request $request, FeedbackForm $form): RedirectResponse
     {
-        $data = $request->validate(['title' => ['required', 'string', 'max:200']], ['title.required' => 'Bitte geben Sie der Variante einen Namen.']);
+        $data = $request->validate(['title' => ['required', 'string', 'max:200']], ['title.required' => 'Bitte gib der Variante einen Namen.']);
 
         try {
             $variant = $this->forms->createVariant($form, $data['title'], $request->user());

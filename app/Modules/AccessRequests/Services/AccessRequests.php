@@ -6,6 +6,7 @@ use App\Modules\Access\Enums\UserStatus;
 use App\Modules\Access\Models\User;
 use App\Modules\Access\Services\NotificationPreferences;
 use App\Modules\AccessGovernance\Enums\RoleKey;
+use App\Modules\AccessGovernance\Support\Capabilities;
 use App\Modules\AccessGovernance\Models\Role;
 use App\Modules\AccessGovernance\Services\RoleAssignments;
 use App\Modules\AccessGovernance\Services\UserAdministration;
@@ -110,7 +111,28 @@ final class AccessRequests
      *
      * @throws DomainException
      */
-    public function approve(AccessRequest $request, User $by, ?RoleKey $role = null, ?string $note = null): User
+    /**
+     * Rollen, die beim Annehmen eines Antrags gewählt werden dürfen: alle Rollen außer Gast, die der Nutzer nach der Rollenverwaltung
+     * vergeben darf (Administration nur durch die Administration, Geschäftsführung und Kassenführung nur durch den Vorstand).
+     *
+     * @return list<RoleKey>
+     */
+    public static function approvalRoles(User $actor): array
+    {
+        return array_values(array_filter(
+            RoleKey::cases(),
+            fn (RoleKey $role): bool => $role !== RoleKey::Guest && Capabilities::canAssign($actor, $role),
+        ));
+    }
+
+    /**
+     * Nimmt den Antrag an. Die Rollen werden nach Prüfung der Berechtigung vergeben (Aufrufer prüft mit approvalRoles).
+     *
+     * @param  list<RoleKey>  $roles
+     *
+     * @throws DomainException
+     */
+    public function approve(AccessRequest $request, User $by, array $roles = [], ?string $note = null): User
     {
         $this->ensureOpen($request);
 
@@ -123,8 +145,10 @@ final class AccessRequests
         if ($person instanceof Person) {
             $user = $this->users->createForPerson($person, $by);
 
-            if ($role !== null && ($roleModel = Role::query()->where('key', $role->value)->first()) instanceof Role) {
-                $this->roles->assign($user, $roleModel, $by);
+            foreach ($roles as $role) {
+                if (($roleModel = Role::query()->where('key', $role->value)->first()) instanceof Role) {
+                    $this->roles->assign($user, $roleModel, $by);
+                }
             }
         } else {
             $user = $this->users->create([
@@ -132,12 +156,12 @@ final class AccessRequests
                 'last_name' => $request->last_name,
                 'birth_date' => $request->birth_date->toDateString(),
                 'email' => $request->email,
-            ], $by, $role);
+            ], $by, $roles);
         }
 
         $this->decide($request, AccessRequestStatus::Approved, $by, $note, $user);
 
-        AuditLog::record(AuditEvent::AccessRequestApproved, $by, $user, ['rolle' => $role?->value]);
+        AuditLog::record(AuditEvent::AccessRequestApproved, $by, $user, ['rollen' => array_map(fn (RoleKey $role): string => $role->value, $roles)]);
 
         return $user;
     }

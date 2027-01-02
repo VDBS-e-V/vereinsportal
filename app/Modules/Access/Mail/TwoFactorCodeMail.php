@@ -16,7 +16,7 @@ final class TwoFactorCodeMail extends Mailable
 
     public function envelope(): Envelope
     {
-        return new Envelope(subject: 'Ihr Sicherheitscode für das VDBS-Portal');
+        return new Envelope(subject: 'dein Sicherheitscode für das VDBS-Portal');
     }
 
     public function content(): Content

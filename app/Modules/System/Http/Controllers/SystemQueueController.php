@@ -72,7 +72,7 @@ class SystemQueueController extends Controller
 
     public function flush(Request $request): RedirectResponse
     {
-        $request->validate(['password' => ['required', 'current_password']], ['password.required' => 'Bitte geben Sie Ihr Passwort ein.', 'password.current_password' => 'Das Passwort ist nicht korrekt.']);
+        $request->validate(['password' => ['required', 'current_password']], ['password.required' => 'Bitte gib dein Passwort ein.', 'password.current_password' => 'Das Passwort ist nicht korrekt.']);
 
         Artisan::call('queue:flush');
         $this->log('Alle fehlgeschlagenen Aufträge verworfen');

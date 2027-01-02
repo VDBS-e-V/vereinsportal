@@ -165,12 +165,12 @@ class UserAdministrationController extends Controller
             'email' => ['required', 'string', 'email', 'max:254', Rule::unique('users', 'email'), Rule::unique('persons', 'email')],
             'role' => ['nullable', Rule::enum(RoleKey::class)],
         ], [
-            'first_name.required' => 'Bitte geben Sie den Vornamen ein.',
-            'last_name.required' => 'Bitte geben Sie den Nachnamen ein.',
-            'birth_date.required' => 'Bitte geben Sie das Geburtsdatum ein.',
+            'first_name.required' => 'Bitte gib den Vornamen ein.',
+            'last_name.required' => 'Bitte gib den Nachnamen ein.',
+            'birth_date.required' => 'Bitte gib das Geburtsdatum ein.',
             'birth_date.before' => 'Das Geburtsdatum muss in der Vergangenheit liegen.',
-            'email.required' => 'Bitte geben Sie die E-Mail-Adresse ein.',
-            'email.email' => 'Bitte geben Sie eine gültige E-Mail-Adresse ein.',
+            'email.required' => 'Bitte gib die E-Mail-Adresse ein.',
+            'email.email' => 'Bitte gib eine gültige E-Mail-Adresse ein.',
             'email.unique' => 'Diese E-Mail-Adresse wird bereits verwendet.',
         ]);
 
@@ -184,7 +184,7 @@ class UserAdministrationController extends Controller
             'last_name' => $data['last_name'],
             'birth_date' => $data['birth_date'],
             'email' => mb_strtolower(trim($data['email'])),
-        ], $actor, $role);
+        ], $actor, $role !== null ? [$role] : []);
 
         return redirect()->route('admin.users.show', $user)->with('success', 'Das Konto wurde angelegt und die Einladung an '.$user->email.' gesendet.');
     }

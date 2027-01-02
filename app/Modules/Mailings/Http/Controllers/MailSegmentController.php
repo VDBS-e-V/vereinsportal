@@ -142,7 +142,7 @@ class MailSegmentController extends Controller
             'visible_to' => ['required', 'array', 'min:1'],
             'visible_to.*' => ['string', Rule::in(array_keys(MailSegment::AREAS))],
         ], [
-            'name.required' => 'Bitte geben Sie dem Verteiler einen Namen.',
+            'name.required' => 'Bitte gib dem Verteiler einen Namen.',
             'name.unique' => 'Es gibt schon einen Verteiler mit diesem Namen.',
             'groups.*.in' => 'Diese Gruppe dürfen Sie nicht verwenden.',
             'exclude.*.in' => 'Diese Gruppe dürfen Sie nicht verwenden.',

@@ -1,4 +1,4 @@
-<x-account.shell title="Passwort" current="password" lead="Ändern Sie Ihr Passwort. Alle anderen Sitzungen werden dabei abgemeldet.">
+<x-account.shell title="Passwort" current="password" lead="Ändern Sie dein Passwort. Alle anderen Sitzungen werden dabei abgemeldet.">
     <div style="max-width:var(--container-narrow)">
         <x-vdbs.forms.form :action="route('account.password.update')" method="put" :summary="false">
             <x-vdbs.forms.password name="current_password" label="Aktuelles Passwort" :required="true" />

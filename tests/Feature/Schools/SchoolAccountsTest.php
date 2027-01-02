@@ -144,7 +144,7 @@ it('lets a school request a seminar and tells the coordination', function () {
     Mail::assertSent(SchoolMessageMail::class, fn (SchoolMessageMail $mail): bool => $mail->kind === 'request' && $mail->hasTo($account->partner->coordination->email));
 
     $this->actingAs($account->user)->get(route('school.home'))->assertSee($seminar->title)->assertSee('Anfrage');
-    $this->actingAs($coordination)->get(route('seminars.show', $seminar))->assertOk()->assertSee('Wunschzeitraum');
+    $this->actingAs($coordination)->get(route('seminars.show', [$seminar, 'verlauf']))->assertOk()->assertSee('Wunschzeitraum');
 
     $this->actingAs($account->user)->post(route('school.requests.store'), ['type' => 'kaputt'])->assertSessionHasErrors('type');
 });

@@ -13,7 +13,7 @@ final class RegistrationLinkMail extends Mailable
 
     public function envelope(): Envelope
     {
-        return new Envelope(subject: 'Ihr Zugang zum VDBS-Portal');
+        return new Envelope(subject: 'dein Zugang zum VDBS-Portal');
     }
 
     public function content(): Content

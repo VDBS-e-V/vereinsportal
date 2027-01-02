@@ -160,7 +160,7 @@ it('shows applicants with a personal access in the review of the coordination an
     $coordination = caUser(RoleKey::Coordination);
     $application = SeminarApplication::query()->first();
 
-    $this->actingAs($coordination)->get(route('seminars.show', $seminar))->assertOk()->assertSee('Bea Bewerber')->assertSee('Persönlicher Zugang')->assertSee('möchte leiten');
+    $this->actingAs($coordination)->get(route('seminars.show', [$seminar, 'team']))->assertOk()->assertSee('Bea Bewerber')->assertSee('Persönlicher Zugang')->assertSee('möchte leiten');
 
     $this->travel(2)->days();
     $this->post(route('seminars.team.decide', [$seminar, $application, 'bestaetigen']))->assertSessionHas('success');

@@ -139,8 +139,8 @@
 .vdbs-header__menu-toggle[aria-expanded="true"] .vdbs-header__menu-icon-open { display: none; }
 .vdbs-header__menu-toggle[aria-expanded="true"] .vdbs-header__menu-icon-close { display: inline-block; }
 
-/* Bis 1535 px (Handy und Tablet): Bereiche und Aktionen erst nach dem Klick auf die Bars */
-@media (max-width: 1535px) {
+/* Bis 1200 px (Handy und Tablet): Bereiche und Aktionen erst nach dem Klick auf die Bars */
+@media (max-width: 1200px) {
     .vdbs-header__top-inner { flex-wrap: wrap; }
 
     .vdbs-js .vdbs-header:not(.is-menu-open) .vdbs-header__menu-panel { display: none; }
@@ -153,7 +153,7 @@
     .vdbs-header__links li { border-top: 1px solid var(--border-default); }
     .vdbs-header__top .vdbs-header__links li { border-top-color: var(--on-dark-line); }
     .vdbs-header__links a { width: 100%; }
-    .vdbs-header__links--large a { font-size: 1.125rem; } /* 18px fest, wie oberhalb von 1536px */
+    .vdbs-header__links--large a { font-size: 1.125rem; } /* 18px fest, wie oberhalb von 1200px */
 
     .vdbs-header__actions { flex-direction: column; align-items: stretch; width: 100%; }
     .vdbs-header__actions form { display: contents; }
@@ -162,8 +162,8 @@
     .vdbs-header__main { gap: var(--space-2); }
 }
 
-/* Tablet (768–1535 px): Links in zwei Spalten, Aktionen in einer Zeile */
-@media (min-width: 768px) and (max-width: 1535px) {
+/* Tablet (768–1200 px): Links in zwei Spalten, Aktionen in einer Zeile */
+@media (min-width: 768px) and (max-width: 1200px) {
     .vdbs-header__links,
     .vdbs-header__links--large { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-6); }
 
@@ -173,13 +173,13 @@
     .vdbs-header__actions form { display: block; }
 }
 
-@media (min-width: 1536px) {
+@media (min-width: 1201px) {
     .vdbs-js .vdbs-header__menu-toggle { display: none; }
 }
 
 /* Nutzermenü: Name neben dem Avatar, auf dem Handy mit Umbruch statt Abschneiden */
 .vdbs-header__user-name { max-width: 16rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-@media (max-width: 1535px) { .vdbs-header__user-name { max-width: none; white-space: normal; text-align: left; } }
+@media (max-width: 1200px) { .vdbs-header__user-name { max-width: none; white-space: normal; text-align: left; } }
 
 
 /* Seitenleiste des Bereichs (Zeile 2) mit optionalem Untermenü: <li class="vdbs-main-nav__item"> mit <ul class="vdbs-main-nav__submenu"> */
@@ -187,7 +187,7 @@
 
 .vdbs-main-nav__submenu { margin: 0; padding: 0; list-style: none; }
 
-@media (min-width: 1536px) {
+@media (min-width: 1201px) {
     /* Kartenmenü (Corporate Design 2026): lila Markenkante oben statt der bisherigen reinen
        Rahmenlinie, einheitlich mit dem Überlaufmenü (.vdbs-main-nav__more-list, s.u.) und dem
        generischen Aufklappmenü (dropdown.css). */
@@ -212,7 +212,7 @@
 }
 
 /* Handy und Tablet: Untermenü eingerückt direkt unter dem Eintrag */
-@media (max-width: 1535px) {
+@media (max-width: 1200px) {
     .vdbs-main-nav__submenu { padding-inline-start: var(--space-5); }
 }
 
@@ -229,13 +229,11 @@ a.vdbs-header__brand .vdbs-header__eyebrow, a.vdbs-header__brand .vdbs-header__t
 .vdbs-main-nav__item--has-submenu:hover .vdbs-main-nav__chevron,
 .vdbs-main-nav__item--has-submenu:focus-within .vdbs-main-nav__chevron { transform: rotate(180deg); }
 
-.vdbs-main-nav__overview { border-bottom: 1px solid var(--border-default); }
-.vdbs-main-nav__overview a { font-weight: var(--font-weight-bold); }
 
 .vdbs-area-pages__children { margin: var(--space-2) 0 0; padding-inline-start: var(--space-5); }
 
 
-/* Überlaufmenü (Issue #94): ab 1536 px stehen die Einträge einer Zeile nebeneinander; was nicht passt, liegt hinter dem Knopf mit den drei Punkten */
+/* Überlaufmenü (Issue #94): ab 1201 px stehen die Einträge einer Zeile nebeneinander; was nicht passt, liegt hinter dem Knopf mit den drei Punkten */
 .vdbs-main-nav__more { position: relative; }
 .vdbs-main-nav__more[hidden], .vdbs-main-nav__more-list[hidden] { display: none; }
 
@@ -287,13 +285,24 @@ a.vdbs-header__brand .vdbs-header__eyebrow, a.vdbs-header__brand .vdbs-header__t
 .vdbs-main-nav__more-list .vdbs-main-nav__submenu { display: block; position: static; min-width: 0; border: 0; box-shadow: none; padding-inline-start: var(--space-4); }
 .vdbs-main-nav__more-list .vdbs-main-nav__chevron { display: none; }
 
-@media (min-width: 1536px) {
+@media (min-width: 1201px) {
     .vdbs-js .vdbs-header [data-vdbs-overflow] { flex-wrap: nowrap; white-space: nowrap; }
-    .vdbs-js .vdbs-header__links--areas { justify-content: flex-end; }
-    .vdbs-js .vdbs-header #portal-menu-areas,
+    /* Bereiche rechtsbündig in der restlichen Breite der Zeile. Die Liste ist so breit wie ihr Inhalt (höchstens die Box),
+       sitzt rechts und wächst nach links bis 80 px neben dem Logo (Logo-Rand 56 px + Flex-Gap 24 px). Passt nichts mehr,
+       wandern die letzten Einträge ins Überlaufmenü. */
+    .vdbs-js .vdbs-header__top-inner .vdbs-header__logo { margin-inline-end: calc(80px - var(--space-5)); }
+    .vdbs-js .vdbs-header #portal-menu-areas { flex: 1 1 0; min-width: 0; }
+    .vdbs-js .vdbs-header__links--areas { width: max-content; max-width: 100%; margin-inline-start: auto; justify-content: flex-start; }
+    /* Seitenzeile und Nutzermenü bleiben in einer Zeile: die Aktionen nehmen den Rest neben dem Titel,
+       die Seitenliste schrumpft und das Überlaufmenü übernimmt die Einträge, die nicht passen. */
+    .vdbs-js .vdbs-header .vdbs-header__actions { flex: 1 1 0; min-width: 0; flex-wrap: nowrap; justify-content: flex-end; }
     .vdbs-js .vdbs-header .vdbs-header__actions > .vdbs-main-nav { flex: 1 1 0; min-width: 0; }
+    .vdbs-js .vdbs-header .vdbs-header__actions > :not(.vdbs-main-nav) { flex: 0 0 auto; }
+    /* Seitenliste rechtsbündig wie die Bereichszeile: so breit wie ihr Inhalt, höchstens die Box, rechts
+       am Nutzermenü. Passt sie nicht, übernimmt das Überlaufmenü die letzten Einträge. */
+    .vdbs-js .vdbs-header .vdbs-main-nav > .vdbs-header__links--large { width: max-content; max-width: 100%; margin-inline-start: auto; justify-content: flex-start; }
 }
 
-@media (max-width: 1535px) {
+@media (max-width: 1200px) {
     .vdbs-main-nav__more { display: none; }
 }

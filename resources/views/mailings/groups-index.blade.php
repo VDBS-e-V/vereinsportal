@@ -3,7 +3,7 @@
 @endphp
 
 <x-layouts.app title="Rundschreiben" width="wide">
-    <x-vdbs.layout.page-header title="Rundschreiben" lead="E-Mails an Gruppen: Mitglieder (nur Vorstand), Teamende, Schulen, Koordination, Vorstand und Geschäftsstelle. Frei formuliert oder auf Basis einer Vorlage, mit Platzhaltern." :breadcrumb="$crumbs">
+    <x-vdbs.layout.page-header title="Rundschreiben" :breadcrumb="$crumbs">
         <x-slot:actions>
             @if ($base !== 'mailings.coordination')
                 <x-vdbs.actions.button variant="text" :href="route($base.'.suppressions')">Gesperrte Adressen</x-vdbs.actions.button>

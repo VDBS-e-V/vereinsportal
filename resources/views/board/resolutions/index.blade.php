@@ -4,7 +4,7 @@
 @endphp
 
 <x-layouts.app title="Beschlüsse" width="wide">
-    <x-vdbs.layout.page-header title="Beschlüsse des Vorstands" lead="Alle Beschlüsse mit fortlaufender Nummer je Jahr. Neue Beschlüsse erfassen Sie auf der Seite der Sitzung, in der sie gefasst wurden." :breadcrumb="$crumbs" />
+    <x-vdbs.layout.page-header title="Beschlüsse des Vorstands" :breadcrumb="$crumbs" />
 
     <form method="get" action="{{ route('board.resolutions.index') }}" class="vdbs-form">
         <x-vdbs.forms.input name="q" label="Suchen" type="search" :optional="true" maxlength="100" :value="$filters['q'] ?? ''" />

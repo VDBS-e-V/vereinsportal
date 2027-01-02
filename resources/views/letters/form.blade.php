@@ -6,7 +6,7 @@
 @endphp
 
 <x-layouts.app :title="$title" width="wide">
-    <x-vdbs.layout.page-header :title="$title" lead="Laden Sie eine Word-Datei (.docx) mit Platzhaltern hoch, zum Beispiel ${datum} oder ${empfaenger_name}. Sie bleibt privat im Portal." :breadcrumb="$crumbs" />
+    <x-vdbs.layout.page-header :title="$title" lead="Lade eine Word-Datei (.docx) mit Platzhaltern hoch, zum Beispiel ${datum} oder ${empfaenger_name}. Sie bleibt privat im Portal." :breadcrumb="$crumbs" />
 
     @if ($editing)
         @if ($unknown !== [])

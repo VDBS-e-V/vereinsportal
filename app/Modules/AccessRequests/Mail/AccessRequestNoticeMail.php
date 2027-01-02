@@ -13,7 +13,7 @@ final class AccessRequestNoticeMail extends Mailable
 
     public function envelope(): Envelope
     {
-        return new Envelope(subject: 'Ihr Antrag auf Zugang zum VDBS-Portal');
+        return new Envelope(subject: 'dein Antrag auf Zugang zum VDBS-Portal');
     }
 
     public function content(): Content

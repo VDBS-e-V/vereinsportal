@@ -145,7 +145,7 @@ class TaskController extends Controller
     public function storeSubtask(Request $request, Task $task): RedirectResponse
     {
         $this->authorizeView($task->project);
-        $data = $request->validate(['title' => ['required', 'string', 'max:2000']], ['title.required' => 'Bitte geben Sie die Unteraufgabe ein.']);
+        $data = $request->validate(['title' => ['required', 'string', 'max:2000']], ['title.required' => 'Bitte gib die Unteraufgabe ein.']);
 
         // Mehrere Zeilen auf einmal einfügen: jede Zeile wird eine Unteraufgabe.
         $titles = array_values(array_filter(array_map('trim', preg_split('/\R/', $data['title']) ?: []), fn (string $line): bool => $line !== ''));
@@ -185,7 +185,7 @@ class TaskController extends Controller
         $this->authorizeView($task->project);
         $data = $request->validate([
             'title' => ['nullable', 'string', 'max:200'], 'files' => ['required', 'array', 'min:1', 'max:20'], 'files.*' => ['file'],
-        ], ['files.required' => 'Bitte wählen Sie mindestens eine Datei.', 'files.max' => 'Bitte laden Sie höchstens 20 Dateien auf einmal hoch.', 'files.*.file' => 'Die Datei konnte nicht gelesen werden.']);
+        ], ['files.required' => 'Bitte wählen Sie mindestens eine Datei.', 'files.max' => 'Bitte lade höchstens 20 Dateien auf einmal hoch.', 'files.*.file' => 'Die Datei konnte nicht gelesen werden.']);
 
         $done = 0;
         $problems = [];

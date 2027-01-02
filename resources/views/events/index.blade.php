@@ -3,7 +3,7 @@
 @endphp
 
 <x-layouts.app title="Veranstaltungen" width="wide">
-    <x-vdbs.layout.page-header title="Veranstaltungen" lead="Großveranstaltungen für Schülerinnen und Schüler mehrerer Schulen. Melde dich hier an." :breadcrumb="$crumbs">
+    <x-vdbs.layout.page-header title="Veranstaltungen" :breadcrumb="$crumbs">
         <x-slot:actions>
             <x-vdbs.actions.button variant="secondary" :href="route('events.public.certificate')" icon="file-text">Teilnahmebestätigung abrufen</x-vdbs.actions.button>
         </x-slot:actions>

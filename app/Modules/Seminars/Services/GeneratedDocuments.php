@@ -55,7 +55,7 @@ final class GeneratedDocuments
 
         if ($format === 'pdf') {
             if (! self::pdfAvailable()) {
-                throw new DomainException('Die PDF-Erzeugung ist auf diesem Server nicht eingerichtet. Nutzen Sie die HTML-Datei und drucken Sie sie als PDF.');
+                throw new DomainException('Die PDF-Erzeugung ist auf diesem Server nicht eingerichtet. Nutze die HTML-Datei und drucken Sie sie als PDF.');
             }
 
             try {
@@ -71,7 +71,7 @@ final class GeneratedDocuments
             } catch (Throwable $exception) {
                 report($exception);
 
-                throw new DomainException('Das PDF konnte nicht erzeugt werden. Nutzen Sie die HTML-Datei und drucken Sie sie als PDF.');
+                throw new DomainException('Das PDF konnte nicht erzeugt werden. Nutze die HTML-Datei und drucken Sie sie als PDF.');
             }
         }
 

@@ -122,7 +122,7 @@ class ArticleAdminController extends Controller
             'published_at' => ['nullable', 'date'],
             'featured' => ['nullable', 'boolean'],
         ], [
-            'title.required' => 'Bitte geben Sie einen Titel ein.',
+            'title.required' => 'Bitte gib einen Titel ein.',
             'body.required' => 'Bitte schreiben Sie den Artikeltext.',
             'body.max' => 'Der Text ist zu lang.',
             'subtitle.max' => 'Der Untertitel darf höchstens 250 Zeichen lang sein.',
@@ -135,7 +135,7 @@ class ArticleAdminController extends Controller
             'image_alt.required' => 'Bitte beschreiben Sie das Bild kurz (Alternativtext).',
             'image_credit.required' => 'Bitte nennen Sie die Bildquelle.',
             'status.in' => 'Bitte wählen Sie einen gültigen Status.',
-            'published_at.date' => 'Bitte geben Sie ein gültiges Datum ein.',
+            'published_at.date' => 'Bitte gib ein gültiges Datum ein.',
         ]);
     }
 

@@ -69,14 +69,14 @@ class TwoFactorChallengeController extends Controller
             'method' => ['required', 'in:totp,email,recovery'],
             'otp' => ['required', 'string', 'max:64'],
         ], [
-            'otp.required' => 'Bitte geben Sie den Code ein.',
+            'otp.required' => 'Bitte gib den Code ein.',
         ]);
 
         $key = 'two-factor|'.$user->id.'|'.$request->ip();
 
         if (RateLimiter::tooManyAttempts($key, self::MAX_ATTEMPTS)) {
             throw ValidationException::withMessages([
-                'otp' => 'Zu viele Versuche. Bitte versuchen Sie es in '.ceil(RateLimiter::availableIn($key) / 60).' Minute(n) erneut.',
+                'otp' => 'Zu viele Versuche. Bitte versuch es in '.ceil(RateLimiter::availableIn($key) / 60).' Minute(n) erneut.',
             ]);
         }
 
@@ -126,7 +126,7 @@ class TwoFactorChallengeController extends Controller
         return redirect()
             ->route('two-factor.challenge', ['method' => 'email'])
             ->with($sent ? 'success' : 'warning', $sent
-                ? 'Wir haben Ihnen einen neuen Code per E-Mail gesendet.'
+                ? 'Wir haben dir einen neuen Code per E-Mail gesendet.'
                 : 'Bitte warten Sie kurz, bevor Sie einen weiteren Code anfordern.');
     }
 
@@ -147,6 +147,6 @@ class TwoFactorChallengeController extends Controller
     {
         $request->session()->forget('two_factor');
 
-        return redirect()->route('login')->with('warning', 'Die Anmeldung ist abgelaufen. Bitte melden Sie sich erneut an.');
+        return redirect()->route('login')->with('warning', 'Die Anmeldung ist abgelaufen. Bitte melde dich erneut an.');
     }
 }

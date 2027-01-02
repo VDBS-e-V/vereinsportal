@@ -1,4 +1,4 @@
-<x-account.shell title="Profil bearbeiten" current="profile-edit" lead="Diese Angaben können andere sehen, sobald Sie sie unter Sichtbarkeit freigeben. Bis dahin sind sie nur für Sie sichtbar.">
+<x-account.shell title="Profil bearbeiten" current="profile-edit" lead="Diese Angaben können andere sehen, sobald du sie unter Sichtbarkeit freigeben. Bis dahin sind sie nur für Sie sichtbar.">
     <x-vdbs.forms.form :action="route('account.profile.update')" method="put" :files="true">
         <x-vdbs.forms.form-section title="Angaben">
             <x-vdbs.forms.input name="display_name" label="Anzeigename" :optional="true" maxlength="80" :value="old('display_name', $profile->display_name)" :hint="'Ohne Eingabe verwenden wir: '.$defaultName" />
@@ -18,7 +18,7 @@
         </x-vdbs.forms.form-section>
 
         <x-vdbs.forms.form-section title="Angaben als Autor:in">
-            <p style="margin:0">Wenn die Geschäftsstelle einen von Ihnen angelegten Artikel mit Autorenangabe veröffentlicht, nimmt das Portal diese Angaben. Sie gelten unabhängig von der Sichtbarkeit Ihres Profils und erscheinen nur dort, wo ein Artikel Sie als Autor:in nennt. Im Artikel selbst können sie einzeln überschrieben werden.</p>
+            <p style="margin:0">Wenn die Geschäftsstelle einen von dir angelegten Artikel mit Autorenangabe veröffentlicht, nimmt das Portal diese Angaben. Sie gelten unabhängig von der Sichtbarkeit deines Profils und erscheinen nur dort, wo ein Artikel Sie als Autor:in nennt. Im Artikel selbst können sie einzeln überschrieben werden.</p>
             <x-vdbs.forms.input name="author_name" label="Name als Autor:in" :optional="true" maxlength="120" :value="old('author_name', $profile->author_name)" :hint="'Ohne Eingabe verwenden wir: '.$defaultName" />
             <x-vdbs.forms.textarea name="author_text" label="Text „Über die Autor:in“" :optional="true" :rows="6" :rich="true" :value="old('author_text', $authorText)" hint="Kurze Vorstellung unter dem Artikel" />
             <x-vdbs.forms.checkbox name="author_use_photo" label="Mein Profilfoto im Kasten „Über die Autor:in“ zeigen" :checked="(bool) old('author_use_photo', $profile->author_use_photo)" />

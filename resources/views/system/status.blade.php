@@ -7,7 +7,7 @@
 @endphp
 
 <x-layouts.app title="System" width="wide">
-    <x-vdbs.layout.page-header title="System" lead="Zustand des Portals auf einen Blick. Diese Seite ändert nichts; Aufgaben finden Sie unter „Aufgaben“." :breadcrumb="$crumbs">
+    <x-vdbs.layout.page-header title="System" lead="Zustand des Portals auf einen Blick. Diese Seite ändert nichts; Aufgaben finde unter „Aufgaben“." :breadcrumb="$crumbs">
         <x-slot:actions>
             <x-vdbs.actions.button :href="route('system.tasks')" icon="settings">Aufgaben</x-vdbs.actions.button>
         </x-slot:actions>

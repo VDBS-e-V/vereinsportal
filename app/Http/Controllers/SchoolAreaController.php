@@ -60,14 +60,14 @@ class SchoolAreaController extends Controller
             'grade_level' => ['nullable', 'string', 'max:100'],
             'notes' => ['nullable', 'string', 'max:10000'],
         ], [
-            'type.required' => 'Bitte wählen Sie, was Sie anfragen möchten.',
+            'type.required' => 'Bitte wählen Sie, was du anfragen möchten.',
             'type.in' => 'Bitte wählen Sie eine der Leistungen.',
-            'expected_participants.integer' => 'Bitte geben Sie eine ganze Zahl ein.',
+            'expected_participants.integer' => 'Bitte gib eine ganze Zahl ein.',
         ]);
 
         $this->requests->request($account, $data);
 
-        return redirect()->route('school.home')->with('success', 'Ihre Anfrage ist bei der Koordination eingegangen. Sie meldet sich bei Ihnen.');
+        return redirect()->route('school.home')->with('success', 'deine Anfrage ist bei der Koordination eingegangen. Sie meldet sich bei dir.');
     }
 
     public function confirm(Request $request, Seminar $seminar): RedirectResponse
@@ -82,7 +82,7 @@ class SchoolAreaController extends Controller
             return redirect()->route('school.home')->withErrors(['school' => $exception->getMessage()]);
         }
 
-        return redirect()->route('school.home')->with('success', 'Danke! Die Koordination weiß jetzt, dass Sie den Termin bestätigt haben.');
+        return redirect()->route('school.home')->with('success', 'Danke! Die Koordination weiß jetzt, dass du den Termin bestätigt haben.');
     }
 
     public function feedback(Request $request, Seminar $seminar): RedirectResponse
@@ -91,11 +91,11 @@ class SchoolAreaController extends Controller
 
         abort_unless($seminar->partner_id === $account->partner_id, 404);
 
-        $data = $request->validate(['note' => ['required', 'string', 'max:1000']], ['note.required' => 'Bitte schreiben Sie Ihre Nachricht.', 'note.max' => 'Die Nachricht darf höchstens 1.000 Zeichen lang sein.']);
+        $data = $request->validate(['note' => ['required', 'string', 'max:1000']], ['note.required' => 'Bitte schreiben Sie deine Nachricht.', 'note.max' => 'Die Nachricht darf höchstens 1.000 Zeichen lang sein.']);
 
         $this->requests->feedback($seminar, $account, $data['note']);
 
-        return redirect()->route('school.home')->with('success', 'Ihre Nachricht wurde an die Koordination geschickt.');
+        return redirect()->route('school.home')->with('success', 'deine Nachricht wurde an die Koordination geschickt.');
     }
 
     /** Veranstaltungen, zu denen die Schule Anmeldelisten hochladen kann (öffentlich sichtbare Veranstaltungen). */
@@ -180,7 +180,7 @@ class SchoolAreaController extends Controller
 
         $account = $this->accounts->forUser($user);
 
-        abort_if($account === null, 403, 'Ihr Konto ist keiner Schule zugeordnet.');
+        abort_if($account === null, 403, 'dein Konto ist keiner Schule zugeordnet.');
 
         return $account;
     }

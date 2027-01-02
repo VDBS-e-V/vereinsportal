@@ -7,7 +7,7 @@
 ])
 
 {{--
-    Kontaktblock (Paket "cards"), Vorbild: Ihr Entwurf "Kontakt".
+    Kontaktblock (Paket "cards"), Vorbild: dein Entwurf "Kontakt".
     $lines: Liste von ['label' => 'Support', 'value' => 'support@…', 'href' => 'mailto:support@…'] (href optional)
     Slots: media (Bild), actions (Button)
     surface: graue Fläche mit Innenabstand um den ganzen Block

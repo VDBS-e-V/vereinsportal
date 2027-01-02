@@ -1,6 +1,6 @@
 @php($crumbs = [['label' => 'Start', 'href' => route('home')], ['label' => 'Koordination'], ['label' => 'Feedbackformulare', 'href' => route('feedback-forms.index')], ['label' => 'Importieren']])
 <x-layouts.app title="Variante importieren" width="medium">
-    <x-vdbs.layout.page-header title="Variante importieren" lead="Eine Fragebogen-Datei aus dem Portal (JSON) wird als neue Variante der Gruppe angelegt, die in der Datei steht. Die Fragen werden genauso geprüft wie beim Bearbeiten." :breadcrumb="$crumbs" />
+    <x-vdbs.layout.page-header title="Variante importieren" :breadcrumb="$crumbs" />
 
     <x-vdbs.forms.form :action="route('feedback-forms.import.store')" :files="true" :summary="false">
         <x-vdbs.forms.form-section title="Datei">

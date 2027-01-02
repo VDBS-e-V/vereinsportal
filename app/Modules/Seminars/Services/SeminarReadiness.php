@@ -14,7 +14,7 @@ final class SeminarReadiness
 
         return [
             ['label' => 'Schulvertrag für dieses Seminar bestätigt', 'ok' => $seminar->contract_confirmed_at !== null],
-            ['label' => 'mindestens ein Termin mit Ort', 'ok' => $seminar->sessions->contains(fn ($session): bool => filled($session->location) || filled($seminar->location_notes))],
+            ['label' => 'mindestens ein Termin mit Ort', 'ok' => $seminar->sessions->contains(fn ($session): bool => filled($session->placeName()) || filled($seminar->location_notes))],
             ['label' => 'erwartete Teilnehmende und Klassenstufe', 'ok' => filled($seminar->expected_participants) && filled($seminar->grade_level)],
             ['label' => 'Honorar je Person eingetragen', 'ok' => $seminar->honorarium_cents !== null],
             ['label' => 'Bedarf und Stichtag gesetzt', 'ok' => (int) $seminar->team_needed > 0 && $seminar->application_deadline !== null],

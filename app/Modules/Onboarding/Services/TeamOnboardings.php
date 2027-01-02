@@ -79,7 +79,7 @@ final class TeamOnboardings
         $onboarding = $this->ensure($user);
 
         if (! $onboarding instanceof TeamOnboarding) {
-            throw new DomainException('Für Ihr Konto gibt es keine Einarbeitung.');
+            throw new DomainException('Für dein Konto gibt es keine Einarbeitung.');
         }
 
         if (! $step->bySelf()) {

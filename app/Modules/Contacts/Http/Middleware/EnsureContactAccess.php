@@ -21,7 +21,7 @@ final class EnsureContactAccess
         if (! is_array($state) || ! isset($state['credential'], $state['at']) || now()->getTimestamp() - (int) $state['at'] > $idle) {
             $request->session()->forget('contact_access');
 
-            return redirect()->route('access.code')->with('warning', 'Bitte melden Sie sich mit Ihrem Zugang an.');
+            return redirect()->route('access.code')->with('warning', 'Bitte melde dich mit deinem Zugang an.');
         }
 
         $credential = AccessCredential::query()->valid()->with('contact')->find((int) $state['credential']);
@@ -29,7 +29,7 @@ final class EnsureContactAccess
         if ($credential === null || $credential->contact === null) {
             $request->session()->forget('contact_access');
 
-            return redirect()->route('access.code')->with('warning', 'Ihr Zugang gilt nicht mehr. Fordern Sie einen neuen an.');
+            return redirect()->route('access.code')->with('warning', 'dein Zugang gilt nicht mehr. Fordern Sie einen neuen an.');
         }
 
         $request->session()->put('contact_access.at', now()->getTimestamp());

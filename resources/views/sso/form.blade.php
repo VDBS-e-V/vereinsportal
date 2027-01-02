@@ -4,7 +4,7 @@
     $roles = old('roles', $setting?->allowed_roles ?? $defaultRoles);
 @endphp
 <x-layouts.app :title="$editing ? 'Anbindung bearbeiten' : 'Neue Anbindung'" width="medium">
-    <x-vdbs.layout.page-header :title="$editing ? 'Anbindung bearbeiten' : 'Neue Anbindung'" lead="Nach dem Speichern sehen Sie Client-ID und Geheimnis einmalig. Tragen Sie beides im anderen System ein." :breadcrumb="$crumbs" />
+    <x-vdbs.layout.page-header :title="$editing ? 'Anbindung bearbeiten' : 'Neue Anbindung'" :breadcrumb="$crumbs" />
 
     <x-vdbs.forms.form :action="$editing ? route('admin.oauth.update', $client->getKey()) : route('admin.oauth.store')" :method="$editing ? 'put' : 'post'" :files="true">
         @error('form') <x-vdbs.feedback.alert variant="error">{{ $message }}</x-vdbs.feedback.alert> @enderror

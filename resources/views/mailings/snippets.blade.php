@@ -4,7 +4,7 @@
 @endphp
 
 <x-layouts.app title="Textbausteine" width="wide">
-    <x-vdbs.layout.page-header title="Textbausteine" lead="Kurze Abschnitte, die sich beim Schreiben eines Rundschreibens mit einem Klick in den Text einfügen lassen, zum Beispiel Hinweise zur Anmeldung oder zum Datenschutz. Das Einfügen kopiert den Text: Änderungen am Baustein wirken nicht auf bereits geschriebene Schreiben." :breadcrumb="$crumbs" />
+    <x-vdbs.layout.page-header title="Textbausteine" :breadcrumb="$crumbs" />
 
     <section aria-labelledby="list-title">
         <h2 id="list-title" style="font-size:var(--font-size-h3)">Vorhandene Bausteine</h2>

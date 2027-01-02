@@ -1,4 +1,4 @@
-<x-account.shell title="Sicherheit" current="security" lead="Schützen Sie Ihr Konto mit einem zweiten Faktor, zusätzlich zum Passwort.">
+<x-account.shell title="Sicherheit" current="security">
     <x-slot:meta>
         @if ($enabled)
             <x-vdbs.data.badge tone="success">Zwei-Faktor aktiv</x-vdbs.data.badge>
@@ -8,15 +8,15 @@
     </x-slot:meta>
 
     @unless ($enabled)
-        <x-vdbs.feedback.alert :variant="$required ? 'error' : 'warning'" :title="$required ? 'Zwei-Faktor ist für Ihre Rolle Pflicht' : 'Ihr Konto ist noch nicht durch einen zweiten Faktor geschützt'">
+        <x-vdbs.feedback.alert :variant="$required ? 'error' : 'warning'" :title="$required ? 'Zwei-Faktor ist für deine Rolle Pflicht' : 'dein Konto ist noch nicht durch einen zweiten Faktor geschützt'">
             @if ($required)
                 Bis Sie eine Methode eingerichtet haben, sind nur diese Sicherheitsseiten erreichbar.
             @endif
-            Richten Sie eine Authenticator-App oder den E-Mail-Code ein. Bei der Anmeldung geben Sie danach zusätzlich einen Sicherheitscode ein.
+            Richten Sie eine Authenticator-App oder den E-Mail-Code ein. Bei der Anmeldung gib danach zusätzlich einen Sicherheitscode ein.
         </x-vdbs.feedback.alert>
     @else
         @if ($required)
-            <x-vdbs.feedback.alert variant="info">Für Ihre Rolle ist die Zwei-Faktor-Anmeldung Pflicht. Die letzte Methode kann deshalb nicht entfernt werden.</x-vdbs.feedback.alert>
+            <x-vdbs.feedback.alert variant="info">Für deine Rolle ist die Zwei-Faktor-Anmeldung Pflicht. Die letzte Methode kann deshalb nicht entfernt werden.</x-vdbs.feedback.alert>
         @endif
     @endunless
 
@@ -47,7 +47,7 @@
 
         @if ($enabled)
             <x-vdbs.cards.card title="Wiederherstellungscodes">
-                <p>Mit einem dieser Codes melden Sie sich an, wenn Ihre App oder Ihr Postfach nicht erreichbar ist. Jeder Code gilt einmal.</p>
+                <p>Mit einem dieser Codes melde dich an, wenn deine App oder dein Postfach nicht erreichbar ist. Jeder Code gilt einmal.</p>
                 <p><strong>{{ $remaining }}</strong> von 10 Codes sind noch nicht verwendet.</p>
                 @if ($remaining <= 2)
                     <x-vdbs.feedback.alert variant="warning">Es sind nur noch wenige Codes übrig. Erzeugen Sie neue Codes.</x-vdbs.feedback.alert>
@@ -61,21 +61,21 @@
 
     @if ($hasTotp)
         <x-vdbs.overlays.confirm-dialog id="remove-totp" title="Authenticator-App entfernen?" variant="danger" :action="route('account.security.destroy', 'totp')" method="delete" confirm-label="App entfernen">
-            <p>Danach genügt bei der Anmeldung nicht mehr der Code aus der App. Bestätigen Sie die Änderung mit Ihrem Passwort.</p>
+            <p>Danach genügt bei der Anmeldung nicht mehr der Code aus der App. Bestätigen Sie die Änderung mit deinem Passwort.</p>
             <x-slot:fields><x-vdbs.forms.password id="remove-totp-password" name="password" label="Passwort" :required="true" /></x-slot:fields>
         </x-vdbs.overlays.confirm-dialog>
     @endif
 
     @if ($hasEmail)
         <x-vdbs.overlays.confirm-dialog id="remove-email" title="E-Mail-Code entfernen?" variant="danger" :action="route('account.security.destroy', 'email')" method="delete" confirm-label="E-Mail-Code entfernen">
-            <p>Bei der Anmeldung wird dann kein Code mehr per E-Mail gesendet. Bestätigen Sie die Änderung mit Ihrem Passwort.</p>
+            <p>Bei der Anmeldung wird dann kein Code mehr per E-Mail gesendet. Bestätigen Sie die Änderung mit deinem Passwort.</p>
             <x-slot:fields><x-vdbs.forms.password id="remove-email-password" name="password" label="Passwort" :required="true" /></x-slot:fields>
         </x-vdbs.overlays.confirm-dialog>
     @endif
 
     @if ($enabled)
         <x-vdbs.overlays.confirm-dialog id="new-codes" title="Neue Wiederherstellungscodes erzeugen?" :action="route('account.security.recovery.store')" confirm-label="Neue Codes erzeugen">
-            <p>Die bisherigen Codes werden ungültig. Die neuen Codes sehen Sie danach einmalig. Bestätigen Sie mit Ihrem Passwort.</p>
+            <p>Die bisherigen Codes werden ungültig. Die neuen Codes sieh danach einmalig. Bestätigen Sie mit deinem Passwort.</p>
             <x-slot:fields><x-vdbs.forms.password id="new-codes-password" name="password" label="Passwort" :required="true" /></x-slot:fields>
         </x-vdbs.overlays.confirm-dialog>
     @endif

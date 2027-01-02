@@ -148,7 +148,7 @@ class MailingProgressController extends Controller
             return redirect()->route($base.'.show', $mailing)->with('error', $exception->getMessage());
         }
 
-        return redirect()->route($base.'.index')->with('success', 'Das Schreiben wurde mit Ihrer Begründung als Entwurf zurückgegeben.');
+        return redirect()->route($base.'.index')->with('success', 'Das Schreiben wurde mit deiner Begründung als Entwurf zurückgegeben.');
     }
 
     /** Zurückziehen: die Autorin oder der Autor zieht ein vorgelegtes oder geplantes Schreiben zurück in den Entwurf. */
@@ -212,7 +212,7 @@ class MailingProgressController extends Controller
         $meeting = (array) (($mailing->payload ?? [])['meeting'] ?? []);
         $draft = $this->mailings->saveDraft(['groups' => [], 'subject' => $mailing->subject, 'body' => $mailing->body, 'meeting' => $meeting, 'mandatory' => (bool) $mailing->mandatory, 'send_at' => null, 'exclude' => [], 'people' => $emails], $this->user(), Str::afterLast($base, '.'));
 
-        return redirect()->route($base.'.create', ['entwurf' => $draft->id])->with('success', 'Der Entwurf an die '.count($emails).' nicht erreichten Adressen ist angelegt. Prüfen Sie die Adressen, bevor Sie senden.');
+        return redirect()->route($base.'.create', ['entwurf' => $draft->id])->with('success', 'Der Entwurf an die '.count($emails).' nicht erreichten Adressen ist angelegt. Prüfen Sie die Adressen, bevor du sendest.');
     }
 
     public function retry(Request $request, Mailing $mailing): RedirectResponse

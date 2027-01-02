@@ -22,7 +22,7 @@ Alle Seiten sind ohne Anmeldung erreichbar und stehen im Bereich Start (Zeile 2 
   Nachricht. Die Antwort auf der Seite ist immer dieselbe.
 - **Eingang:** Eingangsbestätigung per E-Mail an die Person, Hinweis ohne personenbezogene Angaben an die Geschäftsstelle (`ACCESS_REQUESTS_NOTIFY_STAFF`).
 - **Prüfung** (Bereich Geschäftsstelle → **Zugangsanträge**, `access_requests.view`/`access_requests.manage`: Geschäftsstelle und Vorstand): Liste mit Filter und Suche, Details mit Nachweisen,
-  „In Prüfung nehmen“, **Annehmen** (Konto mit Einladung per E-Mail, optional Rolle Teamende, dann beginnt die Einarbeitung; vorhandene Person ohne Konto wird verknüpft) oder **Ablehnen**
+  „In Prüfung nehmen“, **Annehmen** (Konto mit Einladung per E-Mail; optional mehrere Rollen aus der Liste der Rollen, die die annehmende Person vergeben darf, vorausgewählt nach Anschlussart: Teamende bei „Team“; bei Rolle Teamende beginnt die Einarbeitung; vorhandene Person ohne Konto wird verknüpft) oder **Ablehnen**
   (E-Mail an die Person, Begründung freiwillig). Mit der Entscheidung werden die Nachweise gelöscht.
 - **Aufbewahrung:** entschiedene Anträge 180 Tage, liegengebliebene offene 365 Tage (`ACCESS_REQUESTS_RETENTION_DAYS`, `ACCESS_REQUESTS_OPEN_RETENTION_DAYS`), täglicher Befehl
   `access-requests:prune`. Beim Löschen eines Kontos entfallen die Anträge dieser Adresse. Im allgemeinen Protokoll stehen nur Annahme und Ablehnung (ohne Namen im Inhalt).

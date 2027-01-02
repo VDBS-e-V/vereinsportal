@@ -88,12 +88,6 @@ final class FormApplications
 
         $costCenter = $config['cost_center'] && filled($input['cost_center'] ?? null) ? (string) $input['cost_center'] : null;
 
-        // Ohne eigene Wahl gilt die Kostenstelle des Seminars (wenn es sie in der Liste gibt und sie aktiv ist)
-        if ($costCenter === null && $seminarId !== null) {
-            $fromSeminar = (string) Seminar::query()->whereKey($seminarId)->value('cost_center');
-            $costCenter = $fromSeminar !== '' && CostCenter::query()->where('code', $fromSeminar)->where('active', true)->exists() ? $fromSeminar : null;
-        }
-
         if ($costCenter !== null && ! CostCenter::query()->where('code', $costCenter)->where('active', true)->exists()) {
             throw new DomainException('Die gewählte Kostenstelle gibt es nicht.');
         }
@@ -357,11 +351,11 @@ final class FormApplications
         $type = $application->type;
 
         if (trim($application->purpose) === '') {
-            $problems[] = 'Bitte geben Sie den Zweck an.';
+            $problems[] = 'Bitte gib den Zweck an.';
         }
 
         if ($application->items->isEmpty()) {
-            $problems[] = 'Bitte tragen Sie mindestens eine Position ein.';
+            $problems[] = 'Bitte trag mindestens eine Position ein.';
         }
 
         foreach ($application->items as $item) {
@@ -386,15 +380,15 @@ final class FormApplications
 
             if ($type === 'travel') {
                 if (blank($extra['from'] ?? null) || blank($extra['to'] ?? null)) {
-                    $problems[] = $label.': Bitte geben Sie Start und Ziel an.';
+                    $problems[] = $label.': Bitte gib Start und Ziel an.';
                 }
 
                 if (($extra['mode'] ?? 'car') === 'car' && (float) ($extra['km'] ?? 0) <= 0) {
-                    $problems[] = $label.': Bitte geben Sie die Kilometer an.';
+                    $problems[] = $label.': Bitte gib die Kilometer an.';
                 }
 
                 if (($extra['mode'] ?? 'car') !== 'car' && (int) ($extra['ticket_cents'] ?? 0) <= 0) {
-                    $problems[] = $label.': Bitte geben Sie den Fahrpreis an.';
+                    $problems[] = $label.': Bitte gib den Fahrpreis an.';
                 }
 
                 $needsReceipt = (int) ($extra['ticket_cents'] ?? 0) > 0 || (int) ($extra['parking_cents'] ?? 0) > 0;
@@ -411,7 +405,7 @@ final class FormApplications
             }
 
             if ($application->exception_by_user_id === null && now()->greaterThan($this->deadlineFor($item->date))) {
-                $problems[] = $label.': Belege aus '.$item->date->format('Y').' konnten nur bis '.$this->deadlineFor($item->date)->format('d.m.Y').' eingereicht werden. Bitte wenden Sie sich an die Geschäftsstelle.';
+                $problems[] = $label.': Belege aus '.$item->date->format('Y').' konnten nur bis '.$this->deadlineFor($item->date)->format('d.m.Y').' eingereicht werden. Bitte wenden dich an die Geschäftsstelle.';
             }
 
             if ($needsReceipt && $item->files->isEmpty()) {
@@ -423,10 +417,10 @@ final class FormApplications
             $data = (array) $application->data;
 
             if (($data['delivery'] ?? 'office') === 'other' && blank($data['delivery_address'] ?? null)) {
-                $problems[] = 'Bitte geben Sie die Lieferadresse an.';
+                $problems[] = 'Bitte gib die Lieferadresse an.';
             }
         } elseif (blank($application->account_holder) || blank($application->iban_encrypted) || ! Iban::valid((string) $application->iban_encrypted)) {
-            $problems[] = 'Bitte geben Sie Kontoinhaber:in und eine gültige IBAN an.';
+            $problems[] = 'Bitte gib Kontoinhaber:in und eine gültige IBAN an.';
         }
 
         if (empty(((array) $application->data)['declaration'])) {
@@ -470,7 +464,7 @@ final class FormApplications
         $application->forceFill(['status' => 'submitted', 'submitted_at' => now(), 'approval_level' => $this->policy->level($application->total_cents), 'rejection_note' => null, 'checked_at' => null, 'checked_by_user_id' => null, 'self_checked' => false])->save();
         $this->event($application, $again ? 'resubmitted' : 'submitted', $by);
         $this->log($application, $by, 'eingereicht');
-        $this->notifyRoles($application, Capability::FormsManage, 'Neuer Antrag wartet auf Prüfung', 'Ein Antrag wartet auf Ihre Prüfung.');
+        $this->notifyRoles($application, Capability::FormsManage, 'Neuer Antrag wartet auf Prüfung', 'Ein Antrag wartet auf deine Prüfung.');
 
         return $application;
     }
@@ -502,7 +496,7 @@ final class FormApplications
         $this->log($application, $by, $self ? 'selbst geprüft' : 'geprüft');
 
         if ($application->approval_level === 'board') {
-            $this->notifyRoles($application, Capability::FormsApprove, 'Antrag wartet auf Freigabe', 'Ein Antrag wartet auf Ihre Freigabe.');
+            $this->notifyRoles($application, Capability::FormsApprove, 'Antrag wartet auf Freigabe', 'Ein Antrag wartet auf deine Freigabe.');
         }
 
         return $application;
@@ -532,7 +526,7 @@ final class FormApplications
         $application->forceFill(['status' => 'approved', 'approved_by_user_id' => $by->id, 'approved_at' => now()])->save();
         $this->event($application, 'approved', $by);
         $this->log($application, $by, 'freigegeben');
-        $this->notifyApplicant($application, 'Ihr Antrag wurde freigegeben', $application->type === 'purchase' ? 'Ihre Bestellung wurde freigegeben. Die Geschäftsstelle bestellt jetzt.' : 'Ihr Antrag wurde freigegeben. Die Auszahlung folgt durch die Geschäftsstelle.');
+        $this->notifyApplicant($application, 'dein Antrag wurde freigegeben', $application->type === 'purchase' ? 'deine Bestellung wurde freigegeben. Die Geschäftsstelle bestellt jetzt.' : 'dein Antrag wurde freigegeben. Die Auszahlung folgt durch die Geschäftsstelle.');
 
         return $application;
     }
@@ -547,7 +541,7 @@ final class FormApplications
         $application->forceFill(['status' => 'returned', 'rejection_note' => $note, 'checked_at' => null, 'checked_by_user_id' => null])->save();
         $this->event($application, 'returned', $by, $note);
         $this->log($application, $by, 'Rückfrage');
-        $this->notifyApplicant($application, 'Rückfrage zu Ihrem Antrag', 'Zu Ihrem Antrag gibt es eine Rückfrage. Bitte melden Sie sich im Portal an und ergänzen Sie die Angaben.');
+        $this->notifyApplicant($application, 'Rückfrage zu deinem Antrag', 'Zu deinem Antrag gibt es eine Rückfrage. Bitte melde dich im Portal an und ergänzen Sie die Angaben.');
 
         return $application;
     }
@@ -565,7 +559,7 @@ final class FormApplications
         $application->forceFill(['status' => 'rejected', 'rejection_note' => $note, 'retention_until' => $this->retentionEnd()])->save();
         $this->event($application, 'rejected', $by, $note);
         $this->log($application, $by, 'abgelehnt');
-        $this->notifyApplicant($application, 'Ihr Antrag wurde abgelehnt', 'Ihr Antrag wurde abgelehnt. Die Begründung steht im Portal.');
+        $this->notifyApplicant($application, 'dein Antrag wurde abgelehnt', 'dein Antrag wurde abgelehnt. Die Begründung steht im Portal.');
 
         return $application;
     }
@@ -586,7 +580,7 @@ final class FormApplications
         $application->forceFill(['status' => 'paid', 'paid_at' => now(), 'paid_reference' => Str::limit(trim($reference), 100, '') ?: null, 'retention_until' => $this->retentionEnd()])->save();
         $this->event($application, 'paid', $by, trim($reference) ?: null);
         $this->log($application, $by, 'ausgezahlt');
-        $this->notifyApplicant($application, 'Ihr Antrag wurde ausgezahlt', 'Der Betrag wurde angewiesen.');
+        $this->notifyApplicant($application, 'dein Antrag wurde ausgezahlt', 'Der Betrag wurde angewiesen.');
 
         return $application;
     }
@@ -683,7 +677,7 @@ final class FormApplications
         $this->log($application, $by, $what);
 
         if (! $silent) {
-            $this->notifyApplicant($application, 'Zu Ihrer Bestellung gibt es Neuigkeiten', $mailText);
+            $this->notifyApplicant($application, 'Zu deiner Bestellung gibt es Neuigkeiten', $mailText);
         }
     }
 

@@ -6,7 +6,7 @@
     <x-vdbs.feedback.error-page
         code="419"
         title="Sitzung abgelaufen"
-        description="Aus Sicherheitsgründen ist Ihre Sitzung abgelaufen. Bitte melden Sie sich erneut an."
+        description="Aus Sicherheitsgründen ist deine Sitzung abgelaufen. Bitte melde dich erneut an."
         support="Nicht gespeicherte Eingaben müssen gegebenenfalls erneut vorgenommen werden."
         variant="warning"
         primary-label="Erneut anmelden"

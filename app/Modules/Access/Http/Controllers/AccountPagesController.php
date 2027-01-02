@@ -23,7 +23,7 @@ class AccountPagesController extends Controller
         }
 
         if ($user->email_verified_at === null) {
-            $hints[] = ['text' => 'Ihre E-Mail-Adresse ist noch nicht bestätigt.', 'href' => route('account.email')];
+            $hints[] = ['text' => 'deine E-Mail-Adresse ist noch nicht bestätigt.', 'href' => route('account.email')];
         }
 
         return view('account.home', [

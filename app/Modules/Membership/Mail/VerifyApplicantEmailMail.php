@@ -13,7 +13,7 @@ final class VerifyApplicantEmailMail extends Mailable
 
     public function envelope(): Envelope
     {
-        return new Envelope(subject: 'Bitte bestätigen Sie Ihre E-Mail-Adresse');
+        return new Envelope(subject: 'Bitte bestätigen Sie deine E-Mail-Adresse');
     }
 
     public function content(): Content

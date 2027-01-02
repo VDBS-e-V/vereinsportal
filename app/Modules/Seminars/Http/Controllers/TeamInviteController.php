@@ -49,13 +49,13 @@ class TeamInviteController extends Controller
             'consent_contact' => ['nullable', 'boolean'],
             'consent_data' => ['accepted'],
         ], [
-            'email.required' => 'Bitte geben Sie Ihre E-Mail-Adresse ein.',
-            'email.email' => 'Bitte geben Sie eine gültige E-Mail-Adresse ein.',
-            'first_name.required' => 'Bitte geben Sie Ihren Vornamen ein.',
-            'last_name.required' => 'Bitte geben Sie Ihren Nachnamen ein.',
+            'email.required' => 'Bitte gib deine E-Mail-Adresse ein.',
+            'email.email' => 'Bitte gib eine gültige E-Mail-Adresse ein.',
+            'first_name.required' => 'Bitte gib deinen Vornamen ein.',
+            'last_name.required' => 'Bitte gib deinen Nachnamen ein.',
             'birth_year.min' => 'Bitte prüfen Sie das Geburtsjahr.',
             'birth_year.max' => 'Bitte prüfen Sie das Geburtsjahr.',
-            'consent_data.accepted' => 'Bitte stimmen Sie der Verarbeitung Ihrer Angaben zur Teambildung zu.',
+            'consent_data.accepted' => 'Bitte stimmen Sie der Verarbeitung deiner Angaben zur Teambildung zu.',
         ]);
 
         try {

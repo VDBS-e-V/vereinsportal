@@ -39,7 +39,7 @@ class TeamProfileController extends Controller
             'gender' => filled($data['gender'] ?? null) ? $data['gender'] : null,
         ]);
 
-        return redirect()->route('team-profile.edit')->with('success', 'Ihr Profil wurde gespeichert.');
+        return redirect()->route('team-profile.edit')->with('success', 'dein Profil wurde gespeichert.');
     }
 
     private function actor(Request $request): User

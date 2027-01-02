@@ -10,6 +10,8 @@ use App\Modules\Access\Services\EmailChallenges;
 use App\Modules\Access\Services\TwoFactorManager;
 use App\Modules\Audit\Enums\AuditEvent;
 use App\Modules\Audit\Support\AuditLog;
+use App\Modules\WebControl\Services\WebLocks;
+use Illuminate\Validation\ValidationException;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -29,6 +31,13 @@ class LoginController extends Controller
     public function store(LoginRequest $request, TwoFactorManager $twoFactor, EmailChallenges $emailChallenges): RedirectResponse
     {
         $user = $request->validatedUser();
+
+        // Wartungsmodus und Anmeldesperren für Rollen (Web Controll): Die Anmeldung wird vor der Sitzung abgewiesen
+        $blocked = app(WebLocks::class)->loginBlockReason($user);
+
+        if ($blocked !== null) {
+            throw ValidationException::withMessages(['email' => $blocked]);
+        }
 
         $request->session()->regenerate();
 

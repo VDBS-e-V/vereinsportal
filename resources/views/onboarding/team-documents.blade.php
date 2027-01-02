@@ -3,7 +3,7 @@
 @endphp
 
 <x-layouts.app title="Dokumente der Teamenden" width="wide">
-    <x-vdbs.layout.page-header title="Dokumente der Teamenden" lead="Diese Dokumente lesen die Teamenden bei ihrer Einarbeitung und bestätigen sie. Mit einer neuen Fassung bestätigen neue Teamende die neue." :breadcrumb="$crumbs">
+    <x-vdbs.layout.page-header title="Dokumente der Teamenden" :breadcrumb="$crumbs">
         <x-slot:actions><x-vdbs.actions.button variant="secondary" :href="route('team-onboarding.index')" icon="users">Zur Übersicht</x-vdbs.actions.button></x-slot:actions>
     </x-vdbs.layout.page-header>
 

@@ -31,16 +31,16 @@ class SeminarTeamController extends Controller
             'team_competences' => ['nullable', 'array'],
             'team_competences.*' => ['string', Rule::in(array_keys((array) config('portal.team.competences', [])))],
         ], [
-            'team_needed.integer' => 'Bitte geben Sie eine ganze Zahl ein.',
+            'team_needed.integer' => 'Bitte gib eine ganze Zahl ein.',
             'team_needed.max' => 'Der Bedarf darf höchstens 20 Teamende betragen.',
             'team_needed.min' => 'Der Bedarf darf nicht negativ sein.',
             'application_deadline.required' => 'Bitte nennen Sie einen Stichtag, bis zu dem Teamende Interesse bekunden können.',
-            'application_deadline.date' => 'Bitte geben Sie ein gültiges Datum ein.',
+            'application_deadline.date' => 'Bitte gib ein gültiges Datum ein.',
         ]);
 
         $this->team->setNeed($seminar, $needed > 0 ? $needed : null, filled($data['application_deadline'] ?? null) ? Carbon::parse($data['application_deadline']) : null, (array) ($data['team_competences'] ?? []), $this->actor($request));
 
-        return redirect()->route('seminars.show', $seminar)->with('success', 'Bedarf, Stichtag und gesuchte Kompetenzen wurden gespeichert.');
+        return redirect()->route('seminars.show', [$seminar, 'team'])->with('success', 'Bedarf, Stichtag und gesuchte Kompetenzen wurden gespeichert.');
     }
 
     public function contract(Request $request, Seminar $seminar): RedirectResponse
@@ -49,7 +49,7 @@ class SeminarTeamController extends Controller
 
         $this->seminars->setContractConfirmed($seminar, (bool) $data['confirmed'], $this->actor($request));
 
-        return redirect()->route('seminars.show', $seminar)->with('success', $data['confirmed'] ? 'Der Schulvertrag ist bestätigt.' : 'Die Bestätigung wurde zurückgenommen.');
+        return redirect()->route('seminars.show', [$seminar, 'team'])->with('success', $data['confirmed'] ? 'Der Schulvertrag ist bestätigt.' : 'Die Bestätigung wurde zurückgenommen.');
     }
 
     public function sendDays(Request $request, Seminar $seminar): RedirectResponse
@@ -57,21 +57,24 @@ class SeminarTeamController extends Controller
         try {
             $sent = $this->team->sendTeamDays($seminar, $this->actor($request));
         } catch (DomainException $exception) {
-            return redirect()->route('seminars.show', $seminar)->with('error', $exception->getMessage());
+            return redirect()->route('seminars.show', [$seminar, 'team'])->with('error', $exception->getMessage());
         }
 
-        return redirect()->route('seminars.show', $seminar)->with('success', 'Der Einsatzplan wurde an '.$sent.' Personen gesendet.');
+        return redirect()->route('seminars.show', [$seminar, 'team'])->with('success', 'Der Einsatzplan wurde an '.$sent.' Personen gesendet.');
     }
 
     public function publish(Request $request, Seminar $seminar): RedirectResponse
     {
         try {
-            $this->team->publish($seminar, $this->actor($request));
+            $sent = $this->team->publish($seminar, $this->actor($request));
         } catch (DomainException $exception) {
-            return redirect()->route('seminars.show', $seminar)->with('error', $exception->getMessage());
+            return redirect()->route('seminars.show', [$seminar, 'team'])->with('error', $exception->getMessage());
         }
 
-        return redirect()->route('seminars.show', $seminar)->with('success', 'Das Seminar ist jetzt für das Team ausgeschrieben.');
+        $message = 'Das Seminar ist jetzt für das Team ausgeschrieben.';
+        $message .= $sent === 1 ? ' Die Ausschreibung ging an 1 Person.' : " Die Ausschreibung ging an {$sent} Personen.";
+
+        return redirect()->route('seminars.show', [$seminar, 'team'])->with('success', $message);
     }
 
     public function unpublish(Request $request, Seminar $seminar): RedirectResponse
@@ -79,29 +82,29 @@ class SeminarTeamController extends Controller
         try {
             $this->team->unpublish($seminar, $this->actor($request));
         } catch (DomainException $exception) {
-            return redirect()->route('seminars.show', $seminar)->with('error', $exception->getMessage());
+            return redirect()->route('seminars.show', [$seminar, 'team'])->with('error', $exception->getMessage());
         }
 
-        return redirect()->route('seminars.show', $seminar)->with('success', 'Die Ausschreibung wurde zurückgezogen.');
+        return redirect()->route('seminars.show', [$seminar, 'team'])->with('success', 'Die Ausschreibung wurde zurückgezogen.');
     }
 
     /** Neuen Bewerbungslink erzeugen; der Link wird einmalig angezeigt. */
     public function createInvite(Request $request, Seminar $seminar): RedirectResponse
     {
         if (! $this->team->isOpen($seminar)) {
-            return redirect()->route('seminars.show', $seminar)->withErrors(['team' => 'Einen Bewerbungslink gibt es nur für terminierte Seminare mit Bedarf und Stichtag in der Zukunft.']);
+            return redirect()->route('seminars.show', [$seminar, 'team'])->withErrors(['team' => 'Einen Bewerbungslink gibt es nur für terminierte Seminare mit Bedarf und Stichtag in der Zukunft.']);
         }
 
         $created = app(TeamInvites::class)->create($seminar, $this->actor($request));
 
-        return redirect()->route('seminars.show', $seminar)->with('success', 'Der Bewerbungslink wurde erzeugt. Kopieren Sie ihn jetzt, später ist er nicht mehr lesbar.')->with('invite_link', $created['link']);
+        return redirect()->route('seminars.show', [$seminar, 'team'])->with('success', 'Der Bewerbungslink wurde erzeugt. Kopiere ihn jetzt, später ist er nicht mehr lesbar.')->with('invite_link', $created['link']);
     }
 
     public function revokeInvite(Request $request, Seminar $seminar): RedirectResponse
     {
         $count = app(TeamInvites::class)->revoke($seminar, $this->actor($request));
 
-        return redirect()->route('seminars.show', $seminar)->with('success', $count > 0 ? 'Der Bewerbungslink wurde gesperrt.' : 'Es gab keinen gültigen Bewerbungslink.');
+        return redirect()->route('seminars.show', [$seminar, 'team'])->with('success', $count > 0 ? 'Der Bewerbungslink wurde gesperrt.' : 'Es gab keinen gültigen Bewerbungslink.');
     }
 
     public function suggestion(Request $request, Seminar $seminar): RedirectResponse
@@ -109,10 +112,10 @@ class SeminarTeamController extends Controller
         try {
             $count = $this->team->applySuggestion($seminar, $this->actor($request));
         } catch (DomainException $exception) {
-            return redirect()->route('seminars.show', $seminar)->withErrors(['team' => $exception->getMessage()]);
+            return redirect()->route('seminars.show', [$seminar, 'team'])->withErrors(['team' => $exception->getMessage()]);
         }
 
-        return redirect()->route('seminars.show', $seminar)->with('success', $count === 0 ? 'Es gab keinen Vorschlag zu übernehmen.' : $count.' Person(en) sind jetzt im Team und werden benachrichtigt.');
+        return redirect()->route('seminars.show', [$seminar, 'team'])->with('success', $count === 0 ? 'Es gab keinen Vorschlag zu übernehmen.' : $count.' Person(en) sind jetzt im Team und werden benachrichtigt.');
     }
 
     public function note(Request $request, Seminar $seminar, SeminarApplication $application): RedirectResponse
@@ -123,7 +126,7 @@ class SeminarTeamController extends Controller
 
         $this->team->note($application, $data['internal_note'] ?? null);
 
-        return redirect()->route('seminars.show', $seminar)->with('success', 'Die Notiz wurde gespeichert.');
+        return redirect()->route('seminars.show', [$seminar, 'team'])->with('success', 'Die Notiz wurde gespeichert.');
     }
 
     /** Setzt oder nimmt die Seminarleitung für eine bestätigte Person (Grundlage für den Zuschlag im Vertrag). */
@@ -132,12 +135,12 @@ class SeminarTeamController extends Controller
         abort_unless($application->seminar_id === $seminar->id, 404);
 
         if ($application->status !== ApplicationStatus::Confirmed) {
-            return redirect()->route('seminars.show', $seminar)->with('error', 'Die Seminarleitung kann nur eine Person im Team übernehmen.');
+            return redirect()->route('seminars.show', [$seminar, 'team'])->with('error', 'Die Seminarleitung kann nur eine Person im Team übernehmen.');
         }
 
         $application->forceFill(['is_lead' => ! $application->is_lead])->save();
 
-        return redirect()->route('seminars.show', $seminar)->with('success', $application->is_lead ? 'Die Person leitet das Seminar.' : 'Die Person leitet das Seminar nicht mehr.');
+        return redirect()->route('seminars.show', [$seminar, 'team'])->with('success', $application->is_lead ? 'Die Person leitet das Seminar.' : 'Die Person leitet das Seminar nicht mehr.');
     }
 
     public function decide(Request $request, Seminar $seminar, SeminarApplication $application, string $decision): RedirectResponse
@@ -147,10 +150,10 @@ class SeminarTeamController extends Controller
         try {
             $this->team->decide($application, $decision === 'bestaetigen' ? ApplicationStatus::Confirmed : ApplicationStatus::Declined, $this->actor($request));
         } catch (DomainException $exception) {
-            return redirect()->route('seminars.show', $seminar)->withErrors(['team' => $exception->getMessage()]);
+            return redirect()->route('seminars.show', [$seminar, 'team'])->withErrors(['team' => $exception->getMessage()]);
         }
 
-        return redirect()->route('seminars.show', $seminar)->with('success', $decision === 'bestaetigen' ? 'Die Person ist im Team und wird benachrichtigt.' : 'Die Person wurde nicht berücksichtigt und wird benachrichtigt.');
+        return redirect()->route('seminars.show', [$seminar, 'team'])->with('success', $decision === 'bestaetigen' ? 'Die Person ist im Team und wird benachrichtigt.' : 'Die Person wurde nicht berücksichtigt und wird benachrichtigt.');
     }
 
     private function actor(Request $request): User

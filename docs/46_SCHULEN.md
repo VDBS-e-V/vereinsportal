@@ -32,8 +32,9 @@ Die bisherigen Einzelfelder (`contact_*`) wurden von der Migration `2026_11_03_0
 
 ## Seiten
 
-- **Liste:** Kennzahlen (alle, aktiv, in Anbahnung), Suche (Name, Kennung, Schulnummer, Träger, Ort, PLZ, alle Ansprechpersonen), Filter Status, Schulart, Bundesland,
-  Sortierung, 20 pro Seite, ganze Zeile klickbar.
+- **Liste:** Kennzahlen (alle, aktiv, in Anbahnung), Suche (Name, Kennung, Schulnummer, Träger, Ort, PLZ, alle Ansprechpersonen), Filter Status, Schulart, Bezirk
+  (Mehrfachauswahl, jeweils mehrere Werte gleichzeitig) und Bundesland, Sortierung, 20 pro Seite, ganze Zeile klickbar. Suche und Filter behalten die gewählte Ansicht
+  (Partnerschulen oder alle Schulen); die Ansicht wird als verstecktes Feld mit der Filterleiste gesendet. Jeder aktive Mehrfach-Filter ist ein eigener Chip zum Entfernen.
 - **Details:** Angaben mit interner Kennung, alle Ansprechpersonen, Notizen, Angelegt/geändert von, **Verlauf** aus dem Protokoll (nur mit `audit.view`).
 - **Anlegen/Bearbeiten/Löschen** (Dialog; bei bloßer Inaktivität den Status nutzen).
 - **CSV-Export** der aktuellen Filter (UTF-8 mit Kennzeichen, Semikolon, Zellen mit `= + - @` entschärft).

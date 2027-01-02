@@ -39,7 +39,7 @@ final class MailAccessibilityCheck
             }
 
             if ($previous !== null && $level > $previous + 1) {
-                $hints[] = 'Die Überschriftenebenen springen von '.$previous.' auf '.$level.'. Nehmen Sie keine Ebene aus.';
+                $hints[] = 'Die Überschriftenebenen springen von '.$previous.' auf '.$level.'. Nimm keine Ebene aus.';
             }
 
             $previous = $level;

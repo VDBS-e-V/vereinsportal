@@ -1,6 +1,6 @@
-<x-account.shell title="Verbundene Anwendungen" current="apps" lead="Systeme, bei denen Sie sich über das Portal angemeldet haben. Sie können jede Freigabe widerrufen.">
+<x-account.shell title="Verbundene Anwendungen" current="apps" lead="Systeme, bei denen dich über das Portal angemeldet haben. Sie können jede Freigabe widerrufen.">
     @if ($apps === [])
-        <x-vdbs.feedback.empty-state title="Keine verbundene Anwendung" icon="info"><p>Sie haben sich über das Portal noch bei keinem anderen System angemeldet.</p></x-vdbs.feedback.empty-state>
+        <x-vdbs.feedback.empty-state title="Keine verbundene Anwendung" icon="info"><p>du hast sich über das Portal noch bei keinem anderen System angemeldet.</p></x-vdbs.feedback.empty-state>
     @else
         <x-vdbs.data.table caption="Verbundene Anwendungen" :columns="[['key' => 'name', 'label' => 'Anwendung'], ['key' => 'scopes', 'label' => 'Freigegebene Daten'], ['key' => 'since', 'label' => 'Seit'], ['key' => 'act', 'label' => 'Aktion']]">
             @foreach ($apps as $app)

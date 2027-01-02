@@ -3,7 +3,7 @@
 @endphp
 
 <x-layouts.app title="Adresse hinzufügen" width="medium">
-    <x-vdbs.layout.page-header title="Adresse hinzufügen" lead="Eine neue Person zur Liste hinzufügen. Mehrere Adressen auf einmal geht über den Import." :breadcrumb="$crumbs" />
+    <x-vdbs.layout.page-header title="Adresse hinzufügen" :breadcrumb="$crumbs" />
 
     <x-vdbs.forms.form :action="route('contacts.store')">
         <x-vdbs.forms.form-section title="Person">

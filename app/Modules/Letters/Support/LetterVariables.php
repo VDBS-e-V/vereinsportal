@@ -23,8 +23,8 @@ final class LetterVariables
                 'datum' => self::v('Heutiges Datum', '11.11.2026', 'Datum beim Erzeugen'),
                 'datum_lang' => self::v('Heutiges Datum ausgeschrieben', '11. November 2026', 'Datum beim Erzeugen'),
                 'jahr' => self::v('Aktuelles Jahr', '2026', 'Datum beim Erzeugen'),
-                'betreff' => self::v('Betreff des Schreibens', 'Bestätigung Ihres Seminars', 'Feld „Betreff“ beim Erzeugen', 'Leer, wenn beim Erzeugen nichts eingetragen wird. Mit ${wenn_betreff} lässt sich eine Betreffzeile ausblenden.'),
-                'freitext' => self::v('Freier Text, mehrere Zeilen möglich', 'Wir freuen uns auf Sie.', 'Feld „Freier Text“ beim Erzeugen', 'Zeilenumbrüche bleiben erhalten. Steht am besten allein in einem Absatz.'),
+                'betreff' => self::v('Betreff des Schreibens', 'Bestätigung deines Seminars', 'Feld „Betreff“ beim Erzeugen', 'Leer, wenn beim Erzeugen nichts eingetragen wird. Mit ${wenn_betreff} lässt sich eine Betreffzeile ausblenden.'),
+                'freitext' => self::v('Freier Text, mehrere Zeilen möglich', 'Wir freuen uns auf dich.', 'Feld „Freier Text“ beim Erzeugen', 'Zeilenumbrüche bleiben erhalten. Steht am besten allein in einem Absatz.'),
             ]],
             'sender' => ['label' => 'Absender', 'intro' => 'Die Person, die das Schreiben im Portal erzeugt, und der Verein.', 'items' => [
                 'absender_name' => self::v('Name der erzeugenden Person', 'Karla Koordina', 'Konto der angemeldeten Person (Stammdaten)'),
@@ -94,15 +94,15 @@ final class LetterVariables
     public static function recipes(): array
     {
         return [
-            ['title' => 'Ansprechperson nennen, wenn es eine gibt', 'purpose' => 'Nur anzeigen, wenn die Schule eine Ansprechperson hat.', 'lines' => ['${wenn_ansprechperson}', 'Ihre Ansprechperson: ${ansprechperson} (${ansprechperson_email})', '${/wenn_ansprechperson}']],
-            ['title' => 'Ersatztext, wenn es keine gibt', 'purpose' => 'Das Gegenstück: erscheint nur ohne Ansprechperson.', 'lines' => ['${ohne_ansprechperson}', 'Bitte wenden Sie sich an unsere Geschäftsstelle.', '${/ohne_ansprechperson}']],
-            ['title' => 'Unterschiedlicher Text für Schulen und Personen', 'purpose' => 'Eine Vorlage für beide Empfängerarten.', 'lines' => ['${wenn_empfaenger_ist_schule}', 'wir bestätigen Ihnen das Seminar an Ihrer Schule.', '${/wenn_empfaenger_ist_schule}', '${wenn_empfaenger_ist_person}', 'vielen Dank für Ihre Mitarbeit beim Seminar.', '${/wenn_empfaenger_ist_person}']],
-            ['title' => 'Honorar nur nennen, wenn bekannt', 'purpose' => 'Für Schreiben an Teamende.', 'lines' => ['${wenn_verguetung}', 'Ihr Honorar beträgt ${verguetung}.', '${/wenn_verguetung}']],
-            ['title' => 'Hinweis zum Stichtag', 'purpose' => 'Nur, wenn für das Seminar ein Stichtag gesetzt ist.', 'lines' => ['${wenn_seminar_frist}', 'Bitte melden Sie sich bis zum ${seminar_frist}.', '${/wenn_seminar_frist}']],
+            ['title' => 'Ansprechperson nennen, wenn es eine gibt', 'purpose' => 'Nur anzeigen, wenn die Schule eine Ansprechperson hat.', 'lines' => ['${wenn_ansprechperson}', 'deine Ansprechperson: ${ansprechperson} (${ansprechperson_email})', '${/wenn_ansprechperson}']],
+            ['title' => 'Ersatztext, wenn es keine gibt', 'purpose' => 'Das Gegenstück: erscheint nur ohne Ansprechperson.', 'lines' => ['${ohne_ansprechperson}', 'Bitte wenden dich an unsere Geschäftsstelle.', '${/ohne_ansprechperson}']],
+            ['title' => 'Unterschiedlicher Text für Schulen und Personen', 'purpose' => 'Eine Vorlage für beide Empfängerarten.', 'lines' => ['${wenn_empfaenger_ist_schule}', 'wir bestätigen dir das Seminar an deiner Schule.', '${/wenn_empfaenger_ist_schule}', '${wenn_empfaenger_ist_person}', 'vielen Dank für deine Mitarbeit beim Seminar.', '${/wenn_empfaenger_ist_person}']],
+            ['title' => 'Honorar nur nennen, wenn bekannt', 'purpose' => 'Für Schreiben an Teamende.', 'lines' => ['${wenn_verguetung}', 'dein Honorar beträgt ${verguetung}.', '${/wenn_verguetung}']],
+            ['title' => 'Hinweis zum Stichtag', 'purpose' => 'Nur, wenn für das Seminar ein Stichtag gesetzt ist.', 'lines' => ['${wenn_seminar_frist}', 'Bitte melde dich bis zum ${seminar_frist}.', '${/wenn_seminar_frist}']],
             ['title' => 'Freitext nur bei Eingabe', 'purpose' => 'Absatz erscheint nur, wenn beim Erzeugen ein freier Text eingegeben wurde.', 'lines' => ['${wenn_freitext}', '${freitext}', '${/wenn_freitext}']],
             ['title' => 'Betreffzeile nur mit Betreff', 'purpose' => 'Blendet die ganze Betreffzeile aus, wenn kein Betreff eingegeben wurde.', 'lines' => ['${wenn_betreff}', 'Betreff: ${betreff}', '${/wenn_betreff}']],
-            ['title' => 'Team nennen, wenn schon bestätigt', 'purpose' => 'Für Schreiben an die Schule.', 'lines' => ['${wenn_seminar_team}', 'Ihr Team: ${seminar_team}', '${/wenn_seminar_team}', '${ohne_seminar_team}', 'Das Team wird noch zusammengestellt.', '${/ohne_seminar_team}']],
-            ['title' => 'Zwei Bedingungen nacheinander (sonst-Ersatz)', 'purpose' => 'Ein „sonst“ gibt es nicht: Nehmen Sie einen wenn- und einen ohne-Block hintereinander.', 'lines' => ['${wenn_schule_telefon}', 'Telefon: ${schule_telefon}', '${/wenn_schule_telefon}', '${ohne_schule_telefon}', 'Telefon: nicht bekannt', '${/ohne_schule_telefon}']],
+            ['title' => 'Team nennen, wenn schon bestätigt', 'purpose' => 'Für Schreiben an die Schule.', 'lines' => ['${wenn_seminar_team}', 'dein Team: ${seminar_team}', '${/wenn_seminar_team}', '${ohne_seminar_team}', 'Das Team wird noch zusammengestellt.', '${/ohne_seminar_team}']],
+            ['title' => 'Zwei Bedingungen nacheinander (sonst-Ersatz)', 'purpose' => 'Ein „sonst“ gibt es nicht: Nimm einen wenn- und einen ohne-Block hintereinander.', 'lines' => ['${wenn_schule_telefon}', 'Telefon: ${schule_telefon}', '${/wenn_schule_telefon}', '${ohne_schule_telefon}', 'Telefon: nicht bekannt', '${/ohne_schule_telefon}']],
             ['title' => 'Verschachtelt: Ansprechperson und Telefon', 'purpose' => 'Ein Block in einem anderen, mit verschiedenen Namen.', 'lines' => ['${wenn_ansprechperson}', 'Ansprechperson: ${ansprechperson}', '${wenn_ansprechperson_telefon}', 'Telefon: ${ansprechperson_telefon}', '${/wenn_ansprechperson_telefon}', '${/wenn_ansprechperson}']],
         ];
     }

@@ -36,12 +36,27 @@ final class Memberships
      */
     public function createManual(array $identity, UploadedFile $file, string $kind, User $by, ?Carbon $startsOn = null, ?string $comment = null): Membership
     {
+        $membership = $this->register($identity, $by, $startsOn, $comment);
+
+        $this->documents->store($membership, $file, $kind, $by);
+
+        return $membership;
+    }
+
+    /**
+     * Legt eine Mitgliedschaft ohne Dokument an (manuell erfasst oder importiert): Antrag, mit $startsOn direkt aufgenommen.
+     * Prüft die Dubletten wie createManual; die Aufrufer halten die Anlage in einer Transaktion, wenn mehrere Schritte zusammengehören.
+     *
+     * @param  array{first_name: string, last_name: string, birth_date?: ?string, email?: ?string}  $identity
+     */
+    public function register(array $identity, User $by, ?Carbon $startsOn = null, ?string $comment = null): Membership
+    {
         $email = filled($identity['email'] ?? null) ? mb_strtolower(trim((string) $identity['email'])) : null;
         $birth = filled($identity['birth_date'] ?? null) ? Carbon::parse($identity['birth_date']) : null;
 
         $this->assertNoOpenDuplicate($identity['first_name'], $identity['last_name'], $birth, $email);
 
-        $membership = DB::transaction(function () use ($identity, $email, $birth, $startsOn, $by, $comment): Membership {
+        return DB::transaction(function () use ($identity, $email, $birth, $startsOn, $by, $comment): Membership {
             $membership = Membership::query()->create([
                 'first_name' => trim($identity['first_name']),
                 'last_name' => trim($identity['last_name']),
@@ -65,10 +80,6 @@ final class Memberships
 
             return $membership;
         });
-
-        $this->documents->store($membership, $file, $kind, $by);
-
-        return $membership;
     }
 
     /** Antrag einer Person, die sich online registriert hat (ohne angemeldeten Akteur). */

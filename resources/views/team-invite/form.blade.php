@@ -13,7 +13,7 @@
 
     <x-vdbs.forms.form :action="route('team-invite.store', ['token' => $token])" style="margin-top:var(--space-6)">
         <x-vdbs.forms.bot-guard />
-        <x-vdbs.forms.form-section title="Ihre Angaben">
+        <x-vdbs.forms.form-section title="deine Angaben">
             <x-vdbs.forms.form-grid :columns="2">
                 <x-vdbs.forms.input name="first_name" label="Vorname" :required="true" autocomplete="given-name" maxlength="100" />
                 <x-vdbs.forms.input name="last_name" label="Nachname" :required="true" autocomplete="family-name" maxlength="100" />
@@ -23,13 +23,13 @@
             </x-vdbs.forms.form-grid>
         </x-vdbs.forms.form-section>
 
-        <x-vdbs.forms.form-section title="Ihre Bewerbung">
+        <x-vdbs.forms.form-section title="deine Bewerbung">
             <x-vdbs.forms.multi-select name="competences" label="Kompetenzen" :searchable="true" placeholder="Kompetenzen suchen" search-label="Kompetenzen filtern" :optional="true" :options="$competenceOptions" hint="Mehrere möglich." />
             <x-vdbs.forms.textarea name="experience" label="Erfahrung" :optional="true" :rows="3" maxlength="800" :counter="true" />
             <x-vdbs.forms.input name="note" label="Nachricht an die Koordination" :optional="true" maxlength="300" />
             <x-vdbs.forms.checkbox name="wants_lead" label="Ich möchte gern die Seminarleitung übernehmen." />
             <x-vdbs.forms.checkbox name="consent_contact" label="Mein Name und meine Kontaktdaten dürfen an das Team weitergegeben werden." hint="Freiwillig." />
-            <x-vdbs.forms.checkbox name="consent_data" label="Ich stimme zu, dass meine Angaben zur Zusammenstellung des Teams verarbeitet werden. Sie werden sechs Monate nach dem Seminar gelöscht." :required="true" />
+            <x-vdbs.forms.checkbox name="consent_data" label="Ich stimme zu, dass meine Angaben zur Zusammenstellung des Teams verarbeitet werden. du wirst sechs Monate nach dem Seminar gelöscht." :required="true" />
         </x-vdbs.forms.form-section>
 
         <x-slot:actions>

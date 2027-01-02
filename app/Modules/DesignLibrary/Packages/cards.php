@@ -27,7 +27,7 @@ return [
         [
             'name' => 'contact-block',
             'title' => 'Contact Block',
-            'description' => 'Kontaktblock, Vorbild: Ihr Entwurf "Kontakt".',
+            'description' => 'Kontaktblock, Vorbild: dein Entwurf "Kontakt".',
             'status' => 'beta',
             'adopted' => true,
             'redesign' => 'done',
