@@ -1,0 +1,51 @@
+/*
+ * Zahlenleiste: Kennzahlen ohne Kästen. Feine Linien oben und unten, Trennung durch Linien.
+ * Die Farbe steht nur im dünnen Strich links an jeder Zahl (Status).
+ */
+
+.vdbs-stat-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    border-top: 1px solid var(--border-default);
+    border-bottom: 1px solid var(--border-default);
+}
+
+.vdbs-stat-strip__item {
+    position: relative;
+    padding: var(--space-4) var(--space-5);
+    border-left: 3px solid transparent;
+}
+
+.vdbs-stat-strip__item + .vdbs-stat-strip__item { border-left-color: var(--border-default); }
+
+.vdbs-stat-strip__item--success { border-left-color: var(--text-success); }
+.vdbs-stat-strip__item--warning { border-left-color: var(--text-warning); }
+.vdbs-stat-strip__item--error { border-left-color: var(--text-error); }
+
+.vdbs-stat-strip__label {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-bold);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.vdbs-stat-strip__value {
+    margin: var(--space-1) 0 0;
+    color: var(--text-default);
+    font-size: var(--font-size-h2);
+    font-weight: var(--font-weight-black);
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+
+.vdbs-stat-strip__item--success .vdbs-stat-strip__value { color: var(--text-success); }
+.vdbs-stat-strip__item--warning .vdbs-stat-strip__value { color: var(--text-warning); }
+.vdbs-stat-strip__item--error .vdbs-stat-strip__value { color: var(--text-error); }
+
+.vdbs-stat-strip__hint {
+    margin: var(--space-1) 0 0;
+    color: var(--text-muted);
+    font-size: var(--font-size-small);
+}

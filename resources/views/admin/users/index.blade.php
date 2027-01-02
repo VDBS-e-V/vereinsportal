@@ -13,12 +13,12 @@
         @endif
     </x-vdbs.layout.page-header>
 
-    <x-vdbs.layout.grid :columns="4" style="margin-bottom:var(--space-6)">
-        <x-vdbs.data.stat label="Aktive Konten" value="{{ $stats['active'] }}" icon="users" tone="success" />
-        <x-vdbs.data.stat label="Eingeladen" value="{{ $stats['invited'] }}" icon="mail" hint="Noch kein Passwort festgelegt" />
-        <x-vdbs.data.stat label="Ohne Zwei-Faktor" value="{{ $stats['withoutTwoFactor'] }}" icon="shield" :tone="$stats['withoutTwoFactor'] > 0 ? 'warning' : 'success'" hint="Aktive Konten" />
-        <x-vdbs.data.stat label="Gesperrt" value="{{ $stats['disabled'] }}" icon="lock" :tone="$stats['disabled'] > 0 ? 'error' : 'neutral'" />
-    </x-vdbs.layout.grid>
+    <x-vdbs.data.stat-strip label="Status der Konten" style="margin-bottom:var(--space-6)">
+        <x-vdbs.data.stat-item label="Aktive Konten" value="{{ $stats['active'] }}" tone="success" />
+        <x-vdbs.data.stat-item label="Eingeladen" value="{{ $stats['invited'] }}" hint="Noch kein Passwort festgelegt" />
+        <x-vdbs.data.stat-item label="Ohne Zwei-Faktor" value="{{ $stats['withoutTwoFactor'] }}" hint="Aktive Konten" :tone="$stats['withoutTwoFactor'] > 0 ? 'warning' : 'success'" />
+        <x-vdbs.data.stat-item label="Gesperrt" value="{{ $stats['disabled'] }}" :tone="$stats['disabled'] > 0 ? 'error' : 'neutral'" />
+    </x-vdbs.data.stat-strip>
 
     <x-vdbs.data.toolbar label="Nutzer filtern" :count="$count" :active="$active" :reset-href="route('admin.users.index')" search-placeholder="Name oder E-Mail suchen">
         <x-vdbs.forms.select name="status" label="Status" placeholder="Alle" :options="$statusOptions" :value="$filters['status']" />
